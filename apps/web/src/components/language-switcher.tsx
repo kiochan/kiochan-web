@@ -45,14 +45,14 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
-        className="inline-flex h-9 min-w-11 items-center justify-center rounded-[var(--kio-radius-control)] border border-edge bg-canvas px-3 text-sm font-medium hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kio-color-focus)]"
+        className="language-trigger inline-flex h-9 min-w-11 items-center justify-center rounded-[var(--kio-radius-control)] border border-edge bg-canvas px-3 text-sm font-medium hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kio-color-focus)]"
       >
         <span lang={language}>{selected.short}</span>
       </button>
       <fieldset
         id={id}
         hidden={!open}
-        className="absolute right-0 top-full z-50 mt-2 min-w-36 rounded-xl border border-edge bg-canvas p-1.5 shadow-lg"
+        className="language-options absolute right-0 top-full z-50 mt-2 min-w-36 rounded-xl border border-edge bg-canvas p-1.5 shadow-lg"
         aria-label={t("Language")}
       >
         {languages.map(({ code, name }) => (

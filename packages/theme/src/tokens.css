@@ -1,60 +1,73 @@
+/* Fixed cinematic surfaces remain legible in both application themes. */
+:root {
+  --kio-color-stage: #080e0d;
+  --kio-color-stage-surface: #111e18;
+  --kio-color-stage-text: #f2f5e9;
+  --kio-color-stage-muted: #adbeaf;
+  --kio-color-stage-brand: #cdf59a;
+  --kio-color-stage-on-brand: #14200d;
+  --kio-color-stage-edge: #bddc9d2e;
+  --kio-color-stage-glow: #b0f37630;
+  --kio-color-stage-shadow: #020706a6;
+}
+
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --kio-color-canvas: #f5f8ff;
-  --kio-color-text: #12213a;
-  --kio-color-text-muted: #536580;
+  --kio-color-canvas: #f2f4ee;
+  --kio-color-text: #1b2923;
+  --kio-color-text-muted: #5a6a60;
   --kio-color-surface: #ffffff;
-  --kio-color-surface-muted: #e5edf9;
-  --kio-color-brand: #006f87;
+  --kio-color-surface-muted: #e5ebe0;
+  --kio-color-brand: #38683d;
   --kio-color-on-brand: #ffffff;
-  --kio-color-border: #cedbee;
-  --kio-color-focus: #006f87;
+  --kio-color-border: #d1dbcc;
+  --kio-color-focus: #38683d;
   --kio-color-danger: #b42318;
   --kio-color-on-danger: #ffffff;
-  --kio-color-accent: #6346d9;
-  --kio-color-grid: #24658c12;
-  --kio-color-glow: #00a1c518;
+  --kio-color-accent: #3d806b;
+  --kio-color-grid: #3969420c;
+  --kio-color-glow: #6c9b3d14;
   --kio-radius-control: 0.625rem;
-  --kio-pattern-base: #e5edf9;
-  --kio-pattern-stripe: #006f87;
-  --kio-pattern-line: #536580;
+  --kio-pattern-base: #e5ebe0;
+  --kio-pattern-stripe: #38683d;
+  --kio-pattern-line: #5a6a60;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --kio-color-canvas: #080e1c;
-  --kio-color-text: #e8f1ff;
-  --kio-color-text-muted: #9aadc7;
-  --kio-color-surface: #101a2c;
-  --kio-color-surface-muted: #15253c;
-  --kio-color-brand: #63e2f4;
-  --kio-color-on-brand: #071521;
-  --kio-color-border: #293d58;
-  --kio-color-focus: #63e2f4;
+  --kio-color-canvas: #080e0d;
+  --kio-color-text: #eff3e8;
+  --kio-color-text-muted: #a1afa5;
+  --kio-color-surface: #101a16;
+  --kio-color-surface-muted: #19251e;
+  --kio-color-brand: #c4ef8a;
+  --kio-color-on-brand: #15200e;
+  --kio-color-border: #2a3b30;
+  --kio-color-focus: #c4ef8a;
   --kio-color-danger: #ffb4ab;
   --kio-color-on-danger: #3b0906;
-  --kio-color-accent: #b4a0ff;
-  --kio-color-grid: #63e2f410;
-  --kio-color-glow: #00c8ee14;
+  --kio-color-accent: #83cfb3;
+  --kio-color-grid: #c4ef8a10;
+  --kio-color-glow: #b8ed7120;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
     color-scheme: dark;
-    --kio-color-canvas: #080e1c;
-    --kio-color-text: #e8f1ff;
-    --kio-color-text-muted: #9aadc7;
-    --kio-color-surface: #101a2c;
-    --kio-color-surface-muted: #15253c;
-    --kio-color-brand: #63e2f4;
-    --kio-color-on-brand: #071521;
-    --kio-color-border: #293d58;
-    --kio-color-focus: #63e2f4;
+    --kio-color-canvas: #080e0d;
+    --kio-color-text: #eff3e8;
+    --kio-color-text-muted: #a1afa5;
+    --kio-color-surface: #101a16;
+    --kio-color-surface-muted: #19251e;
+    --kio-color-brand: #c4ef8a;
+    --kio-color-on-brand: #15200e;
+    --kio-color-border: #2a3b30;
+    --kio-color-focus: #c4ef8a;
     --kio-color-danger: #ffb4ab;
     --kio-color-on-danger: #3b0906;
-    --kio-color-accent: #b4a0ff;
-    --kio-color-grid: #63e2f410;
-    --kio-color-glow: #00c8ee14;
+    --kio-color-accent: #83cfb3;
+    --kio-color-grid: #c4ef8a10;
+    --kio-color-glow: #b8ed7120;
   }
 }

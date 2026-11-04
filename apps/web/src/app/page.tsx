@@ -1,93 +1,169 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FeaturedProject } from "@/components/featured-project";
 import { Localized } from "@/components/language-provider";
 import { ArrowIcon } from "@/components/site-shell";
-import { Button } from "@/components/ui/button";
 import { MaterialIcon } from "@/components/ui/material-icon";
+import { experiments } from "@/content/lab";
 import { home, profile } from "@/content/site";
+import heroArtwork from "../../public/art/emerald-monolith.webp";
 
 export default function HomePage() {
   return (
     <>
-      <section
-        aria-labelledby="home-projects"
-        className="hero site-container grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14"
-      >
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-light" aria-hidden="true" />
-            <Localized text="Built to be used" />
-          </p>
-          <h1
-            id="home-projects"
-            className="mt-6 max-w-xl text-[clamp(3rem,5.6vw,5.5rem)] leading-[1.06] font-medium tracking-[-0.055em]"
-          >
-            <Localized text={home.title} />
-            <span className="text-brand">.</span>
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-8 text-ink-muted">
-            <Localized text={home.introduction} />
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild className="h-11 gap-4 px-5">
-              <Link href="/projects" prefetch={false}>
+      <section aria-labelledby="home-projects" className="cinematic-hero">
+        <div className="cinematic-hero-art" aria-hidden="true">
+          <Image
+            src={heroArtwork}
+            alt=""
+            fill
+            preload
+            placeholder="blur"
+            sizes="100vw"
+            className="cinematic-hero-image"
+          />
+        </div>
+        <div className="cinematic-hero-shade" aria-hidden="true" />
+        <div className="site-container cinematic-hero-inner">
+          <div className="cinematic-hero-copy">
+            <p className="cinematic-kicker">
+              <span className="cinematic-signal" />
+              <Localized text={home.heroLabel} />
+            </p>
+            <h1 id="home-projects" className="cinematic-title">
+              <Localized text={home.heroLineOne} />
+              <span>
+                <Localized text={home.heroLineTwo} />
+              </span>
+            </h1>
+            <p className="cinematic-intro">
+              <Localized text={home.introduction} />
+            </p>
+            <div className="cinematic-actions">
+              <Link
+                href="/projects"
+                prefetch={false}
+                className="cinematic-button cinematic-button-primary"
+              >
                 <Localized text="All projects" />
                 <ArrowIcon />
               </Link>
-            </Button>
-            <Button asChild variant="outline" className="h-11 px-5">
-              <Link href="/lab">
+              <Link
+                href="/lab"
+                className="cinematic-button cinematic-button-ghost"
+              >
                 <Localized text="Explore the lab" />
+                <ArrowIcon diagonal />
               </Link>
-            </Button>
+            </div>
+          </div>
+          <div className="cinematic-art-caption">
+            <span aria-hidden="true">K / 001</span>
+            <Localized text={home.artworkLabel} />
+          </div>
+          <div className="cinematic-hero-bottom">
+            <a href="#selected-work" className="cinematic-scroll">
+              <span className="cinematic-scroll-line" aria-hidden="true" />
+              <Localized text={home.scrollLabel} />
+              <MaterialIcon name="south" className="size-4" />
+            </a>
+            <span className="cinematic-hero-index" aria-hidden="true">
+              01 — 03
+            </span>
           </div>
         </div>
-        <FeaturedProject />
+      </section>
+      <section
+        id="selected-work"
+        aria-labelledby="selected-work-heading"
+        className="site-container cinematic-work"
+      >
+        <div className="cinematic-section-heading" data-reveal>
+          <div>
+            <p className="eyebrow">
+              <span className="cinematic-section-number">01 /</span>{" "}
+              <Localized text="Projects" />
+            </p>
+            <h2 id="selected-work-heading">
+              <Localized text={home.featuredHeading} />
+            </h2>
+          </div>
+          <Link
+            href="/projects"
+            prefetch={false}
+            className="cinematic-text-link"
+          >
+            <Localized text="All projects" />
+            <ArrowIcon diagonal />
+          </Link>
+        </div>
+        <FeaturedProject heading="h3" />
+      </section>
+      <section
+        aria-labelledby="home-lab"
+        className="site-container cinematic-lab"
+        data-reveal
+      >
+        <div className="cinematic-lab-art" aria-hidden="true">
+          <div className="cinematic-orbit cinematic-orbit-one" />
+          <div className="cinematic-orbit cinematic-orbit-two" />
+          <div className="cinematic-orbit cinematic-orbit-three" />
+          <div className="cinematic-orbit-core" />
+          <span className="cinematic-orbit-label">
+            {String(experiments.length).padStart(2, "0")} / LAB
+          </span>
+        </div>
+        <div className="cinematic-lab-copy">
+          <p className="cinematic-kicker">
+            02 / <Localized text="Lab" />
+          </p>
+          <h2 id="home-lab">
+            <Localized text={home.labHeading} />
+          </h2>
+          <p>
+            <Localized text={home.labIntroduction} />
+          </p>
+          <Link
+            href="/lab"
+            className="cinematic-button cinematic-button-primary"
+          >
+            <Localized text="Explore the lab" />
+            <ArrowIcon diagonal />
+          </Link>
+        </div>
       </section>
       <section
         id="about"
         aria-labelledby="home-about"
-        className="border-t border-edge bg-surface-muted/45"
+        className="site-container cinematic-about"
+        data-reveal
       >
-        <div className="site-container grid gap-6 py-10 sm:py-14 lg:grid-cols-[0.65fr_1.35fr] lg:gap-14">
-          <div>
-            <p className="eyebrow">
-              <Localized text="A little about me" />
-            </p>
-            <h2
-              id="home-about"
-              className="mt-4 text-3xl font-medium tracking-tight sm:text-4xl"
-            >
-              <Localized text={home.aboutTitle} />
-            </h2>
-          </div>
-          <div>
-            <p className="max-w-2xl text-base leading-8 text-ink-muted">
-              <Localized text={home.aboutIntroduction} />
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-3 font-medium text-brand text-link"
-              >
-                <Localized text="More about me" />
-                <ArrowIcon />
-              </Link>
-              <a href={profile.github} className="text-ink-muted text-link">
-                GitHub{" "}
-                <MaterialIcon
-                  name="north_east"
-                  className="inline-block size-4 align-[-0.15em]"
-                />
-              </a>
-              <a href={profile.linkedin} className="text-ink-muted text-link">
-                LinkedIn{" "}
-                <MaterialIcon
-                  name="north_east"
-                  className="inline-block size-4 align-[-0.15em]"
-                />
-              </a>
-            </div>
+        <div>
+          <p className="eyebrow">
+            <span className="cinematic-section-number">03 /</span>{" "}
+            <Localized text="A little about me" />
+          </p>
+          <h2 id="home-about">
+            <Localized text={home.aboutTitle} />
+          </h2>
+        </div>
+        <div>
+          <p className="cinematic-about-copy">
+            <Localized text={home.aboutIntroduction} />
+          </p>
+          <div className="cinematic-about-links">
+            <Link href="/about" className="cinematic-text-link">
+              <Localized text="More about me" />
+              <ArrowIcon />
+            </Link>
+            <a href={profile.github} className="cinematic-text-link">
+              GitHub
+              <ArrowIcon diagonal />
+            </a>
+            <a href={profile.linkedin} className="cinematic-text-link">
+              LinkedIn
+              <ArrowIcon diagonal />
+            </a>
           </div>
         </div>
       </section>

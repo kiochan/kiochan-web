@@ -2,55 +2,101 @@ import Link from "next/link";
 import { panelTools } from "@/content/site";
 import { Localized } from "./language-provider";
 import { ArrowIcon } from "./site-shell";
-import { Button } from "./ui/button";
 
-export function FeaturedProject() {
+export function FeaturedProject({ heading = "h2" }: { heading?: "h2" | "h3" }) {
+  const Heading = heading;
   return (
-    <article className="rounded-2xl border border-edge bg-surface p-7 sm:p-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="eyebrow">
-          <Localized text="Selected project" />
-        </p>
-        <span className="rounded-full bg-surface-muted px-3 py-1.5 text-xs text-ink-muted">
-          <Localized text={panelTools.status} />
-        </span>
-      </div>
-      <h2 className="mt-6 text-3xl font-medium tracking-tight sm:text-4xl">
-        <Link
-          href="/projects/panel-tools"
-          prefetch={false}
-          className="text-link"
-        >
-          {panelTools.name}
-        </Link>
-      </h2>
-      <p className="mt-5 max-w-2xl leading-8 text-ink-muted">
-        <Localized text={panelTools.summary} />
-      </p>
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technology">
-        {panelTools.stack.map((item) => (
-          <li
-            key={item}
-            className="rounded-full border border-edge px-3 py-1.5 text-xs"
+    <article className="cinematic-project" data-reveal>
+      <div className="cinematic-project-visual">
+        <div className="panel-study" aria-hidden="true">
+          <span className="panel-study-grid" />
+          <div className="panel-study-window panel-study-window-back">
+            <span />
+            <span />
+            <span />
+            <div />
+          </div>
+          <div className="panel-study-halo" />
+          <div className="panel-study-window panel-study-window-front">
+            <div className="panel-study-title">
+              <span className="panel-study-dot" /> PANEL TOOLS <span>×</span>
+            </div>
+            <div className="panel-study-body">
+              <div className="panel-study-rail">
+                {[1, 2, 3, 4, 5].map((slot) => (
+                  <span key={slot} data-selected={slot === 1}>
+                    {String(slot).padStart(2, "0")}
+                  </span>
+                ))}
+              </div>
+              <div className="panel-study-canvas">
+                <span className="panel-study-cross" />
+                <div className="panel-study-prism" />
+                <div className="panel-study-canvas-line" />
+              </div>
+            </div>
+            <div className="panel-study-shortcut">
+              <span>ALT</span>
+              <span>+</span>
+              <span>1</span>
+              <ArrowIcon />
+            </div>
+          </div>
+          <svg
+            aria-hidden="true"
+            className="panel-study-cursor"
+            viewBox="0 0 32 40"
+            fill="currentColor"
           >
-            {item}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6 max-w-2xl text-xs leading-6 text-ink-muted">
-        <Localized text={panelTools.compatibility} />
-      </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Button asChild>
+            <path d="M4 3v29l8-8 6 13 6-3-6-12h11L4 3Z" />
+          </svg>
+          <span className="panel-study-coordinate">01 / 05</span>
+        </div>
+        <p className="cinematic-study-caption">
+          <span className="cinematic-signal" />
+          <Localized text="Illustrative interface study" />
+        </p>
+      </div>
+      <div className="cinematic-project-copy">
+        <div className="cinematic-project-label">
+          <span className="eyebrow">
+            <Localized text="Selected project" />
+          </span>
+          <span className="cinematic-project-status">
+            <Localized text={panelTools.status} />
+          </span>
+        </div>
+        <Heading>
           <Link href="/projects/panel-tools" prefetch={false}>
-            <Localized text="View project" /> <ArrowIcon />
+            {panelTools.name}
+            <ArrowIcon diagonal />
           </Link>
-        </Button>
-        <Button asChild variant="outline">
-          <a href={panelTools.repository}>
-            <Localized text="Source on GitHub" /> <ArrowIcon diagonal />
+        </Heading>
+        <p className="cinematic-project-summary">
+          <Localized text={panelTools.summary} />
+        </p>
+        <ul className="cinematic-stack" aria-label="Technology">
+          {panelTools.stack.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="cinematic-project-compatibility">
+          <Localized text={panelTools.compatibility} />
+        </p>
+        <div className="cinematic-project-actions">
+          <Link
+            href="/projects/panel-tools"
+            prefetch={false}
+            className="cinematic-button cinematic-button-primary"
+          >
+            <Localized text="Explore the project" />
+            <ArrowIcon />
+          </Link>
+          <a href={panelTools.repository} className="cinematic-text-link">
+            <Localized text="Source on GitHub" />
+            <ArrowIcon diagonal />
           </a>
-        </Button>
+        </div>
       </div>
     </article>
   );

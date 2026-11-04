@@ -26,12 +26,11 @@ export function SiteHeader() {
   return (
     <header className="site-header border-b border-edge">
       <div className="site-container grid grid-cols-[auto_1fr] items-center gap-x-8 gap-y-4 py-5 lg:grid-cols-[auto_1fr_auto]">
-        <Link
-          href="/"
-          aria-label="Kiochan home"
-          className="text-xl font-bold tracking-tight"
-        >
-          Kiochan
+        <Link href="/" aria-label="Kiochan home" className="brand-lockup">
+          <span className="brand-monogram" aria-hidden="true">
+            K
+          </span>
+          <span className="brand-wordmark">Kiochan</span>
           <span className="text-brand" aria-hidden="true">
             .
           </span>
@@ -50,7 +49,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-edge">
+    <footer className="site-footer border-t border-edge">
       <div className="site-container flex flex-col gap-6 py-9 text-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link href="/" className="font-semibold text-ink">

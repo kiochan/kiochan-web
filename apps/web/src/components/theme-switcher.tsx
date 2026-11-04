@@ -18,7 +18,7 @@ export function ThemeSwitcher() {
   return (
     <fieldset
       aria-label={t("Theme")}
-      className="inline-flex items-center rounded-[var(--kio-radius-control)] border border-edge bg-canvas p-0.5"
+      className="theme-controls inline-flex items-center rounded-[var(--kio-radius-control)] border border-edge bg-canvas p-0.5"
     >
       {modes.map(({ value, symbol, label }) => (
         <button

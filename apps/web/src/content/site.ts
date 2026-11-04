@@ -9,6 +9,15 @@ export const profile = {
 
 export const home = {
   title: "Projects & experiments",
+  heroLineOne: "Ideas.",
+  heroLineTwo: "In motion.",
+  heroLabel: "Independent projects / Open source",
+  artworkLabel: "Original digital artwork",
+  scrollLabel: "Scroll to explore",
+  featuredHeading: "Tools for your next idea.",
+  labHeading: "A place to play.",
+  labIntroduction:
+    "Small experiments in graphics, patterns, and play. Open a tab and see what happens.",
   introduction:
     "Practical tools, interactive experiments, and the source behind them. Start with Panel Tools or explore the lab.",
   aboutTitle: "Hi, I’m Kiochan.",
@@ -168,6 +177,50 @@ export const translations: Record<
   string,
   { zh: string; ja: string; de: string }
 > = {
+  "Ideas.": { zh: "让想法，", ja: "アイデアを、", de: "Ideen." },
+  "In motion.": { zh: "动起来。", ja: "動かそう。", de: "In Bewegung." },
+  "Independent projects / Open source": {
+    zh: "独立项目 / 开源代码",
+    ja: "個人プロジェクト / オープンソース",
+    de: "Eigene Projekte / Open Source",
+  },
+  "Original digital artwork": {
+    zh: "原创数字插画",
+    ja: "オリジナルのデジタルアート",
+    de: "Originale digitale Illustration",
+  },
+  "Scroll to explore": {
+    zh: "向下探索",
+    ja: "スクロールして探索",
+    de: "Weiter entdecken",
+  },
+  "Tools for your next idea.": {
+    zh: "为下一个想法，备好工具。",
+    ja: "次のアイデアのためのツール。",
+    de: "Werkzeuge für deine nächste Idee.",
+  },
+  "A place to play.": {
+    zh: "一个尽情探索的地方。",
+    ja: "遊びと実験の場所。",
+    de: "Ein Ort zum Ausprobieren.",
+  },
+  "Small experiments in graphics, patterns, and play. Open a tab and see what happens.":
+    {
+      zh: "关于图形、纹样与游戏的小实验。打开一个窗口，看看会发生什么。",
+      ja: "グラフィックス、模様、ゲームの小さな実験。タブを開いて試してみてください。",
+      de: "Kleine Experimente mit Grafik, Mustern und Spielen. Öffne einen Tab und probiere es aus.",
+    },
+  "Illustrative interface study": {
+    zh: "界面示意设计",
+    ja: "インターフェースのイメージ",
+    de: "Illustrative Oberflächenstudie",
+  },
+  "Explore the project": {
+    zh: "探索项目",
+    ja: "プロジェクトを探索",
+    de: "Projekt entdecken",
+  },
+
   "Find me on GitHub": {
     zh: "在 GitHub 找到我",
     ja: "GitHub で見る",

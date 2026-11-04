@@ -45,7 +45,7 @@ Each package declares its own dependencies. Framework versions do not need to ma
 
 ## Theme and UI
 
-The interface uses a cool technical palette from packages/theme, a decorative animated signal globe, responsive card feedback, progressive scroll reveals, and short route-entry transitions. System reduced-motion preference disables decorative motion. The top BProgress bar follows App Router navigation without adding an artificial wait. Next.js loading boundaries and dynamically imported experiment runtimes provide real loading placeholders; headings, descriptions, canonical URLs, and source disclosures remain server-rendered.
+The interface uses a cinematic emerald palette from packages/theme, a full-width original landscape hero, illustrated project artwork, responsive card feedback, progressive scroll reveals, and short route-entry transitions. The hero artwork is locally bundled and optimized; its generation prompt and provenance are recorded in `apps/web/public/art/README.md`. The project illustration is explicitly labeled as an interface study rather than a product screenshot. Fixed dark stage tokens let the hero, navigation, and artwork remain legible in both application themes. System reduced-motion preference disables decorative motion. The top BProgress bar follows App Router navigation without adding an artificial wait. Next.js loading boundaries and dynamically imported experiment runtimes provide real loading placeholders; headings, descriptions, canonical URLs, and source disclosures remain server-rendered.
 
 The website uses Tailwind CSS and local shadcn/ui components. `packages/theme` is the source of truth for color and control-radius tokens. It ships only plain CSS and has no framework or UI-library dependencies.
 

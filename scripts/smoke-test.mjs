@@ -9,8 +9,9 @@ async function verify() {
   const page = await fetch(baseUrl, { signal: AbortSignal.timeout(10_000) });
   assert.equal(page.status, 200);
   const html = await page.text();
-  assert.match(html, /Ideas\./);
-  assert.ok(html.includes("emerald-monolith"));
+  assert.match(html, /Code, tools &amp; little experiments/);
+  assert.ok(!html.includes("emerald-monolith"));
+  assert.ok(html.includes('aria-label="Terminal command"'));
   assert.ok(html.indexOf("Panel Tools") < html.indexOf('id="home-about"'));
   assert.ok(html.includes('href="/projects/panel-tools"'));
   assert.match(html, /href="\/projects"/);

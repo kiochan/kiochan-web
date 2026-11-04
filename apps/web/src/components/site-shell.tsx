@@ -27,8 +27,8 @@ export function SiteHeader() {
     <header className="site-header border-b border-edge">
       <div className="site-container grid grid-cols-[auto_1fr] items-center gap-x-8 gap-y-4 py-5 lg:grid-cols-[auto_1fr_auto]">
         <Link href="/" aria-label="Kiochan home" className="brand-lockup">
-          <span className="brand-monogram" aria-hidden="true">
-            K
+          <span className="brand-prompt" aria-hidden="true">
+            &gt;_
           </span>
           <span className="brand-wordmark">Kiochan</span>
           <span className="text-brand" aria-hidden="true">

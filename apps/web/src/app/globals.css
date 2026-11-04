@@ -2,7 +2,7 @@
 @import "@kiochan/theme/tokens.css";
 @import "../styles/shadcn.css";
 @import "../styles/tailwind.css";
-@import "../styles/cinematic.css";
+@import "../styles/desktop.css";
 
 @layer base {
   html {

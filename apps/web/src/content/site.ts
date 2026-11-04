@@ -8,22 +8,25 @@ export const profile = {
 };
 
 export const home = {
-  title: "Projects & experiments",
-  heroLineOne: "Ideas.",
-  heroLineTwo: "In motion.",
-  heroLabel: "Independent projects / Open source",
-  artworkLabel: "Original digital artwork",
-  scrollLabel: "Scroll to explore",
-  featuredHeading: "Tools for your next idea.",
-  labHeading: "A place to play.",
-  labIntroduction:
-    "Small experiments in graphics, patterns, and play. Open a tab and see what happens.",
+  title: "Code, tools & little experiments.",
+  label: "A small corner of the internet",
   introduction:
     "Practical tools, interactive experiments, and the source behind them. Start with Panel Tools or explore the lab.",
+  greeting: "Hello, world.",
+  labHeading: "For the fun of it.",
+  labIntroduction:
+    "A few small things you can open and play with. No installation needed.",
   aboutTitle: "Hi, I’m Kiochan.",
   aboutIntroduction:
     "I build web interfaces, interactive graphics, and Windows tools. I enjoy connecting ideas to something you can open, use, and explore.",
 } as const;
+
+export const terminalCommands = [
+  { command: "projects", href: "/projects", label: "Projects" },
+  { command: "lab", href: "/lab", label: "Lab" },
+  { command: "about", href: "/about", label: "About" },
+  { command: "contact", href: "/contact", label: "Contact" },
+] as const;
 
 export const panelTools = {
   slug: "panel-tools",
@@ -177,6 +180,65 @@ export const translations: Record<
   string,
   { zh: string; ja: string; de: string }
 > = {
+  "Code, tools & little experiments.": {
+    zh: "写点代码，玩点有趣的。",
+    ja: "コードとツール、ちょっとした実験。",
+    de: "Code, Werkzeuge & kleine Experimente.",
+  },
+  "A small corner of the internet": {
+    zh: "互联网里的一小块地方",
+    ja: "インターネットの小さな居場所",
+    de: "Ein kleiner Ort im Internet",
+  },
+  "Hello, world.": {
+    zh: "你好，世界。",
+    ja: "Hello, world.",
+    de: "Hallo, Welt.",
+  },
+  "For the fun of it.": {
+    zh: "就是想玩一玩。",
+    ja: "楽しむために。",
+    de: "Einfach zum Spaß.",
+  },
+  "A few small things you can open and play with. No installation needed.": {
+    zh: "一些打开就能玩的小东西，不用安装。",
+    ja: "開いてすぐに試せる小さなもの。インストールは不要です。",
+    de: "Kleine Dinge zum Öffnen und Ausprobieren. Ohne Installation.",
+  },
+  experiments: { zh: "个实验", ja: "の実験", de: "Experimente" },
+  "Default shortcuts": {
+    zh: "默认快捷键",
+    ja: "既定のショートカット",
+    de: "Standard-Tastenkürzel",
+  },
+  "Terminal command": {
+    zh: "终端命令",
+    ja: "ターミナルコマンド",
+    de: "Terminal-Befehl",
+  },
+  "Type help to get started.": {
+    zh: "输入 help 开始探索。",
+    ja: "help と入力して始めましょう。",
+    de: "Gib help ein, um loszulegen.",
+  },
+  "Available commands": {
+    zh: "可用命令",
+    ja: "使えるコマンド",
+    de: "Verfügbare Befehle",
+  },
+  "Command not found. Type help.": {
+    zh: "没有这个命令，试试 help。",
+    ja: "コマンドが見つかりません。help をお試しください。",
+    de: "Befehl nicht gefunden. Versuche help.",
+  },
+  "Navigate with a command, or click a shortcut.": {
+    zh: "输入命令跳转，或点击快捷入口。",
+    ja: "コマンドを入力するか、ショートカットをクリック。",
+    de: "Navigiere per Befehl oder klicke auf eine Verknüpfung.",
+  },
+  "Run command": { zh: "执行命令", ja: "実行", de: "Befehl ausführen" },
+  "Open the lab": { zh: "打开实验室", ja: "ラボを開く", de: "Labor öffnen" },
+
   "Ideas.": { zh: "让想法，", ja: "アイデアを、", de: "Ideen." },
   "In motion.": { zh: "动起来。", ja: "動かそう。", de: "In Bewegung." },
   "Independent projects / Open source": {

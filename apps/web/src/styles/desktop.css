@@ -1,0 +1,669 @@
+/* A personal desktop: soft surfaces, useful windows, and small playful details. */
+body {
+  background-image: none;
+}
+body::before {
+  background: radial-gradient(var(--kio-color-grid) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: none;
+}
+.site-container {
+  max-width: 76rem;
+}
+header.site-header {
+  background: color-mix(in srgb, var(--kio-color-canvas) 94%, transparent);
+  border-color: var(--kio-color-border);
+  backdrop-filter: blur(20px);
+}
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--kio-color-text);
+}
+.brand-prompt {
+  font: 700 1.15rem var(--font-mono);
+  color: var(--kio-color-brand);
+  letter-spacing: -0.12em;
+}
+.brand-wordmark {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.brand-lockup > .text-brand {
+  display: none;
+}
+.site-header .nav-link {
+  font-size: 0.8rem;
+}
+.site-header .theme-controls,
+.site-header .language-trigger {
+  border-radius: 7px;
+  background: var(--kio-color-surface);
+}
+.site-header .theme-controls button {
+  border-radius: 4px;
+}
+.site-header .theme-controls button[aria-pressed="true"] {
+  background: var(--kio-color-surface-muted);
+  color: var(--kio-color-brand);
+}
+.site-header .language-options {
+  border-radius: 9px;
+  background: var(--kio-color-surface);
+}
+.personal-desktop {
+  padding-top: 3.5rem;
+}
+.desktop-welcome,
+.desktop-projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.desk-window {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--kio-color-border);
+  border-radius: 12px;
+  background: var(--kio-color-surface);
+  box-shadow: 0 5px 22px var(--kio-color-shadow);
+}
+.window-bar {
+  height: 2.8rem;
+  padding-inline: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border-bottom: 1px solid var(--kio-color-border);
+  background: color-mix(
+    in srgb,
+    var(--kio-color-surface-muted) 42%,
+    var(--kio-color-surface)
+  );
+  color: var(--kio-color-text-muted);
+  font: 0.64rem var(--font-mono);
+}
+.window-extension {
+  margin-left: auto;
+  opacity: 0.7;
+  font-size: 0.6rem;
+}
+.window-dots {
+  display: flex;
+  gap: 0.28rem;
+}
+.window-dots > i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--kio-color-border);
+  border-radius: 50%;
+}
+.window-dots > i:first-child {
+  background: var(--kio-color-brand);
+  opacity: 0.45;
+  border-color: transparent;
+}
+.window-dots > i:nth-child(2) {
+  background: var(--kio-color-accent);
+  opacity: 0.4;
+  border-color: transparent;
+}
+.welcome-content {
+  position: relative;
+  padding: 2.2rem;
+}
+.desk-label {
+  color: var(--kio-color-text-muted);
+  font: 0.64rem / 1.8 var(--font-mono);
+}
+.welcome-content h1 {
+  max-width: 28rem;
+  margin-top: 1.2rem;
+  padding-right: 2rem;
+  font-size: clamp(2.5rem, 4.3vw, 3.7rem);
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.welcome-introduction {
+  max-width: 30rem;
+  margin-top: 1.3rem;
+  color: var(--kio-color-text-muted);
+  font-size: 0.83rem;
+  line-height: 1.95;
+}
+.desktop-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+.desk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 2.65rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 0.73rem;
+  line-height: 1.4;
+  font-weight: 550;
+  transition:
+    background 160ms,
+    transform 160ms,
+    border-color 160ms;
+}
+.desk-button svg,
+.desk-text-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+.desk-button-primary {
+  color: var(--kio-color-on-brand);
+  background: var(--kio-color-brand);
+}
+.desk-button-primary:hover {
+  background: var(--kio-color-accent);
+  transform: translateY(-1px);
+}
+.desk-button-secondary {
+  color: var(--kio-color-text);
+  border-color: var(--kio-color-border);
+  background: var(--kio-color-surface);
+}
+.desk-button-secondary:hover {
+  background: var(--kio-color-surface-muted);
+}
+.desk-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--kio-color-text-muted);
+  transition: color 160ms;
+}
+.desk-text-link:hover {
+  color: var(--kio-color-brand);
+}
+.welcome-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1.3rem;
+  border-top: 1px dashed var(--kio-color-border);
+  color: var(--kio-color-text-muted);
+  font: 0.57rem var(--font-mono);
+}
+.welcome-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.welcome-bottom svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+.welcome-companion {
+  position: absolute;
+  top: 1.9rem;
+  right: 1.6rem;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  transform: rotate(5deg);
+}
+.welcome-companion > span {
+  padding: 0.35rem 0.55rem;
+  background: var(--kio-color-note);
+  color: var(--kio-color-note-text);
+  font: 0.5rem var(--font-mono);
+  border-radius: 4px;
+  transform: rotate(-7deg);
+}
+.pixel-companion {
+  width: 4.2rem;
+  height: 4.2rem;
+  transition: transform 160ms steps(2);
+}
+.welcome-companion:hover .pixel-companion {
+  transform: translateY(-4px);
+}
+.pixel-companion-body {
+  fill: var(--kio-color-brand);
+  opacity: 0.7;
+}
+.pixel-companion-ear,
+.pixel-companion-cheeks {
+  fill: var(--kio-color-accent);
+}
+.pixel-companion-face {
+  fill: var(--kio-color-text);
+}
+.terminal-window {
+  align-self: stretch;
+}
+.terminal-content {
+  padding: 1.4rem;
+  font-family: var(--font-mono);
+}
+.terminal-welcome {
+  color: var(--kio-color-text-muted);
+  font-size: 0.65rem;
+  line-height: 1.8;
+}
+.terminal-command-list {
+  margin-block: 1.1rem;
+}
+.terminal-command-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.65rem;
+  font-size: 0.7rem;
+  color: var(--kio-color-brand);
+  border-bottom: 1px dashed var(--kio-color-border);
+}
+.terminal-command-list a > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--kio-color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.63rem;
+}
+.terminal-command-list a:hover {
+  color: var(--kio-color-text);
+}
+.terminal-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.6rem;
+  border: 1px solid var(--kio-color-border);
+  border-radius: 5px;
+  background: var(--kio-color-canvas);
+  font-size: 0.72rem;
+}
+.terminal-prompt {
+  color: var(--kio-color-brand);
+  white-space: nowrap;
+}
+.terminal-form input {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  color: var(--kio-color-text);
+  background: transparent;
+  outline: none;
+}
+.terminal-form:focus-within {
+  outline: 2px solid var(--kio-color-focus);
+  outline-offset: 2px;
+}
+.terminal-form input:focus-visible {
+  outline: none;
+}
+.terminal-submit {
+  display: grid;
+  place-items: center;
+  padding: 0.2rem;
+  color: var(--kio-color-text-muted);
+  border-radius: 3px;
+}
+.terminal-submit:hover {
+  background: var(--kio-color-surface-muted);
+  color: var(--kio-color-brand);
+}
+.terminal-footnote {
+  margin-top: 0.8rem;
+  color: var(--kio-color-text-muted);
+  font-size: 0.54rem;
+  line-height: 1.8;
+}
+.terminal-history {
+  max-height: 7rem;
+  overflow-y: auto;
+  font-size: 0.6rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.terminal-entry {
+  margin-bottom: 1rem;
+}
+.terminal-entry p:first-child {
+  color: var(--kio-color-text);
+}
+.terminal-entry p:last-child {
+  color: var(--kio-color-text-muted);
+}
+.desktop-projects {
+  margin-top: 1.5rem;
+}
+.project-window-content {
+  padding: 1.8rem 2.2rem;
+}
+.project-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.project-monogram {
+  width: 3.8rem;
+  height: 3.8rem;
+  flex: none;
+  display: grid;
+  grid-auto-flow: column;
+  place-content: center;
+  border-radius: 11px;
+  background: var(--kio-color-surface-muted);
+  color: var(--kio-color-brand);
+  font: 1.2rem var(--font-mono);
+}
+.project-monogram > span {
+  color: var(--kio-color-text-muted);
+}
+.project-heading h2,
+.project-heading h3 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  margin-top: 0.3rem;
+}
+.project-heading a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.project-heading svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--kio-color-text-muted);
+}
+.project-description {
+  color: var(--kio-color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.9;
+  margin-top: 1.1rem;
+}
+.project-shortcuts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1.3rem;
+  border: 1px dashed var(--kio-color-border);
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+}
+.project-shortcuts > span {
+  color: var(--kio-color-text-muted);
+  font-size: 0.65rem;
+}
+.project-shortcuts > div {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 0.65rem var(--font-mono);
+  color: var(--kio-color-text-muted);
+}
+.project-shortcuts kbd {
+  display: inline-block;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--kio-color-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--kio-color-canvas);
+  color: var(--kio-color-text);
+}
+.project-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: space-between;
+  margin-top: 1.3rem;
+}
+.project-meta ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  color: var(--kio-color-text-muted);
+  font: 0.55rem var(--font-mono);
+}
+.project-status {
+  font-size: 0.54rem;
+  border-radius: 4px;
+  color: var(--kio-color-note-text);
+  background: var(--kio-color-note);
+  padding: 0.3rem 0.5rem;
+}
+.project-compatibility {
+  color: var(--kio-color-text-muted);
+  font-size: 0.6rem;
+  line-height: 1.8;
+  margin-top: 0.8rem;
+}
+.lab-window-content {
+  padding: 1.5rem;
+}
+.lab-kaomoji {
+  margin-bottom: 1.2rem;
+  font-size: 1.8rem;
+  color: var(--kio-color-brand);
+  text-align: center;
+  padding: 0.6rem 0;
+}
+.lab-window-content h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  font-weight: 550;
+}
+.lab-window-content > p:not(.lab-kaomoji) {
+  margin-top: 0.8rem;
+  color: var(--kio-color-text-muted);
+  font-size: 0.77rem;
+  line-height: 1.9;
+}
+.lab-folder-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-block: 1.2rem;
+}
+.lab-folder-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--kio-color-border);
+  border-radius: 6px;
+  padding: 0.65rem 0.75rem;
+  font: 0.65rem var(--font-mono);
+  color: var(--kio-color-text-muted);
+}
+.lab-folder-links a:hover {
+  background: var(--kio-color-surface-muted);
+  color: var(--kio-color-brand);
+}
+.lab-folder-links svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.desktop-about {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2.5rem;
+  padding: 3.7rem 0.4rem;
+  align-items: start;
+}
+.desktop-about h2 {
+  margin-top: 0.65rem;
+  font-size: 1.8rem;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.desktop-about > div > p:not(.desk-label) {
+  max-width: 34rem;
+  color: var(--kio-color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.95;
+}
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.1rem;
+}
+footer.site-footer {
+  border-color: var(--kio-color-border);
+  background: color-mix(in srgb, var(--kio-color-surface) 55%, transparent);
+}
+@media (max-width: 1023px) {
+  .desktop-welcome,
+  .desktop-projects {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .welcome-content {
+    padding: 1.7rem;
+  }
+  .welcome-content h1 {
+    font-size: 2.8rem;
+    padding-right: 0;
+  }
+  .welcome-companion {
+    top: 1.4rem;
+    right: 1.3rem;
+  }
+  .welcome-companion > span {
+    display: none;
+  }
+  .pixel-companion {
+    width: 3rem;
+    height: 3rem;
+  }
+  .project-window-content {
+    padding: 1.7rem;
+  }
+}
+@media (max-width: 767px) {
+  .site-container {
+    padding-inline: 1.25rem;
+  }
+  .personal-desktop {
+    padding-top: 1.5rem;
+  }
+  .desktop-welcome,
+  .desktop-projects {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .welcome-content {
+    padding: 1.4rem;
+  }
+  .welcome-content h1 {
+    max-width: 19rem;
+    padding-right: 1rem;
+    font-size: 2.45rem;
+    margin-top: 1.2rem;
+  }
+  .desk-label {
+    font-size: 0.58rem;
+  }
+  .welcome-introduction {
+    font-size: 0.77rem;
+  }
+  .welcome-bottom {
+    font-size: 0.51rem;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .welcome-companion {
+    top: 1.2rem;
+    right: 0.7rem;
+  }
+  .pixel-companion {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .terminal-content {
+    padding: 1.2rem;
+  }
+  .terminal-command-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+  }
+  .window-bar {
+    height: 2.5rem;
+    font-size: 0.57rem;
+    gap: 0.7rem;
+  }
+  .window-extension {
+    font-size: 0.53rem;
+  }
+  .window-dots > i {
+    width: 5px;
+    height: 5px;
+  }
+  .desktop-projects {
+    margin-top: 1rem;
+  }
+  .project-window-content {
+    padding: 1.4rem;
+  }
+  .project-heading h2,
+  .project-heading h3 {
+    font-size: 1.55rem;
+  }
+  .project-monogram {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 9px;
+  }
+  .lab-window-content {
+    padding: 1.4rem;
+  }
+  .lab-kaomoji {
+    text-align: left;
+    margin-bottom: 0.8rem;
+  }
+  .desktop-about {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-block: 2.5rem;
+  }
+  .desktop-about h2 {
+    font-size: 1.7rem;
+  }
+  .about-links {
+    gap: 1.1rem;
+  }
+  .site-header .nav-link {
+    font-size: 0.72rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-button,
+  .desk-text-link,
+  .pixel-companion {
+    transition: none;
+  }
+  .desk-button:hover,
+  .welcome-companion:hover .pixel-companion {
+    transform: none;
+  }
+}

@@ -25,7 +25,10 @@ self.onmessage = async (event: MessageEvent<TiffCommand>) => {
   } catch (error) {
     writer = null;
     self.postMessage({
-      error: error instanceof Error ? error.message : "TIFF encoding failed.",
+      error:
+        error instanceof Error
+          ? error.message
+          : "TIFF encoder failed. Try a smaller output size.",
     } satisfies TiffReply);
   }
 };

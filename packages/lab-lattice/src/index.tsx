@@ -1,9 +1,20 @@
 "use client";
+import {
+  defaultTranslate,
+  formatMessage,
+  type Translate,
+} from "@kiochan/lab-ui/localization";
 import styles from "@kiochan/lab-ui/styles.module.css";
 import { useEffect, useState } from "react";
 import { patternSvg } from "./pattern";
 
-export function LatticeGenerator() {
+const colorLabels = ["Base color", "Stripe color", "Line color"];
+
+export function LatticeGenerator({
+  t = defaultTranslate,
+}: {
+  t?: Translate;
+} = {}) {
   const [repeat, setRepeat] = useState(72);
   const [stripe, setStripe] = useState(18);
   const [cross, setCross] = useState(true);
@@ -51,7 +62,7 @@ export function LatticeGenerator() {
     <div className={styles.panel}>
       <div className={styles.toolbar}>
         <label className={styles.field}>
-          Repeat: {repeat}px
+          {formatMessage(t, "Repeat: {size}px", { size: repeat })}
           <input
             type="range"
             min={24}
@@ -61,7 +72,7 @@ export function LatticeGenerator() {
           />
         </label>
         <label className={styles.field}>
-          Stripe: {stripe}px
+          {formatMessage(t, "Stripe: {size}px", { size: stripe })}
           <input
             type="range"
             min={2}
@@ -76,11 +87,11 @@ export function LatticeGenerator() {
             checked={cross}
             onChange={(e) => setCross(e.target.checked)}
           />{" "}
-          Cross stripes
+          {t("Cross stripes")}
         </label>
         {colors?.map((color, i) => (
-          <label className={styles.field} key={["base", "stripe", "line"][i]}>
-            {["Base color", "Stripe color", "Line color"][i]}
+          <label className={styles.field} key={colorLabels[i]}>
+            {t(colorLabels[i])}
             <input
               type="color"
               value={color}
@@ -104,10 +115,10 @@ export function LatticeGenerator() {
             width={720}
             height={440}
             src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
-            alt="Live preview of your repeating plaid pattern"
+            alt={t("Live preview of your repeating plaid pattern")}
           />
         ) : (
-          <p>Preparing your pattern…</p>
+          <p>{t("Preparing your pattern…")}</p>
         )}
       </div>
       <div className={styles.controls}>
@@ -122,7 +133,7 @@ export function LatticeGenerator() {
             )
           }
         >
-          Download SVG
+          {t("Download SVG")}
         </button>
         <button
           type="button"
@@ -130,25 +141,27 @@ export function LatticeGenerator() {
           className={styles.button}
           onClick={exportPng}
         >
-          Download PNG
+          {t("Download PNG")}
         </button>
       </div>
       {error && (
         <p role="alert" className={styles.status}>
-          {error}
+          {t(error)}
         </p>
       )}
       <p className={styles.status}>
-        A fresh SVG implementation inspired by Lattice-Generator. Original
-        design by MoonMoonCha; upstream work by Torrekie.{" "}
+        {t(
+          "An SVG implementation inspired by Lattice-Generator, with original design by MoonMoonCha and upstream work by Torrekie.",
+        )}{" "}
         <a href="https://github.com/kiochan/lattice-generator">
-          Original project
+          {t("Original project")}
         </a>{" "}
         ·{" "}
         <a href="https://creativecommons.org/licenses/by/4.0/">
-          CC BY 4.0 attribution
+          {t("CC BY 4.0 attribution")}
         </a>
-        . No images leave your browser.
+        {". "}
+        {t("No images leave your browser.")}
       </p>
     </div>
   );

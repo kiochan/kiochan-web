@@ -63,7 +63,7 @@ export function LabProject({
         <Localized text={project.category} /> / Kiochan Lab
       </p>
       <h1 className="mt-4 text-4xl font-medium tracking-tight sm:text-5xl">
-        {project.name}
+        <Localized text={project.name} />
         <span className="text-brand">.</span>
       </h1>
       <p className="mt-5 mb-9 max-w-2xl text-base leading-8 text-ink-muted">

@@ -31,6 +31,7 @@ async function verify() {
     ["/lab/texture-array", "Texture Array"],
     ["/lab/photo-mosaic", "Drop photos here"],
     ["/lab/photo-waterfall", "Canvas width (px)"],
+    ["/lab/image-palette", "Choose an image"],
     ["/lab/cubism", "Model manifest"],
     ["/lab/breakout", "Read the game engine source"],
     ["/lab/snake", "Read the game engine source"],
@@ -113,6 +114,7 @@ async function verify() {
       );
     }
     if (path === "/sitemap.xml") {
+      assert.ok(body.includes("/lab/image-palette"));
       assert.ok(body.includes("/lab/photo-mosaic"));
       assert.ok(body.includes("/lab/photo-waterfall"));
       assert.ok(body.includes("/lab/texture-array"));
@@ -122,18 +124,16 @@ async function verify() {
       assert.ok(!body.includes("https://kiochan.one/releases"));
     }
     if (path === "/lab") {
-      assert.equal((body.match(/data-lab-card="/g) ?? []).length, 8);
-      for (const name of [
-        "Liquid Playground",
-        "Lattice Generator",
-        "Texture Array",
-        "Photo Mosaic",
-        "Photo Waterfall",
-        "Cubism Workbench",
-        "Breakout",
-        "Quick Snake",
-      ]) {
-        assert.ok(body.includes(`aria-label="Play ${name} preview"`), name);
+      const cards = [
+        ...body.matchAll(
+          /<article\b[^>]*data-lab-card="([^"]+)"[^>]*>[\s\S]*?<\/article>/g,
+        ),
+      ];
+      assert.equal(cards.length, 9);
+      for (const [card, slug] of cards) {
+        assert.ok(card.includes(`href="/lab/${slug}"`), slug);
+        assert.match(card, /<svg\b/, slug);
+        assert.doesNotMatch(card, /<button\b|Illustrated preview/, slug);
       }
     }
     if (path.startsWith("/lab/")) {

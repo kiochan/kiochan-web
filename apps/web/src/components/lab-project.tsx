@@ -2,22 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Localized } from "@/components/language-provider";
+import { StructuredData } from "@/components/structured-data";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { experiments } from "@/content/lab";
+import { profile, publicSections } from "@/content/site";
+import { breadcrumb, labPath, pageMetadata, publicUrl } from "@/lib/seo";
 export function labMetadata(slug: string): Metadata {
   const project = experiments.find((item) => item.slug === slug);
   if (!project) throw new Error("Unknown lab project");
-  return {
-    title: `${project.name} · Lab`,
+  return pageMetadata({
+    path: labPath(slug),
+    title: project.searchTitle,
     description: project.description,
-    alternates: { canonical: `/lab/${slug}` },
-    openGraph: {
-      title: `${project.name} — Kiochan Lab`,
-      description: project.description,
-      url: `/lab/${slug}`,
-      type: "website",
-    },
-  };
+  });
 }
 export function LabProject({
   slug,
@@ -32,35 +29,25 @@ export function LabProject({
 }) {
   const project = experiments.find((item) => item.slug === slug);
   if (!project) throw new Error("Unknown lab project");
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Kiochan",
-        item: "https://kiochan.one/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Lab",
-        item: "https://kiochan.one/lab",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: project.name,
-        item: `https://kiochan.one/lab/${slug}`,
-      },
-    ],
-  };
+  const path = labPath(slug);
+  const url = publicUrl(path);
+  const packageSource = `${profile.source}/tree/prod/packages/${project.packageName}`;
   return (
     <article>
-      <script type="application/ld+json">
-        {JSON.stringify(breadcrumb).replaceAll("<", "\\u003c")}
-      </script>
+      <StructuredData
+        nodes={[
+          {
+            "@type": "WebApplication",
+            "@id": `${url}#software`,
+            url,
+            name: project.name,
+            description: project.description,
+            applicationCategory: project.category,
+            sameAs: packageSource,
+          },
+          breadcrumb(publicSections.lab, { name: project.name, path }),
+        ]}
+      />
       <p className={compact ? "sr-only" : "eyebrow"}>
         <Localized text={project.category} /> / Kiochan Lab
       </p>
@@ -111,10 +98,7 @@ export function LabProject({
               />{" "}
             </a>
           )}
-          <a
-            className="text-link text-brand"
-            href={`https://github.com/kiochan/kiochan-web/tree/prod/packages/${project.packageName}`}
-          >
+          <a className="text-link text-brand" href={packageSource}>
             <Localized text="Package source & README" />{" "}
             <MaterialIcon
               name="north_east"

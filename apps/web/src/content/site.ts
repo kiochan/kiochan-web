@@ -16,9 +16,41 @@ export const home = {
     "I build web interfaces, interactive graphics, and Windows tools. I enjoy connecting ideas to something you can open, use, and explore.",
 } as const;
 
+export const publicSections = {
+  projects: {
+    path: "/projects",
+    name: "Projects",
+    title: "Software Projects & Downloads",
+    description:
+      "Explore Photoshop Panel Tools, Kio Color Picker, and Run Actions CEP, with public source code and published release notes.",
+  },
+  lab: {
+    path: "/lab",
+    name: "Lab",
+    title: "Lab · Browser Tools, Graphics & Games",
+    description:
+      "Try browser-based tools for color, photo layouts and textures, explore interactive graphics, or play small games with readable source.",
+  },
+  about: {
+    path: "/about",
+    name: "About",
+    title: "About",
+    description:
+      "Meet Kiochan and explore the public code behind the web interfaces, interactive graphics, and Windows tools featured on this site.",
+  },
+  contact: {
+    path: "/contact",
+    name: "Contact",
+    title: "Contact",
+    description:
+      "Find Kiochan on GitHub or LinkedIn, or start a conversation about a project.",
+  },
+} as const;
+
 export const panelTools = {
   slug: "panel-tools",
   name: "Panel Tools",
+  searchTitle: "Panel Tools for Photoshop on Windows",
   category: "Windows desktop tool",
   summary:
     "Bring Photoshop panels close to your pointer with configurable shortcuts, panel mirroring, and real-window recall.",
@@ -46,6 +78,7 @@ export const panelTools = {
 export const colorPicker = {
   slug: "kio-color-picker",
   name: "Kio Color Picker",
+  searchTitle: "Kio Color Picker for Windows",
   category: "Photoshop plugin",
   summary:
     "A Photoshop color picker with a hue wheel, saturation and brightness diamond, RGB sliders, and linked colors.",
@@ -69,6 +102,7 @@ export const colorPicker = {
 export const runActions = {
   slug: "run-actions",
   name: "Run Actions CEP",
+  searchTitle: "Run Actions CEP for Photoshop",
   category: "Photoshop plugin",
   summary:
     "Queue Photoshop actions and run them on document layers from a dockable CEP panel.",

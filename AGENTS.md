@@ -7,10 +7,16 @@
 - Keep editorial content in `apps/web/src/content/site.ts`. Feature only verified public repositories. Private repository access does not authorize publication.
 - Do not add temporary demonstration projects to the committed website. The Type Playground example and Modbus Monitor profile have been withdrawn by the user. Keep the requested game source disclosures.
 - Keep public pages statically renderable and independent of PostgreSQL. Add routes to the sitemap and route smoke checks when expanding the site.
-- Explicit exception: `/projects`, `/projects/<slug>`, legacy `/releases` redirects, release metadata/download/media routes, and the sitemap read public Markdown packages from the read-only runtime mount. They must bypass build-time and request caching, remain independent of PostgreSQL, and reflect content updates without rebuilding the website. Other public pages remain statically renderable.
+- Explicit exception: `/projects`, `/projects/<slug>`, legacy `/releases` redirects, release metadata/download/media routes, `/sitemap.xml`, and `/llms.txt` read public Markdown packages from the read-only runtime mount. They must bypass build-time and request caching, remain independent of PostgreSQL, and reflect content updates without rebuilding the website. Other public pages remain statically renderable.
 - Releases have independent `dev` and `prod` channels. Expose only the latest version in each channel, with stable download addresses; do not add a history browser. Private source access never authorizes publishing source, chat material, secrets, or unselected screenshots.
 - Only validated publication bundles may change the catalogue. Switch the complete channel catalogue atomically before removing old publisher-owned versions; never clean the other channel or unrelated products. Keep raw HTML and remote screenshot loading disabled.
 - Do not deploy, push commits, or change production infrastructure without user authorization.
+
+## Search and AI discovery
+
+- For each indexable public page, maintain a unique title, an accurate description, an absolute canonical URL, and matching Open Graph and Twitter metadata. Use the shared helpers in `apps/web/src/lib/seo.ts`.
+- Keep essential content and links readable in raw HTML. Ensure crawler responses include metadata in the document head. Keep structured data grounded in visible content and identify released software versions by channel.
+- Keep `/sitemap.xml` focused on indexable canonical pages and `/llms.txt` focused on approved public content. Include new routes in the appropriate directory and smoke checks, including release updates without a rebuild. Keep search crawler access separate from training crawler policy.
 
 ## Architecture
 
@@ -49,6 +55,7 @@
 - Use Biome for linting, formatting, and import organization. Do not introduce ESLint or Prettier.
 - Run `pnpm lint`, `pnpm typecheck`, and `pnpm build` before committing.
 - Commit the pnpm lockfile. Use the Node and pnpm versions declared in this repository.
+- When Next.js reports a vulnerability, consult the official advisory, pin a patched release, update the lockfile, and rerun production build and crawler smoke checks before promotion.
 - Validate database and container changes with Docker when available. Report any unverified runtime behavior.
 - Keep meaningful tests focused on behavior and infrastructure boundaries.
 

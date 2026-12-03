@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const workspaceRoot = path.resolve(import.meta.dirname, "../..");
 
 const nextConfig: NextConfig = {
+  // Keep runtime project metadata in the head for clients that only parse HTML.
+  htmlLimitedBots: /.*/,
   output: "standalone",
   async redirects() {
     return [

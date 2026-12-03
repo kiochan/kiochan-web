@@ -42,7 +42,7 @@ export async function fixtureBundle(
     title: "Runtime release fixture",
     summary: "Isolated release integration fixture.",
     version: options.version ?? "0.1.0",
-    publishedAt: "2026-11-01T00:00:00Z",
+    publishedAt: options.publishedAt ?? "2026-11-01T00:00:00Z",
     buildCommit: "a".repeat(40),
     status: "trial",
     compatibility: ["Photoshop 2019+ target; runtime unverified"],

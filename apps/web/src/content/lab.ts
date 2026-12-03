@@ -1,7 +1,16 @@
+export const textureWorkspace = {
+  path: "/lab/texture-array/app",
+  name: "Texture Array Workspace",
+  title: "Texture Array Workspace · Seamless Texture Builder",
+  description:
+    "Open the full Texture Array editor to arrange local images, build seamless square textures, and adjust texture layers.",
+} as const;
+
 export const experiments = [
   {
     slug: "image-palette",
     name: "Image Palette",
+    searchTitle: "Image Palette · Extract HEX Colors from Images",
     category: "Creative tools",
     tags: ["Color design"],
     description:
@@ -13,6 +22,7 @@ export const experiments = [
   {
     slug: "photo-waterfall",
     name: "Photo Waterfall",
+    searchTitle: "Photo Waterfall · Column Photo Collage Maker",
     category: "Creative tools",
     tags: ["Photo collages"],
     description:
@@ -24,6 +34,7 @@ export const experiments = [
   {
     slug: "photo-mosaic",
     name: "Photo Mosaic",
+    searchTitle: "Photo Mosaic · Editable Photo Collage Maker",
     category: "Creative tools",
     tags: ["Photo collages"],
     description:
@@ -35,6 +46,7 @@ export const experiments = [
   {
     slug: "texture-array",
     name: "Texture Array",
+    searchTitle: "Texture Array · Seamless Texture Builder",
     category: "Creative tools",
     tags: ["Pattern design"],
     description:
@@ -46,6 +58,7 @@ export const experiments = [
   {
     slug: "liquid",
     name: "Liquid Playground",
+    searchTitle: "Liquid Playground · Browser Particle Simulation",
     category: "Simulation",
     tags: ["Physics"],
     description:
@@ -57,6 +70,7 @@ export const experiments = [
   {
     slug: "lattice",
     name: "Lattice Generator",
+    searchTitle: "Lattice Generator · Plaid Pattern Maker",
     category: "Creative tools",
     tags: ["Pattern design"],
     description:
@@ -68,6 +82,7 @@ export const experiments = [
   {
     slug: "cubism",
     name: "Cubism Workbench",
+    searchTitle: "Cubism Workbench · Live2D Model Manifest Inspector",
     category: "Live2D",
     tags: ["Model inspection"],
     description:
@@ -79,6 +94,7 @@ export const experiments = [
   {
     slug: "breakout",
     name: "Breakout",
+    searchTitle: "Breakout · Browser Brick-Breaking Game",
     category: "Games",
     tags: ["Arcade"],
     description:
@@ -90,6 +106,7 @@ export const experiments = [
   {
     slug: "snake",
     name: "Quick Snake",
+    searchTitle: "Quick Snake · Browser Snake Game",
     category: "Games",
     tags: ["Arcade"],
     description:

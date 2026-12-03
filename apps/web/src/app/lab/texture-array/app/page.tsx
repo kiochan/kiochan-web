@@ -1,13 +1,9 @@
-import { LabProject, labMetadata } from "@/components/lab-project";
+import { LabProject } from "@/components/lab-project";
+import { textureWorkspace } from "@/content/lab";
+import { pageMetadata } from "@/lib/seo";
 import TextureArray from "../runtime";
 
-const base = labMetadata("texture-array");
-export const metadata = {
-  ...base,
-  title: "Texture Array Workspace · Lab",
-  alternates: { canonical: "/lab/texture-array/app" },
-  openGraph: { ...base.openGraph, url: "/lab/texture-array/app" },
-};
+export const metadata = pageMetadata(textureWorkspace);
 export default function Page() {
   return (
     <LabProject slug="texture-array" compact>

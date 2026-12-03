@@ -2,13 +2,33 @@ import Link from "next/link";
 import { FeaturedProject } from "@/components/featured-project";
 import { Localized } from "@/components/language-provider";
 import { ArrowIcon } from "@/components/site-shell";
+import { StructuredData } from "@/components/structured-data";
 import { Button } from "@/components/ui/button";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { home, profile } from "@/content/site";
+import { pageMetadata, personId, publicUrl, websiteId } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/",
+  description: profile.description,
+});
 
 export default function HomePage() {
   return (
     <>
+      <StructuredData
+        nodes={[
+          {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: publicUrl("/"),
+            name: profile.name,
+            description: profile.description,
+            inLanguage: "en",
+            publisher: { "@id": personId },
+          },
+        ]}
+      />
       <section
         aria-labelledby="home-projects"
         className="hero site-container grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14"

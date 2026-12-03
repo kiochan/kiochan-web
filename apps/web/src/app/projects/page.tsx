@@ -1,21 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { FeaturedProject } from "@/components/featured-project";
 import { Localized } from "@/components/language-provider";
 import { ArrowIcon, ContactInvitation } from "@/components/site-shell";
 import { MaterialIcon } from "@/components/ui/material-icon";
-import { colorPicker, profile, runActions } from "@/content/site";
+import {
+  colorPicker,
+  profile,
+  publicSections,
+  runActions,
+} from "@/content/site";
 
 import { listReleaseGroups } from "@/lib/releases/server";
+import { pageMetadata, projectPath } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-export const metadata: Metadata = {
-  title: "Projects",
-  description:
-    "Panel Tools for Photoshop, runnable experiments, and public source code.",
-  alternates: { canonical: "/projects" },
-};
+export const metadata = pageMetadata(publicSections.projects);
 
 export default async function ProjectsPage() {
   const groups = await listReleaseGroups();
@@ -40,7 +40,7 @@ export default async function ProjectsPage() {
             >
               <h2 className="text-3xl font-medium tracking-tight">
                 <Link
-                  href={`/projects/${project.slug}`}
+                  href={projectPath(project.slug)}
                   prefetch={false}
                   className="text-link"
                 >
@@ -51,7 +51,7 @@ export default async function ProjectsPage() {
                 <Localized text={project.summary} />
               </p>
               <Link
-                href={`/projects/${project.slug}`}
+                href={projectPath(project.slug)}
                 prefetch={false}
                 className="mt-7 inline-flex items-center gap-3 text-sm text-brand text-link"
               >
@@ -70,7 +70,7 @@ export default async function ProjectsPage() {
                   {releases.map((release) => (
                     <Link
                       key={release.channel}
-                      href={`/projects/${slug}#${release.channel}`}
+                      href={`${projectPath(slug)}#${release.channel}`}
                       prefetch={false}
                       className="rounded-full border border-edge px-4 py-2 text-sm text-brand text-link"
                     >
@@ -86,7 +86,7 @@ export default async function ProjectsPage() {
                 >
                   <h2 className="text-3xl font-medium tracking-tight">
                     <Link
-                      href={`/projects/${slug}`}
+                      href={projectPath(slug)}
                       prefetch={false}
                       className="text-link"
                     >
@@ -108,7 +108,7 @@ export default async function ProjectsPage() {
                     ))}
                   </div>
                   <Link
-                    href={`/projects/${slug}`}
+                    href={projectPath(slug)}
                     prefetch={false}
                     className="mt-7 inline-flex items-center gap-3 text-sm text-brand text-link"
                   >

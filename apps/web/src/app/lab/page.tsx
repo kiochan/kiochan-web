@@ -7,18 +7,14 @@ import { PhotoMosaicPreview } from "@kiochan/lab-photo-mosaic/preview";
 import { PhotoWaterfallPreview } from "@kiochan/lab-photo-waterfall/preview";
 import { SnakePreview } from "@kiochan/lab-snake/preview";
 import { TextureArrayPreview } from "@kiochan/lab-texture-array/preview";
-import type { Metadata } from "next";
 import { LabCard } from "@/components/lab-card";
 import { LabFilters } from "@/components/lab-filters";
 import { Localized } from "@/components/language-provider";
 import { experiments } from "@/content/lab";
+import { publicSections } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Lab",
-  description:
-    "Small tools, playful experiments, and ideas you can try in your browser.",
-  alternates: { canonical: "/lab" },
-};
+export const metadata = pageMetadata(publicSections.lab);
 const previews = {
   "image-palette": ImagePalettePreview,
   "photo-mosaic": PhotoMosaicPreview,

@@ -53,6 +53,20 @@ for (const [legacy, canonical] of [
 assert.ok(html.includes(firstRevision));
 assert.ok(html.includes("Prod channel") && html.includes("Dev channel"));
 assert.ok(!html.includes("<script>alert('unsafe')</script>"));
+const initialDirectory = await get("/llms.txt");
+assert.equal(initialDirectory.status, 200);
+assert.match(initialDirectory.headers.get("cache-control"), /no-store/);
+assert.match(await initialDirectory.text(), /prod v0\.1\.0, dev v0\.1\.0/);
+async function panelToolsLastModified() {
+  const sitemap = await (await get("/sitemap.xml")).text();
+  return sitemap.match(
+    /<loc>https:\/\/kiochan\.one\/projects\/panel-tools<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/,
+  )?.[1];
+}
+assert.equal(
+  await panelToolsLastModified(),
+  new Date(first.metadata.publishedAt).toISOString(),
+);
 const endpoint = "/downloads/panel-tools/dev/windows-x64";
 const download = await get(endpoint);
 assert.equal(download.status, 200);
@@ -70,6 +84,7 @@ assert.equal(
 );
 const second = await fixtureBundle(fixtures, secondRevision, false, {
   version: "0.2.0",
+  publishedAt: "2026-11-02T00:00:00Z",
 });
 assert.equal(
   publishFixture(root, second.bundle, "dev", secondRevision).status,
@@ -84,6 +99,10 @@ const updatedProjects = (await (await get("/projects")).text()).replaceAll(
 );
 assert.ok(updatedProjects.includes("v0.2.0"));
 assert.ok(updatedProjects.includes("v0.1.0"));
+assert.match(
+  await (await get("/llms.txt")).text(),
+  /prod v0\.1\.0, dev v0\.2\.0/,
+);
 const latest = await get(endpoint);
 assert.equal(
   createHash("sha256")
@@ -99,10 +118,9 @@ assert.equal(
   (await (await get("/api/releases/panel-tools/prod")).json()).revision,
   firstRevision,
 );
-assert.ok(
-  (await (await get("/sitemap.xml")).text()).includes(
-    "https://kiochan.one/projects/panel-tools",
-  ),
+assert.equal(
+  await panelToolsLastModified(),
+  new Date(second.metadata.publishedAt).toISOString(),
 );
 await assert.rejects(
   access(

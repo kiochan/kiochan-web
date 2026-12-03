@@ -4,9 +4,13 @@ import { notFound } from "next/navigation";
 import { Localized } from "@/components/language-provider";
 import { ProjectReleases } from "@/components/project-releases";
 import { ArrowIcon } from "@/components/site-shell";
+import { StructuredData } from "@/components/structured-data";
 import { Button } from "@/components/ui/button";
 import { MaterialIcon } from "@/components/ui/material-icon";
+import { publicSections } from "@/content/site";
 import { readProject } from "@/lib/projects";
+import { downloadUrl } from "@/lib/releases/server";
+import { breadcrumb, pageMetadata, projectPath, publicUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -15,19 +19,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await readProject(slug);
   if (!project) notFound();
-  return {
-    title: project.name,
+  return pageMetadata({
+    path: projectPath(slug),
+    title: project.editorial?.searchTitle ?? project.name,
     description: project.summary,
-    alternates: { canonical: `/projects/${slug}` },
-  };
+  });
 }
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = await readProject(slug);
   if (!project) notFound();
   const { editorial, releases } = project;
+  const path = projectPath(slug);
+  const url = publicUrl(path);
+  const production = releases.find(({ channel }) => channel === "prod");
   return (
     <div className="site-container section-space">
+      <StructuredData
+        nodes={[
+          {
+            "@type": "SoftwareApplication",
+            "@id": `${url}#software`,
+            url,
+            name: project.name,
+            description: project.summary,
+            ...(editorial && { sameAs: editorial.repository }),
+            ...(production && {
+              softwareVersion: production.metadata.version,
+              downloadUrl: production.metadata.downloads.map((file) =>
+                publicUrl(downloadUrl(production, file)),
+              ),
+            }),
+          },
+          breadcrumb(publicSections.projects, { name: project.name, path }),
+        ]}
+      />
       <Link
         href="/projects"
         prefetch={false}

@@ -5,10 +5,58 @@ const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
 assert.ok(["connected", "disconnected"].includes(expectedDatabase));
 
+function verifyMetadata(html, path) {
+  const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+  assert.ok(head, path);
+  const canonical = new URL(path, "https://kiochan.one").href;
+  assert.deepEqual(
+    [...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(
+      (match) => new URL(match[1]).href,
+    ),
+    [canonical],
+    path,
+  );
+  const graphUrl = head.match(/property="og:url" content="([^"]+)"/)?.[1];
+  assert.ok(graphUrl, path);
+  assert.equal(new URL(graphUrl).href, canonical, path);
+  assert.match(head, /property="og:title" content="[^"]+"/, path);
+  const description = head.match(/name="description" content="([^"]+)"/)?.[1];
+  assert.ok(description, path);
+  assert.ok(
+    head.includes(`property="og:description" content="${description}"`),
+    path,
+  );
+  assert.ok(
+    head.includes(`name="twitter:description" content="${description}"`),
+    path,
+  );
+  assert.match(head, /name="twitter:card" content="summary_large_image"/, path);
+  assert.ok(
+    head.includes(
+      'property="og:image" content="https://kiochan.one/social/kiochan.png"',
+    ),
+    path,
+  );
+  assert.doesNotMatch(head, /noindex/, path);
+}
+
+function structuredData(body) {
+  return [
+    ...body.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
+  ].flatMap(([, json]) => JSON.parse(json)["@graph"]);
+}
+
 async function verify() {
   const page = await fetch(baseUrl, { signal: AbortSignal.timeout(10_000) });
   assert.equal(page.status, 200);
   const html = await page.text();
+  verifyMetadata(html, "/");
+  assert.ok(
+    structuredData(html).some(
+      (node) =>
+        node["@type"] === "WebSite" && node.url === "https://kiochan.one/",
+    ),
+  );
   assert.match(html, /Projects &amp; experiments/);
   assert.ok(html.indexOf("Panel Tools") < html.indexOf('id="home-about"'));
   assert.ok(html.includes('href="/projects/panel-tools"'));
@@ -48,6 +96,7 @@ async function verify() {
     ["/contact", "conversation"],
     ["/sitemap.xml", "https://kiochan.one/projects"],
     ["/robots.txt", "Sitemap: https://kiochan.one/sitemap.xml"],
+    ["/llms.txt", "# Kiochan"],
   ];
   for (const [path, content] of routes) {
     const response = await fetch(new URL(path, baseUrl), {
@@ -56,6 +105,69 @@ async function verify() {
     assert.equal(response.status, 200, path);
     const body = await response.text();
     assert.ok(body.includes(content), path);
+    if (
+      response.headers.get("content-type")?.startsWith("text/html") &&
+      path !== "/releases"
+    ) {
+      verifyMetadata(body, path);
+    }
+    if (path === "/robots.txt") {
+      const groups = body.split(/\r?\n\r?\n/);
+      for (const agent of [
+        "*",
+        "OAI-SearchBot",
+        "Claude-SearchBot",
+        "PerplexityBot",
+      ]) {
+        const group = groups.find((entry) =>
+          entry.includes(`User-Agent: ${agent}\n`),
+        );
+        assert.ok(
+          group?.includes("Allow: /\n") && group.includes("Disallow: /api/"),
+          agent,
+        );
+      }
+    }
+    if (path === "/llms.txt") {
+      assert.match(response.headers.get("content-type"), /^text\/plain/);
+      assert.match(response.headers.get("cache-control"), /no-store/);
+      assert.match(
+        body,
+        /\[Panel Tools\]\(https:\/\/kiochan.one\/projects\/panel-tools\)/,
+      );
+      assert.match(
+        body,
+        /\[Image Palette\]\(https:\/\/kiochan.one\/lab\/image-palette\)/,
+      );
+      assert.doesNotMatch(
+        body,
+        /\/notes|\/api\/|\/releases|\/downloads\/|\/projects\/modbus-monitor/,
+      );
+    }
+    if (path === "/about") {
+      const nodes = structuredData(body);
+      const person = nodes.find((node) => node["@type"] === "Person");
+      assert.equal(person?.name, "Kiochan");
+      assert.equal(
+        nodes.find((node) => node["@type"] === "ProfilePage")?.mainEntity[
+          "@id"
+        ],
+        person["@id"],
+      );
+    }
+    if (path.startsWith("/projects/")) {
+      const nodes = structuredData(body);
+      assert.equal(
+        nodes.find((node) => node["@type"] === "SoftwareApplication")?.url,
+        `https://kiochan.one${path}`,
+      );
+      assert.equal(
+        nodes
+          .find((node) => node["@type"] === "BreadcrumbList")
+          ?.itemListElement.at(-1)?.item,
+        `https://kiochan.one${path}`,
+      );
+    }
     if (path === "/lab/photo-mosaic") {
       const editor = body.match(
         /<section\b[^>]*aria-label="Photo mosaic editor"[^>]*>/,
@@ -117,6 +229,13 @@ async function verify() {
       );
     }
     if (path === "/sitemap.xml") {
+      assert.match(response.headers.get("content-type"), /^application\/xml/);
+      assert.match(response.headers.get("cache-control"), /no-store/);
+      const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+        (match) => match[1],
+      );
+      assert.ok(urls.includes("https://kiochan.one/"));
+      assert.equal(new Set(urls).size, urls.length);
       assert.ok(body.includes("/lab/image-palette"));
       assert.ok(body.includes("/lab/photo-mosaic"));
       assert.ok(body.includes("/lab/photo-waterfall"));
@@ -145,13 +264,39 @@ async function verify() {
     if (path.startsWith("/lab/")) {
       assert.ok(body.includes('aria-label="Lab sidebar"'), path);
       assert.ok(body.includes(`href="https://kiochan.one${path}"`), path);
-      const schema = body.match(
-        /<script type="application\/ld\+json">([^<]+)<\/script>/,
+      const nodes = structuredData(body);
+      assert.equal(
+        nodes.find((node) => node["@type"] === "WebApplication")?.url,
+        `https://kiochan.one${path === "/lab/texture-array/app" ? "/lab/texture-array" : path}`,
       );
-      assert.ok(schema, path);
-      assert.equal(JSON.parse(schema[1])["@type"], "BreadcrumbList");
+      assert.ok(
+        nodes.some((node) => node["@type"] === "BreadcrumbList"),
+        path,
+      );
       assert.ok(body.includes("Further development continues here"), path);
     }
+  }
+  for (const path of ["/favicon.png", "/social/kiochan.png"]) {
+    const response = await fetch(new URL(path, baseUrl), {
+      signal: AbortSignal.timeout(10_000),
+    });
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get("content-type"), "image/png", path);
+    await response.arrayBuffer();
+  }
+  for (const agent of [
+    "Googlebot",
+    "OAI-SearchBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+  ]) {
+    const path = "/projects/panel-tools";
+    const response = await fetch(new URL(`${path}?utm_source=smoke`, baseUrl), {
+      headers: { "User-Agent": agent },
+      signal: AbortSignal.timeout(10_000),
+    });
+    assert.equal(response.status, 200, agent);
+    verifyMetadata(await response.text(), path);
   }
   for (const path of [
     "/missing-page",

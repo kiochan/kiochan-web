@@ -991,6 +991,27 @@ export const translations: Record<
       ja: "このチャンネルには最新ビルドのみを保持します。新しいビルドが公開されてもダウンロード先は変わりません。",
       de: "Dieser Kanal behält nur den neuesten Build. Die Downloadadresse bleibt bei einer neuen Veröffentlichung gleich.",
     },
+  "Analytics preferences": {
+    zh: "访问统计偏好",
+    ja: "アクセス解析の設定",
+    de: "Analyse-Einstellungen",
+  },
+  "Allow Google Analytics to measure which pages are visited. It uses cookies. You can change your choice in the footer.":
+    {
+      zh: "允许 Google Analytics 使用 Cookie 统计访问过的页面。你可以随时在页脚更改选择。",
+      ja: "Google Analytics が Cookie を使って閲覧されたページを集計することを許可します。選択はフッターから変更できます。",
+      de: "Google Analytics verwendet Cookies, um Seitenaufrufe zu messen. Du kannst deine Auswahl in der Fußzeile ändern.",
+    },
+  "Decline analytics": {
+    zh: "拒绝统计",
+    ja: "解析を拒否",
+    de: "Analyse ablehnen",
+  },
+  "Allow analytics": {
+    zh: "允许统计",
+    ja: "解析を許可",
+    de: "Analyse erlauben",
+  },
   "Skip to content": {
     zh: "跳转到内容",
     ja: "本文へスキップ",

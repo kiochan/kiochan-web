@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AnalyticsPreferences } from "@/components/analytics-preferences";
 import { Localized } from "@/components/language-provider";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { profile } from "@/content/site";
@@ -85,6 +86,7 @@ export function SiteFooter() {
           <Link href={profile.source} className="text-link">
             <Localized text="Source on GitHub" />{" "}
           </Link>
+          <AnalyticsPreferences />
         </nav>
       </div>
     </footer>

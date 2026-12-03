@@ -77,6 +77,12 @@ Biome handles both linting and formatting. CI checks types, builds production an
 
 With the production server running locally, `node scripts/smoke-test.mjs` verifies the page and graceful database-unavailable response. Set `EXPECT_DATABASE=connected` when checking a configured database. `BASE_URL` defaults to `http://127.0.0.1:3000`.
 
+## Website analytics
+
+The first-party page counter sends the public page path to `kiochan.one` after the page becomes visible in a JavaScript-enabled browser. It sends no cookies or referrer and stores only the UTC date, page path, and aggregate view count. Query strings, fragments, IP addresses, and visitor identifiers are excluded from the counter. Counts include repeat visits and do not estimate unique visitors. The counter runs independently of the visitor's optional Google Analytics preference.
+
+Run the private report with `psql -X --file scripts/page-view-report.sql` using a configured connection to `kiochan_web`. It lists daily totals and the 25 most-viewed pages for the last 30 UTC dates. Google Analytics reports cover visitors who enabled Google Analytics. Adding the two totals would count some visits twice.
+
 ## Kiochan PostgreSQL
 
 The shared PostgreSQL cluster has its own lifecycle and persistent volume. The website gets a dedicated database and login role, both named `kiochan_web`. Future applications should receive their own databases and roles rather than reuse website credentials.

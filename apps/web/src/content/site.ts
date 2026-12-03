@@ -1030,11 +1030,11 @@ export const translations: Record<
     ja: "アクセス解析の設定",
     de: "Analyse-Einstellungen",
   },
-  "Allow Google Analytics to measure which pages are visited. It uses cookies. You can change your choice in the footer.":
+  "This site counts total page views without cookies. Allow Google Analytics to also measure website usage with cookies? You can change your choice in the footer.":
     {
-      zh: "允许 Google Analytics 使用 Cookie 统计访问过的页面。你可以随时在页脚更改选择。",
-      ja: "Google Analytics が Cookie を使って閲覧されたページを集計することを許可します。選択はフッターから変更できます。",
-      de: "Google Analytics verwendet Cookies, um Seitenaufrufe zu messen. Du kannst deine Auswahl in der Fußzeile ändern.",
+      zh: "本站不使用 Cookie 即可统计页面浏览总量。是否也允许 Google Analytics 使用 Cookie 分析网站使用情况？你可以在页脚更改选择。",
+      ja: "このサイトは Cookie を使わずにページ閲覧数を集計します。Google Analytics による Cookie を使った利用状況の測定も許可しますか？選択はフッターで変更できます。",
+      de: "Diese Website zählt Seitenaufrufe ohne Cookies. Darf Google Analytics die Nutzung zusätzlich mit Cookies messen? Du kannst deine Auswahl in der Fußzeile ändern.",
     },
   "Decline analytics": {
     zh: "拒绝统计",

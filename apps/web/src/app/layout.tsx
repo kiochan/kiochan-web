@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { LanguageProvider, Localized } from "@/components/language-provider";
 import { NavigationProgress } from "@/components/navigation-progress";
+import { PageViewCounter } from "@/components/page-view-counter";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeProvider>
           <LanguageProvider>
             <NavigationProgress>
+              <PageViewCounter origin={siteOrigin} />
               <ScrollReveal />
               <a
                 href="#main-content"

@@ -147,7 +147,7 @@ export function AnalyticsPreferences() {
           </h2>
           <p className="mt-2 text-ink-muted">
             {t(
-              "Allow Google Analytics to measure which pages are visited. It uses cookies. You can change your choice in the footer.",
+              "This site counts total page views without cookies. Allow Google Analytics to also measure website usage with cookies? You can change your choice in the footer.",
             )}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">

@@ -388,6 +388,35 @@ async function verify() {
     status: expectedDatabase === "connected" ? "ok" : "unavailable",
     database: expectedDatabase,
   });
+
+  const pageViews = new URL("/api/page-views", baseUrl);
+  assert.equal((await fetch(pageViews)).status, 405);
+  if (["localhost", "127.0.0.1"].includes(pageViews.hostname)) {
+    const postView = (origin, page) =>
+      fetch(pageViews, {
+        method: "POST",
+        headers: { Origin: origin, "X-Kiochan-Page": page },
+      });
+    assert.equal((await postView("https://example.com", "/")).status, 403);
+    for (const invalid of [
+      "/?query=ignored",
+      "/projects/missing",
+      "/api/health",
+    ]) {
+      assert.equal(
+        (await postView("https://kiochan.one", invalid)).status,
+        400,
+      );
+    }
+    for (const page of ["/", "/lab/texture-array/app"]) {
+      const recorded = await postView("https://kiochan.one", page);
+      assert.equal(
+        recorded.status,
+        expectedDatabase === "connected" ? 204 : 503,
+      );
+      assert.equal(recorded.headers.get("set-cookie"), null);
+    }
+  }
 }
 
 for (let attempt = 1; ; attempt++) {

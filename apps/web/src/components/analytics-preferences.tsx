@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
 
-const measurementId = "G-L3PWX1NVKV";
+const measurementId = "G-N9ET3B07L0";
 const preferenceKey = "kiochan-analytics";
 const disableKey = `ga-disable-${measurementId}` as const;
 

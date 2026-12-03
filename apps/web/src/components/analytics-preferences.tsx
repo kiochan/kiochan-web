@@ -86,10 +86,10 @@ export function AnalyticsPreferences() {
       });
       analytics.gtag("consent", "update", { analytics_storage: "granted" });
       analytics.gtag("js", new Date());
+      // The Google tag counts the initial view. Send later route views below.
       analytics.gtag("config", measurementId, {
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
-        send_page_view: false,
         page_location: pageLocation,
         page_referrer: pageReferrer,
       });
@@ -99,15 +99,16 @@ export function AnalyticsPreferences() {
       script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
       document.head.append(script);
       initialized.current = true;
-    } else if (!lastLocation.current) {
-      analytics.gtag?.("consent", "update", { analytics_storage: "granted" });
-    }
+    } else {
+      if (!lastLocation.current)
+        analytics.gtag?.("consent", "update", { analytics_storage: "granted" });
 
-    analytics.gtag?.("set", {
-      page_location: pageLocation,
-      page_referrer: pageReferrer,
-    });
-    analytics.gtag?.("event", "page_view", { send_to: measurementId });
+      analytics.gtag?.("set", {
+        page_location: pageLocation,
+        page_referrer: pageReferrer,
+      });
+      analytics.gtag?.("event", "page_view", { send_to: measurementId });
+    }
     lastLocation.current = pageLocation;
   }, [available, pathname, preference]);
 

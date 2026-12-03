@@ -17,7 +17,9 @@ export const metadata: Metadata = {
   },
   description: profile.description,
   robots: { "max-image-preview": "large" },
-  icons: { icon: "/favicon.png" },
+  icons: {
+    icon: { url: "/favicon-k-dot.png", type: "image/png", sizes: "96x96" },
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

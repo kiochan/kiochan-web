@@ -9,7 +9,7 @@ export const projectPath = (slug: string) => `/projects/${slug}`;
 export const labPath = (slug: string) => `/lab/${slug}`;
 
 const socialImage = {
-  url: "/social/kiochan.png",
+  url: "/social/kiochan-share.jpg",
   width: 1200,
   height: 630,
   alt: homeTitle,

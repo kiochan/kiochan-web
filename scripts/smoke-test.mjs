@@ -3,6 +3,8 @@ import { setTimeout } from "node:timers/promises";
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
+const faviconPath = "/favicon-k-dot.png";
+const socialImagePath = "/social/kiochan-share.jpg";
 assert.ok(["connected", "disconnected"].includes(expectedDatabase));
 
 function verifyMetadata(html, path) {
@@ -33,10 +35,18 @@ function verifyMetadata(html, path) {
   assert.match(head, /name="twitter:card" content="summary_large_image"/, path);
   assert.ok(
     head.includes(
-      'property="og:image" content="https://kiochan.one/social/kiochan.png"',
+      `property="og:image" content="https://kiochan.one${socialImagePath}"`,
     ),
     path,
   );
+  assert.ok(
+    head.includes(
+      `name="twitter:image" content="https://kiochan.one${socialImagePath}"`,
+    ),
+    path,
+  );
+  assert.match(head, /property="og:image:width" content="1200"/, path);
+  assert.match(head, /property="og:image:height" content="630"/, path);
   assert.doesNotMatch(head, /noindex/, path);
 }
 
@@ -51,6 +61,8 @@ async function verify() {
   assert.equal(page.status, 200);
   const html = await page.text();
   verifyMetadata(html, "/");
+  const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+  assert.ok(head?.includes(`rel="icon" href="${faviconPath}"`));
   assert.ok(
     structuredData(html).some(
       (node) =>
@@ -276,12 +288,15 @@ async function verify() {
       assert.ok(body.includes("Further development continues here"), path);
     }
   }
-  for (const path of ["/favicon.png", "/social/kiochan.png"]) {
+  for (const [path, contentType] of [
+    [faviconPath, "image/png"],
+    [socialImagePath, "image/jpeg"],
+  ]) {
     const response = await fetch(new URL(path, baseUrl), {
       signal: AbortSignal.timeout(10_000),
     });
     assert.equal(response.status, 200, path);
-    assert.equal(response.headers.get("content-type"), "image/png", path);
+    assert.equal(response.headers.get("content-type"), contentType, path);
     await response.arrayBuffer();
   }
   for (const agent of [

@@ -267,7 +267,7 @@ async function verify() {
           /<article\b[^>]*data-lab-card="([^"]+)"[^>]*>[\s\S]*?<\/article>/g,
         ),
       ];
-      assert.equal(cards.length, 9);
+      assert.equal(cards.length, 10);
       for (const [card, slug] of cards) {
         assert.ok(card.includes(`href="/lab/${slug}"`), slug);
         assert.match(card, /<svg\b/, slug);

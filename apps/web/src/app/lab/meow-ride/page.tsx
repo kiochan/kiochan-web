@@ -7,7 +7,7 @@ export default function Page() {
     <LabProject slug="meow-ride">
       <MeowRideGenerator />
       <p className="mt-3 text-sm text-ink-muted">
-        OpenAI Codex · GPT-6.2 Astra
+        OpenAI Codex · GPT-6.2 Astra Ultra
       </p>
       <figure className="mt-4 border-l-2 pl-4">
         <figcaption className="text-sm text-ink-muted">

@@ -1,20 +1,44 @@
 import "server-only";
 import { projectCatalog } from "@/content/site";
-import { channels, readPublishedRelease } from "@/lib/releases/server";
+import {
+  channels,
+  listReleaseGroups,
+  type PublishedRelease,
+  readPublishedRelease,
+} from "@/lib/releases/server";
+
+function projectDetails(slug: string, releases: PublishedRelease[]) {
+  const editorial = projectCatalog.find((project) => project.slug === slug);
+  const primaryRelease = releases[0];
+  if (!editorial && !primaryRelease) return null;
+  return {
+    slug,
+    editorial,
+    name: editorial?.name ?? primaryRelease.metadata.title,
+    summary: editorial?.summary ?? primaryRelease.metadata.summary,
+    releases,
+  };
+}
+
+export async function listProjects() {
+  const groups = await listReleaseGroups();
+  const releasesBySlug = new Map(
+    groups.map(({ slug, releases }) => [slug, releases]),
+  );
+  const slugs = new Set([
+    ...projectCatalog.map(({ slug }) => slug),
+    ...releasesBySlug.keys(),
+  ]);
+  return [...slugs]
+    .map((slug) => projectDetails(slug, releasesBySlug.get(slug) ?? []))
+    .filter((project) => project !== null);
+}
 
 export async function readProject(slug: string) {
-  const editorial = projectCatalog.find((project) => project.slug === slug);
   const releases = (
     await Promise.all(
       channels.map((channel) => readPublishedRelease(slug, channel)),
     )
   ).filter((release) => release !== null);
-  if (!editorial && !releases.length) return null;
-  return {
-    slug,
-    editorial,
-    name: editorial?.name ?? releases[0].metadata.title,
-    summary: editorial?.summary ?? releases[0].metadata.summary,
-    releases,
-  };
+  return projectDetails(slug, releases);
 }

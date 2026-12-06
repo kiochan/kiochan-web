@@ -7,10 +7,17 @@
 - Keep editorial content in `apps/web/src/content/site.ts`. Feature only verified public repositories. Private repository access does not authorize publication.
 - Do not add temporary demonstration projects to the committed website. The Type Playground example and Modbus Monitor profile have been withdrawn by the user. Keep the requested game source disclosures.
 - Keep public pages statically renderable and independent of PostgreSQL. Add routes to the sitemap and route smoke checks when expanding the site.
-- Explicit exception: `/projects`, `/projects/<slug>`, legacy `/releases` redirects, release metadata/download/media routes, and the sitemap read public Markdown packages from the read-only runtime mount. They must bypass build-time and request caching, remain independent of PostgreSQL, and reflect content updates without rebuilding the website. Other public pages remain statically renderable.
+- Explicit exception: `/projects`, `/projects/<slug>`, legacy `/releases` redirects, release metadata/download/media routes, `/sitemap.xml`, and `/llms.txt` read public Markdown packages from the read-only runtime mount. They must bypass build-time and request caching, remain independent of PostgreSQL, and reflect content updates without rebuilding the website. Other public pages remain statically renderable.
 - Releases have independent `dev` and `prod` channels. Expose only the latest version in each channel, with stable download addresses; do not add a history browser. Private source access never authorizes publishing source, chat material, secrets, or unselected screenshots.
 - Only validated publication bundles may change the catalogue. Switch the complete channel catalogue atomically before removing old publisher-owned versions; never clean the other channel or unrelated products. Keep raw HTML and remote screenshot loading disabled.
 - Do not deploy, push commits, or change production infrastructure without user authorization.
+
+## Search and AI discovery
+
+- For each indexable public page, maintain a unique title, an accurate description, an absolute canonical URL, and matching Open Graph and Twitter metadata. Use the shared helpers in `apps/web/src/lib/seo.ts`.
+- When adding an indexable public page, choose and check its social sharing image. Use the shared site card for general pages and prefer an approved, representative image for project or lab pages when one is available. Use 1200 × 630 pixels for new cards, verify readability at thumbnail size, and provide descriptive alt text. In route smoke checks, verify that `og:image` and `twitter:image` in the document head point to the same absolute, publicly accessible image URL.
+- Keep essential content and links readable in raw HTML. Ensure crawler responses include metadata in the document head. Keep structured data grounded in visible content and identify released software versions by channel.
+- Keep `/sitemap.xml` focused on indexable canonical pages and `/llms.txt` focused on approved public content. Include new routes in the appropriate directory and smoke checks, including release updates without a rebuild. Keep search crawler access separate from training crawler policy.
 
 ## Architecture
 
@@ -42,13 +49,14 @@
 - Preserve the provider's pre-hydration theme script and the root's `suppressHydrationWarning`. Theme-dependent controls must render the same initial server/client markup before reading the saved selection.
 - Navigation feedback uses the app-router BProgress provider. Do not delay real navigation for animation. Keep reduced-motion support, static page metadata, loading boundaries, and per-experiment dynamic imports; do not put every experiment runtime in the main layout.
 - Motion must preserve readable server-rendered content. Scroll reveals are progressive enhancement and must clean up observers and animations. Never hide content until JavaScript runs.
-- Lab card previews belong to each project's ./preview export and must remain independent of its full runtime. Keep illustrative previews truthful, pause offscreen/background/reduced-motion playback, and provide a separate touch-friendly play button outside the navigation link.
+- Lab card previews belong to each project's ./preview export and must remain independent of its full runtime. Keep preview artwork truthful. Start playback on mouse hover or keyboard focus, and pause playback for offscreen cards, hidden documents, and reduced-motion preferences.
 
 ## Quality checks
 
 - Use Biome for linting, formatting, and import organization. Do not introduce ESLint or Prettier.
 - Run `pnpm lint`, `pnpm typecheck`, and `pnpm build` before committing.
 - Commit the pnpm lockfile. Use the Node and pnpm versions declared in this repository.
+- When Next.js reports a vulnerability, consult the official advisory, pin a patched release, update the lockfile, and rerun production build and crawler smoke checks before promotion.
 - Validate database and container changes with Docker when available. Report any unverified runtime behavior.
 - Keep meaningful tests focused on behavior and infrastructure boundaries.
 
@@ -74,6 +82,7 @@
 - The website's proposed host port is `127.0.0.1:4095`; verify availability before deployment.
 - Use the standalone Next.js production output and a non-root container user.
 - Prefer building images in CI rather than on the 2-vCPU, 4-GB production server.
+- Merge every website change into `dev` first and wait for its CI checks to pass. Publish to production by promoting the verified `dev` changes to `prod`. Never merge a feature branch directly into `prod`.
 - Pushes to `prod` run reusable CI, publish website and migration images to GHCR, and deploy through the `deploy` account. Other branches and pull requests run checks without publishing or deploying.
 - Deploy the immutable `sha-<commit>` and `migrate-<commit>` image pair. Never select a release using a mutable tag alone. Serialize production deployments and do not cancel an active deployment.
 - The dedicated deployment key belongs in the repository's `PROD_SSH_KEY` Actions Secret. Pin the verified server public key in `infrastructure/web/known_hosts`. Never disable SSH host verification or store the temporary SSH password in GitHub.

@@ -12,10 +12,15 @@ COPY packages/database/package.json packages/database/package.json
 COPY packages/theme/package.json packages/theme/package.json
 COPY packages/lab-ui/package.json packages/lab-ui/package.json
 COPY packages/lab-liquid/package.json packages/lab-liquid/package.json
+COPY packages/lab-meow-ride/package.json packages/lab-meow-ride/package.json
 COPY packages/lab-lattice/package.json packages/lab-lattice/package.json
 COPY packages/lab-cubism/package.json packages/lab-cubism/package.json
 COPY packages/lab-breakout/package.json packages/lab-breakout/package.json
 COPY packages/lab-snake/package.json packages/lab-snake/package.json
+COPY packages/lab-texture-array/package.json packages/lab-texture-array/package.json
+COPY packages/lab-photo-mosaic/package.json packages/lab-photo-mosaic/package.json
+COPY packages/lab-photo-waterfall/package.json packages/lab-photo-waterfall/package.json
+COPY packages/lab-image-palette/package.json packages/lab-image-palette/package.json
 RUN pnpm install --frozen-lockfile
 
 FROM dependencies AS builder

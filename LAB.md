@@ -9,13 +9,21 @@
 
 ## Current collection
 
-Liquid, Lattice, Cubism Workbench, Breakout, and Quick Snake each own a package and README. Routes share the Lab layout, responsive sidebar, navbar, project provenance, canonical metadata, and breadcrumb structured data. Runtime code stays in individual routes.
+Liquid, Lattice, Cubism Workbench, Breakout, Quick Snake, Texture Array, Photo Mosaic, Photo Waterfall, and Image Palette each own a package and README. Routes share the Lab layout, responsive sidebar, navbar, project provenance, canonical metadata, and breadcrumb structured data. Runtime code stays in individual routes.
 
-Liquid is a new lightweight Canvas approximation rather than a wholesale LiquidFun port. Lattice generates SVG directly and credits its upstream design. Breakout and Snake expose the actual engine source in static HTML. Cubism includes a local manifest inspector and an adapter-based viewer boundary; model rendering is not enabled without an authorized SDK adapter and model assets. No original Cubism resources are copied.
+Image Palette extracts several sets of copyable HEX colors from a single local image. Sampling and palette generation run in the browser.
 
-Each package exports a lightweight ./preview entry for its server-rendered SVG card artwork. This entry must not import the experiment runtime, engine, SDK, model, or asset loader. Shared preview motion styles live in lab-ui. The website owns card playback state: mouse hover and keyboard focus start a preview, while a separate 44px button supports explicit play/pause on touch devices. Buttons are siblings of project links, never nested inside them. Offscreen cards, hidden documents, and reduced-motion preference pause playback. Cubism previews illustrate manifest inspection only.
+Photo Waterfall arranges local photos in equal-width columns without cropping them. It balances column heights, previews the full collage, supports dragging within and between columns, and exports PNG, WebP, or JPG with adjustable gap placement. PNG and WebP support transparent backgrounds.
 
-Run `node --test scripts/lab-engines.test.mjs` for engine, pattern, and manifest checks, then the standard lint/type/build and production smoke checks. Every added lab package manifest must also be copied in the Docker dependency stage.
+Photo Mosaic tiles local photos on a rectangular canvas. Drop files onto the canvas, choose cropped or whole-photo fitting, position or resize a tile with live reflow, lock tile bounds through rerolls, and export a PNG, WebP, or JPG. Its layout engine is independent of React and the editor processes photos in the browser.
+
+Texture Array is an original WebGL2 instanced-array editor for local images. It exports square layered PSD and PNG ZIP files at custom integer sides from 1–4096px, previews a finite 3 × 3 repeat, and preserves source images plus bounded undo history in downloadable projects and browser-local autosave. The focused `/lab/texture-array/app` route shares the same editor/runtime and stored project, retains the global navbar and Lab sidebar, and supports confirmed synchronization of mixed multi-layer parameters. Canvas pan and zoom are bounded view transforms. No animation loop, backend, or uploaded reference artwork is included.
+
+Liquid is a new lightweight Canvas approximation rather than a wholesale LiquidFun port. Lattice generates seamless square SVG/PNG tiles, exports named SVG layers or individual transparent layers, and generates harmonic palettes algorithmically; it credits its upstream design. Breakout and Snake expose the actual engine source in static HTML. Cubism includes a local manifest inspector and an adapter-based viewer boundary; model rendering is not enabled without an authorized SDK adapter and model assets. No original Cubism resources are copied.
+
+Each package exports a lightweight ./preview entry for its server-rendered SVG card artwork. This entry must not import the experiment runtime, engine, SDK, model, or asset loader. Shared preview motion styles live in lab-ui. Mouse hover and keyboard focus start playback. Touch users see static artwork and can tap the card to open the experiment. Offscreen cards, hidden documents, and reduced-motion preferences pause playback. Cubism previews illustrate manifest inspection only.
+
+Run `node --test scripts/lab-engines.test.mjs scripts/lattice.test.mjs scripts/image-palette.test.mjs` for engine, pattern, palette, and manifest checks, then the standard lint/type/build and production smoke checks. Every added lab package manifest must also be copied in the Docker dependency stage.
 
 ## Small React experiments
 

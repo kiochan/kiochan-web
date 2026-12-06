@@ -1,26 +1,35 @@
 import { BreakoutPreview } from "@kiochan/lab-breakout/preview";
 import { CubismPreview } from "@kiochan/lab-cubism/preview";
+import { ImagePalettePreview } from "@kiochan/lab-image-palette/preview";
 import { LatticePreview } from "@kiochan/lab-lattice/preview";
 import { LiquidPreview } from "@kiochan/lab-liquid/preview";
+import { MeowRidePreview } from "@kiochan/lab-meow-ride/preview";
+import { PhotoMosaicPreview } from "@kiochan/lab-photo-mosaic/preview";
+import { PhotoWaterfallPreview } from "@kiochan/lab-photo-waterfall/preview";
 import { SnakePreview } from "@kiochan/lab-snake/preview";
-import type { Metadata } from "next";
+import { TextureArrayPreview } from "@kiochan/lab-texture-array/preview";
 import { LabCard } from "@/components/lab-card";
+import { LabFilters } from "@/components/lab-filters";
 import { Localized } from "@/components/language-provider";
 import { experiments } from "@/content/lab";
+import { publicSections } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Lab",
-  description:
-    "Small tools, playful experiments, and ideas you can try in your browser.",
-  alternates: { canonical: "/lab" },
-};
+export const metadata = pageMetadata(publicSections.lab);
 const previews = {
+  "meow-ride": MeowRidePreview,
+  "image-palette": ImagePalettePreview,
+  "photo-mosaic": PhotoMosaicPreview,
+  "photo-waterfall": PhotoWaterfallPreview,
+  "texture-array": TextureArrayPreview,
   liquid: LiquidPreview,
   lattice: LatticePreview,
   cubism: CubismPreview,
   breakout: BreakoutPreview,
   snake: SnakePreview,
 };
+
+const renderPreviewLabel = (label: string) => <Localized text={label} />;
 
 export default function LabPage() {
   return (
@@ -35,16 +44,20 @@ export default function LabPage() {
       <p className="mt-6 max-w-xl leading-8 text-ink-muted">
         <Localized text="A home for the useful, the curious, and the just-for-fun. These are little projects to open and play with, all in one place." />{" "}
       </p>
-      <div className="mt-14 grid gap-6 md:grid-cols-2">
-        {experiments.map((experiment) => {
+      <LabFilters
+        entries={experiments.map((experiment) => {
           const Preview = previews[experiment.slug];
-          return (
-            <LabCard key={experiment.slug} experiment={experiment}>
-              <Preview />
-            </LabCard>
-          );
+          return {
+            slug: experiment.slug,
+            tags: [experiment.category, ...experiment.tags],
+            card: (
+              <LabCard experiment={experiment}>
+                <Preview renderLabel={renderPreviewLabel} />
+              </LabCard>
+            ),
+          };
         })}
-      </div>
+      />
       <p className="mt-10 text-sm text-ink-muted">
         <Localized text="An evolving collection. More experiments will find their way here." />{" "}
       </p>

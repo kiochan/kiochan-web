@@ -18,6 +18,8 @@
   --kio-color-shadow: #3424470c;
   --kio-color-note: #fff1cc;
   --kio-color-note-text: #7d6335;
+  --kio-micopi-paper: #f9f2ee;
+  --kio-micopi-accent: #684a88;
   --kio-radius-control: 0.625rem;
   --kio-pattern-base: #e8e2f1;
   --kio-pattern-stripe: #6d55aa;
@@ -43,6 +45,8 @@
   --kio-color-shadow: #06040b33;
   --kio-color-note: #3b322c;
   --kio-color-note-text: #efd2a0;
+  --kio-micopi-paper: #211b28;
+  --kio-micopi-accent: #cbb4ed;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -65,5 +69,7 @@
     --kio-color-shadow: #06040b33;
     --kio-color-note: #3b322c;
     --kio-color-note-text: #efd2a0;
+    --kio-micopi-paper: #211b28;
+    --kio-micopi-accent: #cbb4ed;
   }
 }

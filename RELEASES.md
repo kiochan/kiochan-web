@@ -72,6 +72,20 @@ Successful dev/prod builds publish only the matching channel's latest Panel Tool
 
 The catalogue preserves unrelated products and channels. Cleanup removes only older publisher-owned versions after a successful switch. Normal publication requires no website rebuild or restart.
 
+### MiCoPi
+
+[MiCoPi](https://github.com/kiochan/MiCoPi) owns the `micopi` product.
+The website uses the reviewed warm workbench screenshot from
+[`docs/screenshots/workbench-warm.png`](https://github.com/kiochan/MiCoPi/blob/main/docs/screenshots/workbench-warm.png)
+in its project introduction. Release bundles carry the tested portable Windows
+x64 ZIP and public installation and verification notes.
+
+- A verified `main` build updates `/downloads/micopi/dev/windows-x64`.
+- A verified stable `vMAJOR.MINOR.PATCH` tag matching `Cargo.toml` updates `/downloads/micopi/prod/windows-x64`.
+- After the receiver update reaches production, provision a dedicated MiCoPi Ed25519 public key as the `deploy` account with `python3 /opt/kiochan-web/releases/setup.py --key <public-key-file> --repository kiochan/micopi`.
+- Store the matching private key in the MiCoPi repository's `RELEASE_SSH_KEY` Actions Secret, then set the `MICOPI_WEBSITE_PUBLISH_ENABLED` Actions variable to `true`. The workflow pins the same SSH host as the website deployment.
+- Run CI on `main` to seed Dev. Push a matching version tag to seed Prod. Check the job summary and `/api/releases/micopi/<channel>` for the published commit.
+
 Bailey website pages and both channel packages have been withdrawn at the owner's request. Its old publication key is revoked and its repository/product are no longer accepted by the receiver; it distributes through private GitHub tag Releases instead. A missing runtime catalogue entry produces a 404 rather than a placeholder download page.
 
 ## Verification
@@ -83,4 +97,8 @@ CI additionally mounts an isolated runtime directory into the already-built prod
 
 ## Restricted producer identity
 
-Provision the active public key with `setup.py --key <public-key-file> --repository kiochan/photoshop-panel-tools`. This replaces only that key's forced-command entry, preserving unrelated SSH access. Website deployment reprovisions only this active publisher. Never re-enable the retired producer or reconstruct withdrawn catalogue entries from source templates.
+The `kiochan/photoshop-run-actions` publisher is restricted to `run-actions`, with a dedicated key and separate dev and prod channels. Its unsigned CEP ZIP requires debug mode; the ZIP is not a signed ZXP. Host behavior is not verified by CI.
+
+The `kiochan/kio-color-picker-photoshop` producer is scoped to `kio-color-picker`. Its website workflow is prepared in the separately checked out plugin repository. Its dedicated Ed25519 public key is tracked in `infrastructure/releases/publishers/kio-color-picker.pub`; its private half belongs only in that repository's `RELEASE_SSH_KEY` Actions secret. Website deployment provisions the public key with `setup.py --key <public-key-file> --repository kiochan/kio-color-picker-photoshop`. The private key must never enter either repository. A successful main build publishes dev; stable version tags publish prod, while prerelease tags publish dev. Packages contain a verified Adobe CCX inside a ZIP; Photoshop host behavior remains separately tested.
+
+Provision each public key with its own repository scope. Website deployment preserves manually provisioned MiCoPi access. Never re-enable a retired publisher or reconstruct withdrawn catalogue entries from source templates.

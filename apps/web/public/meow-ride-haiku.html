@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meow Ride Haiku</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    background: linear-gradient(160deg, #ffe4f1 0%, #e3f0ff 100%);
+    color: #5b3f4e;
+  }
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 0 #fff;
+  }
+  .scene {
+    width: min(92vw, 800px);
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 14px 40px rgba(180, 120, 170, 0.35);
+    background: #fff;
+    cursor: pointer;
+  }
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 26px;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(90deg, #ff8fb1, #b79cff);
+    box-shadow: 0 6px 16px rgba(255, 143, 177, 0.5);
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  button:hover { transform: translateY(-2px) scale(1.04); }
+  p.tip { margin: 0; font-size: .95rem; opacity: .75; }
+
+  /* ---- animations ---- */
+  .spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .bob {
+    animation: bob 0.45s ease-in-out infinite alternate;
+  }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+  .wag {
+    transform-box: fill-box;
+    transform-origin: 100% 80%;
+    animation: wag 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes wag { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+
+  .ear-twitch {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: twitch 3.2s ease-in-out infinite;
+  }
+  @keyframes twitch {
+    0%, 80%, 100% { transform: rotate(0); }
+    85% { transform: rotate(-8deg); }
+    90% { transform: rotate(6deg); }
+  }
+
+  .blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4s infinite;
+  }
+  @keyframes blink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(0.1); }
+  }
+
+  .heart {
+    font-size: 26px;
+    fill: #ff6fa0;
+    opacity: 0;
+    animation: rise 3s ease-out infinite;
+  }
+  @keyframes rise {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.6); }
+    15%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(30px, -120px) scale(1.2); }
+  }
+
+  .speed {
+    stroke: #ffffff;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 40 200;
+    animation: dash 1.2s linear infinite;
+  }
+  @keyframes dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -240; } }
+
+  .cloud { animation: drift 9s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(14px); } }
+
+  .twinkle { animation: twinkle 2s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: .3; } to { opacity: 1; } }
+
+  /* pause toggle */
+  .paused * { animation-play-state: paused !important; }
+</style>
+</head>
+<body>
+  <h1>🐱 Meow Ride 🚲</h1>
+
+  <svg id="scene" class="scene" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cute catgirl riding a bicycle">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd9ee"/>
+        <stop offset="1" stop-color="#d6ecff"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#fff7b0"/>
+        <stop offset="1" stop-color="#fff7b0" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#bff0a8"/>
+        <stop offset="1" stop-color="#9fdc8c"/>
+      </linearGradient>
+    </defs>
+
+    <!-- sky & sun -->
+    <rect width="800" height="500" fill="url(#sky)"/>
+    <circle cx="700" cy="85" r="90" fill="url(#sunGlow)"/>
+    <circle cx="700" cy="85" r="38" fill="#fff3a0"/>
+    <circle cx="700" cy="85" r="30" fill="#ffe56b"/>
+
+    <!-- twinkling stars -->
+    <g class="twinkle" fill="#ffffff">
+      <path d="M90 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+      <path d="M230 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+      <path d="M560 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+    </g>
+
+    <!-- clouds -->
+    <g class="cloud">
+      <g fill="#ffffff" opacity=".95">
+        <ellipse cx="150" cy="120" rx="50" ry="22"/>
+        <ellipse cx="185" cy="108" rx="34" ry="26"/>
+        <ellipse cx="120" cy="112" rx="30" ry="20"/>
+      </g>
+    </g>
+    <g class="cloud" style="animation-delay:-3s">
+      <g fill="#ffffff" opacity=".9">
+        <ellipse cx="520" cy="165" rx="60" ry="24"/>
+        <ellipse cx="560" cy="150" rx="38" ry="28"/>
+        <ellipse cx="490" cy="155" rx="30" ry="20"/>
+      </g>
+    </g>
+
+    <!-- hills -->
+    <path d="M0 400 Q120 330 260 390 T520 380 T800 360 L800 448 L0 448 Z" fill="#c4e9e6" opacity=".8"/>
+
+    <!-- ground -->
+    <rect x="0" y="448" width="800" height="52" fill="url(#ground)"/>
+    <line x1="0" y1="466" x2="800" y2="466" stroke="#ffffff" stroke-width="3" stroke-dasharray="26 18" opacity=".7"/>
+
+    <!-- flowers & grass -->
+    <g fill="#ffffff">
+      <circle cx="60" cy="470" r="5"/><circle cx="56" cy="464" r="4"/><circle cx="64" cy="464" r="4"/><circle cx="56" cy="476" r="4"/><circle cx="64" cy="476" r="4"/>
+      <circle cx="735" cy="478" r="5"/><circle cx="731" cy="472" r="4"/><circle cx="739" cy="472" r="4"/><circle cx="731" cy="484" r="4"/><circle cx="739" cy="484" r="4"/>
+    </g>
+    <circle cx="60" cy="470" r="3" fill="#ffd1e6"/>
+    <circle cx="735" cy="478" r="3" fill="#ffd1e6"/>
+    <g stroke="#86cc78" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M150 500 l-4 -14 M154 500 l0 -18 M158 500 l4 -14"/>
+      <path d="M400 500 l-4 -14 M404 500 l0 -18 M408 500 l4 -14"/>
+      <path d="M640 500 l-4 -14 M644 500 l0 -18 M648 500 l4 -14"/>
+    </g>
+
+    <!-- speed lines -->
+    <g>
+      <line class="speed" x1="60" y1="300" x2="150" y2="300"/>
+      <line class="speed" x1="40" y1="335" x2="130" y2="335" style="animation-delay:-.4s"/>
+      <line class="speed" x1="75" y1="370" x2="160" y2="370" style="animation-delay:-.8s"/>
+    </g>
+
+    <!-- ===== BICYCLE ===== -->
+    <!-- rear wheel -->
+    <circle cx="240" cy="370" r="78" fill="none" stroke="#4a4a6a" stroke-width="10"/>
+    <g transform="translate(240 370)">
+      <g class="spin">
+        <g stroke="#9aa5c4" stroke-width="2.5">
+          <line x1="-72" y1="0" x2="72" y2="0"/>
+          <line x1="0" y1="-72" x2="0" y2="72"/>
+          <line x1="-51" y1="-51" x2="51" y2="51"/>
+          <line x1="-51" y1="51" x2="51" y2="-51"/>
+        </g>
+      </g>
+      <circle r="8" fill="#4a4a6a"/>
+    </g>
+
+    <!-- front wheel -->
+    <circle cx="560" cy="370" r="78" fill="none" stroke="#4a4a6a" stroke-width="10"/>
+    <g transform="translate(560 370)">
+      <g class="spin">
+        <g stroke="#9aa5c4" stroke-width="2.5">
+          <line x1="-72" y1="0" x2="72" y2="0"/>
+          <line x1="0" y1="-72" x2="0" y2="72"/>
+          <line x1="-51" y1="-51" x2="51" y2="51"/>
+          <line x1="-51" y1="51" x2="51" y2="-51"/>
+        </g>
+      </g>
+      <circle r="8" fill="#4a4a6a"/>
+    </g>
+
+    <!-- frame -->
+    <g stroke="#7fd1d8" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M240 370 L370 370"/>        <!-- chainstay -->
+      <path d="M370 370 L330 250"/>        <!-- seat tube -->
+      <path d="M330 250 L240 370"/>        <!-- seat stay -->
+      <path d="M330 250 L515 275"/>        <!-- top tube -->
+      <path d="M370 370 L518 300"/>        <!-- down tube -->
+      <path d="M515 275 L508 232"/>        <!-- stem -->
+      <path d="M518 300 L560 370"/>        <!-- fork -->
+    </g>
+    <!-- handlebar -->
+    <path d="M508 232 Q526 220 552 234" stroke="#7fd1d8" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle cx="552" cy="234" r="6" fill="#ff8fb1"/>
+    <!-- bell -->
+    <circle cx="500" cy="222" r="8" fill="#ffd36b" stroke="#e0a83a" stroke-width="2"/>
+    <!-- saddle -->
+    <path d="M308 246 Q330 232 356 240 L352 252 L312 256 Z" fill="#ff8fb1"/>
+
+    <!-- crank & pedals -->
+    <g transform="translate(370 370)">
+      <g class="spin">
+        <line x1="-24" y1="0" x2="24" y2="0" stroke="#6b6b85" stroke-width="7" stroke-linecap="round"/>
+        <rect x="-32" y="-4" width="14" height="8" rx="3" fill="#4a4a6a"/>
+        <rect x="18" y="-4" width="14" height="8" rx="3" fill="#4a4a6a"/>
+      </g>
+      <circle r="6" fill="#6b6b85"/>
+    </g>
+
+    <!-- ===== CAT GIRL ===== -->
+    <!-- tail (behind) -->
+    <g class="wag">
+      <path d="M302 262 Q252 282 244 238 Q238 204 266 200" stroke="#5b3f4e" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <circle cx="266" cy="200" r="5" fill="#5b3f4e"/>
+    </g>
+
+    <g class="bob">
+      <!-- back hair -->
+      <path d="M318 120 Q312 60 370 58 Q430 60 424 124 Q434 172 442 204 Q402 198 370 188 Q338 198 298 204 Q310 165 318 120 Z" fill="#5b3f4e"/>
+
+      <!-- back leg (darker) -->
+      <path d="M336 240 Q384 262 386 290 L350 362" stroke="#f0bfd0" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="346" cy="368" rx="13" ry="7" fill="#ff7aa2"/>
+
+      <!-- skirt -->
+      <path d="M298 252 Q340 272 386 248 L402 268 Q344 296 282 268 Z" fill="#d7b8ff"/>
+
+      <!-- front leg -->
+      <path d="M342 240 Q400 252 408 286 L394 362" stroke="#ffe3d6" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="398" cy="368" rx="13" ry="7" fill="#ff7aa2"/>
+
+      <!-- torso -->
+      <path d="M316 248 Q316 186 352 182 Q384 182 384 248 Z" fill="#ffb3c9"/>
+      <!-- bow -->
+      <path d="M350 214 L340 206 L340 222 Z M350 214 L360 206 L360 222 Z" fill="#b79cff"/>
+      <circle cx="350" cy="214" r="3.5" fill="#9a7ef0"/>
+
+      <!-- back arm (behind handlebar) -->
+      <path d="M356 200 Q420 190 506 232" stroke="#ffe3d6" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <!-- sleeve -->
+      <path d="M350 192 Q368 184 384 200" stroke="#ffb3c9" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <circle cx="508" cy="232" r="7" fill="#ffe3d6"/>
+
+      <!-- ears -->
+      <g class="ear-twitch">
+        <path d="M330 116 L324 56 L368 94 Z" fill="#5b3f4e"/>
+        <path d="M336 104 L332 74 L358 94 Z" fill="#ffb3c9"/>
+      </g>
+      <g class="ear-twitch" style="animation-delay:-1.5s">
+        <path d="M410 116 L416 56 L372 94 Z" fill="#5b3f4e"/>
+        <path d="M404 104 L408 74 L382 94 Z" fill="#ffb3c9"/>
+      </g>
+
+      <!-- head -->
+      <circle cx="370" cy="132" r="50" fill="#fff1e8"/>
+
+      <!-- bangs -->
+      <path d="M320 126 Q324 84 370 80 Q418 84 420 126 Q404 106 380 112 Q364 98 346 112 Q332 118 320 126 Z" fill="#5b3f4e"/>
+      <!-- side hair -->
+      <path d="M322 126 Q312 160 318 186 Q330 176 336 152 Z" fill="#5b3f4e"/>
+      <path d="M418 126 Q428 160 422 186 Q410 176 404 152 Z" fill="#5b3f4e"/>
+
+      <!-- face -->
+      <g class="blink">
+        <ellipse cx="350" cy="136" rx="9" ry="12" fill="#3d2c44"/>
+        <ellipse cx="390" cy="136" rx="9" ry="12" fill="#3d2c44"/>
+        <circle cx="353" cy="131" r="3.6" fill="#ffffff"/>
+        <circle cx="393" cy="131" r="3.6" fill="#ffffff"/>
+        <circle cx="347" cy="140" r="1.8" fill="#ffffff"/>
+        <circle cx="387" cy="140" r="1.8" fill="#ffffff"/>
+      </g>
+      <ellipse cx="336" cy="154" rx="8" ry="5" fill="#ff8fb1" opacity=".65"/>
+      <ellipse cx="404" cy="154" rx="8" ry="5" fill="#ff8fb1" opacity=".65"/>
+      <path d="M367 148 L373 148 L370 152 Z" fill="#ff7fa8"/>
+      <path d="M362 157 Q366 163 370 157 Q374 163 378 157" stroke="#3d2c44" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+      <!-- whiskers -->
+      <g stroke="#7a6070" stroke-width="1.6" stroke-linecap="round">
+        <line x1="328" y1="150" x2="296" y2="143"/>
+        <line x1="328" y1="157" x2="296" y2="162"/>
+        <line x1="412" y1="150" x2="444" y2="143"/>
+        <line x1="412" y1="157" x2="444" y2="162"/>
+      </g>
+
+      <!-- hair clip -->
+      <path d="M410 98 l10 -4 l-2 9 z" fill="#ffd36b"/>
+      <circle cx="412" cy="100" r="3" fill="#ff8fb1"/>
+    </g>
+
+    <!-- floating hearts -->
+    <text class="heart" x="300" y="200" style="animation-delay:0s">♥</text>
+    <text class="heart" x="430" y="180" style="animation-delay:1s">♥</text>
+    <text class="heart" x="260" y="250" style="animation-delay:2s">♥</text>
+
+    <!-- caption -->
+    <text x="400" y="34" text-anchor="middle" font-size="22" font-family="Nunito, Arial Rounded MT Bold, sans-serif" font-weight="bold" fill="#b35a84">Meow~ Let's go!</text>
+  </svg>
+
+  <button id="toggle" type="button">⏸ Pause</button>
+  <p class="tip">Click the scene or the button to pause or resume 🐾</p>
+
+  <script>
+    const scene = document.getElementById('scene');
+    const btn = document.getElementById('toggle');
+    function toggle() {
+      const paused = scene.classList.toggle('paused');
+      btn.textContent = paused ? "▶ Resume" : "⏸ Pause";
+    }
+    btn.addEventListener('click', toggle);
+    scene.addEventListener('click', toggle);
+  </script>
+</body>
+</html>

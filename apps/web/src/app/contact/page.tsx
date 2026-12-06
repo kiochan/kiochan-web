@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
 import { Localized } from "@/components/language-provider";
 import { ArrowIcon } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
-import { profile } from "@/content/site";
+import { profile, publicSections } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Find Kiochan on GitHub or LinkedIn, or start a conversation about a project.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata(publicSections.contact);
 export default function ContactPage() {
   return (
     <section className="site-container section-space">

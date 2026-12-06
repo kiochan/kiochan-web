@@ -1,19 +1,41 @@
-import type { Metadata } from "next";
 import { Localized } from "@/components/language-provider";
 import { ArrowIcon, ContactInvitation } from "@/components/site-shell";
+import { StructuredData } from "@/components/structured-data";
 import { MaterialIcon } from "@/components/ui/material-icon";
-import { about, profile } from "@/content/site";
+import { about, profile, publicSections } from "@/content/site";
+import {
+  breadcrumb,
+  pageMetadata,
+  personId,
+  publicUrl,
+  websiteId,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: about.introduction,
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata(publicSections.about);
 export default function AboutPage() {
   return (
     <>
+      <StructuredData
+        nodes={[
+          {
+            "@type": "ProfilePage",
+            url: publicUrl(publicSections.about.path),
+            isPartOf: { "@id": websiteId },
+            mainEntity: { "@id": personId },
+          },
+          {
+            "@type": "Person",
+            "@id": personId,
+            name: profile.name,
+            url: publicUrl(publicSections.about.path),
+            description: about.introduction,
+            sameAs: [profile.github, profile.linkedin],
+          },
+          breadcrumb(publicSections.about),
+        ]}
+      />
       <section className="site-container section-space">
-        <header className="max-w-3xl">
+        <header id="kiochan" className="max-w-3xl">
           <p className="eyebrow">
             <Localized text="Skills in practice" />
           </p>

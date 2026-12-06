@@ -26,9 +26,10 @@ export async function fixtureBundle(
   const producer = options.producer || "kiochan/photoshop-panel-tools";
   const stage = path.join(directory, marker);
   const product = path.join(stage, "products", slug);
+  const filename = `${slug}.zip`;
   await mkdir(path.join(product, "downloads"), { recursive: true });
   await mkdir(path.join(product, "screenshots"), { recursive: true });
-  const zip = path.join(product, "downloads/panel-tools.zip");
+  const zip = path.join(product, "downloads", filename);
   const result = pythonCommand([
     "-c",
     "import sys,zipfile; z=zipfile.ZipFile(sys.argv[1],'w'); z.writestr('build.txt',sys.argv[2]); z.close()",
@@ -42,14 +43,16 @@ export async function fixtureBundle(
     title: "Runtime release fixture",
     summary: "Isolated release integration fixture.",
     version: options.version ?? "0.1.0",
-    publishedAt: "2026-11-01T00:00:00Z",
+    publishedAt: options.publishedAt ?? "2026-11-01T00:00:00Z",
     buildCommit: "a".repeat(40),
     status: "trial",
-    compatibility: ["Photoshop 2019+ target; runtime unverified"],
+    compatibility: options.compatibility ?? [
+      "Photoshop 2019+ target; runtime unverified",
+    ],
     downloads: [
       {
         id: "windows-x64",
-        file: "panel-tools.zip",
+        file: filename,
         label: "Windows x64",
         bytes: data.length,
         sha256: corrupt

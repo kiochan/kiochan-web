@@ -4,12 +4,32 @@ import { HomeTerminal } from "@/components/home-terminal";
 import { Localized } from "@/components/language-provider";
 import { PixelCompanion } from "@/components/pixel-companion";
 import { ArrowIcon } from "@/components/site-shell";
+import { StructuredData } from "@/components/structured-data";
 import { experiments } from "@/content/lab";
 import { home, profile } from "@/content/site";
+import { pageMetadata, personId, publicUrl, websiteId } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/",
+  description: profile.description,
+});
 
 export default function HomePage() {
   return (
     <div className="site-container personal-desktop">
+      <StructuredData
+        nodes={[
+          {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: publicUrl("/"),
+            name: profile.name,
+            description: profile.description,
+            inLanguage: "en",
+            publisher: { "@id": personId },
+          },
+        ]}
+      />
       <section aria-labelledby="home-projects" className="desktop-welcome">
         <div className="desk-window welcome-window">
           <div className="window-bar">

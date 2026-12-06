@@ -7,3 +7,12 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model PageViewDaily {
+  day      DateTime @db.Date
+  pathname String   @db.VarChar(74)
+  views    BigInt
+
+  @@id([day, pathname])
+  @@map("page_view_daily")
+}

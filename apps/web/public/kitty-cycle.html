@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Catgirl’s Bicycle Ride</title>
+<style>
+/* VOICE: Soft and playful, like a picture-book illustration brought to life
+   IDEA: A picture-book page with a catgirl cycling down a spring lane
+   PICTURE: A large SVG scene with animated wheels, pedals, legs, tail and scarf, and a parallax background
+   COLOUR/TYPE: Blossom pink, sky blue and lemon yellow. At night, the same road is lit by stars.
+   LAYOUT: A small heading above a full-screen scene, with rounded controls below */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe6f0,#1a1838);--ink:light-dark(#5a2a46,#ffe6f0);
+--sky1:light-dark(#8fd3ff,#151a4a);--sky2:light-dark(#ffe1ef,#5b3f86);
+--hill1:light-dark(#a6e58a,#3c5f6e);--hill2:light-dark(#7fd06a,#2e4c5c);
+--grass:light-dark(#8edb6c,#2f5a4a);--road:light-dark(#8a86a8,#3f3d63);
+--sun:light-dark(#ffd23f,#fff4c2);--star:light-dark(transparent,#fff);--card:light-dark(#fff,#2a2656);
+--pink:#ff8fb8;--pinkd:#ec6a9c;--blue:#7cc8ff;--yel:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Yuanti SC","YouYuan","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;height:100svh;position:relative;background:var(--sky1)}
+header{position:absolute;top:0;left:0;right:0;z-index:2;padding:16px max(4vw,16px);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;pointer-events:none}
+h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.05;font-weight:800;color:#fff;-webkit-text-stroke:1px var(--pinkd);paint-order:stroke fill;text-shadow:0 3px 0 var(--pinkd);text-wrap:balance}
+header p{margin:0;color:#fff;text-shadow:0 1px 2px rgba(90,42,70,.5)}
+.stage{position:absolute;inset:0}
+.scene{display:block;width:100%;height:100%;background:var(--sky1);cursor:pointer;touch-action:manipulation}
+.ctl{position:absolute;left:0;right:0;bottom:max(14px,3%);z-index:2;padding:0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+button,.speed{font:inherit;font-size:18px;min-height:48px;border:0;border-radius:999px;padding:8px 22px;background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--pinkd);cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pinkd)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button.main{background:var(--pink);color:#fff}
+.speed{cursor:default}
+input[type=range]{accent-color:var(--pink);width:min(220px,46vw);height:44px}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.heart{animation:up 1.6s ease-out forwards}
+@keyframes up{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-120px) scale(1.2)}}
+.bub{transition:opacity .25s,transform .25s;transform-box:fill-box;transform-origin:left bottom}
+.bub.off{opacity:0;transform:scale(.5)}
+@media(max-width:600px){header p{display:none}}
+@media(prefers-reduced-motion:reduce){.blink,.heart{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Meow on Wheels</h1>
+  <p>Tap the catgirl to hear her meow.</p>
+</header>
+
+<div class="stage">
+<svg class="scene" id="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A pink-haired catgirl rides a bicycle along a flower-lined lane">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="var(--sun)" stop-opacity=".6"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+    <g id="wheel">
+      <circle r="62" fill="none" stroke="#4b3f6b" stroke-width="9"/>
+      <circle r="55" fill="none" stroke="var(--pink)" stroke-width="3"/>
+      <g id="spokes" stroke="#d9d3ea" stroke-width="2"></g>
+      <circle r="9" fill="var(--yel)" stroke="#4b3f6b" stroke-width="3"/>
+      <circle r="58" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 40" opacity=".7"/>
+    </g>
+    <g id="cloud" fill="#fff">
+      <circle cx="0" cy="0" r="22"/><circle cx="26" cy="-10" r="28"/><circle cx="56" cy="0" r="22"/><rect x="0" y="0" width="56" height="22" rx="11"/>
+    </g>
+    <g id="tree">
+      <rect x="-5" y="-10" width="10" height="40" rx="4" fill="#b07a5a"/>
+      <circle cy="-30" r="30" fill="var(--hill2)"/><circle cx="-12" cy="-40" r="10" fill="#fff" opacity=".25"/>
+      <circle cx="10" cy="-24" r="5" fill="var(--pink)"/><circle cx="-14" cy="-20" r="5" fill="var(--pink)"/><circle cx="4" cy="-46" r="5" fill="var(--pink)"/>
+    </g>
+    <g id="flower">
+      <g fill="var(--pink)"><circle cx="0" cy="-6" r="5"/><circle cx="6" cy="0" r="5"/><circle cx="0" cy="6" r="5"/><circle cx="-6" cy="0" r="5"/></g>
+      <circle r="3.5" fill="var(--yel)"/>
+    </g>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <g id="stars" style="fill:var(--star)"></g>
+  <circle cx="660" cy="90" r="90" fill="url(#glow)"/>
+  <circle cx="660" cy="90" r="40" fill="var(--sun)"/>
+  <g id="clouds" opacity=".9"></g>
+
+  <!-- Hills -->
+  <g id="hills">
+    <path id="hillA" fill="var(--hill1)" d=""/>
+    <path id="hillB" fill="var(--hill2)" d=""/>
+  </g>
+  <g id="trees"></g>
+
+  <!-- Ground and road -->
+  <rect y="400" width="800" height="100" fill="var(--grass)"/>
+  <rect y="438" width="800" height="46" fill="var(--road)"/>
+  <line id="dash" x1="0" y1="461" x2="800" y2="461" stroke="#fff" stroke-width="5" stroke-dasharray="40 40" stroke-linecap="round" opacity=".85"/>
+  <g id="flowers"></g>
+  <ellipse cx="410" cy="466" rx="170" ry="10" fill="#000" opacity=".15"/>
+
+  <!-- Catgirl and bicycle -->
+  <g id="rider" transform="translate(0,0)">
+    <!-- Tail -->
+    <g id="tail">
+      <path d="M342 296 C300 300 282 262 300 236 C312 218 334 222 330 240" fill="none" stroke="var(--pink)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M326 244 C332 228 318 220 306 228" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="rotate" values="-6 342 296;8 342 296;-6 342 296" dur="1.6s" repeatCount="indefinite"/>
+    </g>
+    <!-- Far leg -->
+    <g id="legFar" opacity=".75">
+      <polyline id="lfT" fill="none" stroke="#f2c6b4" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline id="lfS" fill="none" stroke="#e8e4f4" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse id="lfF" rx="13" ry="7" fill="var(--pinkd)"/>
+    </g>
+    <!-- Wheels -->
+    <g transform="translate(300,400)"><g id="w1"><use href="#wheel"/></g></g>
+    <g transform="translate(520,400)"><g id="w2"><use href="#wheel"/></g></g>
+    <!-- Frame -->
+    <g fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M300 400 L400 405 L366 306 Z"/>
+      <path d="M366 312 L494 302 L400 405"/>
+      <path d="M497 296 L520 400"/>
+      <path d="M492 300 L486 268"/>
+    </g>
+    <path d="M486 268 Q500 258 512 266" fill="none" stroke="#4b3f6b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M346 300 Q366 290 384 300 Q366 308 346 300 Z" fill="#4b3f6b"/>
+    <circle cx="400" cy="405" r="13" fill="#4b3f6b"/>
+    <!-- Basket -->
+    <g>
+      <path d="M498 270 L556 270 L548 312 L506 312 Z" fill="#f4c27a" stroke="#c98a42" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M500 284 H554 M502 298 H551" stroke="#c98a42" stroke-width="2.5"/>
+      <g transform="translate(528,262) rotate(-20)">
+        <ellipse rx="20" ry="9" fill="#9fd8ff"/><path d="M18 0 L32 -10 L30 10 Z" fill="#9fd8ff"/><circle cx="-11" cy="-2" r="2.5" fill="#4b3f6b"/>
+      </g>
+    </g>
+    <!-- Crank -->
+    <line id="crank" x1="400" y1="405" stroke="#4b3f6b" stroke-width="6" stroke-linecap="round"/>
+
+    <g id="upper">
+      <!-- Scarf tails -->
+      <path fill="var(--yel)" stroke="#e0b11e" stroke-width="2">
+        <animate attributeName="d" dur="0.9s" repeatCount="indefinite"
+          values="M392 222 C360 214 340 226 316 214 L322 232 C344 240 366 232 394 236 Z;
+                  M392 222 C360 222 342 206 314 222 L318 240 C344 230 366 240 394 236 Z;
+                  M392 222 C360 214 340 226 316 214 L322 232 C344 240 366 232 394 236 Z"/>
+      </path>
+      <!-- Back hair -->
+      <path d="M380 150 C350 190 360 240 384 256 L412 232 Z" fill="var(--pinkd)"/>
+      <!-- Dress and torso -->
+      <path d="M394 214 Q422 212 420 234 L398 270 L412 302 Q372 318 334 302 L366 268 L382 224 Z" fill="var(--blue)"/>
+      <path d="M366 268 L398 270 L412 302 Q372 318 334 302 Z" fill="#fff" opacity=".35"/>
+      <path d="M388 216 Q404 236 420 222 L416 214 Z" fill="#fff"/>
+      <!-- Near leg -->
+      <polyline id="lnT" fill="none" stroke="#ffd8c6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline id="lnS" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse id="lnF" rx="14" ry="8" fill="var(--pink)"/>
+      <!-- Arm -->
+      <path d="M404 228 Q428 268 482 266" fill="none" stroke="#ffd8c6" stroke-width="12" stroke-linecap="round"/>
+      <path d="M404 228 Q412 244 418 250" fill="none" stroke="var(--blue)" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="484" cy="266" r="8" fill="#ffd8c6"/>
+      <!-- Head -->
+      <g id="head">
+        <path d="M384 136 L376 86 L414 118 Z" fill="var(--pink)"/><path d="M386 126 L382 98 L404 118 Z" fill="#ffd0e2"/>
+        <path d="M436 116 L462 76 L466 128 Z" fill="var(--pink)"/><path d="M442 116 L460 90 L460 124 Z" fill="#ffd0e2"/>
+        <circle cx="424" cy="172" r="50" fill="#ffe8dc"/>
+        <path d="M374 172 C370 120 420 104 452 120 C478 132 480 160 474 176 C462 156 446 150 436 140 C430 156 410 162 396 158 C392 170 384 176 374 172 Z" fill="var(--pink)"/>
+        <path d="M398 130 C410 118 432 116 446 122" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+        <g transform="translate(392,124) rotate(-20)">
+          <path d="M0 0 L-18 -12 L-18 12 Z M0 0 L18 -12 L18 12 Z" fill="var(--yel)" stroke="#e0b11e" stroke-width="2" stroke-linejoin="round"/><circle r="5" fill="#e0b11e"/>
+        </g>
+        <g class="blink"><ellipse cx="420" cy="182" rx="8" ry="11" fill="#4b3f6b"/><ellipse cx="452" cy="180" rx="8" ry="11" fill="#4b3f6b"/>
+          <circle cx="423" cy="177" r="3.2" fill="#fff"/><circle cx="455" cy="175" r="3.2" fill="#fff"/><circle cx="418" cy="187" r="1.6" fill="#fff"/><circle cx="450" cy="185" r="1.6" fill="#fff"/></g>
+        <ellipse cx="408" cy="200" rx="9" ry="5" fill="var(--pink)" opacity=".55"/><ellipse cx="464" cy="198" rx="8" ry="5" fill="var(--pink)" opacity=".55"/>
+        <path d="M430 198 Q434 204 438 199 Q442 204 446 198" fill="none" stroke="#a04a6c" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <!-- Speech bubble -->
+      <g id="bub" class="bub off">
+        <path d="M486 118 h92 a18 18 0 0 1 18 18 v20 a18 18 0 0 1 -18 18 h-66 l-18 14 l4 -14 h-12 a18 18 0 0 1 -18 -18 v-20 a18 18 0 0 1 18 -18 z" fill="#fff" stroke="var(--pinkd)" stroke-width="3"/>
+        <text id="bubT" x="532" y="154" text-anchor="middle" font-size="22" fill="#5a2a46">Meow!</text>
+      </g>
+    </g>
+  </g>
+  <g id="fx"></g>
+</svg>
+</div>
+
+<div class="ctl">
+  <label class="speed" for="spd">Speed <input id="spd" type="range" min="0" max="3" step="0.1" value="1"> <span id="spdT">Easy</span></label>
+  <button id="bell" class="main" type="button">Ring the bell</button>
+  <button id="meow" type="button">Meow</button>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const spd=$('spd'); if(reduce) spd.value=0;
+
+// Static scenery
+$('spokes').innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="0" y1="0" x2="${(54*Math.cos(a)).toFixed(1)}" y2="${(54*Math.sin(a)).toFixed(1)}"/>`}).join('');
+$('stars').innerHTML=Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*71)%230}" r="${i%3?1.2:2}"/>`).join('');
+const cl=[[60,70,1],[260,120,.7],[460,50,.9],[620,170,.6]];
+$('clouds').innerHTML=[0,800].map(o=>cl.map(([x,y,s])=>`<use href="#cloud" transform="translate(${x+o},${y}) scale(${s})"/>`).join('')).join('');
+const hill=(base,amp,n)=>{let d=`M0 500 L0 ${base}`;for(let x=0;x<=1600;x+=20)d+=` L${x} ${(base-amp*(0.6+0.4*Math.sin(x*Math.PI*2*n/800))*Math.abs(Math.sin(x*Math.PI*n/800))).toFixed(1)}`;return d+' L1600 500 Z'};
+$('hillA').setAttribute('d',hill(380,90,2)); $('hillB').setAttribute('d',hill(405,60,3));
+const tr=[80,330,520,710];
+$('trees').innerHTML=[0,800].map(o=>tr.map((x,i)=>`<use href="#tree" transform="translate(${x+o},${392-(i%2)*6}) scale(${i%2?0.8:1})"/>`).join('')).join('');
+const fl=[30,110,180,260,350,420,500,590,650,740];
+$('flowers').innerHTML=[0,800].map(o=>fl.map((x,i)=>`<use href="#flower" transform="translate(${x+o},${i%2?422:492}) scale(${i%3?0.8:1.1})"/>`).join('')+fl.map((x,i)=>`<use href="#flower" transform="translate(${x+o+40},${i%2?414:430}) scale(.6)"/>`).join('')).join('');
+
+// Leg IK
+const H={x:370,y:288}, L1=72, L2=74, BB={x:400,y:405}, CR=24;
+const leg = (P,ids) => {
+  const dx=P.x-H.x, dy=P.y-H.y, d=Math.min(Math.hypot(dx,dy),L1+L2-0.5);
+  const ux=dx/Math.hypot(dx,dy), uy=dy/Math.hypot(dx,dy);
+  const a=(L1*L1-L2*L2+d*d)/(2*d), h=Math.sqrt(Math.max(0,L1*L1-a*a));
+  const mx=H.x+ux*a, my=H.y+uy*a, K={x:mx+h*uy, y:my-h*ux};
+  const F={x:H.x+ux*d, y:H.y+uy*d};
+  $(ids[0]).setAttribute('points',`${H.x},${H.y} ${K.x.toFixed(1)},${K.y.toFixed(1)}`);
+  $(ids[1]).setAttribute('points',`${K.x.toFixed(1)},${K.y.toFixed(1)} ${F.x.toFixed(1)},${F.y.toFixed(1)}`);
+  $(ids[2]).setAttribute('cx',F.x.toFixed(1)); $(ids[2]).setAttribute('cy',(F.y+3).toFixed(1));
+};
+
+// Animation loop
+let off=0, ang=0, last=performance.now(), t=0;
+const names=['Resting','Easy','Brisk','Sprint!'];
+const spdLabel=()=>{const v=+spd.value;$('spdT').textContent=v===0?'Resting':names[Math.min(3,Math.ceil(v))]};
+spd.addEventListener('input',spdLabel); spdLabel();
+const frame = (now) => {
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  const v=+spd.value*130*dt; off+=v; ang+=v/62; t+=dt*(0.5+ +spd.value);
+  const deg=ang*180/Math.PI;
+  $('w1').setAttribute('transform',`rotate(${deg.toFixed(1)})`);
+  $('w2').setAttribute('transform',`rotate(${deg.toFixed(1)})`);
+  $('dash').setAttribute('stroke-dashoffset',off.toFixed(1));
+  $('flowers').setAttribute('transform',`translate(${-(off%800).toFixed(1)},0)`);
+  $('trees').setAttribute('transform',`translate(${-((off*.6)%800).toFixed(1)},0)`);
+  $('hillB').setAttribute('transform',`translate(${-((off*.35)%800).toFixed(1)},0)`);
+  $('hillA').setAttribute('transform',`translate(${-((off*.18)%800).toFixed(1)},0)`);
+  $('clouds').setAttribute('transform',`translate(${-((off*.06+now*.004)%800).toFixed(1)},0)`);
+  const c=ang*0.55, P1={x:BB.x+CR*Math.cos(c),y:BB.y+CR*Math.sin(c)}, P2={x:BB.x-CR*Math.cos(c),y:BB.y-CR*Math.sin(c)};
+  $('crank').setAttribute('x2',P1.x.toFixed(1)); $('crank').setAttribute('y2',P1.y.toFixed(1));
+  leg(P1,['lnT','lnS','lnF']); leg(P2,['lfT','lfS','lfF']);
+  const bob=+spd.value>0?Math.sin(c*2)*2:0;
+  $('upper').setAttribute('transform',`translate(0,${bob.toFixed(2)})`);
+  $('head').setAttribute('transform',`rotate(${(Math.sin(t*1.3)*3).toFixed(2)} 424 200)`);
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+
+// Interactions
+let bubTimer, actx;
+const say = (txt) => {
+  $('bubT').textContent=txt; $('bub').classList.remove('off');
+  clearTimeout(bubTimer); bubTimer=setTimeout(()=>$('bub').classList.add('off'),1600);
+};
+const hearts = (n) => {
+  for(let i=0;i<n;i++){
+    const g=document.createElementNS(NS,'path');
+    const x=440+Math.random()*80, y=150+Math.random()*30, s=0.7+Math.random()*.6;
+    g.setAttribute('d',`M${x} ${y} c-6 -10 -20 -6 -18 6 c2 10 18 18 18 18 c0 0 16 -8 18 -18 c2 -12 -12 -16 -18 -6z`);
+    g.setAttribute('fill',i%2?'#ff8fb8':'#ffb3cf'); g.setAttribute('class','heart');
+    g.style.setProperty('--dx',(Math.random()*80-30)+'px'); g.style.transformBox='fill-box'; g.style.animationDelay=(i*0.12)+'s';
+    g.setAttribute('transform-origin','center'); g.style.opacity=0; g.style.animationFillMode='both';
+    $('fx').appendChild(g); setTimeout(()=>g.remove(),2600);
+  }
+};
+const tone = (freqs,dur,type) => {
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const n=actx.currentTime;
+    freqs.forEach((f,i)=>{
+      const o=actx.createOscillator(), g=actx.createGain();
+      o.type=type; o.frequency.setValueAtTime(f[0],n+i*dur*.6);
+      if(f[1]) o.frequency.exponentialRampToValueAtTime(f[1],n+i*dur*.6+dur);
+      g.gain.setValueAtTime(.0001,n+i*dur*.6); g.gain.exponentialRampToValueAtTime(.18,n+i*dur*.6+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,n+i*dur*.6+dur);
+      o.connect(g).connect(actx.destination); o.start(n+i*dur*.6); o.stop(n+i*dur*.6+dur+.05);
+    });
+  }catch{}
+};
+const meows=['Meow!','Mew!','Hee-hee!','Let’s ride!','So happy! ♪','Fish, please!'];
+let mi=0;
+const meow = () => { say(meows[mi++%meows.length]); hearts(5); tone([[700,1100],[1100,600]],.22,'triangle'); };
+$('meow').addEventListener('click',meow);
+$('scene').addEventListener('click',meow);
+$('bell').addEventListener('click',()=>{ say('Ding-ding!'); tone([[2093],[2637],[2093],[2637]],.35,'sine'); });
+}
+</script>
+</body>
+</html>

@@ -16,6 +16,7 @@
     "@kiochan/lab-image-palette": "workspace:*",
     "@kiochan/lab-lattice": "workspace:*",
     "@kiochan/lab-liquid": "workspace:*",
+    "@kiochan/lab-meow-ride": "workspace:*",
     "@kiochan/lab-photo-mosaic": "workspace:*",
     "@kiochan/lab-photo-waterfall": "workspace:*",
     "@kiochan/lab-snake": "workspace:*",

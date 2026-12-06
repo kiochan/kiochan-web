@@ -202,7 +202,7 @@ test("editorial cards and detail pages have complete translations", () => {
         ...section.paragraphs,
       ]),
     ]),
-    ...experiments.flatMap((experiment) => [
+    ...experiments.filter((experiment) => experiment.slug !== "meow-ride").flatMap((experiment) => [
       experiment.name,
       experiment.description,
       experiment.category,

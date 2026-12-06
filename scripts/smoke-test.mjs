@@ -87,6 +87,7 @@ async function verify() {
   const routes = [
     ["/lab", "Small ideas. Open tabs"],
     ["/lab/liquid", "Start simulation"],
+    ["/lab/meow-ride", "OpenAI Codex"],
     ["/lab/lattice", "Download layered SVG"],
     ["/lab/texture-array", "Texture Array"],
     ["/lab/texture-array/app", "Texture Array"],

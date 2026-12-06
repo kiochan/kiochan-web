@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
     "@kiochan/database",
     "@kiochan/lab-ui",
     "@kiochan/lab-liquid",
+    "@kiochan/lab-meow-ride",
     "@kiochan/lab-lattice",
     "@kiochan/lab-cubism",
     "@kiochan/lab-breakout",

@@ -3,6 +3,7 @@ import { CubismPreview } from "@kiochan/lab-cubism/preview";
 import { ImagePalettePreview } from "@kiochan/lab-image-palette/preview";
 import { LatticePreview } from "@kiochan/lab-lattice/preview";
 import { LiquidPreview } from "@kiochan/lab-liquid/preview";
+import { MeowRidePreview } from "@kiochan/lab-meow-ride/preview";
 import { PhotoMosaicPreview } from "@kiochan/lab-photo-mosaic/preview";
 import { PhotoWaterfallPreview } from "@kiochan/lab-photo-waterfall/preview";
 import { SnakePreview } from "@kiochan/lab-snake/preview";
@@ -16,6 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicSections.lab);
 const previews = {
+  "meow-ride": MeowRidePreview,
   "image-palette": ImagePalettePreview,
   "photo-mosaic": PhotoMosaicPreview,
   "photo-waterfall": PhotoWaterfallPreview,

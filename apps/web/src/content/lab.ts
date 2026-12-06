@@ -8,6 +8,18 @@ export const textureWorkspace = {
 
 export const experiments = [
   {
+    slug: "meow-ride",
+    name: "Meow Ride",
+    searchTitle: "Meow Ride · Interactive SVG Bicycle Animation",
+    category: "Animation",
+    tags: ["SVG"],
+    description:
+      "Ride through spring fields with a catgirl and her kitten. Change the pace, play music or ring the bell.",
+    stack: "SVG · Web Audio",
+    packageName: "lab-meow-ride",
+    original: null,
+  },
+  {
     slug: "image-palette",
     name: "Image Palette",
     searchTitle: "Image Palette · Extract HEX Colors from Images",

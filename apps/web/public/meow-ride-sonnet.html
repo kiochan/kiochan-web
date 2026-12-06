@@ -36,7 +36,7 @@
   @keyframes petal{from{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}to{transform:translate(-330px,120px) rotate(300deg);opacity:0}}
   .heart{animation:heart 3s ease-out infinite;opacity:0}
   @keyframes heart{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(-30px,-60px) scale(1);opacity:0}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -243,7 +243,7 @@
 </svg>
 
 <script>
-(() => {
+(function(){
   const $=id=>document.getElementById(id);
   const BB={x:385,y:340}, R=30, H={x:352,y:254}, L1=72, L2=76;
   function knee(P){

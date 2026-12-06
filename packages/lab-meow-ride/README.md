@@ -2,6 +2,6 @@
 
 Compare five SVG bicycle animations made from the same prompt at `/lab/meow-ride`. The comparison names each model and authoring tool. The detail pages provide the original prompt, a source download and a link back to the filtered comparison.
 
-The original animations live in `apps/web/public` as standalone HTML, inline SVG and JavaScript. The website maintains model descriptions, attribution and asset names in `apps/web/src/content/site.ts`. This package embeds a single animation as a sandboxed frame and exports the Lab card preview independently. Leaving a detail page removes its frame and releases playback resources.
+The original animations live in `apps/web/public` as standalone HTML, inline SVG and JavaScript. The website maintains model descriptions, attribution and asset names in `apps/web/src/content/site.ts`. Keep the original animation files byte for byte. Biome ignores them, and Git preserves their original line endings. Make changes to the comparison or embedding in the wrapper. This package embeds a single animation as a sandboxed frame and exports the Lab card preview independently. Leaving a detail page removes its frame and releases playback resources.
 
 To verify, combine provider and interaction filters, open a model, and return to the same selection. Check the controls each model lists and confirm the source download matches the embedded animation.

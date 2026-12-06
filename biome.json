@@ -6,7 +6,12 @@
       "**",
       "!!**/next-env.d.ts",
       "!!pnpm-lock.yaml",
-      "!!packages/database/src/generated"
+      "!!packages/database/src/generated",
+      "!!apps/web/public/meow-ride.html",
+      "!!apps/web/public/kitty-cycle.html",
+      "!!apps/web/public/meow-ride-carbon.html",
+      "!!apps/web/public/meow-ride-haiku.html",
+      "!!apps/web/public/meow-ride-sonnet.html"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2 },

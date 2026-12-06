@@ -1,2 +1,9 @@
 * text=auto eol=lf
 *.sh text eol=lf
+
+# Preserve the original AI-generated animation source bytes.
+/apps/web/public/meow-ride.html -text
+/apps/web/public/kitty-cycle.html -text
+/apps/web/public/meow-ride-carbon.html -text
+/apps/web/public/meow-ride-haiku.html -text
+/apps/web/public/meow-ride-sonnet.html -text

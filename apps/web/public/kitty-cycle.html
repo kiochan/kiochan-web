@@ -19,7 +19,7 @@
 --pink:#ff8fb8;--pinkd:#ec6a9c;--blue:#7cc8ff;--yel:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:17px/1.55 "Yuanti SC","YouYuan","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;height:100svh;position:relative;background:var(--sky1)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Yuanti SC","YouYuan","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;height:100svh;position:relative;background:var(--sky1)}
 header{position:absolute;top:0;left:0;right:0;z-index:2;padding:16px max(4vw,16px);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;pointer-events:none}
 h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.05;font-weight:800;color:#fff;-webkit-text-stroke:1px var(--pinkd);paint-order:stroke fill;text-shadow:0 3px 0 var(--pinkd);text-wrap:balance}
 header p{margin:0;color:#fff;text-shadow:0 1px 2px rgba(90,42,70,.5)}
@@ -209,7 +209,7 @@ $('flowers').innerHTML=[0,800].map(o=>fl.map((x,i)=>`<use href="#flower" transfo
 
 // Leg IK
 const H={x:370,y:288}, L1=72, L2=74, BB={x:400,y:405}, CR=24;
-const leg = (P,ids) => {
+function leg(P,ids){
   const dx=P.x-H.x, dy=P.y-H.y, d=Math.min(Math.hypot(dx,dy),L1+L2-0.5);
   const ux=dx/Math.hypot(dx,dy), uy=dy/Math.hypot(dx,dy);
   const a=(L1*L1-L2*L2+d*d)/(2*d), h=Math.sqrt(Math.max(0,L1*L1-a*a));
@@ -218,14 +218,14 @@ const leg = (P,ids) => {
   $(ids[0]).setAttribute('points',`${H.x},${H.y} ${K.x.toFixed(1)},${K.y.toFixed(1)}`);
   $(ids[1]).setAttribute('points',`${K.x.toFixed(1)},${K.y.toFixed(1)} ${F.x.toFixed(1)},${F.y.toFixed(1)}`);
   $(ids[2]).setAttribute('cx',F.x.toFixed(1)); $(ids[2]).setAttribute('cy',(F.y+3).toFixed(1));
-};
+}
 
 // Animation loop
 let off=0, ang=0, last=performance.now(), t=0;
 const names=['Resting','Easy','Brisk','Sprint!'];
 const spdLabel=()=>{const v=+spd.value;$('spdT').textContent=v===0?'Resting':names[Math.min(3,Math.ceil(v))]};
 spd.addEventListener('input',spdLabel); spdLabel();
-const frame = (now) => {
+function frame(now){
   const dt=Math.min(.05,(now-last)/1000); last=now;
   const v=+spd.value*130*dt; off+=v; ang+=v/62; t+=dt*(0.5+ +spd.value);
   const deg=ang*180/Math.PI;
@@ -244,16 +244,16 @@ const frame = (now) => {
   $('upper').setAttribute('transform',`translate(0,${bob.toFixed(2)})`);
   $('head').setAttribute('transform',`rotate(${(Math.sin(t*1.3)*3).toFixed(2)} 424 200)`);
   requestAnimationFrame(frame);
-};
+}
 requestAnimationFrame(frame);
 
 // Interactions
 let bubTimer, actx;
-const say = (txt) => {
+function say(txt){
   $('bubT').textContent=txt; $('bub').classList.remove('off');
   clearTimeout(bubTimer); bubTimer=setTimeout(()=>$('bub').classList.add('off'),1600);
-};
-const hearts = (n) => {
+}
+function hearts(n){
   for(let i=0;i<n;i++){
     const g=document.createElementNS(NS,'path');
     const x=440+Math.random()*80, y=150+Math.random()*30, s=0.7+Math.random()*.6;
@@ -263,8 +263,8 @@ const hearts = (n) => {
     g.setAttribute('transform-origin','center'); g.style.opacity=0; g.style.animationFillMode='both';
     $('fx').appendChild(g); setTimeout(()=>g.remove(),2600);
   }
-};
-const tone = (freqs,dur,type) => {
+}
+function tone(freqs,dur,type){
   try{
     actx=actx||new (window.AudioContext||window.webkitAudioContext)();
     const n=actx.currentTime;
@@ -276,11 +276,11 @@ const tone = (freqs,dur,type) => {
       g.gain.exponentialRampToValueAtTime(.0001,n+i*dur*.6+dur);
       o.connect(g).connect(actx.destination); o.start(n+i*dur*.6); o.stop(n+i*dur*.6+dur+.05);
     });
-  }catch{}
-};
+  }catch(e){}
+}
 const meows=['Meow!','Mew!','Hee-hee!','Let’s ride!','So happy! ♪','Fish, please!'];
 let mi=0;
-const meow = () => { say(meows[mi++%meows.length]); hearts(5); tone([[700,1100],[1100,600]],.22,'triangle'); };
+function meow(){ say(meows[mi++%meows.length]); hearts(5); tone([[700,1100],[1100,600]],.22,'triangle'); }
 $('meow').addEventListener('click',meow);
 $('scene').addEventListener('click',meow);
 $('bell').addEventListener('click',()=>{ say('Ding-ding!'); tone([[2093],[2637],[2093],[2637]],.35,'sine'); });

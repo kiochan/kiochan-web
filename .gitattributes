@@ -7,3 +7,5 @@
 /apps/web/public/meow-ride-carbon.html -text
 /apps/web/public/meow-ride-haiku.html -text
 /apps/web/public/meow-ride-sonnet.html -text
+/apps/web/public/meow-ride-originals/**/*.html -text
+/apps/web/public/meow-ride-originals/**/*.svg -text

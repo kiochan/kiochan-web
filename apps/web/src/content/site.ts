@@ -2,10 +2,16 @@ export const meowRide = {
   path: "/lab/meow-ride",
   title: "Meow Ride · Compare AI-Generated SVG Scenes",
   description:
-    "Compare five SVG takes on the same catgirl cycling prompt. Filter by provider or interaction and open any ride.",
+    "Compare SVG takes on the same catgirl cycling prompt. Filter by provider or interaction and open any ride.",
   prompt: "Make me a cute webpage using SVG that shows a catgirl riding a bicycle.",
   providers: ["OpenAI", "Google", "Anthropic"],
-  interactions: ["Pause", "Speed control", "Sound", "Scene themes"],
+  interactions: [
+    "Pause",
+    "Speed control",
+    "Sound",
+    "Scene themes",
+    "SVG export",
+  ],
   models: [
     {
       slug: "astra-ultra",
@@ -75,6 +81,113 @@ export const meowRide = {
       highlights:
         "Pause and resume the ride or hover over the scene for an extra animation.",
       interactions: ["Pause"],
+    },
+    {
+      slug: "sol-ultra",
+      name: "GPT-6.2 Sol Ultra",
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/sol-ultra/index",
+      description:
+        "A purple-haired rider on a pink bicycle with a flower-filled basket and lavender hills.",
+      imageAlt: "Purple-haired catgirl on a pink bicycle with a flower basket",
+      highlights:
+        "Switch among three landscapes, start or stop the ride, ring the bell, or export the selected scene as SVG.",
+      interactions: ["Pause", "Sound", "Scene themes", "SVG export"],
+    },
+    {
+      slug: "terra",
+      name: "GPT-6.1 Terra Medium",
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/terra/index",
+      description:
+        "A soft beige and rose-pink scene with a sleepy rider, a blush bicycle and small floating hearts.",
+      imageAlt: "Sleepy catgirl on a pink bicycle in a beige landscape",
+      highlights:
+        "Watch the wheels turn and the clouds drift through the pastel scene.",
+      interactions: [],
+    },
+    {
+      slug: "sol-6-1",
+      name: "GPT-6.1 Sol Medium",
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/sol-6-1/index",
+      description:
+        "A softly outlined catgirl with a mint bicycle, a woven basket and a kitten peeking over the rim.",
+      imageAlt: "Catgirl riding a mint bicycle with a kitten in a woven basket",
+      highlights:
+        "Change the backdrop color, ring the bell or download the standalone SVG illustration.",
+      interactions: ["Sound", "Scene themes", "SVG export"],
+    },
+    {
+      slug: "gpt6-astra",
+      name: "GPT-6 Astra Medium",
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/gpt6-astra/index",
+      description:
+        "A mint-green picnic scene with a flower basket, a pink bow and lettering drawn into the SVG.",
+      imageAlt:
+        "Catgirl on a mint bicycle in a picnic scene with lettering in the sky",
+      highlights:
+        "Switch between daytime and evening, or download the illustration as SVG.",
+      interactions: ["Scene themes", "SVG export"],
+    },
+    {
+      slug: "sol-6-medium",
+      name: "GPT-6 Sol Medium",
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/sol-6-medium/index",
+      description:
+        "A smiling rider on a mint bicycle in a pink picture-frame scene with drifting petals.",
+      imageAlt: "Smiling catgirl on a mint bicycle in a pink frame",
+      highlights: "Pause the animation or ring the bell to reveal a message.",
+      interactions: ["Pause", "Sound"],
+    },
+    {
+      slug: "luna-6-medium",
+      name: "GPT-6 Luna Medium",
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/luna-6-medium/index",
+      description:
+        "A dark-haired rider on a red bicycle with green wheels, set in a spring cycling-club page.",
+      imageAlt:
+        "Dark-haired catgirl with a flower in her hair on a red bicycle",
+      highlights:
+        "Explore the illustrated route and cycling-club sections below the main scene.",
+      interactions: [],
+    },
+    {
+      slug: "gpt5",
+      name: "GPT-5.6 Luna Medium",
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/gpt5/index",
+      description:
+        "A cat mascot and a pink bicycle in a peach-colored illustration, with a matching spring route section.",
+      imageAlt:
+        "White cat mascot next to a pink bicycle in a peach-colored scene",
+      highlights:
+        "Cheer for the rider or save the route using the page’s buttons.",
+      interactions: [],
+    },
+    {
+      slug: "gemini4-hydrogen",
+      name: "Gemini 4 Hydrogen Medium",
+      provider: "Google",
+      tool: "Google Antigravity",
+      asset: "meow-ride-originals/gemini4-hydrogen/index",
+      description:
+        "A pink-haired rider on a pink bicycle against green hills under a bright blue sky.",
+      imageAlt:
+        "Pink-haired catgirl on a pink bicycle under a blue sky with green hills",
+      highlights:
+        "Switch between day, sunset and night, adjust the speed, ring the bell or pet the rider.",
+      interactions: ["Speed control", "Sound", "Scene themes"],
     },
   ],
 } as const;

@@ -46,7 +46,10 @@ export function MeowRideCards({
   suffix?: string;
 }) {
   return (
-    <ul className="grid gap-5 md:grid-cols-2" aria-label="Meow Ride models">
+    <ul
+      className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+      aria-label="Meow Ride models"
+    >
       {models.map((model) => (
         <li key={model.slug} id={model.slug} className="scroll-mt-24">
           <article className="flex h-full flex-col overflow-hidden rounded-xl border border-edge bg-surface">

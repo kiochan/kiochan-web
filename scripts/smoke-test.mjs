@@ -1,18 +1,17 @@
 import assert from "node:assert/strict";
 import { setTimeout } from "node:timers/promises";
+import { meowRide } from "../apps/web/src/content/site.ts";
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
 const faviconPath = "/favicon-k-dot.png";
 const socialImagePath = "/social/kiochan-share.jpg";
-const modelRoutes = [
-  ["astra-ultra", "GPT-6.2 Astra Ultra", "meow-ride"],
-  ["carbon", "Gemini 4 Carbon", "meow-ride-carbon"],
-  ["opus", "Claude Opus 5.5", "kitty-cycle"],
-  ["sonnet", "Claude Sonnet 5.5", "meow-ride-sonnet"],
-  ["haiku", "Claude Haiku 5.5", "meow-ride-haiku"],
-];
-const galleryPath = "/lab/meow-ride";
+const modelRoutes = meowRide.models.map(({ slug, name, asset }) => [
+  slug,
+  name,
+  asset,
+]);
+const galleryPath = meowRide.path;
 const modelPath = (slug) => `${galleryPath}/${slug}`;
 const modelCard = (slug) => `/social/meow-ride-${slug}.jpg`;
 const galleryCard = "/social/meow-ride-gallery.jpg";
@@ -100,7 +99,7 @@ async function verify() {
   const routes = [
     ["/lab", "Small ideas. Open tabs"],
     ["/lab/liquid", "Start simulation"],
-    [galleryPath, "Compare five SVG takes"],
+    [galleryPath, "Compare SVG takes"],
     ...modelRoutes.map(([slug, name]) => [modelPath(slug), name]),
     ["/lab/lattice", "Download layered SVG"],
     ["/lab/texture-array", "Texture Array"],
@@ -296,12 +295,17 @@ async function verify() {
     const model = modelRoutes.find(([slug]) => modelPath(slug) === path);
     if (model) {
       const [slug, , asset] = model;
-      assert.match(body, /<iframe\b[^>]*sandbox="allow-scripts"/);
+      assert.match(
+        body,
+        /<iframe\b[^>]*sandbox="allow-scripts allow-downloads"/,
+      );
       assert.ok(body.includes(`src="/${asset}.html"`), path);
       assert.ok(body.includes(`href="${galleryPath}#${slug}"`), path);
       assert.ok(body.includes("Original prompt"), path);
       const source = await fetch(new URL(`/${asset}.html`, baseUrl));
       assert.equal(source.status, 200);
+      if (asset.startsWith("meow-ride-originals/"))
+        assert.equal(source.headers.get("x-robots-tag"), "noindex");
       assert.match(await source.text(), /<svg\b/);
     }
     if (path === "/lab") {
@@ -398,6 +402,7 @@ async function verify() {
     assert.equal(response.headers.get("location"), canonical);
   }
   for (const [legacy, slug] of [
+    ["/lab/meow-ride-sol", "sol-ultra"],
     ["/lab/kitty-cycle", "opus"],
     ["/lab/meow-ride-carbon", "carbon"],
     ["/lab/meow-ride-sonnet", "sonnet"],

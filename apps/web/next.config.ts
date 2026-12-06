@@ -7,8 +7,35 @@ const nextConfig: NextConfig = {
   // Keep runtime project metadata in the head for clients that only parse HTML.
   htmlLimitedBots: /.*/,
   output: "standalone",
+  async headers() {
+    return [
+      {
+        source: "/meow-ride-originals/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/meow-ride-originals/sol-6-1/neko-bicycle.svg",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="neko-bicycle.svg"',
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
+      {
+        source: "/meow-ride-originals/:model",
+        destination: "/meow-ride-originals/:model/index.html",
+        permanent: false,
+      },
+      {
+        source: "/lab/meow-ride-sol",
+        destination: "/lab/meow-ride/sol-ultra",
+        permanent: true,
+      },
       {
         source: "/lab/kitty-cycle",
         destination: "/lab/meow-ride/opus",

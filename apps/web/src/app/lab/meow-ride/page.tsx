@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
     url: "/social/meow-ride-gallery.jpg",
     width: 1200,
     height: 630,
-    alt: "Five illustrated catgirl cyclists from the Meow Ride comparison",
+    alt: "A collage of illustrated catgirl cyclists from the Meow Ride comparison",
   },
 });
 

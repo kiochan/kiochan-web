@@ -189,6 +189,20 @@ export const meowRide = {
         "Switch between day, sunset and night, adjust the speed, ring the bell or pet the rider.",
       interactions: ["Speed control", "Sound", "Scene themes"],
     },
+    {
+      slug: "gemini4-neon",
+      name: "Gemini 4 Neon Medium",
+      provider: "Google",
+      tool: "Google Antigravity",
+      asset: "meow-ride-originals/gemini4-neon/index",
+      description:
+        "A pink-haired cyclist rides past little houses and cherry trees in a pastel village.",
+      imageAlt:
+        "Pink-haired catgirl on a pink bicycle passing cherry trees and small houses",
+      highlights:
+        "Switch among cherry-blossom day, peach sunset and starry night. Adjust the speed, ring the bell, pet the rider or save the current scene as SVG.",
+      interactions: ["Speed control", "Sound", "Scene themes", "SVG export"],
+    },
   ],
 } as const;
 

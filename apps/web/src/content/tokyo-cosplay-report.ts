@@ -638,6 +638,15 @@ const editions = new Map<string, readonly [string, string, string, string]>([
     ],
   ],
   [
+    study.purpose,
+    [
+      "本研究只分析观察期内收录的公开 X 帖子，记录发帖时间、讨论话题、立场和语气。研究不对网民的行为作价值判断。",
+      "本研究では、観察期間中に収集したXの公開投稿を対象に、投稿時刻、話題、意見、語調を分析する。議論に参加した人の行動の是非は問わない。",
+      "Diese Studie beschreibt die öffentliche Diskussion auf X im Beobachtungszeitraum. Wir untersuchen, wann Beiträge erschienen, welche Themen sie aufgriffen und welche Ansichten und Tonlagen darin zum Ausdruck kamen. Das Verhalten der Beteiligten bewerten wir nicht.",
+      "이 연구는 관찰 기간에 수집한 X의 공개 게시물을 바탕으로 게시 시점, 논의 주제, 글에 드러난 입장과 어조를 분석한다. 토론 참여자의 행동은 평가하지 않는다.",
+    ],
+  ],
+  [
     study.lead,
     [
       "一组《原神》Cosplay 照片引出了三个问题：能不能穿这身衣服乘车，能不能在车厢里拍照，又是谁在为公共空间定规则？获赞靠前的帖子多在批评当事人的行为。也有人支持她、反对网络围攻，或把敌意指向其他评论者和群体。",

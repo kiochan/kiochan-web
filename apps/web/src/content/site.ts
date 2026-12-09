@@ -510,6 +510,8 @@ export const cosplayObservation = {
     description:
       "Search the 665 third-party X posts in the Tokyo cosplay study by language, stance, tone and post type. Read the captured wording, analysis and original links.",
   },
+  purpose:
+    "This study looks only at public X posts from the observation period. We record when people posted and describe the topics, viewpoints and tone of their posts. We make no judgment about the participants’ conduct.",
   lead: "A Genshin Impact cosplay photo prompted a dispute over train photography, fan etiquette, and who gets to set the rules for shared space. The most visible reactions often criticized the conduct. The discussion also included support, criticism of the backlash, and identity-based hostility in several directions.",
   coverage: [
     { value: "671", label: "Unique posts" },

@@ -184,6 +184,9 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
             <h1 className="max-w-3xl text-balance font-serif text-4xl leading-tight tracking-tight sm:text-6xl">
               {t(study.name)}
             </h1>
+            <p className="mt-4 max-w-2xl leading-relaxed text-ink">
+              {t(study.purpose)}
+            </p>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
               {t(study.lead)}
             </p>

@@ -269,13 +269,13 @@ export function PostArchive() {
         <ul className="mt-3 grid gap-2 rounded-xl bg-surface-muted p-4 sm:grid-cols-2">
           <li>
             <a className="text-link" href={study.sources.original}>
-              {t(archive.original)} ↗
+              {t(archive.original)}
             </a>
           </li>
           {study.participantContext.map(({ label, id }) => (
             <li key={id} lang="en">
               <a className="text-link" href={`https://x.com/i/status/${id}`}>
-                {label} ↗
+                {label}
               </a>
             </li>
           ))}

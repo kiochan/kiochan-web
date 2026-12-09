@@ -132,7 +132,7 @@ export function DiscussionCulture({
     return (
       <button
         type="button"
-        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md text-start hover:text-brand aria-pressed:text-brand aria-pressed:underline"
+        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-1 text-start hover:bg-surface-muted aria-pressed:bg-surface-muted aria-pressed:font-semibold"
         aria-controls="matching-posts"
         aria-label={value.description}
         aria-pressed={value.selected}

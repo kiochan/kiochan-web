@@ -68,7 +68,7 @@ export function SourceRecord({
           target="_blank"
           rel="noopener noreferrer"
         >
-          {localize(copy.openSource)} <span aria-hidden="true">↗</span>
+          {localize(copy.openSource)}
           <span className="sr-only"> · {post.id}</span>
         </a>
       </div>
@@ -83,7 +83,7 @@ export function SourceRecord({
             target="_blank"
             rel="noopener noreferrer"
           >
-            {localize(wording.mirrorLink)} ↗
+            {localize(wording.mirrorLink)}
           </a>
         )}
       </div>

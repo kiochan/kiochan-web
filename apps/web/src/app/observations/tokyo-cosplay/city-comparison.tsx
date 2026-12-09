@@ -104,11 +104,11 @@ function Source({ rule, copy }: { rule: Rule; copy: Copy }) {
         {rule.quote}
       </blockquote>
       <a className="text-link text-sm" href={rule.href}>
-        {rule.sourceLabel} ↗
+        {rule.sourceLabel}
       </a>
       {rule.archivedHref && (
         <a className="text-link ms-3 text-sm" href={rule.archivedHref}>
-          {copy.sourceArchive} ↗
+          {copy.sourceArchive}
         </a>
       )}
     </div>
@@ -374,13 +374,13 @@ export function CityComparison({
                           </blockquote>
                         ))}
                       <a className="text-link" href={review.source.href}>
-                        {review.source.label} ↗
+                        {review.source.label}
                       </a>
                       {review.extra && (
                         <p className="mt-1">
                           {copy[review.extra[2]]} ·{" "}
                           <a className="text-link" href={review.extra[1]}>
-                            {review.extra[0]} ↗
+                            {review.extra[0]}
                           </a>
                         </p>
                       )}
@@ -468,24 +468,26 @@ function CityTable({
                 scope="row"
                 className="block px-2 pb-2 text-start font-semibold sm:table-cell sm:pt-4"
               >
-                {city.name}
-                {scope && ruling && (
-                  <span className="block text-xs font-medium">
-                    {copy[ruling.status]}
-                  </span>
-                )}
-                {locate && (
+                {locate ? (
                   <>
                     {/* biome-ignore lint/a11y/useValidAnchor: Select the city while navigating to the globe. */}
                     <a
-                      className="text-link mt-1 block w-fit text-xs font-normal"
+                      className="text-link"
                       href="#practice-globe"
+                      title={copy.globeOnMap}
                       onClick={() => locate(city)}
                     >
-                      {copy.globeOnMap}
-                      <span className="sr-only"> · {city.name}</span>
+                      {city.name}
+                      <span className="sr-only"> · {copy.globeOnMap}</span>
                     </a>
                   </>
+                ) : (
+                  city.name
+                )}
+                {scope && ruling && (
+                  <span className="mt-1 block text-xs font-medium text-ink-muted">
+                    {copy[ruling.status]}
+                  </span>
                 )}
               </th>
               {(["operator", "event"] as const).map((authority) => {
@@ -539,7 +541,7 @@ function CityTable({
                 className="block px-2 sm:table-cell sm:border-b sm:border-edge sm:pb-3"
               >
                 <details className="group mt-1">
-                  <summary className="w-fit cursor-pointer py-1 text-sm font-semibold text-brand underline underline-offset-4">
+                  <summary className="w-fit cursor-pointer rounded-md px-2 py-1 text-sm font-medium text-ink-muted hover:bg-surface-muted hover:text-ink">
                     {copy.evidence}
                     <span className="sr-only"> · {city.name}</span>
                   </summary>
@@ -561,11 +563,15 @@ function CityTable({
                         ))}
                       </div>
                     )}
-                    {city.venue && (
-                      <a className="text-link block text-sm" href={city.venue}>
-                        {copy.venue} ↗
-                      </a>
-                    )}
+                    {city.venue &&
+                      !city.rules.some((rule) => rule.href === city.venue) && (
+                        <a
+                          className="text-link block text-sm"
+                          href={city.venue}
+                        >
+                          {copy.venue}
+                        </a>
+                      )}
                     {city.context && (
                       <details className="border-t border-edge pt-2">
                         <summary className="w-fit cursor-pointer text-sm font-medium">

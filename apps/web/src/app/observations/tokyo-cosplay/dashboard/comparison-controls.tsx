@@ -152,7 +152,7 @@ export function ComparisonControls({
           </p>
           <button
             type="button"
-            className="text-sm text-brand enabled:cursor-pointer enabled:hover:underline disabled:text-ink-muted"
+            className="rounded-md border border-edge px-2 py-1 text-sm text-ink enabled:cursor-pointer enabled:hover:bg-surface disabled:text-ink-muted disabled:opacity-60"
             disabled={!filtered}
             onClick={() => onFilter(emptyFilters)}
           >

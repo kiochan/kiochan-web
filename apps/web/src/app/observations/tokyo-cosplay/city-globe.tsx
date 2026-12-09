@@ -261,7 +261,7 @@ export function CityGlobe({
                   [left ? "left" : "right"]: "1.5%",
                   borderInlineStartColor: colours[point.kind],
                 }}
-                className="absolute -translate-y-1/2 rounded-sm border-s-2 bg-surface px-1 text-[clamp(0.625rem,1.3vw,0.8125rem)] font-semibold leading-tight text-ink shadow-sm hover:underline aria-pressed:underline"
+                className="absolute -translate-y-1/2 rounded-sm border-s-2 bg-surface px-1 text-[clamp(0.625rem,1.3vw,0.8125rem)] font-semibold leading-tight text-ink shadow-sm hover:bg-surface-muted aria-pressed:ring-1 aria-pressed:ring-ink-muted"
                 onClick={() => {
                   setPan(undefined);
                   onSelect(point.id);
@@ -384,13 +384,13 @@ export function CityGlobe({
                       </strong>
                     </button>
                     {(verdict === "allCities" || verdict === kind) && (
-                      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 ps-2">
+                      <div className="mt-1 flex flex-wrap gap-1 ps-2">
                         {located.map((point) => (
                           <button
                             type="button"
                             key={point.id}
                             aria-pressed={selected?.id === point.id}
-                            className="text-link text-sm aria-pressed:font-bold"
+                            className="cursor-pointer rounded-md px-2 py-1 text-sm text-ink-muted hover:bg-surface-muted hover:text-ink aria-pressed:bg-surface-muted aria-pressed:font-semibold aria-pressed:text-ink"
                             onClick={() => {
                               setPan(undefined);
                               onSelect(point.id);

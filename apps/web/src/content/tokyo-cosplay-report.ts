@@ -2023,21 +2023,21 @@ const editions = new Map<string, readonly [string, string, string, string]>([
     ["公开镜像", "公開ミラー", "Öffentlicher Spiegel", "공개 미러"],
   ],
   [
-    "Spanish summary ↗",
+    "Spanish summary",
     [
-      "西班牙语梳理 ↗",
-      "スペイン語のまとめ ↗",
-      "Spanische Zusammenfassung ↗",
-      "스페인어 요약 ↗",
+      "西班牙语梳理",
+      "スペイン語のまとめ",
+      "Spanische Zusammenfassung",
+      "스페인어 요약",
     ],
   ],
   [
-    "Korean post about street cosplay ↗",
+    "Korean post about street cosplay",
     [
-      "讨论街头 Cosplay 的韩语帖 ↗",
-      "街中のコスプレに関する韓国語投稿 ↗",
-      "Koreanischer Beitrag über Straßen-Cosplay ↗",
-      "거리 코스프레를 다룬 한국어 글 ↗",
+      "讨论街头 Cosplay 的韩语帖",
+      "街中のコスプレに関する韓国語投稿",
+      "Koreanischer Beitrag über Straßen-Cosplay",
+      "거리 코스프레를 다룬 한국어 글",
     ],
   ],
   [

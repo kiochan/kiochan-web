@@ -1,13 +1,25 @@
-.observations a[href] {
-  text-decoration: underline solid currentColor;
-  text-decoration-thickness: max(1.5px, 0.09em);
-  text-underline-offset: 0.2em;
+.observations a[href]:not(:where(nav a, [data-link-control])) {
+  color: color-mix(in srgb, var(--kio-color-text) 68%, var(--kio-color-link));
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
 }
 
-.observations a[href]:not([aria-current="page"], [data-filled-link]) {
-  color: var(--kio-color-link);
+.observations
+  a[href]:not(:where(nav a, [data-link-control])):is(:hover, :focus-visible) {
+  color: var(--kio-color-text);
+  text-decoration-color: currentColor;
 }
 
-.observations a[href]:is(:hover, :focus-visible) {
-  text-decoration-thickness: max(2px, 0.13em);
+.observations nav a[href]:not([data-link-control]) {
+  color: var(--kio-color-text-muted);
+  text-decoration: none;
+}
+
+.observations nav a[href]:not([data-link-control]):is(:hover, :focus-visible) {
+  color: var(--kio-color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }

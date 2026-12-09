@@ -46,6 +46,7 @@ export function StudyNavigation({ index = false }: { index?: boolean }) {
         {sections.map(([path, label], i) => (
           <li className="min-w-0" key={path}>
             <Link
+              data-link-control
               prefetch={false}
               href={i === 0 ? reportPath(language) : path}
               aria-current={
@@ -80,9 +81,7 @@ export function StudyIndexCard({
     >
       <p className="text-sm font-semibold text-brand">{article.status}</p>
       <h2 className="mt-3 font-serif text-4xl tracking-tight">
-        <Link className="text-link" href={reportPath(language)}>
-          {article.name}
-        </Link>
+        {article.name}
       </h2>
       <p className="mt-4 max-w-xl leading-relaxed text-ink-muted">
         {article.description}

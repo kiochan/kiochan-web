@@ -215,7 +215,7 @@ function PracticeEntries({
                 {item.sources.map((key) => (
                   <li key={key}>
                     <a className="text-link" href={practiceSources[key].href}>
-                      {t(practiceSources[key].label)} ↗
+                      {t(practiceSources[key].label)}
                     </a>
                   </li>
                 ))}
@@ -246,7 +246,7 @@ function PracticeEntries({
                           className="text-brand text-link"
                           href={`https://x.com/i/status/${id}`}
                         >
-                          {t("View on X")} · {post.date} ↗
+                          {t("View on X")} · {post.date}
                         </a>
                       </li>
                     );
@@ -343,6 +343,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
             <Link
               key={code}
               href={reportPath(code)}
+              data-link-control
               hrefLang={code}
               lang={code}
               aria-current={code === locale ? "page" : undefined}
@@ -363,27 +364,14 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
               {t(study.lead)}
             </p>
-            <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
-              <Link
-                data-filled-link
-                className="rounded-full bg-brand px-4 py-2.5 text-on-brand"
-                href={study.dashboard.path}
-              >
-                {t("Open the charts")} ↗
-              </Link>
-              <Link
-                className="rounded-full border border-edge px-4 py-2.5 text-brand hover:bg-canvas"
-                href={study.data.path}
-              >
-                {t("Read the original posts")} →
-              </Link>
-              <a
-                className="text-link self-center px-2 py-2"
-                href="#practice-globe"
-              >
-                {comparisonLabels.globeTitle[index]} ↓
-              </a>
-            </div>
+            <a
+              data-link-control
+              className="mt-5 inline-flex items-center gap-2 rounded-lg border border-edge px-3 py-2 text-sm font-medium text-ink hover:bg-surface-muted"
+              href="#practice-globe"
+            >
+              {comparisonLabels.globeTitle[index]}{" "}
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
           <figure className="mx-auto w-full max-w-sm">
             <Image
@@ -397,11 +385,8 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
             />
             <figcaption className="mt-2 text-sm leading-relaxed text-ink-muted">
               <p>{t(study.cover.caption)}</p>
-              <a
-                className="text-link font-semibold"
-                href={study.sources.original}
-              >
-                {t("Original post on X")} ↗
+              <a className="text-link" href={study.sources.original}>
+                {t("Original post on X")}
               </a>
             </figcaption>
           </figure>
@@ -513,11 +498,11 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               <p>{t(study.revision)}</p>
               <p>
                 <a href="https://x.com/i/status/2128668192620810440">
-                  {t("Spanish summary ↗")}
+                  {t("Spanish summary")}
                 </a>
                 {" · "}
                 <a href="https://x.com/i/status/2128480478936408567">
-                  {t("Korean post about street cosplay ↗")}
+                  {t("Korean post about street cosplay")}
                 </a>
                 {" · "}
                 <Link href={study.data.path}>
@@ -576,7 +561,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
                     href={`https://x.com/i/status/${id}`}
                     className="text-link"
                   >
-                    {t(label)} ↗
+                    {t(label)}
                   </a>
                 </li>
               ))}

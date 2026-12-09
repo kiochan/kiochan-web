@@ -190,7 +190,7 @@ export function DiscussionAudit({
                 <button
                   key={key}
                   type="button"
-                  className="cursor-pointer rounded-sm text-lg font-bold text-brand underline decoration-brand/50 underline-offset-4 tabular-nums hover:decoration-brand"
+                  className="cursor-pointer rounded-md bg-surface-muted px-1.5 text-lg font-bold text-ink tabular-nums hover:bg-surface aria-pressed:ring-1 aria-pressed:ring-ink-muted"
                   aria-label={result.description}
                   aria-controls="matching-posts"
                   aria-pressed={result.selected}

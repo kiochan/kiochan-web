@@ -14,6 +14,7 @@ import {
   cosplayObservation,
   cosplayPractices,
   meowRide,
+  meowRideLegacyRedirects,
   metroEvidenceKinds,
   practiceNavigation,
   practiceSources,
@@ -52,12 +53,7 @@ const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
 const faviconPath = "/favicon-k-dot.png";
 const socialImagePath = "/social/kiochan-share.jpg";
-const modelRoutes = meowRide.models.map((model) => [
-  model.slug,
-  model.name,
-  model.asset,
-  "sourceArchive" in model ? model.sourceArchive : undefined,
-]);
+const modelRoutes = meowRide.models;
 const galleryPath = meowRide.path;
 const modelPath = (slug) => `${galleryPath}/${slug}`;
 const modelCard = (slug) => `/social/meow-ride-${slug}.jpg`;
@@ -480,7 +476,7 @@ async function verify() {
     ["/lab", "Small ideas. Open tabs"],
     ["/lab/liquid", "Start simulation"],
     [galleryPath, "Compare SVG takes"],
-    ...modelRoutes.map(([slug, name]) => [modelPath(slug), name]),
+    ...modelRoutes.map(({ slug, name }) => [modelPath(slug), name]),
     ["/lab/lattice", "Download layered SVG"],
     ["/lab/texture-array", "Texture Array"],
     ["/lab/texture-array/app", "Texture Array"],
@@ -766,9 +762,9 @@ async function verify() {
       response.headers.get("content-type")?.startsWith("text/html") &&
       path !== "/releases"
     ) {
-      const model = modelRoutes.find(([slug]) => modelPath(slug) === path);
+      const model = modelRoutes.find(({ slug }) => modelPath(slug) === path);
       const imagePath = model
-        ? modelCard(model[0])
+        ? modelCard(model.legacySlug)
         : {
             [galleryPath]: galleryCard,
             "/projects/micopi": "/social/micopi-workbench.jpg",
@@ -921,7 +917,7 @@ async function verify() {
       assert.equal(new Set(urls).size, urls.length);
       assert.ok(body.includes("/lab/image-palette"));
       assert.ok(urls.includes("https://kiochan.one/projects/micopi"));
-      for (const [slug] of modelRoutes)
+      for (const { slug } of modelRoutes)
         assert.ok(urls.includes(`https://kiochan.one${modelPath(slug)}`), slug);
       assert.ok(body.includes("/lab/photo-mosaic"));
       assert.ok(body.includes("/lab/photo-waterfall"));
@@ -939,9 +935,10 @@ async function verify() {
         body,
         /Make me a cute webpage using SVG that shows a catgirl riding a bicycle\./,
       );
-      for (const [slug, name] of modelRoutes) {
+      for (const { slug, legacySlug, name } of modelRoutes) {
         assert.ok(body.includes(`href="${modelPath(slug)}"`), slug);
         assert.ok(body.includes(name.replaceAll("&", "&amp;")), slug);
+        assert.ok(body.includes(`id="${legacySlug}"`), legacySlug);
       }
       const announcedDates = [
         ...body.matchAll(/<time\b[^>]*datetime="([^"]+)"/gi),
@@ -955,9 +952,11 @@ async function verify() {
       );
       assert.doesNotMatch(body, /<iframe\b/);
     }
-    const model = modelRoutes.find(([slug]) => modelPath(slug) === path);
+    const model = modelRoutes.find(({ slug }) => modelPath(slug) === path);
     if (model) {
-      const [slug, , asset, sourceArchive] = model;
+      const { slug, asset } = model;
+      const sourceArchive =
+        "sourceArchive" in model ? model.sourceArchive : undefined;
       assert.match(
         body,
         /<iframe\b[^>]*sandbox="allow-scripts allow-downloads"/,
@@ -1038,7 +1037,10 @@ async function verify() {
     [socialImagePath, "image/jpeg"],
     ["/social/micopi-workbench.jpg", "image/jpeg"],
     [galleryCard, "image/jpeg"],
-    ...modelRoutes.map(([slug]) => [modelCard(slug), "image/jpeg"]),
+    ...modelRoutes.map(({ legacySlug }) => [
+      modelCard(legacySlug),
+      "image/jpeg",
+    ]),
   ]) {
     const response = await fetch(new URL(path, baseUrl), {
       signal: AbortSignal.timeout(10_000),
@@ -1096,18 +1098,17 @@ async function verify() {
     assert.equal(response.status, 307);
     assert.equal(response.headers.get("location"), canonical);
   }
-  for (const [legacy, slug] of [
-    ["/lab/meow-ride-sol", "sol-ultra"],
-    ["/lab/kitty-cycle", "opus"],
-    ["/lab/meow-ride-carbon", "carbon"],
-    ["/lab/meow-ride-sonnet", "sonnet"],
-    ["/lab/meow-ride-haiku", "haiku"],
-  ]) {
-    const response = await fetch(new URL(legacy, baseUrl), {
+  for (const { source, destination } of meowRideLegacyRedirects) {
+    const filters = "?provider=OpenAI";
+    const response = await fetch(new URL(source + filters, baseUrl), {
       redirect: "manual",
     });
-    assert.equal(response.status, 308, legacy);
-    assert.equal(response.headers.get("location"), modelPath(slug), legacy);
+    assert.equal(response.status, 308, source);
+    assert.equal(
+      response.headers.get("location"),
+      destination + filters,
+      source,
+    );
   }
   // Next.js may already have streamed the shell for runtime notFound().
   // Require its not-found UI and noindex marker, not a normal content success.

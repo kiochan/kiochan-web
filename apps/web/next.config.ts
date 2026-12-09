@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import { meowRideLegacyRedirects } from "./src/content/site.ts";
 
 const workspaceRoot = path.resolve(import.meta.dirname, "../..");
 
@@ -31,31 +32,7 @@ const nextConfig: NextConfig = {
         destination: "/meow-ride-originals/:model/index.html",
         permanent: false,
       },
-      {
-        source: "/lab/meow-ride-sol",
-        destination: "/lab/meow-ride/sol-ultra",
-        permanent: true,
-      },
-      {
-        source: "/lab/kitty-cycle",
-        destination: "/lab/meow-ride/opus",
-        permanent: true,
-      },
-      {
-        source: "/lab/meow-ride-carbon",
-        destination: "/lab/meow-ride/carbon",
-        permanent: true,
-      },
-      {
-        source: "/lab/meow-ride-sonnet",
-        destination: "/lab/meow-ride/sonnet",
-        permanent: true,
-      },
-      {
-        source: "/lab/meow-ride-haiku",
-        destination: "/lab/meow-ride/haiku",
-        permanent: true,
-      },
+      ...meowRideLegacyRedirects,
       { source: "/releases", destination: "/projects", permanent: false },
       {
         source: "/releases/:slug",

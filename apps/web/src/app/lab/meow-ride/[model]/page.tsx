@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props) {
     title: `Meow Ride · ${model.name}`,
     description: model.description,
     image: {
-      url: `/social/meow-ride-${model.slug}.jpg`,
+      url: `/social/meow-ride-${model.legacySlug}.jpg`,
       width: 1200,
       height: 630,
       alt: model.imageAlt,
@@ -66,7 +66,7 @@ export default async function ModelPage({ params }: Props) {
       </Suspense>
       <header className="my-6 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="eyebrow">{model.tool}</p>
+          <p className="eyebrow">{model.provider}</p>
           <h1 className="mt-3 text-4xl font-medium tracking-tight">
             {model.name}
           </h1>

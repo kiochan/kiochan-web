@@ -66,7 +66,8 @@ export const meowRide = {
   ],
   models: [
     {
-      slug: "sol-6-ultra",
+      slug: "gpt-6-sol-ultra",
+      legacySlug: "sol-6-ultra",
       name: "GPT-6 Sol Ultra",
       announcement: meowRideAnnouncements.gpt6SolLuna,
       provider: "OpenAI",
@@ -82,7 +83,8 @@ export const meowRide = {
       interactions: [],
     },
     {
-      slug: "sol-61-ultra",
+      slug: "gpt-6-1-sol-ultra",
+      legacySlug: "sol-61-ultra",
       name: "GPT-6.1 Sol Ultra",
       announcement: meowRideAnnouncements.gpt61Sol,
       provider: "OpenAI",
@@ -97,7 +99,8 @@ export const meowRide = {
       interactions: ["Pause", "Sound", "Scene themes"],
     },
     {
-      slug: "terra-61-ultra",
+      slug: "gpt-6-1-terra-ultra",
+      legacySlug: "terra-61-ultra",
       name: "GPT-6.1 Terra Ultra",
       announcement: meowRideAnnouncements.gpt61Terra,
       provider: "OpenAI",
@@ -111,7 +114,8 @@ export const meowRide = {
       interactions: ["Pause"],
     },
     {
-      slug: "astra-62-ultra-pedal-purr",
+      slug: "gpt-6-astra-ultra",
+      legacySlug: "astra-62-ultra-pedal-purr",
       name: "GPT-6 Astra Ultra · Pedal & Purr",
       announcement: meowRideAnnouncements.gpt6Astra,
       provider: "OpenAI",
@@ -125,7 +129,8 @@ export const meowRide = {
       interactions: ["Pause", "Sound", "Scene themes"],
     },
     {
-      slug: "astra-ultra",
+      slug: "gpt-6-2-astra-ultra",
+      legacySlug: "astra-ultra",
       name: "GPT-6.2 Astra Ultra",
       announcement: meowRideAnnouncements.gpt62,
       provider: "OpenAI",
@@ -140,7 +145,9 @@ export const meowRide = {
       interactions: ["Pause", "Speed control", "Sound"],
     },
     {
-      slug: "carbon",
+      slug: "gemini-4-carbon-medium",
+      legacySlug: "carbon",
+      legacyPath: "/lab/meow-ride-carbon",
       name: "Gemini 4 Carbon Medium",
       announcement: meowRideAnnouncements.gemini4Carbon,
       provider: "Google",
@@ -155,7 +162,9 @@ export const meowRide = {
       interactions: ["Pause", "Speed control", "Sound", "Scene themes"],
     },
     {
-      slug: "opus",
+      slug: "claude-opus-5-5-medium",
+      legacySlug: "opus",
+      legacyPath: "/lab/kitty-cycle",
       name: "Claude Opus 5.5 Medium",
       announcement: meowRideAnnouncements.claude55Opus,
       provider: "Anthropic",
@@ -169,7 +178,9 @@ export const meowRide = {
       interactions: ["Speed control", "Sound"],
     },
     {
-      slug: "sonnet",
+      slug: "claude-sonnet-5-5-medium",
+      legacySlug: "sonnet",
+      legacyPath: "/lab/meow-ride-sonnet",
       name: "Claude Sonnet 5.5 Medium",
       announcement: meowRideAnnouncements.claude55Sonnet,
       provider: "Anthropic",
@@ -184,7 +195,9 @@ export const meowRide = {
       interactions: [],
     },
     {
-      slug: "haiku",
+      slug: "claude-haiku-5-5-medium",
+      legacySlug: "haiku",
+      legacyPath: "/lab/meow-ride-haiku",
       name: "Claude Haiku 5.5 Medium",
       announcement: meowRideAnnouncements.claude55Haiku,
       provider: "Anthropic",
@@ -199,7 +212,9 @@ export const meowRide = {
       interactions: ["Pause"],
     },
     {
-      slug: "sol-ultra",
+      slug: "gpt-6-2-sol-ultra",
+      legacySlug: "sol-ultra",
+      legacyPath: "/lab/meow-ride-sol",
       name: "GPT-6.2 Sol Ultra",
       announcement: meowRideAnnouncements.gpt62,
       provider: "OpenAI",
@@ -213,7 +228,8 @@ export const meowRide = {
       interactions: ["Pause", "Sound", "Scene themes", "SVG export"],
     },
     {
-      slug: "terra",
+      slug: "gpt-6-1-terra-medium",
+      legacySlug: "terra",
       name: "GPT-6.1 Terra Medium",
       announcement: meowRideAnnouncements.gpt61Terra,
       provider: "OpenAI",
@@ -227,7 +243,8 @@ export const meowRide = {
       interactions: [],
     },
     {
-      slug: "sol-6-1",
+      slug: "gpt-6-1-sol-medium",
+      legacySlug: "sol-6-1",
       name: "GPT-6.1 Sol Medium",
       announcement: meowRideAnnouncements.gpt61Sol,
       provider: "OpenAI",
@@ -241,7 +258,8 @@ export const meowRide = {
       interactions: ["Sound", "Scene themes", "SVG export"],
     },
     {
-      slug: "gpt6-astra",
+      slug: "gpt-6-astra-medium",
+      legacySlug: "gpt6-astra",
       name: "GPT-6 Astra Medium",
       announcement: meowRideAnnouncements.gpt6Astra,
       provider: "OpenAI",
@@ -256,7 +274,8 @@ export const meowRide = {
       interactions: ["Scene themes", "SVG export"],
     },
     {
-      slug: "sol-6-medium",
+      slug: "gpt-6-sol-medium",
+      legacySlug: "sol-6-medium",
       name: "GPT-6 Sol Medium",
       announcement: meowRideAnnouncements.gpt6SolLuna,
       provider: "OpenAI",
@@ -269,7 +288,8 @@ export const meowRide = {
       interactions: ["Pause", "Sound"],
     },
     {
-      slug: "luna-6-medium",
+      slug: "gpt-6-luna-medium",
+      legacySlug: "luna-6-medium",
       name: "GPT-6 Luna Medium",
       announcement: meowRideAnnouncements.gpt6SolLuna,
       provider: "OpenAI",
@@ -284,7 +304,8 @@ export const meowRide = {
       interactions: [],
     },
     {
-      slug: "terra-5-6",
+      slug: "gpt-5-6-terra-medium",
+      legacySlug: "terra-5-6",
       name: "GPT-5.6 Terra Medium",
       announcement: meowRideAnnouncements.gpt56,
       provider: "OpenAI",
@@ -299,7 +320,8 @@ export const meowRide = {
       interactions: ["Speed control", "Scene themes"],
     },
     {
-      slug: "sol-5-6",
+      slug: "gpt-5-6-sol-medium",
+      legacySlug: "sol-5-6",
       name: "GPT-5.6 Sol Medium",
       announcement: meowRideAnnouncements.gpt56,
       provider: "OpenAI",
@@ -314,7 +336,8 @@ export const meowRide = {
       interactions: ["Speed control", "Sound", "Scene themes"],
     },
     {
-      slug: "gpt5",
+      slug: "gpt-5-6-luna-medium",
+      legacySlug: "gpt5",
       name: "GPT-5.6 Luna Medium",
       announcement: meowRideAnnouncements.gpt56,
       provider: "OpenAI",
@@ -329,7 +352,8 @@ export const meowRide = {
       interactions: [],
     },
     {
-      slug: "gemini4-hydrogen",
+      slug: "gemini-4-hydrogen-medium",
+      legacySlug: "gemini4-hydrogen",
       name: "Gemini 4 Hydrogen Medium",
       announcement: meowRideAnnouncements.gemini4Hydrogen,
       provider: "Google",
@@ -344,7 +368,8 @@ export const meowRide = {
       interactions: ["Speed control", "Sound", "Scene themes"],
     },
     {
-      slug: "gemini4-neon",
+      slug: "gemini-4-neon-medium",
+      legacySlug: "gemini4-neon",
       name: "Gemini 4 Neon Medium",
       announcement: meowRideAnnouncements.gemini4Neon,
       provider: "Google",
@@ -367,6 +392,17 @@ export const meowRideModelsByAnnouncement = meowRide.models.toSorted(
 );
 
 export const meowRidePath = (slug: string) => `${meowRide.path}/${slug}`;
+
+export const meowRideLegacyRedirects = meowRide.models.flatMap((model) =>
+  [
+    meowRidePath(model.legacySlug),
+    ...("legacyPath" in model ? [model.legacyPath] : []),
+  ].map((source) => ({
+    source,
+    destination: meowRidePath(model.slug),
+    permanent: true,
+  })),
+);
 export const profile = {
   name: "Kiochan",
   github: "https://github.com/kiochan",

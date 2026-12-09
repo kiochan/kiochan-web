@@ -169,7 +169,10 @@ export function MeowRideCards({
     >
       {models.map((model) => (
         <li key={model.slug} id={model.slug} className="scroll-mt-24">
-          <article className="flex h-full flex-col overflow-hidden rounded-xl border border-edge bg-surface">
+          <article
+            id={model.legacySlug}
+            className="flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl border border-edge bg-surface"
+          >
             <Link
               href={meowRidePath(model.slug) + suffix}
               aria-label={t("Open ride by {model}").replace(
@@ -190,7 +193,7 @@ export function MeowRideCards({
             <div className="flex flex-1 flex-col items-start gap-3 p-5">
               <div>
                 <p className="text-xs font-medium text-ink-muted">
-                  {model.tool}
+                  {model.provider}
                 </p>
                 <h2 className="mt-1 text-xl font-semibold tracking-tight">
                   {model.name}

@@ -3,6 +3,7 @@ import { type ReportLocale, reportLocales } from "@/lib/report-locale";
 import {
   cosplayPractices as practices,
   practiceSources as references,
+  regionalPracticeCases,
   cosplayObservation as study,
 } from "./site";
 
@@ -12,6 +13,594 @@ const hypotheses = study.findings;
 const evidence = study.evidence;
 
 const editions = new Map<string, readonly [string, string, string, string]>([
+  [
+    "Riding in costume",
+    [
+      "穿装乘车",
+      "コスプレでの乗車",
+      "Fahrt im Kostüm",
+      "코스프레 복장으로 승차",
+    ],
+  ],
+  [
+    "Entry and changing",
+    ["入场与换装", "入場と更衣", "Einlass und Umziehen", "입장과 환복"],
+  ],
+  [
+    "Taking and sharing photos",
+    [
+      "拍摄与发布",
+      "撮影と公開",
+      "Fotografieren und Veröffentlichen",
+      "촬영과 게시",
+    ],
+  ],
+  [
+    "Use of shared space",
+    [
+      "公共空间的使用",
+      "共用スペースの利用",
+      "Nutzung gemeinsamer Flächen",
+      "공용 공간 이용",
+    ],
+  ],
+  [
+    references.chengdu.label,
+    [
+      "上游新闻采访，澎湃新闻转载（2024）",
+      "上游新聞の取材・澎湃新聞転載（2024年）",
+      "Shangyou News bei The Paper (2024)",
+      "상유신문 취재·펑파이신문 전재 (2024)",
+    ],
+  ],
+  [
+    regionalPracticeCases.chengdu.title,
+    ["成都地铁", "成都地下鉄", "Metro Chengdu", "청두 지하철"],
+  ],
+  [
+    regionalPracticeCases.chengdu.text,
+    [
+      "2024 年 8 月，成都地铁在答复市民时说，穿动漫服饰不在禁止行为之列。工作人员接受上游新闻采访时，建议避免用可能影响其他乘客的夸张妆容或服饰。",
+      "2024年8月、成都地下鉄は市民への回答で、アニメ衣装の着用は乗車禁止事項に含まれないと説明した。上游新聞の取材には、他の乗客の迷惑になるような派手な化粧や服装を控えてほしいと答えた。",
+      "Im August 2024 erklärte die Metro Chengdu auf eine Bürgereingabe, Anime-Kleidung zähle nicht zu den Ausschlussgründen. Im Gespräch mit Shangyou News riet das Personal von aufwendiger Schminke oder Kleidung ab, die andere Fahrgäste stören könnte.",
+      "2024년 8월 청두 지하철은 시민 질의에 애니메이션 의상이 탑승 금지 사유에 해당하지 않는다고 답했다. 직원은 상유신문에 다른 승객에게 불편을 줄 수 있는 과한 분장이나 의상은 자제해 달라고 말했다.",
+    ],
+  ],
+  [
+    references.xian.label,
+    [
+      "华商报大风新闻采访（2024）",
+      "華商報の取材（2024年）",
+      "Interview der Huashang Daily (2024)",
+      "화상보 인터뷰 (2024)",
+    ],
+  ],
+  [
+    regionalPracticeCases.xian.title,
+    ["西安地铁", "西安地下鉄", "Metro Xi’an", "시안 지하철"],
+  ],
+  [
+    regionalPracticeCases.xian.text,
+    [
+      "2024 年 1 月，西安地铁工作人员告诉华商报记者，乘客可以穿汉服或 Cosplay 服饰乘车，要留意服饰有无尖锐配件，以及是否影响其他乘客的安全。",
+      "2024年1月、西安地下鉄の職員は華商報の取材に、漢服やコスプレ衣装で乗車できると回答した。注意点として、とがった装飾や他の乗客の安全を挙げた。",
+      "Im Januar 2024 teilte das Personal der Metro Xi’an der Huashang Daily mit, dass Fahrgäste in Hanfu oder Cosplay mitfahren können. Es verwies auf spitze Accessoires und die Sicherheit anderer Fahrgäste.",
+      "2024년 1월 시안 지하철 직원은 화상보에 한푸나 코스프레 의상을 입고 탈 수 있다고 답했다. 뾰족한 장식과 다른 승객의 안전을 주의할 점으로 꼽았다.",
+    ],
+  ],
+  [
+    references.guangzhou.label,
+    [
+      "广州市交通运输局 · 乘客守则",
+      "広州市交通運輸局・乗客規則",
+      "Verkehrsamt Guangzhou · Fahrgastordnung",
+      "광저우시 교통운수국 · 승객 수칙",
+    ],
+  ],
+  [
+    regionalPracticeCases.guangzhou.title,
+    [
+      "广州城市轨道交通",
+      "広州の都市鉄道",
+      "Stadtbahn Guangzhou",
+      "광저우 도시철도",
+    ],
+  ],
+  [
+    regionalPracticeCases.guangzhou.text,
+    [
+      "广州 2024 年版乘客守则适用于车站出入口、站台和车厢等区域。第十三条第九项涉及面具及容易引起不适、恐慌的妆容或装扮。第十二条第十项另行要求拍摄电影、电视剧、广告等须经运营方同意。",
+      "広州の2024年版乗客規則は駅の出入口、ホーム、車内などに適用される。第13条第9号は仮面や不快感・恐怖を招きやすい化粧・服装を扱う。映画・ドラマ・広告などの撮影には第12条第10号で事業者の同意を求める。",
+      "Guangzhous Fahrgastordnung von 2024 gilt unter anderem für Zugänge, Bahnsteige und Wagen. Art. 13 Nr. 9 behandelt Masken sowie Schminke oder Kleidung, die Unbehagen oder Angst auslösen können. Film-, Serien- und Werbedrehs erfordern nach Art. 12 Nr. 10 die Zustimmung des Betreibers.",
+      "광저우의 2024년 승객 수칙은 역 출입구와 승강장, 객차 등에 적용된다. 제13조 9항은 가면 및 불쾌감이나 공포를 일으킬 수 있는 분장·복장을 다룬다. 제12조 10항은 영화·드라마·광고 촬영 등에 운영사 동의를 요구한다.",
+    ],
+  ],
+  [
+    references.shenzhen.label,
+    [
+      "深圳市交通运输局 · 两家运营方答复（2023）",
+      "深圳市交通運輸局・2社の回答（2023年）",
+      "Verkehrsamt Shenzhen · Antworten beider Betreiber (2023)",
+      "선전시 교통운수국 · 두 운영사의 답변 (2023)",
+    ],
+  ],
+  [
+    regionalPracticeCases.shenzhen.title,
+    [
+      "深圳地铁车站",
+      "深圳の地下鉄駅",
+      "Metrostationen in Shenzhen",
+      "선전 지하철역",
+    ],
+  ],
+  [
+    regionalPracticeCases.shenzhen.text,
+    [
+      "2023 年 3 月，深圳市交通运输局转述了两家运营方对在车站公共区域拍照的答复：深圳地铁运营集团要求先咨询车站人员；港铁（深圳）要求使用专业设备者主动向站控室报备。双方都要求关闭闪光灯，并避免影响列车瞭望和开关门。",
+      "2023年3月、深圳市交通運輸局は駅の公共エリアでの個人撮影について2社の回答を掲載した。深圳地下鉄は駅員への相談を、港鉄深圳は専門機材の使用者に駅の管理室への申告を求めた。両社ともフラッシュを使わず、前方確認やドア操作を妨げないことを条件とした。",
+      "Im März 2023 verwies die Metro Shenzhen für private Fotos in öffentlichen Stationsbereichen an das Personal. MTR Shenzhen bat Nutzer professioneller Ausrüstung, sich bei der Stationsleitstelle zu melden. Beide verlangten, ohne Blitz zu arbeiten und Sicht und Türbetrieb frei zu halten.",
+      "2023년 3월 선전시 교통운수국은 역 공용 구역에서의 개인 촬영에 대한 두 운영사의 답을 공개했다. 선전 지하철은 직원에게 먼저 문의하고, MTR 선전은 전문 장비 이용 시 역 관제실에 알리라고 했다. 두 회사 모두 플래시 사용과 열차 시야·출입문 작동 방해를 금했다.",
+    ],
+  ],
+  [
+    references.hangzhou.label,
+    [
+      "中国国际动漫节入场须知，杭州网转载（2026）",
+      "主催者の入場案内・杭州網転載（2026年）",
+      "Einlasshinweise des Festivals bei Hangzhou.com (2026)",
+      "행사 입장 안내·항저우망 전재 (2026)",
+    ],
+  ],
+  [
+    regionalPracticeCases.hangzhou.title,
+    [
+      "杭州 · 中国国际动漫节",
+      "杭州・中国国際動漫節",
+      "Hangzhou · Chinesisches Zeichentrick- und Animationsfestival",
+      "항저우 · 중국국제애니메이션페스티벌",
+    ],
+  ],
+  [
+    regionalPracticeCases.hangzhou.text,
+    [
+      "2026 年 6 月，中国国际动漫节在白马湖举办的品牌展示交流活动要求特殊着装观众先走服装审核通道。需要调整衣装的观众可以在入口的指定区域换装。",
+      "2026年6月、白馬湖で開かれた同フェスの展示交流イベントでは、特別な衣装での来場者は入場前に衣装審査レーンを通った。衣装の調整用に入口に更衣場所が設けられた。",
+      "Bei der Ausstellung am Baima-See im Juni 2026 mussten Gäste in besonderer Kleidung vor dem Einlass eine Kostümkontrolle passieren. Für Anpassungen stand am Eingang ein Umkleidebereich bereit.",
+      "2026년 6월 바이마후 전시 행사에서는 특수 복장 관람객이 입장 전 의상 심사 통로를 거쳐야 했다. 주최 측은 의상을 조정할 수 있도록 입구에 환복 공간을 마련했다.",
+    ],
+  ],
+  [
+    references.beijing.label,
+    [
+      "北京环球度假区 · Cosplay 入园问答",
+      "ユニバーサル北京リゾート・仮装入園FAQ",
+      "Universal Beijing Resort · Cosplay-FAQ",
+      "유니버설 베이징 리조트 · 코스프레 FAQ",
+    ],
+  ],
+  [
+    regionalPracticeCases.beijing.title,
+    [
+      "北京 · 北京环球度假区",
+      "北京・ユニバーサル北京リゾート",
+      "Peking · Universal Beijing Resort",
+      "베이징 · 유니버설 베이징 리조트",
+    ],
+  ],
+  [
+    regionalPracticeCases.beijing.text,
+    [
+      "北京环球度假区在回答游客能否穿 Cosplay 入园时，明确禁止可能让其他游客误以为穿着者是工作人员或演职人员的服装。这是度假区的入园要求。",
+      "リゾートのFAQでは、他の来園者がスタッフや出演者と見間違えるおそれのある服装での入園を認めていない。対象はリゾートの来園者である。",
+      "In seiner Cosplay-FAQ untersagt das Resort seinen Gästen Kleidung, in der sie mit Personal oder Darstellern verwechselt werden könnten. Die Regel betrifft den Einlass ins Resort.",
+      "리조트는 코스프레 관련 안내에서 다른 방문객이 직원이나 공연자로 오인할 수 있는 복장을 금지한다. 리조트에 입장하는 방문객에게 적용되는 규정이다.",
+    ],
+  ],
+  [
+    references.hongkong.label,
+    [
+      "香港动漫电玩节 · 2025 年 Cosplayer 登记证（PDF）",
+      "香港動漫電玩節・2025年登録証（PDF）",
+      "ACGHK · Cosplay-Pass 2025 (PDF)",
+      "홍콩 애니콤 · 2025 코스플레이어 등록증 (PDF)",
+    ],
+  ],
+  [
+    regionalPracticeCases.hongkong.title,
+    [
+      "香港 · 动漫电玩节",
+      "香港・動漫電玩節",
+      "Hongkong · Ani-com & Games Hong Kong",
+      "홍콩 · 애니콤 앤드 게임스",
+    ],
+  ],
+  [
+    regionalPracticeCases.hongkong.text,
+    [
+      "香港动漫电玩节 2025 年的 Cosplayer 登记证要求持证人入场时出示官方角色图，并展示服装或已完成的装扮。持证人可以使用更衣室。",
+      "2025年の香港動漫電玩節では、コスプレイヤー登録証で入場する際、公式キャラクター画像と衣装を提示するか、衣装を着用して公式画像を提示する必要があった。登録証で更衣室も利用できた。",
+      "Für den Cosplay-Pass 2025 verlangte die ACGHK am Einlass ein offizielles Charakterbild. Das Kostüm durfte vorgezeigt oder bereits getragen werden. Der Pass umfasste den Zugang zur Umkleide.",
+      "2025년 홍콩 애니콤에서 코스플레이어 등록증으로 입장하려면 공식 캐릭터 이미지와 의상을 제시해야 했다. 의상을 이미 입고 와도 됐고, 등록증으로 탈의실을 이용할 수 있었다.",
+    ],
+  ],
+  [
+    regionalPracticeCases.tokyoConvention.title,
+    [
+      "东京 · Comic Market 108",
+      "東京・コミックマーケット108",
+      "Tokio · Comic Market 108",
+      "도쿄 · 코믹마켓 108",
+    ],
+  ],
+  [
+    regionalPracticeCases.tokyoConvention.text,
+    [
+      "Comic Market 108 要求参加者穿便装往返会场，在指定更衣室换装。主办方提醒，直接穿角色服到场可能被拒绝入场。",
+      "コミックマーケット108では普段着で来場・帰宅し、指定更衣室で着替えることが求められた。コスプレのまま来場すると入場を断られる場合があった。",
+      "Comic Market verlangte für An- und Abreise Alltagskleidung und für den Kostümwechsel die vorgesehenen Umkleiden. Wer bereits im Kostüm erschien, konnte am Einlass abgewiesen werden.",
+      "코믹마켓 108은 사복으로 오가고 지정 탈의실에서 갈아입도록 했다. 이미 의상을 입고 도착하면 입장이 거절될 수 있다고 안내했다.",
+    ],
+  ],
+  [
+    regionalPracticeCases.nagoyaEvents.title,
+    [
+      "名古屋 · 两场活动，两种乘车要求",
+      "名古屋・同じ市内でも異なる移動ルール",
+      "Nagoya · Zwei Veranstaltungen, zwei Anreiseregeln",
+      "나고야 · 같은 도시의 서로 다른 이동 지침",
+    ],
+  ],
+  [
+    regionalPracticeCases.nagoyaEvents.text,
+    [
+      "Meicos 请穿装乘坐公共交通的参加者披上外套、遮盖道具，并服从站务人员指引。同城鹤舞公园的 acosta! 禁止参加者穿装搭乘公共列车或巴士，但明确允许乘出租车。",
+      "メイコスはコスプレで公共交通を使う場合、上着を羽織る、道具を覆うなどの配慮と駅係員の指示に従うことを求める。同じ名古屋でも鶴舞公園のacosta!は衣装での電車・路線バス利用を禁じ、タクシーは認めている。",
+      "Meicos bittet bei Fahrten im Kostüm um eine Jacke, abgedeckte Requisiten und Rücksicht auf Anweisungen des Stationspersonals. Bei acosta! im Tsuruma-Park sind öffentliche Züge und Busse im Kostüm für Teilnehmende untersagt, Taxis ausdrücklich erlaubt.",
+      "메이코스는 코스프레 차림으로 대중교통을 이용할 때 겉옷을 걸치고 소품을 가리며 역무원의 안내를 따르라고 한다. 같은 도시의 쓰루마 공원 acosta!는 참가자의 코스프레 차림 전철·노선버스 이용을 금하지만 택시는 허용한다.",
+    ],
+  ],
+  [
+    references.toyako.label,
+    [
+      "洞爷湖漫画动画节 · 穿装与摄影",
+      "TOYAKOマンガ・アニメフェスタ・コスプレと撮影",
+      "TOYAKO-Festival · Cosplay und Fotografie",
+      "도야호 페스타 · 코스프레와 촬영",
+    ],
+  ],
+  [
+    regionalPracticeCases.toyako.title,
+    [
+      "北海道 · 洞爷湖温泉街",
+      "北海道・洞爺湖温泉街",
+      "Hokkaido · Thermalviertel am Tōya-See",
+      "홋카이도 · 도야호 온천가",
+    ],
+  ],
+  [
+    regionalPracticeCases.toyako.text,
+    [
+      "洞爷湖漫画动画节允许参加者穿装在温泉街拍照、到餐饮店用餐。地图未列入的酒店和私人住宅等不在开放范围。拍人前要征得本人同意，上网发布还要说明用途并获得许可。",
+      "洞爺湖のTMAFでは衣装のまま温泉街で撮影や食事ができる。マップにないホテルや民家などは対象外。人物撮影は本人の許可を取り、ネット公開も説明した上で許可を得る。",
+      "Beim TOYAKO-Festival können Teilnehmende im Kostüm im Thermalviertel fotografieren und essen gehen. Nicht aufgeführte Hotels und Privathäuser sind ausgenommen. Vor Aufnahmen ist die Person zu fragen. Für eine Veröffentlichung im Netz muss sie informiert werden und zustimmen.",
+      "도야호 만화·애니메이션 페스타는 온천가에서 코스프레 차림으로 촬영과 식사를 허용한다. 지도에 없는 호텔이나 개인 주택 등은 제외된다. 인물 촬영 전에는 당사자에게 동의를 구하고, 온라인에 올릴 때도 설명한 뒤 허락을 받아야 한다.",
+    ],
+  ],
+  [
+    references.osaka.label,
+    [
+      "日本 Cosplay 委员会 · 大阪活动规则",
+      "日本コスプレ委員会・大阪イベント規約",
+      "Japan Cosplay Committee · Regeln der Veranstaltung",
+      "일본 코스프레 위원회 · 오사카 행사 규정",
+    ],
+  ],
+  [
+    regionalPracticeCases.osaka.title,
+    [
+      "泉佐野 · Osaka Night Gateway",
+      "泉佐野・OSAKA NIGHT GATEWAY",
+      "Izumisano · Osaka Night Gateway",
+      "이즈미사노 · 오사카 나이트 게이트웨이",
+    ],
+  ],
+  [
+    regionalPracticeCases.osaka.text,
+    [
+      "日本 Cosplay 委员会准许自驾并在活动附近停车的参加者穿装到场。往返均请勿穿装乘电车或巴士；如要穿装乘出租车，应直接询问出租车公司。",
+      "日本コスプレ委員会は近隣駐車場を使う自家用車でのコスプレ来場を認める。往復とも衣装での電車・バス利用を控え、タクシーは衣装で乗れるか事業者に直接確認するよう案内する。",
+      "Das Japan Cosplay Committee erlaubt die Ankunft im Kostüm im eigenen Auto bei Nutzung eines nahen Parkplatzes. Für Hin- und Rückfahrt sollen Teilnehmende im Kostüm weder Zug noch Bus nutzen. Bei Taxis sollen sie vorher beim Unternehmen nachfragen.",
+      "일본 코스프레 위원회는 주변 주차장을 이용하는 자가용 참가자가 의상을 입고 오는 것을 허용한다. 오갈 때 의상을 입고 전철이나 버스를 타지 말고, 택시는 해당 업체에 미리 확인하라고 안내한다.",
+    ],
+  ],
+  [
+    references.hakata.label,
+    [
+      "JR 博多城 · 2025 活动条款（PDF）",
+      "JR博多シティ・2025年参加規約（PDF）",
+      "JR Hakata City · Teilnahmebedingungen 2025 (PDF)",
+      "JR 하카타시티 · 2025 참가 규정 (PDF)",
+    ],
+  ],
+  [
+    regionalPracticeCases.hakata.title,
+    [
+      "福冈 · JR 博多城",
+      "福岡・JR博多シティ",
+      "Fukuoka · JR Hakata City",
+      "후쿠오카 · JR 하카타시티",
+    ],
+  ],
+  [
+    regionalPracticeCases.hakata.text,
+    [
+      "2025 年博多站的 Cosplay City Hakata 要求参加者在会场换装，离场前换回便装。即使在同一座车站商业设施内，也只有活动列明的商店允许穿装进入。",
+      "2025年のコスプレcity博多では、会場で着替え、衣装のまま退場することはできなかった。駅ビル内でも衣装で入店できたのは対象店舗に限られた。",
+      "Bei Cosplay City Hakata 2025 mussten Teilnehmende sich vor Ort umziehen und in Alltagskleidung gehen. Selbst im selben Bahnhofskomplex durften sie im Kostüm nur die aufgeführten Geschäfte betreten.",
+      "2025년 코스프레 시티 하카타 참가자는 현장에서 환복하고 사복으로 퇴장해야 했다. 같은 역 건물 안에서도 의상을 입고 들어갈 수 있는 곳은 지정된 점포뿐이었다.",
+    ],
+  ],
+  [
+    regionalPracticeCases.chigasaki.title,
+    [
+      "神奈川 · 茅崎车辆停放场",
+      "神奈川・茅ケ崎の車両留置施設",
+      "Kanagawa · Abstellanlage Chigasaki",
+      "가나가와 · 지가사키 차량 유치장",
+    ],
+  ],
+  [
+    regionalPracticeCases.chigasaki.text,
+    [
+      "JR 东日本为 2026 年 2 月的 Cosplay 活动开设了预约方案，允许参加者在调车列车驶入车辆停放场途中从车内拍照。许可限定于这次预约行程。",
+      "JR東日本は2026年2月のコスプレイベントで、入換車両で留置施設へ移動する間に車内撮影ができるプランを販売した。許可の対象は予約した行程だった。",
+      "Für eine Cosplay-Veranstaltung im Februar 2026 bot JR East ein buchbares Programm an, das Fotos im Rangierzug auf der Fahrt in die Abstellanlage erlaubte. Die Erlaubnis galt für diese gebuchte Fahrt.",
+      "JR동일본은 2026년 2월 코스프레 행사에서 차량 유치장으로 이동하는 입환 열차 안에서 촬영할 수 있는 예약 프로그램을 마련했다. 허용 범위는 해당 예약 여정이었다.",
+    ],
+  ],
+  [
+    references.sanDiego.label,
+    [
+      "圣迭戈 MTS · Comic-Con 乘车指南",
+      "サンディエゴMTS・Comic-Con乗車案内",
+      "MTS San Diego · Fahrgastinfo zur Comic-Con",
+      "샌디에이고 MTS · 코믹콘 교통 안내",
+    ],
+  ],
+  [
+    regionalPracticeCases.sanDiego.title,
+    [
+      "美国 · 圣迭戈轻轨与巴士",
+      "米国・サンディエゴのトロリーとバス",
+      "USA · Stadtbahn und Busse in San Diego",
+      "미국 · 샌디에이고 트롤리와 버스",
+    ],
+  ],
+  [
+    regionalPracticeCases.sanDiego.text,
+    [
+      "圣迭戈都会运输系统在 Comic-Con 乘车指南中欢迎穿角色服的乘客。车上禁带真武器及仿制武器；工作人员判断道具不安全时，可要求乘客下车。",
+      "サンディエゴのMTSはComic-Con向けの乗車案内で、コスプレ姿の乗客を歓迎している。車内への本物・模造の武器の持ち込みは禁じ、危険な小道具を持つ乗客に降車を求めることがある。",
+      "Der Verkehrsverbund MTS heißt im Comic-Con-Leitfaden Fahrgäste im Kostüm willkommen. Echte Waffen und Nachbildungen sind an Bord untersagt. Bei gefährlichen Requisiten kann das Personal Fahrgäste zum Aussteigen auffordern.",
+      "샌디에이고 MTS는 코믹콘 교통 안내에서 코스프레 차림의 승객을 환영한다. 실제 무기와 모형 무기는 차내 반입이 금지되며, 소품이 위험하다고 판단되면 직원이 하차를 요구할 수 있다.",
+    ],
+  ],
+  [
+    references.paris.label,
+    [
+      "巴黎 Japan Expo · 安检与更衣室",
+      "Japan Expo Paris・保安検査と更衣室",
+      "Japan Expo Paris · Sicherheitskontrolle und Umkleiden",
+      "파리 재팬 엑스포 · 보안 검색 및 탈의실",
+    ],
+  ],
+  [
+    regionalPracticeCases.paris.title,
+    [
+      "法国 · 巴黎 Japan Expo",
+      "フランス・Japan Expo Paris",
+      "Frankreich · Japan Expo Paris",
+      "프랑스 · 파리 재팬 엑스포",
+    ],
+  ],
+  [
+    regionalPracticeCases.paris.text,
+    [
+      "巴黎 Japan Expo 为服装行李超出入场尺寸限制的观众在安检前设置更衣室。观众可以先穿上服装、寄存行李，再通过安检。",
+      "パリのJapan Expoは、衣装の荷物が持込サイズを超える来場者のため、手荷物検査の前に更衣室を設けている。着替えて荷物を預けてから検査に進める。",
+      "Auf der Japan Expo Paris können Gäste mit zu großen Kostümtaschen vor der Sicherheitskontrolle eine Umkleide nutzen. Dann geben sie das Gepäck ab und gehen in ihrem Kostüm durch die Kontrolle.",
+      "파리 재팬 엑스포는 의상 가방이 반입 허용 크기를 넘는 관람객을 위해 보안 검색대 앞에 탈의실을 둔다. 옷을 갈아입고 짐을 맡긴 뒤 검색을 받을 수 있다.",
+    ],
+  ],
+  [
+    references.london.label,
+    [
+      "伦敦动漫游戏展 · 摄影问答",
+      "London Anime & Gaming Con・撮影FAQ",
+      "London Anime & Gaming Con · Foto-FAQ",
+      "런던 애니메이션·게임 콘 · 촬영 안내",
+    ],
+  ],
+  [
+    regionalPracticeCases.london.title,
+    [
+      "英国 · 伦敦动漫游戏展",
+      "英国・ロンドンAnime & Gaming Con",
+      "Vereinigtes Königreich · London Anime & Gaming Con",
+      "영국 · 런던 애니메이션·게임 콘",
+    ],
+  ],
+  [
+    regionalPracticeCases.london.text,
+    [
+      "伦敦动漫游戏展要求，给个人或一组人拍特写前要先问对方；合影、拥抱或其他身体接触也要先征得同意。",
+      "ロンドンの主催者は、個人やグループをアップで撮る前に許可を取るよう求める。一緒にポーズをとること、ハグなどの身体接触も事前に確認する。",
+      "Die Londoner Veranstaltung verlangt, Einzelpersonen oder Gruppen vor einer Nahaufnahme zu fragen. Auch vor gemeinsamen Posen, Umarmungen oder sonstigem Körperkontakt sollen Gäste erst die Zustimmung einholen.",
+      "런던 행사에서는 개인이나 단체를 가까이서 촬영하기 전에 허락을 구해야 한다. 함께 포즈를 취하거나 포옹 등 신체 접촉을 할 때도 먼저 물어야 한다.",
+    ],
+  ],
+  [
+    references.leipzig.label,
+    [
+      "莱比锡展览公司 · 观众问答",
+      "ライプツィヒ見本市・来場者FAQ",
+      "Leipziger Messe · FAQ für Besucher",
+      "라이프치히 박람회 · 관람객 FAQ",
+    ],
+  ],
+  [
+    regionalPracticeCases.leipzig.title,
+    [
+      "德国 · 莱比锡漫画展",
+      "ドイツ・ライプツィヒManga Comic Con",
+      "Deutschland · Manga Comic Con Leipzig",
+      "독일 · 라이프치히 망가 코믹콘",
+    ],
+  ],
+  [
+    regionalPracticeCases.leipzig.text,
+    [
+      "莱比锡漫画展要求摄影者在拍人前说明用途、询问本人。要公开发布照片，还须取得被摄者的明确许可。",
+      "ライプツィヒの主催者は人物撮影の前に用途を説明し、本人に確認するよう求める。写真の公開には被写体の明示的な許可が必要。",
+      "Die Leipziger Messe bittet darum, den Zweck der Aufnahme zu erklären und die Person vor dem Fotografieren zu fragen. Für die Veröffentlichung ist ihre ausdrückliche Erlaubnis einzuholen.",
+      "라이프치히 행사 안내는 인물 촬영 전 용도를 설명하고 당사자의 동의를 구하도록 한다. 사진을 공개하려면 당사자의 명시적인 허락이 필요하다.",
+    ],
+  ],
+  [
+    references.comicWorld.label,
+    [
+      "Comic World · 会场摄影问答",
+      "Comic World・撮影FAQ",
+      "Comic World · Foto-FAQ",
+      "코믹월드 · 행사장 촬영 FAQ",
+    ],
+  ],
+  [
+    regionalPracticeCases.comicWorld.title,
+    [
+      "韩国 · Comic World",
+      "韓国・Comic World",
+      "Südkorea · Comic World",
+      "한국 · 코믹월드",
+    ],
+  ],
+  [
+    regionalPracticeCases.comicWorld.text,
+    [
+      "韩国 Comic World 要求在会场内指定区域拍摄。拍 Coser 前必须先获本人同意；普通大堂及室外区域均不属于活动摄影区。",
+      "韓国のComic Worldは撮影場所を屋内の指定エリアに限り、コスプレイヤーを撮るには事前に本人の同意を求める。一般ロビーや屋外はイベントの撮影エリアに含まれない。",
+      "Comic World verweist Fotografen auf ausgewiesene Innenbereiche. Vor einer Aufnahme ist die Zustimmung der kostümierten Person einzuholen. Allgemeine Foyers und Außenbereiche gehören nicht zu den Fotozonen.",
+      "코믹월드는 행사장 안의 지정 구역에서 촬영하도록 안내한다. 코스어를 촬영하려면 당사자의 사전 동의를 받아야 한다. 일반 로비와 야외 공간은 행사 촬영 구역에서 제외된다.",
+    ],
+  ],
+  [
+    references.singapore.label,
+    [
+      "新加坡 Comic Con · 服装规则",
+      "Singapore Comic Con・衣装ルール",
+      "Singapore Comic Con · Kostümregeln",
+      "싱가포르 코믹콘 · 의상 규정",
+    ],
+  ],
+  [
+    regionalPracticeCases.singapore.title,
+    [
+      "新加坡 · Singapore Comic Con",
+      "シンガポール・Singapore Comic Con",
+      "Singapur · Singapore Comic Con",
+      "싱가포르 · 싱가포르 코믹콘",
+    ],
+  ],
+  [
+    regionalPracticeCases.singapore.text,
+    [
+      "新加坡 Comic Con 要求军事或警察主题服装带有可辨识的扮装标记，方便公众识别。面具或头盔遮住面部时，工作人员可能要求摘下。",
+      "シンガポールのSGCCは軍・警察風の衣装に仮装と分かる目印を付けるよう求める。顔を隠すマスクやヘルメットは、スタッフに外すよう求められることがある。",
+      "Die SGCC bittet bei Kostümen im Militär- oder Polizeistil um ein Merkmal, das sie als Verkleidung erkennbar macht. Das Personal kann verlangen, eine gesichtsverdeckende Maske oder einen Helm abzunehmen.",
+      "싱가포르 코믹콘은 군복이나 경찰복을 본뜬 의상에 코스튬임을 알아볼 수 있는 표식을 넣도록 안내한다. 얼굴을 가리는 마스크나 헬멧은 직원이 벗어 달라고 할 수 있다.",
+    ],
+  ],
+  [
+    references.montreal.label,
+    [
+      "Otakuthon 2026 · 聚会规则",
+      "Otakuthon 2026・交流会規約",
+      "Otakuthon 2026 · Regeln für Meetups",
+      "오타쿠톤 2026 · 모임 규정",
+    ],
+  ],
+  [
+    regionalPracticeCases.montreal.title,
+    [
+      "加拿大 · 蒙特利尔 Otakuthon",
+      "カナダ・モントリオールOtakuthon",
+      "Kanada · Otakuthon Montréal",
+      "캐나다 · 몬트리올 오타쿠톤",
+    ],
+  ],
+  [
+    regionalPracticeCases.montreal.text,
+    [
+      "蒙特利尔 Otakuthon 2026 允许粉丝组织的 Cosplay 聚会在集合点停留最多一小时。即使在预约时段内，只要影响通行，工作人员也可要求小组移位。",
+      "モントリオールのOtakuthon 2026では、ファン主催のコスプレ交流会に集合場所を最長1時間割り当てた。通行を妨げれば時間内でもスタッフが移動を求めることができた。",
+      "Bei Otakuthon 2026 durften von Fans organisierte Cosplay-Treffen einen Treffpunkt bis zu einer Stunde nutzen. Behinderte eine Gruppe den Durchgang, konnte das Personal sie auch innerhalb ihrer Zeit zum Weitergehen auffordern.",
+      "몬트리올 오타쿠톤 2026에서 팬이 주최한 코스프레 모임은 집결 장소를 최대 한 시간 이용할 수 있었다. 통행에 지장을 주면 배정 시간 안이라도 직원이 이동을 요청할 수 있었다.",
+    ],
+  ],
+  [
+    references.australia.label,
+    [
+      "Supanova · 摄影问答",
+      "Supanova・撮影FAQ",
+      "Supanova · Foto-FAQ",
+      "수파노바 · 촬영 FAQ",
+    ],
+  ],
+  [
+    regionalPracticeCases.australia.title,
+    [
+      "澳大利亚 · Supanova 动漫游戏展",
+      "オーストラリア・Supanova",
+      "Australien · Supanova Comic Con & Gaming",
+      "호주 · 수파노바 코믹콘",
+    ],
+  ],
+  [
+    regionalPracticeCases.australia.text,
+    [
+      "澳大利亚 Supanova 允许手持设备进行非商业摄影，拍摄 Coser 要先获本人同意。三脚架、摄影背景等影棚式布置不在许可范围内。",
+      "オーストラリアのSupanovaは手持ち機材による非商用撮影を認め、コスプレイヤーの撮影前に本人の許可を求める。三脚や背景幕などのスタジオ設営は認めていない。",
+      "Supanova erlaubt nichtkommerzielle Aufnahmen mit der Kamera in der Hand. Wer Cosplayer fotografiert, soll vorher fragen. Studioaufbauten mit Stativen oder Hintergründen sind ausgeschlossen.",
+      "호주 수파노바는 휴대용 카메라로 비상업적 사진을 찍는 것을 허용하며 코스플레이어 촬영 전 본인에게 허락을 구하도록 한다. 삼각대나 배경막 같은 스튜디오식 설치는 허용되지 않는다.",
+    ],
+  ],
+  [
+    references.brazil.label,
+    [
+      "CCXP 2026 · Cosplay 设施",
+      "CCXP 2026・コスプレ設備",
+      "CCXP 2026 · Cosplay-Ausstattung",
+      "CCXP 2026 · 코스프레 시설",
+    ],
+  ],
+  [
+    regionalPracticeCases.brazil.title,
+    [
+      "巴西 · 圣保罗 CCXP",
+      "ブラジル・サンパウロCCXP",
+      "Brasilien · CCXP São Paulo",
+      "브라질 · 상파울루 CCXP",
+    ],
+  ],
+  [
+    regionalPracticeCases.brazil.text,
+    [
+      "圣保罗 CCXP 2026 的介绍列出了为 Coser 准备的更衣室和现场协助。这能确认观众可到场换装；指南并未说明穿装前往会场时能否搭乘公共交通。",
+      "サンパウロのCCXP 2026は更衣室とコスプレのサポートを案内している。会場で着替えられることは確認できるが、この案内では会場までの公共交通での着用条件は分からない。",
+      "Die CCXP 2026 in São Paulo nennt Umkleiden und Unterstützung für Cosplayer vor Ort. Damit ist das Umziehen am Veranstaltungsort belegt. Zur Anreise im Kostüm mit öffentlichen Verkehrsmitteln macht diese Auskunft keine Angabe.",
+      "상파울루 CCXP 2026은 코스플레이어를 위한 탈의실과 현장 지원을 안내한다. 행사장에서 갈아입을 수 있다는 근거이며, 이 안내만으로는 대중교통을 타고 의상 차림으로 이동할 수 있는지 알 수 없다.",
+    ],
+  ],
   [
     study.cover.caption,
     [
@@ -428,19 +1017,19 @@ const editions = new Map<string, readonly [string, string, string, string]>([
   [
     practices[1].title,
     [
-      "其他地区怎样处理同样的问题？",
-      "他の地域では同じ場面をどう扱うか",
-      "Wie regeln andere Orte dieselben Situationen?",
-      "다른 지역은 같은 상황을 어떻게 다루나?",
+      "各城市怎样规定 Cosplay？",
+      "都市別に見るコスプレのルール",
+      "Cosplay-Regeln im Städtevergleich",
+      "도시별 코스프레 규정",
     ],
   ],
   [
     practices[1].intro,
     [
-      "把同类行为放在一起比较：到场穿什么、能否乘车、拍照要征得谁的同意。以下资料只说明特定活动或交通系统的规定，无法代表整个国家的普遍做法。",
-      "来場、乗車、撮影をそれぞれ同じ行為同士で比較する。以下は個々のイベントや交通網の例で、国全体での普及度を示すものではない。",
-      "Wir vergleichen jeweils Anreise, Mitfahrt und Fotografie untereinander. Die Beispiele belegen Regeln bestimmter Veranstaltungen und Verkehrsnetze. Wie verbreitet eine Praxis landesweit ist, bleibt offen.",
-      "입장, 승차, 촬영처럼 같은 행동끼리 비교했다. 사례는 특정 행사나 교통망의 지침을 보여 주며 한 나라 전역의 관행을 대표하지 않는다.",
+      "选择一种行为，并排查看交通方对乘客的规定，以及主办方或场馆对参加者的要求。有直接资料的城市排在前面。每条原文只适用于所列运营方、场馆或届次。资料核对日期为 2026 年 12 月 9 日。",
+      "行動を選ぶと、乗客向けの規則と、主催者・会場から参加者への案内を見比べられます。その行動に関する資料がある都市を先に表示します。原文の適用範囲は記載の事業者・会場・開催回です。資料確認日：2026年12月9日。",
+      "Wählen Sie eine Handlung, um Fahrgastregeln mit Vorgaben für Veranstaltungsgäste zu vergleichen. Städte mit einschlägigen Quellen erscheinen zuerst. Jeder Auszug gilt für den genannten Betrieb, Veranstaltungsort oder Termin. Quellenstand: 9. Dezember 2026.",
+      "행동을 선택하면 승객에게 적용되는 교통 규정과 행사 참가자에게 적용되는 주최 측·행사장 지침을 나란히 볼 수 있습니다. 해당 행동의 출처가 있는 도시가 먼저 표시됩니다. 각 발췌문은 명시된 운영사·장소·회차에 적용됩니다. 자료 확인일은 2026년 12월 9일입니다.",
     ],
   ],
   [
@@ -491,10 +1080,10 @@ const editions = new Map<string, readonly [string, string, string, string]>([
   [
     practices[1].items[2].text,
     [
-      "台北捷运明确说明，Cosplay 原则上与其他穿着同等对待。若存在具体安全隐患，工作人员可介入，劝告后仍未消除隐患可拒载。上海和台北的这两份乘车说明都没有授予拍摄陌生人的许可。",
-      "台北メトロはコスプレも原則として通常の服装と同様に扱うと明記する。具体的な安全上の懸念があれば係員が対応し、注意後も解消しなければ乗車を断れる。上海・台北いずれの乗車案内も他人の撮影許可を与えてはいない。",
-      "Die Metro Taipeh behandelt Cosplay ausdrücklich grundsätzlich wie andere Kleidung. Bei konkreten Sicherheitsbedenken darf das Personal eingreifen und bei anhaltender Gefahr nach einer Warnung die Beförderung verweigern. Weder diese Bestimmungen noch die Shanghaier Auskunft erlauben das Fotografieren fremder Personen.",
-      "타이베이 MRT는 코스프레도 원칙적으로 일반 복장과 같게 본다고 명시한다. 구체적인 안전 우려가 있으면 직원이 개입하고 경고 후에도 문제가 남으면 승차를 거부할 수 있다. 두 도시의 승차 안내 모두 타인을 촬영할 권한을 주지는 않는다.",
+      "台北捷运明确说明，Cosplay 原则上与其他穿着同等对待。若存在具体安全隐患，工作人员可介入，劝告后仍未消除隐患可拒载。这份说明针对的是穿装乘车。",
+      "台北メトロはコスプレも原則として通常の服装と同様に扱うと明記する。具体的な安全上の懸念があれば係員が対応し、注意後も解消しなければ乗車を断れる。この案内の対象は衣装での乗車である。",
+      "Die Metro Taipeh behandelt Cosplay grundsätzlich wie andere Kleidung. Bei konkreten Sicherheitsbedenken darf das Personal eingreifen und bei anhaltender Gefahr nach einer Warnung die Beförderung verweigern. Die Auskunft betrifft die Fahrt im Kostüm.",
+      "타이베이 MRT는 코스프레도 원칙적으로 일반 복장과 같게 본다고 명시한다. 구체적인 안전 우려가 있으면 직원이 개입하고 경고 후에도 문제가 남으면 승차를 거부할 수 있다. 이 안내는 의상 차림의 승차에 관한 것이다.",
     ],
   ],
   [

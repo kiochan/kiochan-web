@@ -7,6 +7,9 @@ import {
   sum,
 } from "../apps/web/src/app/observations/tokyo-cosplay/dashboard/comparison-model.ts";
 import {
+  cityPractices,
+  comparisonLabels,
+  comparisonTopics,
   cosplayDashboardCopy,
   cosplayObservation,
   cosplayPractices,
@@ -117,6 +120,40 @@ assert.equal(
 );
 const practiceIds = cosplayPractices.map(({ id }) => id);
 assert.deepEqual(practiceIds, Object.keys(practiceNavigation));
+const regionalCases = cosplayPractices.find(
+  (part) => part.id === "international-practice",
+).items;
+assert.equal(regionalCases.length, 26);
+assert.equal(new Set(regionalCases.map((item) => item.city)).size, 26);
+assert.deepEqual(
+  new Set(regionalCases.map((item) => item.city)),
+  new Set(Object.keys(cityPractices)),
+);
+for (const { names, rules } of Object.values(cityPractices)) {
+  assert.equal(names.length, 5);
+  assert.ok(rules.length);
+  for (const rule of rules) {
+    assert.equal(rule.summary.length, 5);
+    assert.ok(
+      rule.summary.every(Boolean) && rule.quote && rule.actor && rule.language,
+    );
+    assert.ok(Object.hasOwn(practiceSources, rule.source));
+    assert.ok(rule.topics.every((topic) => comparisonTopics.includes(topic)));
+    assert.ok(["operator", "event"].includes(rule.authority));
+  }
+}
+assert.deepEqual(
+  cityPractices.nagoya.rules
+    .filter((rule) => rule.topics.includes("metro"))
+    .map((rule) => rule.authority),
+  ["operator", "event", "event"],
+);
+assert.equal(cityPractices.taipei.rules[0].source, "taipei");
+assert.ok(
+  cityPractices["san-diego"].rules.every(
+    (rule) => !rule.topics.includes("metro"),
+  ),
+);
 const citedPosts = new Set();
 for (const part of cosplayPractices) {
   assert.equal(practiceNavigation[part.id].length, 5);
@@ -477,6 +514,37 @@ async function verify() {
     }
     const language = reportLocaleForPath(path);
     if (language) {
+      const index = ["en", "zh", "ja", "de", "ko"].indexOf(language);
+      const table = body
+        .match(/<table\b[^>]*>[\s\S]*?<\/table>/g)
+        ?.find((html) => html.includes('data-city="taipei"'));
+      assert.ok(table, path);
+      assert.equal(
+        (table.match(/data-city="/g) ?? []).length,
+        regionalCases.length,
+      );
+      assert.ok(
+        table.includes(comparisonLabels.operator[index]) &&
+          table.includes(comparisonLabels.event[index]),
+        path,
+      );
+      for (const { city } of regionalCases) {
+        const row = table.split(`data-city="${city}"`)[1]?.split("</tbody>")[0];
+        assert.ok(row?.includes(cityPractices[city].names[index]), city);
+        for (const rule of cityPractices[city].rules) {
+          assert.ok(
+            row.includes(
+              `href="${practiceSources[rule.source].href.replaceAll("&", "&amp;")}"`,
+            ),
+            rule.source,
+          );
+          assert.ok(
+            row.includes(`lang="${rule.language}"`) &&
+              row.includes('translate="no"'),
+            city,
+          );
+        }
+      }
       const cover = body.match(
         /<figure\b[^>]*>\s*<img\b([^>]+)>\s*<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/,
       );

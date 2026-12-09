@@ -112,8 +112,8 @@ export const meowRide = {
     },
     {
       slug: "astra-62-ultra-pedal-purr",
-      name: "GPT-6.2 Astra Ultra · Pedal & Purr",
-      announcement: meowRideAnnouncements.gpt62,
+      name: "GPT-6 Astra Ultra · Pedal & Purr",
+      announcement: meowRideAnnouncements.gpt6Astra,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride-originals/astra-62-ultra-pedal-purr/index",
@@ -755,6 +755,82 @@ export const cosplayObservation = {
 } as const;
 
 export const practiceSources = {
+  chengdu: {
+    label: "Shangyou News via The Paper (2024)",
+    href: "https://www.thepaper.cn/newsDetail_forward_28555856",
+  },
+  xian: {
+    label: "Huashang Daily interview (2024)",
+    href: "https://news.cqnews.net/1/detail/1194948646028201984/web/content_1194948646028201984.html",
+  },
+  guangzhou: {
+    label: "Guangzhou Transport Bureau · Passenger code",
+    href: "https://jtj.gz.gov.cn/gkmlpt/content/9/9724/mpost_9724662.html",
+  },
+  shenzhen: {
+    label: "Shenzhen Transport Bureau · Two operators’ replies (2023)",
+    href: "https://www.sz.gov.cn/hdjlpt/detail?pid=2557152",
+  },
+  hangzhou: {
+    label: "Festival entry notice via Hangzhou.com (2026)",
+    href: "https://hznews.hangzhou.com.cn/wenti/content/2026-06/12/content_9240199.htm",
+  },
+  beijing: {
+    label: "Universal Beijing Resort · Cosplay FAQ",
+    href: "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+  },
+  hongkong: {
+    label: "ACGHK · 2025 cosplayer pass (PDF)",
+    href: "https://cdn.ani-com.hk/wp-content/uploads/2025/07/ACGHK2025_%E9%96%80%E7%A5%A8-1.pdf#page=5",
+  },
+  toyako: {
+    label: "TOYAKO festival · Cosplay and photography",
+    href: "https://tmaf.toyako-prj.net/cosplay/240.html",
+  },
+  osaka: {
+    label: "Japan Cosplay Committee · Osaka event rules",
+    href: "https://jpcc.or.jp/event/yonayona/",
+  },
+  hakata: {
+    label: "JR Hakata City · 2025 event terms (PDF)",
+    href: "https://www.jrhakatacity.com/contents/cosplaycity_hakata2025/pdf/caution.pdf",
+  },
+  sanDiego: {
+    label: "San Diego MTS · Comic-Con travel guide",
+    href: "https://www.sdmts.com/rider-info/events/comic-con",
+  },
+  paris: {
+    label: "Japan Expo Paris · Security and changing rooms",
+    href: "https://paris.japan-expo.com/en/dispositif-de-securite",
+  },
+  london: {
+    label: "London Anime & Gaming Con · Photography FAQ",
+    href: "https://winter.londonanimecon.com/faq",
+  },
+  leipzig: {
+    label: "Leipziger Messe · Visitor FAQ",
+    href: "https://www.manga-comic-con.de/de/besuchen/faq-besuchen/",
+  },
+  comicWorld: {
+    label: "Comic World · Photography FAQ",
+    href: "https://m.comicw.net/faq",
+  },
+  singapore: {
+    label: "Singapore Comic Con · Costume policy",
+    href: "https://www.singaporecomiccon.com/faq-policy",
+  },
+  montreal: {
+    label: "Otakuthon 2026 · Meetup rules",
+    href: "https://www.otakuthon.com/2026/en/cosplay-meetups-rules",
+  },
+  australia: {
+    label: "Supanova · Photography FAQ",
+    href: "https://www.supanova.com.au/contact-us/faqs/",
+  },
+  brazil: {
+    label: "CCXP 2026 · Cosplay facilities",
+    href: "https://ccxp.com.br/a-ccxp/",
+  },
   machi: {
     label: "Kikuchi & Shizuka · Miyashiro study, p. 25 (PDF, JA)",
     href: "https://www.jstage.jst.go.jp/article/contentstourism/4/0/4_24/_pdf/-char/en#page=2",
@@ -809,6 +885,1068 @@ export const practiceSources = {
   },
 } as const;
 
+type PracticeText = readonly [string, string, string, string, string];
+export const comparisonTopics = [
+  "metro",
+  "transit",
+  "entry",
+  "photo",
+  "publish",
+  "space",
+] as const;
+export type ComparisonTopic = (typeof comparisonTopics)[number];
+export type PracticeRule = {
+  source: keyof typeof practiceSources;
+  actor: string;
+  authority: "operator" | "event";
+  topics: readonly ComparisonTopic[];
+  status: "allow" | "limit" | "bar" | "guide";
+  language: string;
+  quote: string;
+  summary: PracticeText;
+};
+export const comparisonLabels = {
+  choose: [
+    "Compare an activity",
+    "选择要比较的行为",
+    "比べたい行動",
+    "Handlung auswählen",
+    "비교할 행동",
+  ],
+  metro: [
+    "Ride the metro in costume",
+    "穿角色服坐地铁",
+    "コスプレで地下鉄に乗る",
+    "Im Kostüm U-Bahn fahren",
+    "코스프레 복장으로 지하철 타기",
+  ],
+  transit: [
+    "Ride a bus or light rail in costume",
+    "穿角色服坐公交或轻轨",
+    "コスプレでバス・ライトレールに乗る",
+    "Im Kostüm Bus oder Stadtbahn fahren",
+    "코스프레 복장으로 버스·경전철 타기",
+  ],
+  entry: [
+    "Arrive or change at the venue",
+    "穿角色服入场或在会场换装",
+    "会場への来場・着替え",
+    "Im Kostüm anreisen oder sich vor Ort umziehen",
+    "행사장 입장·환복",
+  ],
+  photo: [
+    "Take photographs",
+    "拍摄照片",
+    "写真を撮る",
+    "Fotos aufnehmen",
+    "사진 촬영",
+  ],
+  publish: [
+    "Publish a portrait",
+    "发布人物照片",
+    "人物写真を公開する",
+    "Porträts veröffentlichen",
+    "인물 사진 게시",
+  ],
+  space: [
+    "Use shared space",
+    "使用公共空间",
+    "共用スペースを使う",
+    "Gemeinschaftsflächen nutzen",
+    "공용 공간 이용",
+  ],
+  city: ["City", "城市", "都市", "Stadt", "도시"],
+  operator: [
+    "Transport operator or authority",
+    "交通运营方或主管部门",
+    "交通事業者・交通当局",
+    "Verkehrsbetrieb oder Behörde",
+    "교통 운영사·당국",
+  ],
+  event: [
+    "Event organizer or venue",
+    "活动主办方或场馆",
+    "主催者・会場",
+    "Veranstalter oder Veranstaltungsort",
+    "주최 측·행사장",
+  ],
+  known: [
+    "Only cities with guidance on this activity",
+    "仅看有此项说明的城市",
+    "この行動の案内がある都市のみ",
+    "Nur Städte mit Angaben zu dieser Handlung",
+    "이 행동에 관한 안내가 있는 도시만",
+  ],
+  coverage: [
+    "Cities with guidance",
+    "有此项说明的城市",
+    "案内がある都市",
+    "Städte mit Angaben",
+    "해당 안내가 있는 도시",
+  ],
+  missing: [
+    "Cited sources do not address this.",
+    "所引资料未说明",
+    "引用資料に記載なし",
+    "Keine Angabe in den zitierten Quellen.",
+    "인용 자료에 언급 없음",
+  ],
+  evidence: [
+    "Original text and sources",
+    "原文与出处",
+    "原文と出典",
+    "Wortlaut und Quellen",
+    "원문과 출처",
+  ],
+  venue: [
+    "Official venue listing",
+    "主办方或场馆公布的举办地",
+    "開催地の公式案内",
+    "Offizielle Ortsangabe",
+    "공식 개최지 안내",
+  ],
+  allow: ["Permitted", "允许", "可", "Erlaubt", "허용"],
+  limit: ["Conditions apply", "有条件", "条件あり", "Unter Auflagen", "조건부"],
+  bar: ["Prohibited", "禁止", "禁止", "Untersagt", "금지"],
+  guide: ["Guidance", "建议或安排", "案内", "Hinweis", "안내"],
+  other: [
+    "Other activities documented here",
+    "该城市其他行为的资料",
+    "この都市のほかの行動",
+    "Belege für weitere Handlungen",
+    "이 도시의 다른 행동에 관한 자료",
+  ],
+  context: [
+    "Case context",
+    "案例背景",
+    "事例の背景",
+    "Hintergrund zum Fall",
+    "사례 배경",
+  ],
+} satisfies Record<string, PracticeText>;
+
+export const cityPractices = {
+  copenhagen: {
+    names: [
+      "Copenhagen",
+      "哥本哈根",
+      "コペンハーゲン",
+      "Kopenhagen",
+      "코펜하겐",
+    ],
+    rules: [
+      {
+        source: "denmark",
+        actor: "Comic Con Denmark",
+        authority: "event",
+        topics: ["entry"],
+        status: "guide",
+        language: "en",
+        quote:
+          "we recommend that you arrive as fully dressed as possible and use the room for final touches.",
+        summary: [
+          "Comic Con Denmark recommends arriving dressed and using the changing room for finishing touches.",
+          "Comic Con Denmark 建议尽量穿好角色服到场，更衣区留作最后整理。",
+          "Comic Con Denmarkはできるだけ着替えて来場し、更衣室で仕上げるよう推奨。",
+          "Comic Con Denmark empfiehlt die Anreise in möglichst vollständigem Kostüm. Der Umkleidebereich dient dem letzten Schliff.",
+          "덴마크 코믹콘은 되도록 의상을 입고 도착해 탈의실에서 마무리하도록 권한다.",
+        ],
+      },
+    ],
+  },
+  shanghai: {
+    names: ["Shanghai", "上海", "上海", "Shanghai", "상하이"],
+    rules: [
+      {
+        source: "sh",
+        actor: "上海地铁",
+        authority: "operator",
+        topics: ["metro"],
+        status: "limit",
+        language: "zh",
+        quote:
+          "妆容、装扮容易引起他人不适，造成恐慌、人员围观聚集、影响轨道交通运营安全的，地铁工作人员会进行劝阻",
+        summary: [
+          "Staff may intervene over alarm, crowds or disruption (2024).",
+          "妆扮若可能引发恐慌、围观或妨碍运营，工作人员会劝阻（2024 年答复）。",
+          "不安や人だかり、運行支障を招く装いには係員が声をかける（2024年の回答）。",
+          "Bei beunruhigenden Kostümen, Gedränge oder Betriebsstörungen kann das Personal einschreiten (2024).",
+          "불안·인파·운행 지장을 유발하는 차림에는 직원이 개입할 수 있다(2024년 답변).",
+        ],
+      },
+    ],
+  },
+  taipei: {
+    names: ["Taipei", "台北", "台北", "Taipeh", "타이베이"],
+    rules: [
+      {
+        source: "taipei",
+        actor: "臺北捷運",
+        authority: "operator",
+        topics: ["metro"],
+        status: "limit",
+        language: "zh-Hant",
+        quote: "原則上仍比照一般旅客進站及乘車相關規範辦理，不另設限制。",
+        summary: [
+          "Ordinary passenger rules apply. Staff may intervene for safety.",
+          "穿角色服按一般乘客规定进站乘车。遇具体安全问题，站方可介入。",
+          "通常の旅客規則が適用される。安全上の問題には係員が対応する。",
+          "Es gelten die üblichen Fahrgastregeln. Bei Sicherheitsproblemen kann das Personal eingreifen.",
+          "일반 승객 규정이 적용되며 안전 문제가 있으면 직원이 개입할 수 있다.",
+        ],
+      },
+    ],
+  },
+  "new-york": {
+    names: ["New York City", "纽约", "ニューヨーク", "New York City", "뉴욕"],
+    rules: [
+      {
+        source: "ny",
+        actor: "New York Comic Con",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "en",
+        quote:
+          "Always ask permission before taking photos with or of a cosplayer",
+        summary: [
+          "NYCC asks visitors to get permission before photographing or posing with a cosplayer.",
+          "纽约漫展要求拍摄角色扮演者或与其合照前先征得本人同意。",
+          "NYCCはコスプレイヤーの撮影や一緒の記念撮影の前に許可を取るよう求める。",
+          "Die NYCC verlangt vorherige Zustimmung für Aufnahmen von oder mit Cosplayern.",
+          "뉴욕 코믹콘은 코스플레이어 단독 사진이나 함께 찍는 사진 모두 사전 동의를 요구한다.",
+        ],
+      },
+    ],
+  },
+  chengdu: {
+    names: ["Chengdu", "成都", "成都", "Chengdu", "청두"],
+    rules: [
+      {
+        source: "chengdu",
+        actor: "成都地铁",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        language: "zh",
+        quote: "您反馈的着动漫服饰的情况并未在禁止行为中",
+        summary: [
+          "Metro reply reported in 2024: anime clothing was absent from its list of bans.",
+          "据 2024 年报道，地铁方答复称，穿动漫服饰未列入禁止行为。",
+          "2024年の報道で、地下鉄側はアニメ衣装は禁止事項に含まれないと回答。",
+          "Laut Pressebericht von 2024 standen Anime-Kostüme nicht auf der Verbotsliste der Metro.",
+          "2024년 보도에 따르면 지하철 측은 애니메이션 복장이 금지 항목에 없다고 답했다.",
+        ],
+      },
+    ],
+  },
+  xian: {
+    names: ["Xi’an", "西安", "西安", "Xi’an", "시안"],
+    rules: [
+      {
+        source: "xian",
+        actor: "西安地铁",
+        authority: "operator",
+        topics: ["metro"],
+        status: "limit",
+        language: "zh",
+        quote: "穿古装汉服是可以坐地铁的，穿cosplay服饰也可以。",
+        summary: [
+          "Staff allowed cosplay and warned about sharp accessories (2024 interview).",
+          "工作人员表示可以穿角色服乘车，尖锐配饰须注意安全（2024 年采访）。",
+          "係員は衣装での乗車を認め、尖った装飾品に注意を求めた（2024年取材）。",
+          "Laut Interview von 2024 ist Cosplay erlaubt. Das Personal warnt vor spitzem Zubehör.",
+          "2024년 인터뷰에서 직원은 코스프레 승차가 가능하며 뾰족한 장식은 주의해야 한다고 했다.",
+        ],
+      },
+    ],
+  },
+  guangzhou: {
+    names: ["Guangzhou", "广州", "広州", "Guangzhou", "광저우"],
+    rules: [
+      {
+        source: "guangzhou",
+        actor: "广州市交通运输局",
+        authority: "operator",
+        topics: ["metro"],
+        status: "limit",
+        language: "zh",
+        quote: "佩戴面具和带有容易引起他人不适、造成恐慌的妆容、装扮",
+        summary: [
+          "Article 13(9) restricts masks and looks likely to cause discomfort or alarm.",
+          "乘客守则第十三条第九项限制面具及易引起他人不适、恐慌的妆扮。",
+          "乗車規則第13条第9号は仮面や不快感・不安を招く装いを制限。",
+          "Art. 13 Nr. 9 beschränkt Masken und Aufmachungen, die Unbehagen oder Angst auslösen können.",
+          "승객 수칙 제13조 9항은 가면 및 불편·공포를 일으킬 수 있는 분장을 제한한다.",
+        ],
+      },
+    ],
+  },
+  shenzhen: {
+    names: ["Shenzhen", "深圳", "深圳", "Shenzhen", "선전"],
+    rules: [
+      {
+        source: "shenzhen",
+        actor: "深圳地铁 · 港铁（深圳）",
+        authority: "operator",
+        topics: ["photo"],
+        status: "limit",
+        language: "zh",
+        quote: "在车站公共区域拍摄需主动向车站工作人员咨询",
+        summary: [
+          "Shenzhen Metro asks photographers to consult station staff. MTR Shenzhen asks for notification when using professional equipment.",
+          "深圳地铁要求在站内公共区域拍摄前咨询工作人员；港铁深圳要求使用专业设备者向站控室报备。",
+          "深圳地鉄は駅の公共エリアでの撮影前に係員への相談を、港鉄深圳は業務用機材を使う場合に駅への届出を求める。",
+          "Shenzhen Metro bittet vor Aufnahmen im Bahnhof um Rücksprache. Bei MTR Shenzhen ist professionelle Ausrüstung der Stationsleitung zu melden.",
+          "선전 지하철은 역 공용 구역 촬영 전 직원에게 문의하도록 하고, MTR 선전은 전문 장비 이용 시 사전 신고를 요구한다.",
+        ],
+      },
+    ],
+  },
+  hangzhou: {
+    names: ["Hangzhou", "杭州", "杭州", "Hangzhou", "항저우"],
+    rules: [
+      {
+        source: "hangzhou",
+        actor: "中国国际动漫节",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "zh",
+        quote: "所有特殊着装人员须走服装审核通道经预审核后方可入场",
+        summary: [
+          "The 2026 festival required a costume check before entry.",
+          "2026 年动漫节要求特殊着装者经专门通道审核后入场。",
+          "2026年の動漫節では特別な衣装の入場者に専用レーンでの審査を義務付けた。",
+          "Das Festival verlangte 2026 vor dem Einlass eine Kostümkontrolle auf einer eigenen Spur.",
+          "2026년 애니메이션 축제에서는 특수 복장 방문객이 전용 통로에서 심사를 받아야 했다.",
+        ],
+      },
+    ],
+  },
+  beijing: {
+    names: ["Beijing", "北京", "北京", "Peking", "베이징"],
+    rules: [
+      {
+        source: "beijing",
+        actor: "北京环球度假区",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "zh",
+        quote:
+          "北京环球度假区不允许游客穿着可能被误以为是工作人员或演职人员的服装。",
+        summary: [
+          "Universal Beijing Resort bars outfits that could be mistaken for staff or performer uniforms.",
+          "北京环球度假区禁止游客穿可能被误认为工作人员或演职人员的服装入园。",
+          "北京ユニバーサル・リゾートはスタッフや出演者と見間違われる服装を禁止。",
+          "Universal Beijing Resort untersagt Kleidung, die mit der von Personal oder Darstellenden verwechselt werden kann.",
+          "베이징 유니버설 리조트는 직원이나 공연자로 오인될 수 있는 복장을 금지한다.",
+        ],
+      },
+    ],
+  },
+  "hong-kong": {
+    names: ["Hong Kong", "香港", "香港", "Hongkong", "홍콩"],
+    rules: [
+      {
+        source: "hongkong",
+        actor: "ACGHK",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "zh-Hant",
+        quote:
+          "進場時需出示Cosplay角色原圖（官方圖片）及Cosplay服飾（或已完成裝扮）",
+        summary: [
+          "For the 2025 cosplay pass, show an official character image and present or wear the outfit.",
+          "持 2025 年 Cosplay 票进场时须出示官方角色图，并出示服装或已穿好的装扮。",
+          "2025年のコスプレ券では公式キャラ画像と衣装（着用可）を提示。",
+          "Für den Cosplay-Pass 2025 mussten ein offizielles Charakterbild und das Kostüm vorgezeigt werden. Es durfte bereits getragen werden.",
+          "2025년 코스프레 패스 입장 시 공식 캐릭터 이미지와 의상을 제시해야 하며 의상은 입고 와도 된다.",
+        ],
+      },
+    ],
+  },
+  tokyo: {
+    names: ["Tokyo", "东京", "東京", "Tokio", "도쿄"],
+    rules: [
+      {
+        source: "comic",
+        actor: "Comic Market 108",
+        authority: "event",
+        topics: ["entry"],
+        status: "bar",
+        language: "en",
+        quote: "You may be denied entry if you arrive in cosplay.",
+        summary: [
+          "Comic Market 108 bars arrival and departure in costume. Change in its designated rooms.",
+          "Comic Market 108 禁止穿角色服到场或离场，要求参加者使用指定更衣室。",
+          "コミックマーケット108は衣装での来退場を禁止し、指定更衣室での着替えを求める。",
+          "Beim Comic Market 108 sind Ankunft und Verlassen des Geländes im Kostüm untersagt. Umkleiden vor Ort sind vorgeschrieben.",
+          "코믹마켓 108은 코스프레 차림으로 입장·퇴장하는 것을 금지하며 지정 탈의실을 이용하도록 한다.",
+        ],
+      },
+      {
+        source: "comic",
+        actor: "Comic Market 108",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "en",
+        quote:
+          "You must get individual permission from each cosplayer before taking any photos.",
+        summary: [
+          "Comic Market requires each cosplayer’s permission before shooting.",
+          "Comic Market 要求拍摄前逐一取得被摄者同意。",
+          "コミケットでは撮影前に一人ずつ同意を得る。",
+          "Der Comic Market verlangt vor dem Fotografieren die Zustimmung jeder abgebildeten Person.",
+          "코믹마켓은 촬영 전 피사체 한 사람씩 동의를 받도록 한다.",
+        ],
+      },
+      {
+        source: "metro",
+        actor: "東京メトロ",
+        authority: "operator",
+        topics: ["photo"],
+        status: "limit",
+        language: "ja",
+        quote: "周囲のお客様や従業員を無断で撮影する行為はおやめください。",
+        summary: [
+          "Tokyo Metro asks riders to obtain permission before photographing passengers or staff.",
+          "东京 Metro 要求勿擅自拍摄周围的乘客或工作人员。",
+          "東京メトロは周囲の乗客や従業員の無断撮影を控えるよう求める。",
+          "Tokyo Metro bittet darum, Fahrgäste und Beschäftigte nur mit ihrer Zustimmung zu fotografieren.",
+          "도쿄메트로는 주변 승객이나 직원을 무단 촬영하지 말라고 안내한다.",
+        ],
+      },
+    ],
+  },
+  nagoya: {
+    names: ["Nagoya", "名古屋", "名古屋", "Nagoya", "나고야"],
+    rules: [
+      {
+        source: "city",
+        actor: "名古屋市",
+        authority: "operator",
+        topics: ["metro", "transit"],
+        status: "limit",
+        language: "ja",
+        quote:
+          "市営地下鉄および市営バスにおいては、一般の乗客の皆さまのご迷惑とならない範囲でのご乗車をお願いしております。",
+        summary: [
+          "Municipal subway and buses: avoid disturbing others. Staff may restrict travel when crowded or unsafe.",
+          "市营地铁和公交要求顾及其他乘客；拥挤或可能影响安全、舒适时，可能会请乘客暂缓乘车。",
+          "市営地下鉄・バスでは周囲に配慮すること。混雑時などは利用を控えるよう求められる場合がある。",
+          "In städtischen U-Bahnen und Bussen Rücksicht nehmen. Bei Gedränge oder Sicherheitsproblemen kann die Fahrt eingeschränkt werden.",
+          "시영 지하철·버스에서는 다른 승객을 배려해야 한다. 혼잡하거나 안전에 지장이 있으면 이용 자제를 요청할 수 있다.",
+        ],
+      },
+      {
+        source: "meicos",
+        actor: "Meicos",
+        authority: "event",
+        topics: ["metro", "transit"],
+        status: "guide",
+        language: "ja",
+        quote:
+          "上着を羽織る、道具にはカバーをかけるなど、一般のお客様への十分なご配慮をお願いいたします。",
+        summary: [
+          "Meicos asks participants to wear a jacket, cover props and follow station staff’s instructions.",
+          "Meicos 请参加者搭乘公共交通时披上外套、遮盖道具，并听从站务人员指示。",
+          "メイコスは公共交通で上着を羽織り、道具を覆い、駅係員の指示に従うよう案内。",
+          "Meicos bittet bei der Anreise um eine Jacke, verhüllte Requisiten und Rücksicht auf Anweisungen des Personals.",
+          "메이코스는 대중교통 이용 시 겉옷을 걸치고 소품을 덮으며 역무원의 안내를 따르도록 요청한다.",
+        ],
+      },
+      {
+        source: "park",
+        actor: "acosta! · 鶴舞公園",
+        authority: "event",
+        topics: ["metro", "transit"],
+        status: "bar",
+        language: "ja",
+        quote:
+          "コスプレのまま乗り合いの公共交通機関（電車・バスなど）を利用することは禁止です。",
+        summary: [
+          "acosta! Tsuruma Park bars its participants from shared trains and buses in costume.",
+          "acosta! 鹤舞公园场禁止参加者穿角色服搭乘公共电车或公交车。",
+          "acosta! 鶴舞公園は参加者のコスプレ姿での電車・バスの利用を禁止。",
+          "acosta! im Tsuruma-Park untersagt Teilnehmenden die Anreise im Kostüm in öffentlichen Bahnen und Bussen.",
+          "쓰루마 공원 acosta!는 참가자가 코스프레 차림으로 대중 전철·버스를 이용하는 것을 금지한다.",
+        ],
+      },
+      {
+        source: "park",
+        actor: "acosta! · 鶴舞公園",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "ja",
+        quote: "お互いに合意の上での撮影のみ可能です。",
+        summary: [
+          "acosta! Tsuruma Park requires mutual consent for photography.",
+          "acosta! 鹤舞公园场只允许在双方同意后拍摄。",
+          "acosta! 鶴舞公園は相互の同意がある撮影のみ認める。",
+          "acosta! im Tsuruma-Park erlaubt Fotos nur im gegenseitigen Einverständnis.",
+          "쓰루마 공원 acosta!에서는 상호 동의하에 촬영할 수 있다.",
+        ],
+      },
+    ],
+  },
+  toyako: {
+    names: ["Tōyako", "洞爷湖町", "洞爺湖町", "Tōyako", "도야코정"],
+    rules: [
+      {
+        source: "toyako",
+        actor: "TOYAKO マンガ・アニメフェスタ",
+        authority: "event",
+        topics: ["space"],
+        status: "allow",
+        language: "ja",
+        quote: "コスプレのまま洞爺湖温泉街での撮影や、飲食店で食事が出来ます",
+        summary: [
+          "The festival allows costumed dining and photography in participating areas of the hot-spring district.",
+          "祭典允许在温泉街指定范围内穿角色服拍照、在餐饮店用餐。",
+          "祭りの対象エリアでは衣装のまま温泉街で撮影し、飲食店で食事ができる。",
+          "Das Festival erlaubt im ausgewiesenen Thermalviertel Fotos und Restaurantbesuche im Kostüm.",
+          "축제 지정 온천 거리에서는 코스프레 차림으로 촬영과 식당 이용이 가능하다.",
+        ],
+      },
+      {
+        source: "toyako",
+        actor: "TOYAKO マンガ・アニメフェスタ",
+        authority: "event",
+        topics: ["publish"],
+        status: "limit",
+        language: "ja",
+        quote:
+          "インターネット等で写真を公開する場合には、被写体の方に十分な説明して許可を得てください",
+        summary: [
+          "Explain the planned online publication and get the subject’s permission.",
+          "要在网上发布照片，须向被摄者说明并征得本人许可。",
+          "ネット公開前に被写体へ十分に説明し許可を得る。",
+          "Vor der Online-Veröffentlichung die abgebildete Person informieren und ihre Erlaubnis einholen.",
+          "온라인 게시 계획을 피사체에게 충분히 설명하고 허락을 받아야 한다.",
+        ],
+      },
+      {
+        source: "toyako",
+        actor: "TOYAKO マンガ・アニメフェスタ",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "ja",
+        quote:
+          "写真撮影をする際は、ご本人の許可を得てから撮るようお願いいたします",
+        summary: [
+          "The festival asks for the subject’s permission before taking a photo.",
+          "祭典要求拍照前取得被摄者本人许可。",
+          "撮影は本人の許可を得てから行う。",
+          "Das Festival bittet vor dem Fotografieren um die Zustimmung der Person.",
+          "축제 측은 촬영 전 당사자의 허락을 받도록 한다.",
+        ],
+      },
+    ],
+  },
+  izumisano: {
+    names: ["Izumisano", "泉佐野", "泉佐野", "Izumisano", "이즈미사노"],
+    rules: [
+      {
+        source: "osaka",
+        actor: "Osaka Night Gateway",
+        authority: "event",
+        topics: ["metro", "transit"],
+        status: "bar",
+        language: "ja",
+        quote:
+          "コスプレのまま公共交通機関（電車・バス等）を使用しないでください。（退場時も同様）",
+        summary: [
+          "Osaka Night Gateway asks attendees to avoid public trains and buses in costume in both directions.",
+          "Osaka Night Gateway 要求参加者往返活动时勿穿角色服乘电车或公交。",
+          "OSAKA NIGHT GATEWAYは来場・退場とも、衣装で電車やバスを利用しないよう求める。",
+          "Osaka Night Gateway untersagt Gästen die Hin- und Rückfahrt im Kostüm mit öffentlichen Bahnen oder Bussen.",
+          "오사카 나이트 게이트웨이는 참가자에게 행사 왕복 시 코스프레 차림으로 전철·버스를 타지 말라고 안내한다.",
+        ],
+      },
+      {
+        source: "osaka",
+        actor: "Osaka Night Gateway",
+        authority: "event",
+        topics: ["publish"],
+        status: "limit",
+        language: "ja",
+        quote:
+          "HP、SNSへの写真掲載・雑誌への投稿などは、必ず被写体の方の許可を得てください。",
+        summary: [
+          "The organizer requires the subject’s permission for websites, social media or magazines.",
+          "主办方要求在网站、社交平台或杂志发布照片前先得到被摄者许可。",
+          "ウェブ・SNS・雑誌への写真掲載には被写体の許可が必要。",
+          "Für Fotos auf Websites, in sozialen Medien oder in Zeitschriften verlangt der Veranstalter die Zustimmung der abgebildeten Person.",
+          "주최 측은 웹사이트·SNS·잡지에 사진을 올리려면 피사체의 허락을 받도록 한다.",
+        ],
+      },
+    ],
+  },
+  fukuoka: {
+    names: ["Fukuoka", "福冈", "福岡", "Fukuoka", "후쿠오카"],
+    rules: [
+      {
+        source: "hakata",
+        actor: "Cosplay City Hakata 2025",
+        authority: "event",
+        topics: ["entry"],
+        status: "bar",
+        language: "ja",
+        quote: "コスプレをしたままの来場及び退場。",
+        summary: [
+          "Cosplay City Hakata 2025 barred arrival and departure in costume.",
+          "Cosplay City Hakata 2025 禁止穿角色服到场或离场。",
+          "コスプレシティ博多2025はコスプレでの来退場を禁止。",
+          "Bei Cosplay City Hakata 2025 waren Ankunft und Verlassen des Geländes im Kostüm untersagt.",
+          "코스프레 시티 하카타 2025는 코스프레 차림의 행사장 입장·퇴장을 금지했다.",
+        ],
+      },
+    ],
+  },
+  chigasaki: {
+    names: ["Chigasaki", "茅崎", "茅ヶ崎", "Chigasaki", "치가사키"],
+    rules: [
+      {
+        source: "jr",
+        actor: "JR東日本",
+        authority: "event",
+        topics: ["photo"],
+        status: "allow",
+        language: "ja",
+        quote: "入換車両で車両留置施設へ移動中に車内で撮影いただけるほか",
+        summary: [
+          "JR East allowed participants on a booked rail-yard tour to take photos aboard its shunting train.",
+          "JR 东日本允许已预约车辆基地专场的参加者，在调车列车移动时于车内拍照。",
+          "JR東日本は車両基地イベントの予約参加者に、移動中の入換車両内での撮影を認めた。",
+          "JR East gestattete bei einer gebuchten Veranstaltung im Bahnbetriebshof Fotos im fahrenden Rangierzug.",
+          "JR동일본은 차량기지 행사 예약 참가자에게 이동 중인 입환 열차 안에서 촬영을 허용했다.",
+        ],
+      },
+    ],
+  },
+  "san-diego": {
+    names: ["San Diego", "圣迭戈", "サンディエゴ", "San Diego", "샌디에이고"],
+    rules: [
+      {
+        source: "sanDiego",
+        actor: "San Diego MTS",
+        authority: "operator",
+        topics: ["transit"],
+        status: "limit",
+        language: "en",
+        quote:
+          "No weapons – real or simulated – are allowed on board MTS buses or Trolleys.",
+        summary: [
+          "MTS welcomes costumed Comic-Con riders on its Trolley and buses. Weapon props are barred.",
+          "MTS 欢迎漫展乘客穿角色服搭乘轻轨和公交，禁止携带仿真武器道具。",
+          "MTSはコミコン客の衣装でのトロリー・バス乗車を歓迎。模造武器は持ち込み禁止。",
+          "MTS begrüßt kostümierte Comic-Con-Gäste in Stadtbahn und Bus. Waffenattrappen sind verboten.",
+          "MTS는 코믹콘 승객의 경전철·버스 코스프레 승차를 환영하며 모형 무기 반입은 금지한다.",
+        ],
+      },
+    ],
+  },
+  villepinte: {
+    names: ["Villepinte", "维勒班特", "ヴィルパント", "Villepinte", "빌팽트"],
+    venue: "https://paris.japan-expo.com/fr/acces",
+    rules: [
+      {
+        source: "paris",
+        actor: "Japan Expo",
+        authority: "event",
+        topics: ["entry"],
+        status: "guide",
+        language: "en",
+        quote:
+          "changing rooms are available for them to put on their costumes and then leave their belongings at the checkroom before going through security.",
+        summary: [
+          "Japan Expo offers changing rooms before security for visitors with oversized costume bags.",
+          "Japan Expo 为携带超大服装包的访客在安检前提供换装及寄存安排。",
+          "Japan Expoは大型の衣装バッグを持つ来場者に保安検査前の更衣室と荷物預かりを案内。",
+          "Japan Expo bietet Gästen mit übergroßen Kostümtaschen vor der Kontrolle Umkleiden und eine Gepäckabgabe an.",
+          "재팬 엑스포는 대형 의상 가방 소지자에게 보안 검색 전 탈의실과 보관소를 제공한다.",
+        ],
+      },
+    ],
+  },
+  london: {
+    names: ["London", "伦敦", "ロンドン", "London", "런던"],
+    rules: [
+      {
+        source: "london",
+        actor: "London Anime & Gaming Con",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "en",
+        quote:
+          "Ask first before taking close-up photos of a specific person or group.",
+        summary: [
+          "The convention asks for permission before close-ups of individuals or groups.",
+          "漫展要求在近距离拍摄特定个人或群体前征得同意。",
+          "主催者は個人やグループをアップで撮る前に同意を求める。",
+          "Die Convention bittet bei Nahaufnahmen von Einzelnen oder Gruppen um vorheriges Einverständnis.",
+          "주최 측은 특정 개인이나 단체의 근접 촬영 전 동의를 구하도록 한다.",
+        ],
+      },
+    ],
+  },
+  leipzig: {
+    names: ["Leipzig", "莱比锡", "ライプツィヒ", "Leipzig", "라이프치히"],
+    rules: [
+      {
+        source: "leipzig",
+        actor: "Leipziger Messe",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "de",
+        quote: "unbedingt nach deren Erlaubnis gefragt werden",
+        summary: [
+          "Leipziger Messe asks photographers to explain the intended use and obtain consent before shooting.",
+          "莱比锡展览公司要求拍摄前说明用途，并征得被摄者同意。",
+          "ライプツィヒ見本市は撮影前に用途を説明し、本人に許可を求めるよう案内。",
+          "Die Leipziger Messe bittet darum, den Zweck zu erklären und vor der Aufnahme die Person um Erlaubnis zu fragen.",
+          "라이프치히 박람회는 촬영 전 용도를 설명하고 피사체의 동의를 구하도록 한다.",
+        ],
+      },
+      {
+        source: "leipzig",
+        actor: "Leipziger Messe",
+        authority: "event",
+        topics: ["publish"],
+        status: "limit",
+        language: "de",
+        quote:
+          "Bei der Veröffentlichung der Aufnahmen muss die explizite Erlaubnis der Person eingeholt werden.",
+        summary: [
+          "Publishing a photo requires the subject’s explicit permission.",
+          "公开发布照片须取得被摄者明确许可。",
+          "写真の公開には本人の明示的な許可が必要。",
+          "Für eine Veröffentlichung verlangt die Messe die ausdrückliche Erlaubnis der abgebildeten Person.",
+          "사진을 공개하려면 피사체의 명시적인 허락이 필요하다.",
+        ],
+      },
+    ],
+  },
+  goyang: {
+    names: ["Goyang", "高阳", "高陽", "Goyang", "고양"],
+    venue: "https://comicw.net/c/337",
+    rules: [
+      {
+        source: "comicWorld",
+        actor: "코믹월드",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "ko",
+        quote:
+          "코스어 촬영은 반드시 해당 코스어의 사전 동의를 받은 경우에만 가능합니다.",
+        summary: [
+          "Comic World requires the cosplayer’s prior consent and directs photographers to designated zones.",
+          "Comic World 要求事先取得被摄者同意，并在指定区域拍摄。",
+          "Comic Worldは本人の事前同意を求め、撮影を指定エリアに限定。",
+          "Comic World verlangt vorherige Zustimmung und verweist auf ausgewiesene Fotozonen.",
+          "코믹월드는 지정 구역에서 코스플레이어의 사전 동의를 받아 촬영하도록 한다.",
+        ],
+      },
+    ],
+  },
+  singapore: {
+    names: ["Singapore", "新加坡", "シンガポール", "Singapur", "싱가포르"],
+    rules: [
+      {
+        source: "singapore",
+        actor: "Singapore Comic Con",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "en",
+        quote:
+          "If your costume has elements that hide your facial features, you may be asked to remove the feature at any time.",
+        summary: [
+          "SGCC staff may ask visitors to remove face coverings.",
+          "SGCC 的工作人员可以要求访客取下遮挡面部的配饰。",
+          "SGCCのスタッフは顔を隠す装具の取り外しを求める場合がある。",
+          "Die SGCC kann Gäste auffordern, Gesichtsbedeckungen abzunehmen.",
+          "SGCC 직원은 얼굴을 가리는 분장 소품을 벗도록 요청할 수 있다.",
+        ],
+      },
+      {
+        source: "singapore",
+        actor: "Singapore Comic Con",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "en",
+        quote: "ask for their permission",
+        summary: [
+          "SGCC asks visitors to obtain consent before shooting.",
+          "SGCC 要求访客在拍摄前征得同意。",
+          "SGCCは撮影前に同意を得るよう案内。",
+          "Die SGCC bittet vor Aufnahmen um Zustimmung.",
+          "SGCC는 촬영 전 동의를 구하도록 한다.",
+        ],
+      },
+    ],
+  },
+  montreal: {
+    names: ["Montréal", "蒙特利尔", "モントリオール", "Montréal", "몬트리올"],
+    rules: [
+      {
+        source: "montreal",
+        actor: "Otakuthon 2026",
+        authority: "event",
+        topics: ["space"],
+        status: "limit",
+        language: "en",
+        quote:
+          "If a group causes traffic problems, staff members can ask you to move.",
+        summary: [
+          "Otakuthon meetups last up to an hour. Staff may move groups that block circulation.",
+          "Otakuthon 的聚会场地最多使用一小时。阻碍通行时，工作人员可请团体移位。",
+          "Otakuthonの交流会は最長1時間。通行を妨げるグループには移動を求める場合がある。",
+          "Otakuthon begrenzt Treffen auf eine Stunde. Gruppen, die Wege blockieren, können gebeten werden, den Platz zu wechseln.",
+          "오타쿠톤 모임은 최대 한 시간이며 통행에 방해가 되면 직원이 이동을 요청할 수 있다.",
+        ],
+      },
+    ],
+  },
+  sydney: {
+    names: ["Sydney", "悉尼", "シドニー", "Sydney", "시드니"],
+    venue: "https://www.supanova.com.au/events/sydney-2026/ticket-info/",
+    rules: [
+      {
+        source: "australia",
+        actor: "Supanova",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "en",
+        quote:
+          "remember to always ask permission before you photograph any cosplayers.",
+        summary: [
+          "Supanova asks for prior consent and limits visitors to handheld, non-commercial photography.",
+          "Supanova 要求拍前征得角色扮演者同意，访客限用手持设备作非商业拍摄。",
+          "Supanovaは撮影前の同意を求め、一般来場者の撮影を手持ち機材による非商用に限定。",
+          "Supanova bittet vor Fotos um Erlaubnis und gestattet Gästen nichtkommerzielle Aufnahmen mit Handgeräten.",
+          "슈파노바는 촬영 전 동의를 구하고 방문객 촬영을 비상업적 휴대 장비 촬영으로 제한한다.",
+        ],
+      },
+    ],
+  },
+  "sao-paulo": {
+    names: ["São Paulo", "圣保罗", "サンパウロ", "São Paulo", "상파울루"],
+    rules: [
+      {
+        source: "brazil",
+        actor: "CCXP 2026",
+        authority: "event",
+        topics: ["entry"],
+        status: "guide",
+        language: "pt",
+        quote:
+          "uma estrutura completa de camarins e assistência para seu cosplay",
+        summary: [
+          "CCXP provides changing rooms and costume assistance at São Paulo Expo.",
+          "CCXP 在 São Paulo Expo 提供更衣室和服装协助。",
+          "CCXPはサンパウロ・エキスポで更衣室と衣装のサポートを提供。",
+          "Die CCXP bietet auf der São Paulo Expo Umkleiden und Hilfe mit Kostümen an.",
+          "CCXP는 상파울루 엑스포에 탈의실과 의상 지원을 마련한다.",
+        ],
+      },
+    ],
+  },
+} as const satisfies Record<
+  string,
+  { names: PracticeText; venue?: string; rules: readonly PracticeRule[] }
+>;
+
+export const regionalPracticeCases = {
+  chengdu: {
+    city: "chengdu",
+    scope: "Riding in costume",
+    title: "Chengdu Metro",
+    text: "In an August 2024 reply, Chengdu Metro said its rules did not list anime clothing as a reason to refuse travel. Staff interviewed by Shangyou News advised riders to avoid elaborate makeup or outfits that might disturb others.",
+    sources: ["chengdu"],
+    posts: [],
+  },
+  xian: {
+    city: "xian",
+    scope: "Riding in costume",
+    title: "Xi’an Metro",
+    text: "Xi’an Metro staff told Huashang Daily in January 2024 that passengers could ride in hanfu or cosplay. They singled out sharp accessories and risks to other passengers.",
+    sources: ["xian"],
+    posts: [],
+  },
+  guangzhou: {
+    city: "guangzhou",
+    scope: "Riding in costume",
+    title: "Guangzhou urban rail",
+    text: "Guangzhou’s 2024 passenger code covers station entrances, platforms and carriages. Article 13(9) addresses masks and makeup or outfits likely to cause discomfort or alarm. Article 12(10) separately requires the operator’s consent for films, TV dramas and advertising shoots.",
+    sources: ["guangzhou"],
+    posts: [],
+  },
+  shenzhen: {
+    city: "shenzhen",
+    scope: "Taking and sharing photos",
+    title: "Shenzhen metro stations",
+    text: "In a March 2023 reply about personal photography in public station areas, Shenzhen Metro asked riders to consult staff. MTR Shenzhen asked people with professional equipment to notify station control. Both specified no flash and no interference with train or door operations.",
+    sources: ["shenzhen"],
+    posts: [],
+  },
+  hangzhou: {
+    city: "hangzhou",
+    scope: "Entry and changing",
+    title: "Hangzhou · China International Cartoon & Animation Festival",
+    text: "At the festival’s June 2026 exhibition at White Horse Lake, visitors in special attire had to use a costume-check lane before admission. The organizer provided a changing area at the entrance for adjustments.",
+    sources: ["hangzhou"],
+    posts: [],
+  },
+  beijing: {
+    city: "beijing",
+    scope: "Entry and changing",
+    title: "Beijing · Universal Beijing Resort",
+    text: "In its FAQ on cosplay, the resort bars guests from wearing outfits that other visitors could mistake for staff or performers’ uniforms. This is the resort’s admission policy.",
+    sources: ["beijing"],
+    posts: [],
+  },
+  hongkong: {
+    city: "hong-kong",
+    scope: "Entry and changing",
+    title: "Hong Kong · Ani-com & Games Hong Kong",
+    text: "For its 2025 cosplayer pass, ACGHK required entrants to show an official character image and either present the costume or wear it. The pass included use of a changing room.",
+    sources: ["hongkong"],
+    posts: [],
+  },
+  tokyoConvention: {
+    city: "tokyo",
+    scope: "Entry and changing",
+    title: "Tokyo · Comic Market 108",
+    text: "Comic Market required participants to arrive and leave in everyday clothes and change in its designated rooms. It warned that someone arriving already in costume could be refused admission.",
+    sources: ["comic"],
+    posts: [],
+  },
+  nagoyaEvents: {
+    city: "nagoya",
+    scope: "Riding in costume",
+    title: "Nagoya · Two events, two travel rules",
+    text: "Meicos asks participants travelling in costume to cover up with a jacket, cover props and follow station staff’s instructions. At Tsuruma Park, acosta! bars its participants from taking shared trains or buses in costume and expressly allows taxis.",
+    sources: ["meicos", "park"],
+    posts: [],
+  },
+  toyako: {
+    city: "toyako",
+    scope: "Use of shared space",
+    title: "Hokkaido · Lake Toya hot-spring district",
+    text: "The TOYAKO festival allows costumed dining and photography in the hot-spring district. Its map excludes places such as unlisted hotels and private homes. Photographers must ask the subject before shooting and explain and obtain permission for online publication.",
+    sources: ["toyako"],
+    posts: [],
+  },
+  osaka: {
+    city: "izumisano",
+    scope: "Riding in costume",
+    title: "Izumisano · Osaka Night Gateway",
+    text: "The Japan Cosplay Committee allows arrival in costume by private car using parking near this event. It asks participants to avoid trains and buses in costume in both directions and to check with the taxi company before riding in costume.",
+    sources: ["osaka"],
+    posts: [],
+  },
+  hakata: {
+    city: "fukuoka",
+    scope: "Entry and changing",
+    title: "Fukuoka · JR Hakata City",
+    text: "At Cosplay City Hakata 2025, participants had to change on site and leave out of costume. During the event they could enter only the participating shops in costume, even within the same station complex.",
+    sources: ["hakata"],
+    posts: [],
+  },
+  chigasaki: {
+    city: "chigasaki",
+    scope: "Taking and sharing photos",
+    title: "Kanagawa · Chigasaki rail yard",
+    text: "For a February 2026 cosplay event, JR East advertised a plan that allowed photos aboard a shunting train on the way into its yard. The permission covered that booked journey.",
+    sources: ["jr"],
+    posts: [],
+  },
+  sanDiego: {
+    city: "san-diego",
+    scope: "Riding in costume",
+    title: "United States · San Diego trolley and buses",
+    text: "San Diego MTS welcomes costumed riders in its Comic-Con travel guide. It bars real and simulated weapons on board. Staff may ask a rider to leave if a prop is unsafe.",
+    sources: ["sanDiego"],
+    posts: [],
+  },
+  paris: {
+    city: "villepinte",
+    scope: "Entry and changing",
+    title: "France · Japan Expo Paris",
+    text: "Japan Expo offers changing rooms before security for visitors whose costume bags exceed the size limit. They can put on the costume and check the bag before entering.",
+    sources: ["paris"],
+    posts: [],
+  },
+  london: {
+    city: "london",
+    scope: "Taking and sharing photos",
+    title: "United Kingdom · London Anime & Gaming Con",
+    text: "The London event asks visitors to get permission before a close-up of a person or group. Posing together, hugging or other physical contact also requires asking first.",
+    sources: ["london"],
+    posts: [],
+  },
+  leipzig: {
+    city: "leipzig",
+    scope: "Taking and sharing photos",
+    title: "Germany · Leipzig Manga Comic Con",
+    text: "Leipzig’s visitor FAQ asks photographers to explain the intended use and ask before taking someone’s picture. Publishing the image requires the person’s explicit permission.",
+    sources: ["leipzig"],
+    posts: [],
+  },
+  comicWorld: {
+    city: "goyang",
+    scope: "Taking and sharing photos",
+    title: "South Korea · Comic World",
+    text: "Comic World directs photography to its designated indoor zones. Photographers need the cosplayer’s prior consent. The organizer excludes general lobbies and outdoor areas from its photo zones.",
+    sources: ["comicWorld"],
+    posts: [],
+  },
+  singapore: {
+    city: "singapore",
+    scope: "Entry and changing",
+    title: "Singapore · Singapore Comic Con",
+    text: "SGCC asks visitors in military or police-themed outfits to include a feature that identifies the outfit as a costume. Staff may ask visitors to remove a mask or helmet that hides their face.",
+    sources: ["singapore"],
+    posts: [],
+  },
+  montreal: {
+    city: "montreal",
+    scope: "Use of shared space",
+    title: "Canada · Otakuthon Montréal",
+    text: "At Otakuthon 2026, fan-organized cosplay meetups could use a gathering spot for up to one hour. Staff could ask a group to move if it blocked circulation, even during its slot.",
+    sources: ["montreal"],
+    posts: [],
+  },
+  australia: {
+    city: "sydney",
+    scope: "Taking and sharing photos",
+    title: "Australia · Supanova Comic Con & Gaming",
+    text: "Supanova permits handheld, non-commercial photography and asks visitors to get the cosplayer’s permission before shooting. Studio setups such as tripods and backdrops are excluded.",
+    sources: ["australia"],
+    posts: [],
+  },
+  brazil: {
+    city: "sao-paulo",
+    scope: "Entry and changing",
+    title: "Brazil · CCXP São Paulo",
+    text: "CCXP’s 2026 guide lists dressing rooms and on-site help for cosplayers at São Paulo Expo. It establishes that visitors can change at the venue. It leaves open whether they may travel to it in costume.",
+    sources: ["brazil"],
+    posts: [],
+  },
+} as const;
+
 export const practiceNavigation = {
   "japan-etiquette": [
     "Japan’s cosplay etiquette",
@@ -818,11 +1956,11 @@ export const practiceNavigation = {
     "일본의 코스프레 관행",
   ],
   "international-practice": [
-    "Practices elsewhere",
-    "其他地区的做法",
-    "海外の事例",
-    "Internationale Beispiele",
-    "다른 지역의 사례",
+    "Compare cities",
+    "城市对照",
+    "都市別の比較",
+    "Städtevergleich",
+    "도시별 비교",
   ],
   "japan-reasons": [
     "Why these norms matter",
@@ -900,12 +2038,13 @@ export const cosplayPractices = [
   },
   {
     id: "international-practice",
-    title: "How do other places handle the same decisions?",
+    title: "Cosplay rules by city",
     intro:
-      "Compare arrival with arrival, riding with riding and photography with photography. These examples document particular events and networks. They cannot establish how common a practice is across a country.",
+      "Select an activity to compare passenger rules with instructions for event attendees. Cities with a source for that activity appear first. Each excerpt applies to the operator, venue or edition named. Sources checked on 9 December 2026.",
     items: [
       {
         scope: "Arrival · Denmark",
+        city: "copenhagen",
         title: "Comic Con Denmark encourages dressing before arrival",
         text: "The organizer expects its changing area to be busy and advises visitors to arrive as fully dressed as possible. It reserves the space for finishing touches. Comic Market 108 directs visitors to change on site. The events give opposite advice about the very same step.",
         sources: ["denmark", "comic"],
@@ -913,6 +2052,7 @@ export const cosplayPractices = [
       },
       {
         scope: "Travel · Shanghai",
+        city: "shanghai",
         title: "Metro staff described conditional access",
         text: "In January 2024, Knews reported Shanghai Metro’s clarification after a cosplayer was stopped. Staff said passengers could ride in costume and might be asked to adjust a look likely to cause alarm, attract a crowd or disrupt service. This dated account qualifies the much broader assurance in one invitation to China.",
         sources: ["sh"],
@@ -926,18 +2066,21 @@ export const cosplayPractices = [
       },
       {
         scope: "Travel · Taipei",
+        city: "taipei",
         title: "The ordinary passenger rules apply by default",
-        text: "Taipei Metro explicitly includes cosplay among forms of dress generally treated like other passengers’ clothing. Staff can intervene over specific safety concerns and refuse carriage if those concerns remain after a warning. Neither transit example grants permission to photograph strangers.",
+        text: "Taipei Metro explicitly includes cosplay among forms of dress generally treated like other passengers’ clothing. Staff can intervene over specific safety concerns and refuse carriage if those concerns remain after a warning. The guidance addresses riding in costume.",
         sources: ["taipei"],
         posts: [],
       },
       {
         scope: "Photography · New York",
+        city: "new-york",
         title: "The person in costume still decides",
         text: "New York Comic Con asks visitors to get permission before photographing a cosplayer or posing with them. Comic Market also requires permission for photos and asks people to keep walkways clear. The events share a consent principle even though arrival customs vary.",
         sources: ["ny", "comic"],
         posts: [],
       },
+      ...Object.values(regionalPracticeCases),
     ],
   },
   {
@@ -1042,6 +2185,7 @@ export const cosplayPractices = [
   title: string;
   intro: string;
   items: readonly {
+    city?: keyof typeof cityPractices;
     scope: string;
     title: string;
     text: string;

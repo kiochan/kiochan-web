@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { StructuredData } from "@/components/structured-data";
 import {
+  cityPractices,
+  comparisonLabels,
   cosplayDashboardCopy,
   cosplayObservation,
   cosplayPractices,
@@ -24,6 +26,7 @@ import {
   reportPath,
 } from "@/lib/report-locale";
 import { breadcrumb, pageMetadata, publicUrl } from "@/lib/seo";
+import { CityComparison, type ComparisonCity } from "./city-comparison";
 import { languageColor } from "./dashboard/comparison-grid";
 import { StudyNavigation } from "./study-navigation";
 
@@ -87,11 +90,13 @@ export function reportMetadata(locale: ReportLocale): Metadata {
 }
 
 function PracticeSection({
+  locale,
   section,
   t,
 }: {
   t: (source: string) => string;
   section: (typeof cosplayPractices)[number];
+  locale: ReportLocale;
 }) {
   return (
     <section id={section.id} className="scroll-mt-36">
@@ -101,69 +106,126 @@ function PracticeSection({
       <p className="mt-4 max-w-3xl leading-relaxed text-ink-muted">
         {t(section.intro)}
       </p>
-      <div className="mt-6 divide-y divide-edge border-y border-edge">
-        {section.items.map((item) => (
-          <section
-            key={item.title}
-            className="grid items-start gap-3 py-6 md:grid-cols-[1fr_2fr] md:gap-8"
-          >
-            <div>
-              <p className="text-sm font-medium text-brand">{t(item.scope)}</p>
-              <h3 className="mt-1 text-xl font-medium tracking-tight">
-                {t(item.title)}
-              </h3>
-            </div>
-            <div className="min-w-0">
-              <p className="leading-relaxed">{t(item.text)}</p>
-              {item.sources.length > 0 && (
-                <ul className="mt-3 space-y-1 text-sm text-brand">
-                  {item.sources.map((key) => (
-                    <li key={key}>
-                      <a className="text-link" href={practiceSources[key].href}>
-                        {t(practiceSources[key].label)} ↗
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {item.posts.length > 0 && (
-                <details className="mt-4 rounded-xl bg-surface-muted px-4 py-3 text-sm">
-                  <summary className="cursor-pointer font-medium text-brand">
-                    {t("Read the captured posts")} · {item.posts.length}
-                  </summary>
-                  <ul className="mt-3 divide-y divide-edge">
-                    {item.posts.map(({ id, label }) => {
-                      const post = captures.get(id);
-                      if (!post?.text)
-                        throw new Error(`Missing archived post ${id}`);
-                      return (
-                        <li key={id} className="py-3 first:pt-0 last:pb-0">
-                          <p className="text-ink-muted">{t(label)}</p>
-                          <blockquote
-                            translate="no"
-                            lang={post.language}
-                            dir="auto"
-                            className="my-2 whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere]"
-                          >
-                            {post.text}
-                          </blockquote>
-                          <a
-                            className="text-brand text-link"
-                            href={`https://x.com/i/status/${id}`}
-                          >
-                            {t("View on X")} · {post.date} ↗
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </details>
-              )}
-            </div>
-          </section>
-        ))}
-      </div>
+      {section.id === "international-practice" ? (
+        <PracticeComparison items={section.items} t={t} locale={locale} />
+      ) : (
+        <PracticeEntries items={section.items} t={t} heading="h3" />
+      )}
     </section>
+  );
+}
+
+function PracticeComparison({
+  items,
+  t,
+  locale,
+}: {
+  items: Extract<
+    (typeof cosplayPractices)[number],
+    { id: "international-practice" }
+  >["items"];
+  t: (source: string) => string;
+  locale: ReportLocale;
+}) {
+  const language = reportLocales.indexOf(locale);
+  const copy = Object.fromEntries(
+    Object.entries(comparisonLabels).map(([key, editions]) => [
+      key,
+      editions[language],
+    ]),
+  ) as Record<keyof typeof comparisonLabels, string>;
+  const cities: ComparisonCity[] = items.map((item) => {
+    const city = cityPractices[item.city];
+    return {
+      id: item.city,
+      name: city.names[language],
+      venue: "venue" in city ? city.venue : undefined,
+      rules: city.rules.map(({ source, summary, ...rule }) => ({
+        ...rule,
+        summary: summary[language],
+        href: practiceSources[source].href,
+        sourceLabel: t(practiceSources[source].label),
+      })),
+      context: <PracticeEntries items={[item]} t={t} heading="h4" />,
+    };
+  });
+  const collator = new Intl.Collator(locale);
+  cities.sort((a, b) => collator.compare(a.name, b.name));
+  return <CityComparison cities={cities} copy={copy} />;
+}
+
+function PracticeEntries({
+  items,
+  t,
+  heading: Heading,
+}: {
+  items: readonly (typeof cosplayPractices)[number]["items"][number][];
+  t: (source: string) => string;
+  heading: "h3" | "h4";
+}) {
+  return (
+    <div className="mt-4 divide-y divide-edge border-y border-edge">
+      {items.map((item) => (
+        <section
+          key={item.title}
+          className="grid items-start gap-3 py-6 md:grid-cols-[1fr_2fr] md:gap-8"
+        >
+          <div>
+            <p className="text-sm font-medium text-brand">{t(item.scope)}</p>
+            <Heading className="mt-1 text-xl font-medium tracking-tight">
+              {t(item.title)}
+            </Heading>
+          </div>
+          <div className="min-w-0">
+            <p className="leading-relaxed">{t(item.text)}</p>
+            {item.sources.length > 0 && (
+              <ul className="mt-3 space-y-1 text-sm text-brand">
+                {item.sources.map((key) => (
+                  <li key={key}>
+                    <a className="text-link" href={practiceSources[key].href}>
+                      {t(practiceSources[key].label)} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {item.posts.length > 0 && (
+              <details className="mt-4 rounded-xl bg-surface-muted px-4 py-3 text-sm">
+                <summary className="cursor-pointer font-medium text-brand">
+                  {t("Read the captured posts")} · {item.posts.length}
+                </summary>
+                <ul className="mt-3 divide-y divide-edge">
+                  {item.posts.map(({ id, label }) => {
+                    const post = captures.get(id);
+                    if (!post?.text)
+                      throw new Error(`Missing archived post ${id}`);
+                    return (
+                      <li key={id} className="py-3 first:pt-0 last:pb-0">
+                        <p className="text-ink-muted">{t(label)}</p>
+                        <blockquote
+                          translate="no"
+                          lang={post.language}
+                          dir="auto"
+                          className="my-2 whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere]"
+                        >
+                          {post.text}
+                        </blockquote>
+                        <a
+                          className="text-brand text-link"
+                          href={`https://x.com/i/status/${id}`}
+                        >
+                          {t("View on X")} · {post.date} ↗
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -443,7 +505,12 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
             </ul>
           </section>
           {cosplayPractices.map((part) => (
-            <PracticeSection key={part.id} section={part} t={t} />
+            <PracticeSection
+              key={part.id}
+              section={part}
+              t={t}
+              locale={locale}
+            />
           ))}
           <section id="culture" className="scroll-mt-24">
             <h2 className="text-3xl font-medium tracking-tight">

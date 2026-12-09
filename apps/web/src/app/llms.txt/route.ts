@@ -1,11 +1,13 @@
 import { experiments, textureWorkspace } from "@/content/lab";
 import {
+  cosplayObservation,
   meowRide,
   meowRidePath,
   profile,
   publicSections,
 } from "@/content/site";
 import { listProjects } from "@/lib/projects";
+import { languageNames, reportLocales, reportPath } from "@/lib/report-locale";
 import { labPath, projectPath, publicUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +36,33 @@ export async function GET() {
     "",
     ...Object.values(publicSections).map(({ name, path, description }) =>
       entry(name, path, description),
+    ),
+    "",
+    "## Social observations",
+    "",
+    entry(
+      cosplayObservation.name,
+      cosplayObservation.path,
+      cosplayObservation.description,
+    ),
+    ...reportLocales
+      .filter((locale) => locale !== "en")
+      .map((locale) =>
+        entry(
+          languageNames[locale],
+          reportPath(locale),
+          cosplayObservation.name,
+        ),
+      ),
+    entry(
+      cosplayObservation.dashboard.name,
+      cosplayObservation.dashboard.path,
+      cosplayObservation.dashboard.description,
+    ),
+    entry(
+      cosplayObservation.data.name,
+      cosplayObservation.data.path,
+      cosplayObservation.data.description,
     ),
     "",
     "## Software projects",

@@ -1,0 +1,2779 @@
+[
+  {
+    "id": "2130213639487721631",
+    "reading": "other"
+  },
+  {
+    "id": "2130213467433107827",
+    "reading": "resistExclusion"
+  },
+  {
+    "id": "2130213190739112100",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2130105908600692787",
+    "reading": "restrict"
+  },
+  {
+    "id": "2130087113601487310",
+    "reading": "other"
+  },
+  {
+    "id": "2130074190027817099",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2130064194141868398",
+    "reading": "other"
+  },
+  {
+    "id": "2130016739799052451",
+    "reading": "other"
+  },
+  {
+    "id": "2130016525965050140",
+    "reading": "other"
+  },
+  {
+    "id": "2130016403260629268",
+    "reading": "other"
+  },
+  {
+    "id": "2130007940790677603",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129917652000968855",
+    "reading": "accept"
+  },
+  {
+    "id": "2129892684496281868",
+    "reading": "other"
+  },
+  {
+    "id": "2129892542502388196",
+    "reading": "other"
+  },
+  {
+    "id": "2129889630824902868",
+    "reading": "adapt"
+  },
+  {
+    "id": "2129885829501968650",
+    "reading": "other"
+  },
+  {
+    "id": "2129884434610454565",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2129870254474182897",
+    "reading": "other"
+  },
+  {
+    "id": "2129851564684927227",
+    "reading": "resistExclusion"
+  },
+  {
+    "id": "2129847772794740809",
+    "reading": "resistExclusion"
+  },
+  {
+    "id": "2129847621099647374",
+    "reading": "resistExclusion"
+  },
+  {
+    "id": "2129732691553861814",
+    "reading": "conditionalExit",
+    "cue": "どこにも観光すべきではない"
+  },
+  {
+    "id": "2129694837654118520",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129623434900688970",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129603831700877683",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129581336302366806",
+    "reading": "report"
+  },
+  {
+    "id": "2129580195682058293",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129569620080177623",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2129554714677153847",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129554099301662910",
+    "reading": "other"
+  },
+  {
+    "id": "2129511011606815131",
+    "reading": "conditionalExit",
+    "cue": "なら来なければいい"
+  },
+  {
+    "id": "2129487162903306695",
+    "reading": "accept"
+  },
+  {
+    "id": "2129455427805237334",
+    "reading": "accept"
+  },
+  {
+    "id": "2129454692698816904",
+    "reading": "inviteHome",
+    "cue": "来中国玩呗。在中国只要不影响到自己，我们一概不在意别人的行为",
+    "reason": "The writer invites her to visit and uses 我们 (“we”) when describing local attitudes. This suggests a local connection without confirming residence or nationality."
+  },
+  {
+    "id": "2129416916729274574",
+    "reading": "other"
+  },
+  {
+    "id": "2129406699081723925",
+    "reading": "uncertain",
+    "cue": "拜託回去吧",
+    "reason": "The closing demand to go back follows a remark about bypassing an internet block. The destination could be a platform rather than a country."
+  },
+  {
+    "id": "2129402303480275051",
+    "reading": "invite",
+    "cue": "建议来中国",
+    "reason": "The writer links the character’s origin to an invitation and reassures her about riding in costume. The post does not say whether the writer is from or lives in the destination."
+  },
+  {
+    "id": "2129401595175821333",
+    "reading": "other"
+  },
+  {
+    "id": "2129401287318143230",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129401131290001543",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129400702011421031",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129400067505406373",
+    "reading": "adapt"
+  },
+  {
+    "id": "2129395641256439917",
+    "reading": "mock",
+    "cue": "どうぞ韓国へ。日本には二度とこないでください",
+    "reason": "The polite suggestion of Korea is immediately followed by a demand never to return to Japan. The addressee in this thread is unconfirmed."
+  },
+  {
+    "id": "2129334849035272203",
+    "reading": "other"
+  },
+  {
+    "id": "2129277818739757481",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129245311537492391",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129245029239808226",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2129228932889334089",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2129191036744524181",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129189904227909633",
+    "reading": "report"
+  },
+  {
+    "id": "2129189472294392160",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129189441944375464",
+    "reading": "other"
+  },
+  {
+    "id": "2129189256388309243",
+    "reading": "resistExclusion"
+  },
+  {
+    "id": "2129179800782901494",
+    "reading": "other"
+  },
+  {
+    "id": "2129162092913873054",
+    "reading": "resistExclusion"
+  },
+  {
+    "id": "2129161946549371120",
+    "reading": "other"
+  },
+  {
+    "id": "2129154380557652225",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129147869852807256",
+    "reading": "resistExclusion"
+  },
+  {
+    "id": "2129146988151423100",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129146855892394027",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2129136545089163376",
+    "reading": "other"
+  },
+  {
+    "id": "2129134597023871174",
+    "reading": "other"
+  },
+  {
+    "id": "2129132058547233078",
+    "reading": "report"
+  },
+  {
+    "id": "2129125308943261978",
+    "reading": "other"
+  },
+  {
+    "id": "2129124113168179443",
+    "reading": "other"
+  },
+  {
+    "id": "2129123847303844294",
+    "reading": "other"
+  },
+  {
+    "id": "2129123640377765960",
+    "reading": "conditionalExit",
+    "cue": "If you can't follow the rules, don't come to Japan!"
+  },
+  {
+    "id": "2129123574854365582",
+    "reading": "other"
+  },
+  {
+    "id": "2129122772937027883",
+    "reading": "invite",
+    "cue": "建议你来中国",
+    "reason": "The writer suggests a visit and describes what people can wear in metro stations. The wording leaves the writer’s own connection to the destination open."
+  },
+  {
+    "id": "2129121609806237865",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2129121472124010786",
+    "reading": "other"
+  },
+  {
+    "id": "2129119712076611681",
+    "reading": "other"
+  },
+  {
+    "id": "2129119199733927970",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2129118597956141295",
+    "reading": "other"
+  },
+  {
+    "id": "2129118103070236704",
+    "reading": "accept"
+  },
+  {
+    "id": "2129117641948496374",
+    "reading": "accept"
+  },
+  {
+    "id": "2129117330370351134",
+    "reading": "accept"
+  },
+  {
+    "id": "2129104432470114722",
+    "reading": "missing"
+  },
+  {
+    "id": "2129096307826720908",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2129091163659628579",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2129086640169894067",
+    "reading": "accept"
+  },
+  {
+    "id": "2129085211233423418",
+    "reading": "other"
+  },
+  {
+    "id": "2129080098162876495",
+    "reading": "other"
+  },
+  {
+    "id": "2129079656301404411",
+    "reading": "report",
+    "cue": "ご迷惑とならない範囲"
+  },
+  {
+    "id": "2129079517398667393",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129079000060555322",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129062769727320516",
+    "reading": "other"
+  },
+  {
+    "id": "2129057745341165935",
+    "reading": "resistExclusion",
+    "cue": "外国人滚出去",
+    "reason": "The writer attributes the demand to exclude foreigners to others and criticizes the pattern."
+  },
+  {
+    "id": "2129053191312404483",
+    "reading": "missing"
+  },
+  {
+    "id": "2129052057822703833",
+    "reading": "report"
+  },
+  {
+    "id": "2129048516739878977",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129047069495304420",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129043759967113595",
+    "reading": "other"
+  },
+  {
+    "id": "2129036111385383155",
+    "reading": "restrict"
+  },
+  {
+    "id": "2129033115981185482",
+    "reading": "adapt"
+  },
+  {
+    "id": "2129020639898136981",
+    "reading": "missing"
+  },
+  {
+    "id": "2129011814386332085",
+    "reading": "other"
+  },
+  {
+    "id": "2128996579269075182",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128937117434986793",
+    "reading": "resistExclusion",
+    "cue": "请滚回自己的国家去",
+    "reason": "The writer mocks people who say to go home. The quoted command belongs to those critics."
+  },
+  {
+    "id": "2128913732755767696",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128909625000910919",
+    "reading": "other"
+  },
+  {
+    "id": "2128901829547483206",
+    "reading": "other"
+  },
+  {
+    "id": "2128898642560115183",
+    "reading": "other"
+  },
+  {
+    "id": "2128880728423407671",
+    "reading": "other"
+  },
+  {
+    "id": "2128872221590294594",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128870439543849397",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128870208244789569",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128870190234718605",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128869046284386545",
+    "reading": "other"
+  },
+  {
+    "id": "2128863509869936954",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128855110067560590",
+    "reading": "accept"
+  },
+  {
+    "id": "2128852228257775898",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128852047097413897",
+    "reading": "missing"
+  },
+  {
+    "id": "2128851343020642809",
+    "reading": "other"
+  },
+  {
+    "id": "2128847200554004533",
+    "reading": "accept",
+    "cue": "This is an everyday thing on the subway in Korea.",
+    "reason": "Korea is a comparison about what is ordinary on public transport. The writer does not invite anyone to visit."
+  },
+  {
+    "id": "2128844756826419558",
+    "reading": "accept"
+  },
+  {
+    "id": "2128842173164699961",
+    "reading": "other"
+  },
+  {
+    "id": "2128838874235646447",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128831654089355738",
+    "reading": "missing"
+  },
+  {
+    "id": "2128827079513022634",
+    "reading": "missing"
+  },
+  {
+    "id": "2128820799562035527",
+    "reading": "other"
+  },
+  {
+    "id": "2128818092264554567",
+    "reading": "other"
+  },
+  {
+    "id": "2128816461506654445",
+    "reading": "other"
+  },
+  {
+    "id": "2128814286894195192",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128813913135620289",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128813508443918673",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128806281049706544",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128804137475395958",
+    "reading": "accept"
+  },
+  {
+    "id": "2128802031607673090",
+    "reading": "other"
+  },
+  {
+    "id": "2128799330949877810",
+    "reading": "other"
+  },
+  {
+    "id": "2128798759874384132",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128794355565744131",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128790828130951389",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128790768622178593",
+    "reading": "other"
+  },
+  {
+    "id": "2128788773257232494",
+    "reading": "other"
+  },
+  {
+    "id": "2128787502836469883",
+    "reading": "leave",
+    "cue": "二度と日本に来るな"
+  },
+  {
+    "id": "2128784613413892195",
+    "reading": "leave",
+    "cue": "海外に帰ってね"
+  },
+  {
+    "id": "2128778197336731840",
+    "reading": "uncertain",
+    "cue": "自分の国に帰れ",
+    "reason": "The final demand to go home follows an absurd caricature of public space. The writer may be mimicking the rhetoric rather than endorsing it."
+  },
+  {
+    "id": "2128774177146741126",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128771346155073745",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128760454654963806",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128754607010791605",
+    "reading": "accept"
+  },
+  {
+    "id": "2128751998392779012",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128744521391624498",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128740982892208520",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128739798190084522",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128739052631580777",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128737180822716715",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128729459830432235",
+    "reading": "redirect",
+    "cue": "自分の国でやっとけよ"
+  },
+  {
+    "id": "2128729344130556393",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128729269870424172",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128726372260647394",
+    "reading": "redirect",
+    "cue": "やるなら中国でやって下さい",
+    "reason": "The writer assigns the performance to China because of the game’s origin. There is no offer to host the visitor or explicit instruction to leave Japan."
+  },
+  {
+    "id": "2128724566990319731",
+    "reading": "missing"
+  },
+  {
+    "id": "2128723950142448055",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128717021701636523",
+    "reading": "other"
+  },
+  {
+    "id": "2128716138905317415",
+    "reading": "report"
+  },
+  {
+    "id": "2128715586792554815",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128714816353440251",
+    "reading": "other"
+  },
+  {
+    "id": "2128714504578183541",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128713800165523666",
+    "reading": "report"
+  },
+  {
+    "id": "2128713290532466940",
+    "reading": "report"
+  },
+  {
+    "id": "2128713071283826874",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128712265679667653",
+    "reading": "other"
+  },
+  {
+    "id": "2128711885931610471",
+    "reading": "missing"
+  },
+  {
+    "id": "2128711683413848374",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128710830980239830",
+    "reading": "other"
+  },
+  {
+    "id": "2128710371200717136",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128710312882802897",
+    "reading": "report",
+    "cue": "ぜひ1年を通してコスプレでの名古屋観光を楽しんでください",
+    "reason": "The writer quotes tourism publicity. The quoted invitation is not a personal offer from this writer."
+  },
+  {
+    "id": "2128710209300279696",
+    "reading": "other"
+  },
+  {
+    "id": "2128709292471816201",
+    "reading": "other"
+  },
+  {
+    "id": "2128708944860491874",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128707850298150974",
+    "reading": "other"
+  },
+  {
+    "id": "2128707701756907861",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128707294565470292",
+    "reading": "other"
+  },
+  {
+    "id": "2128706546788130982",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128706514831769776",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128704882580615665",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128698819156279534",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128697243201056997",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128691034511245565",
+    "reading": "other"
+  },
+  {
+    "id": "2128682961210106310",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128679364867018961",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128676048930050508",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128675037079286163",
+    "reading": "other"
+  },
+  {
+    "id": "2128673003764371692",
+    "reading": "other"
+  },
+  {
+    "id": "2128668554979635281",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128668192620810440",
+    "reading": "report"
+  },
+  {
+    "id": "2128661154352480388",
+    "reading": "other"
+  },
+  {
+    "id": "2128660941869142469",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128657806379335988",
+    "reading": "other"
+  },
+  {
+    "id": "2128655624242356278",
+    "reading": "conditionalExit",
+    "cue": "日本に来ないでください"
+  },
+  {
+    "id": "2128655379387359386",
+    "reading": "redirect",
+    "cue": "お互いに自分のやりたいようにする習慣の国同士でどうぞ",
+    "reason": "The writer suggests restricting exchanges to countries with compatible habits. The wording alone does not establish a mocking intent."
+  },
+  {
+    "id": "2128655241709228392",
+    "reading": "other"
+  },
+  {
+    "id": "2128655064411865390",
+    "reading": "other"
+  },
+  {
+    "id": "2128654962104336700",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128654789810786427",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128654572810084766",
+    "reading": "other"
+  },
+  {
+    "id": "2128654539742130309",
+    "reading": "report"
+  },
+  {
+    "id": "2128654267234091498",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128654203551896050",
+    "reading": "missing"
+  },
+  {
+    "id": "2128654137088942516",
+    "reading": "missing"
+  },
+  {
+    "id": "2128650988714414490",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128650688121151757",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128649012756815926",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128648348961997077",
+    "reading": "missing"
+  },
+  {
+    "id": "2128648213171466271",
+    "reading": "missing"
+  },
+  {
+    "id": "2128648169584251092",
+    "reading": "other"
+  },
+  {
+    "id": "2128647789634859216",
+    "reading": "resistExclusion",
+    "cue": "お前らは火星にいけ！",
+    "reason": "The writer objects to a quoted demand to move to Mars, while using hostile language against the person making it."
+  },
+  {
+    "id": "2128646889621135829",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128646564780621991",
+    "reading": "accept"
+  },
+  {
+    "id": "2128646443829531083",
+    "reading": "missing"
+  },
+  {
+    "id": "2128646379820167326",
+    "reading": "missing"
+  },
+  {
+    "id": "2128644964045525068",
+    "reading": "other"
+  },
+  {
+    "id": "2128644295976722714",
+    "reading": "accept"
+  },
+  {
+    "id": "2128644263567360306",
+    "reading": "other"
+  },
+  {
+    "id": "2128644071103295911",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128643252488413359",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128642972225032422",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128642736400257400",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128641682875064473",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128640316395880862",
+    "reading": "report"
+  },
+  {
+    "id": "2128638932862812324",
+    "reading": "other"
+  },
+  {
+    "id": "2128638931390652494",
+    "reading": "accept"
+  },
+  {
+    "id": "2128636009185477096",
+    "reading": "other"
+  },
+  {
+    "id": "2128635755647942854",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128635279871541540",
+    "reading": "other"
+  },
+  {
+    "id": "2128633836242383127",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128633562996040171",
+    "reading": "other"
+  },
+  {
+    "id": "2128633232677831152",
+    "reading": "accept"
+  },
+  {
+    "id": "2128627296651379104",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128625569575395836",
+    "reading": "other"
+  },
+  {
+    "id": "2128622848336138307",
+    "reading": "other"
+  },
+  {
+    "id": "2128620073061671066",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128616526207144403",
+    "reading": "accept"
+  },
+  {
+    "id": "2128615199695651049",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128613019760697809",
+    "reading": "redirect",
+    "cue": "自分の国でやればイイ"
+  },
+  {
+    "id": "2128612856329638247",
+    "reading": "conditionalExit",
+    "cue": "二度と来ないで"
+  },
+  {
+    "id": "2128611271738310685",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128610080430150009",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128607860733116468",
+    "reading": "other"
+  },
+  {
+    "id": "2128603419640525241",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128602702397739366",
+    "reading": "other"
+  },
+  {
+    "id": "2128602097457508624",
+    "reading": "missing"
+  },
+  {
+    "id": "2128598883819303313",
+    "reading": "other"
+  },
+  {
+    "id": "2128593790332256478",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128587647891468778",
+    "reading": "mock",
+    "cue": "日本から出て、好き勝手できる国で生涯を楽しくお過ごしください👋😊",
+    "reason": "The farewell wishes and waving emoji follow an instruction to leave Japan and spend the rest of one’s life elsewhere."
+  },
+  {
+    "id": "2128587401564160320",
+    "reading": "other"
+  },
+  {
+    "id": "2128587302108889420",
+    "reading": "conditionalExit",
+    "cue": "自分の国だけで生きていてくれ"
+  },
+  {
+    "id": "2128578808316141815",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128578087843778795",
+    "reading": "accept"
+  },
+  {
+    "id": "2128574846577820104",
+    "reading": "other"
+  },
+  {
+    "id": "2128573306597245224",
+    "reading": "other"
+  },
+  {
+    "id": "2128572774050562253",
+    "reading": "other"
+  },
+  {
+    "id": "2128570050764496998",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128569100129689745",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128568036886290934",
+    "reading": "other"
+  },
+  {
+    "id": "2128566440265736318",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128564365632672079",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128563920625635541",
+    "reading": "other"
+  },
+  {
+    "id": "2128561285793194376",
+    "reading": "leave",
+    "cue": "二度と日本に来ないでください"
+  },
+  {
+    "id": "2128560819554435384",
+    "reading": "other"
+  },
+  {
+    "id": "2128560533964296205",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128558353970512159",
+    "reading": "report"
+  },
+  {
+    "id": "2128558079654646240",
+    "reading": "accept"
+  },
+  {
+    "id": "2128556528622063684",
+    "reading": "other"
+  },
+  {
+    "id": "2128552714963747106",
+    "reading": "other"
+  },
+  {
+    "id": "2128548663916138660",
+    "reading": "redirect",
+    "cue": "それを良しとしている国でして欲しい",
+    "reason": "The writer endorses doing the activity where it is accepted and attributes this view to other critics as well."
+  },
+  {
+    "id": "2128548224994849091",
+    "reading": "report"
+  },
+  {
+    "id": "2128548170825424954",
+    "reading": "other"
+  },
+  {
+    "id": "2128548077430874567",
+    "reading": "other"
+  },
+  {
+    "id": "2128547752141639951",
+    "reading": "accept"
+  },
+  {
+    "id": "2128546524070322487",
+    "reading": "report"
+  },
+  {
+    "id": "2128546164106818006",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128544875574661337",
+    "reading": "other"
+  },
+  {
+    "id": "2128544635392028922",
+    "reading": "other"
+  },
+  {
+    "id": "2128543880782196969",
+    "reading": "other"
+  },
+  {
+    "id": "2128542003927617945",
+    "reading": "other"
+  },
+  {
+    "id": "2128540937538474236",
+    "reading": "other"
+  },
+  {
+    "id": "2128540450806194246",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128539841197711502",
+    "reading": "redirect",
+    "cue": "自国でやってくれ"
+  },
+  {
+    "id": "2128536293496025214",
+    "reading": "other"
+  },
+  {
+    "id": "2128535773746204900",
+    "reading": "other"
+  },
+  {
+    "id": "2128535314746794164",
+    "reading": "accept"
+  },
+  {
+    "id": "2128535007581094106",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128534015020052721",
+    "reading": "other"
+  },
+  {
+    "id": "2128531926231495045",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128531169230938217",
+    "reading": "other"
+  },
+  {
+    "id": "2128530576013668844",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128529947836952991",
+    "reading": "other"
+  },
+  {
+    "id": "2128529639245230232",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128529504221946110",
+    "reading": "other"
+  },
+  {
+    "id": "2128529421342749076",
+    "reading": "other"
+  },
+  {
+    "id": "2128529168623448295",
+    "reading": "other"
+  },
+  {
+    "id": "2128528759682662756",
+    "reading": "other"
+  },
+  {
+    "id": "2128528370942328920",
+    "reading": "other"
+  },
+  {
+    "id": "2128527964811964845",
+    "reading": "other"
+  },
+  {
+    "id": "2128527354674987205",
+    "reading": "accept"
+  },
+  {
+    "id": "2128526486663737771",
+    "reading": "conditionalExit",
+    "cue": "日本のルール守らないなら日本に来るな"
+  },
+  {
+    "id": "2128526255796662595",
+    "reading": "accept"
+  },
+  {
+    "id": "2128526254353822158",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128526142835667334",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128525799628353894",
+    "reading": "leave",
+    "cue": "二度と日本に来るんじゃねぇぞ"
+  },
+  {
+    "id": "2128525715251290431",
+    "reading": "other"
+  },
+  {
+    "id": "2128525621135573093",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128525609949422007",
+    "reading": "other"
+  },
+  {
+    "id": "2128525512758739119",
+    "reading": "other"
+  },
+  {
+    "id": "2128525486473240747",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128525139864338536",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128525048818577665",
+    "reading": "other"
+  },
+  {
+    "id": "2128524409870889425",
+    "reading": "report"
+  },
+  {
+    "id": "2128524220758110246",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128523673321845154",
+    "reading": "mock",
+    "cue": "我が国に来いって言ってこいよ",
+    "reason": "The writer tells someone else to extend an invitation, then insults the people being discussed. This is an indirect taunt, with the destination left implicit."
+  },
+  {
+    "id": "2128523450629144697",
+    "reading": "accept"
+  },
+  {
+    "id": "2128523300922138816",
+    "reading": "redirect",
+    "cue": "まず母国でやってみろ",
+    "reason": "The writer challenges the cosplayer to try it in their home country first. The challenge offers no welcome."
+  },
+  {
+    "id": "2128523263399878881",
+    "reading": "report"
+  },
+  {
+    "id": "2128522859186155662",
+    "reading": "other"
+  },
+  {
+    "id": "2128522435242938871",
+    "reading": "other"
+  },
+  {
+    "id": "2128522307442561155",
+    "reading": "belonging",
+    "cue": "日本や日本人に関わらないで"
+  },
+  {
+    "id": "2128522271874540012",
+    "reading": "other"
+  },
+  {
+    "id": "2128522175359373665",
+    "reading": "other"
+  },
+  {
+    "id": "2128522109412675833",
+    "reading": "other"
+  },
+  {
+    "id": "2128521875215339646",
+    "reading": "figurative",
+    "cue": "离开地球，地球不欢迎日本人",
+    "reason": "The writer directs an impossible demand at Japanese people collectively. This is figurative exclusion in an argument."
+  },
+  {
+    "id": "2128521858832338960",
+    "reading": "redirect",
+    "cue": "自分の国でやれ"
+  },
+  {
+    "id": "2128521793791254739",
+    "reading": "report"
+  },
+  {
+    "id": "2128521454765719652",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128521431025922112",
+    "reading": "report"
+  },
+  {
+    "id": "2128521329364074812",
+    "reading": "other"
+  },
+  {
+    "id": "2128521202541179091",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128520933753454971",
+    "reading": "missing"
+  },
+  {
+    "id": "2128520921166344236",
+    "reading": "mock",
+    "cue": "日本人は日本で静かに暮らしたいから中国あとは全部任せた",
+    "reason": "The writer mocks a commenter by telling China to take the tourists, linking cosplay to unauthorized use of electricity and laughing at the comparison."
+  },
+  {
+    "id": "2128520389529866742",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128520236903354792",
+    "reading": "other"
+  },
+  {
+    "id": "2128520058259521599",
+    "reading": "other"
+  },
+  {
+    "id": "2128519760652694014",
+    "reading": "other"
+  },
+  {
+    "id": "2128519604129370431",
+    "reading": "other"
+  },
+  {
+    "id": "2128519505144107378",
+    "reading": "other"
+  },
+  {
+    "id": "2128519101337469005",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128519074670096821",
+    "reading": "missing"
+  },
+  {
+    "id": "2128519002653925664",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128518804552729023",
+    "reading": "other"
+  },
+  {
+    "id": "2128518768846577708",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128518337017856155",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128518137322811686",
+    "reading": "other"
+  },
+  {
+    "id": "2128518071338025086",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128517844631711819",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128517473750380739",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128517328799142266",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128517131188977864",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128516634403107033",
+    "reading": "mock",
+    "cue": "原神は中国のIPだし中国に来て好きなだけコスプレしてね",
+    "reason": "The apparent invitation is a line the writer tells someone else to say. The surrounding text labels visitors troublemakers and tells the other participant to disengage from Japan."
+  },
+  {
+    "id": "2128516262682841242",
+    "reading": "accept"
+  },
+  {
+    "id": "2128516258765406706",
+    "reading": "missing"
+  },
+  {
+    "id": "2128515978619474319",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128515667561525587",
+    "reading": "other"
+  },
+  {
+    "id": "2128515225729245632",
+    "reading": "accept"
+  },
+  {
+    "id": "2128515187670171705",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128514995650748728",
+    "reading": "other"
+  },
+  {
+    "id": "2128514968467468659",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128514526849192281",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128514491197387105",
+    "reading": "accept"
+  },
+  {
+    "id": "2128514239237349637",
+    "reading": "other"
+  },
+  {
+    "id": "2128513907870568940",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128513556656406707",
+    "reading": "missing"
+  },
+  {
+    "id": "2128513405690527943",
+    "reading": "other"
+  },
+  {
+    "id": "2128513299541278909",
+    "reading": "missing"
+  },
+  {
+    "id": "2128513027435831346",
+    "reading": "other"
+  },
+  {
+    "id": "2128512864587853976",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128512709427966382",
+    "reading": "other"
+  },
+  {
+    "id": "2128512482407002585",
+    "reading": "conditionalWelcome",
+    "cue": "進路妨害とかしないなら好きにやって良いよ"
+  },
+  {
+    "id": "2128512369047584856",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128512358557667369",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128512216437838169",
+    "reading": "resistExclusion",
+    "cue": "単に外国人だから気に入らないとしか見えない",
+    "reason": "The writer questions whether the criticism is motivated by the cosplayer being foreign."
+  },
+  {
+    "id": "2128511897691648138",
+    "reading": "other"
+  },
+  {
+    "id": "2128510260935868694",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128510085341298709",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128510004395466811",
+    "reading": "leave",
+    "cue": "日本から出てってくださいー"
+  },
+  {
+    "id": "2128509734206755033",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128509650605850802",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128509553348341763",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128509300683518200",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128509097179799939",
+    "reading": "accept"
+  },
+  {
+    "id": "2128509061272621184",
+    "reading": "report"
+  },
+  {
+    "id": "2128508870347944413",
+    "reading": "other"
+  },
+  {
+    "id": "2128508521939640493",
+    "reading": "redirect",
+    "cue": "自己満足は自国でやれば良い"
+  },
+  {
+    "id": "2128508487114309830",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128508175074906243",
+    "reading": "leave",
+    "cue": "日本にもう来なくていいですよ"
+  },
+  {
+    "id": "2128507698576830823",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128507590955180182",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128506116845797534",
+    "reading": "other"
+  },
+  {
+    "id": "2128505388186419474",
+    "reading": "other"
+  },
+  {
+    "id": "2128504462675480918",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128504232311460321",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128503864290886059",
+    "reading": "other"
+  },
+  {
+    "id": "2128503768383627724",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128503320356725107",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128502654523547813",
+    "reading": "conditionalExit",
+    "cue": "就不要去日本以外的地方",
+    "reason": "The writer turns a travel restriction back on a Japanese interlocutor. The condition concerns unfamiliarity with other societies."
+  },
+  {
+    "id": "2128502592271700467",
+    "reading": "redirect",
+    "cue": "自国でやれよ"
+  },
+  {
+    "id": "2128502335983014282",
+    "reading": "conditionalExit",
+    "cue": "即刻帰れ"
+  },
+  {
+    "id": "2128501308261126374",
+    "reading": "conditionalExit",
+    "cue": "日本に来なければいい"
+  },
+  {
+    "id": "2128500762871509197",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128500232233378221",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128500212377559363",
+    "reading": "other"
+  },
+  {
+    "id": "2128500156089942437",
+    "reading": "redirect",
+    "cue": "中国に行ってやれよ"
+  },
+  {
+    "id": "2128499227613598021",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128498043909771664",
+    "reading": "redirect",
+    "cue": "ご自分の国でどうぞ",
+    "reason": "The polite formula redirects the activity to the addressee’s own country. Politeness alone is insufficient to identify irony."
+  },
+  {
+    "id": "2128497990956671025",
+    "reading": "belonging",
+    "cue": "日本のルールをしらないなら黙ってろ"
+  },
+  {
+    "id": "2128497322451734643",
+    "reading": "report",
+    "cue": "こっち来んな!",
+    "reason": "A hypothetical future backlash is quoted and partly justified. It is not a direct order by this writer."
+  },
+  {
+    "id": "2128497230671921269",
+    "reading": "leave",
+    "cue": "日本から出てってくれ"
+  },
+  {
+    "id": "2128497183163043869",
+    "reading": "other"
+  },
+  {
+    "id": "2128497180491284979",
+    "reading": "leave",
+    "cue": "今すぐに国に帰れ"
+  },
+  {
+    "id": "2128496343492751781",
+    "reading": "other"
+  },
+  {
+    "id": "2128495989531291931",
+    "reading": "other"
+  },
+  {
+    "id": "2128495167086919996",
+    "reading": "figurative",
+    "cue": "搬去火星吧，地球不欢迎你们",
+    "reason": "The writer tells Japanese interlocutors to move to Mars. Their comparison with China does not invite the cosplayer there."
+  },
+  {
+    "id": "2128494654702416213",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128494634112520317",
+    "reading": "other"
+  },
+  {
+    "id": "2128494460267110789",
+    "reading": "report"
+  },
+  {
+    "id": "2128494366654439561",
+    "reading": "other"
+  },
+  {
+    "id": "2128493399594700844",
+    "reading": "other"
+  },
+  {
+    "id": "2128493041539539357",
+    "reading": "other"
+  },
+  {
+    "id": "2128492869946417197",
+    "reading": "report"
+  },
+  {
+    "id": "2128492674609029182",
+    "reading": "conditionalExit",
+    "cue": "日本に来なくていい"
+  },
+  {
+    "id": "2128492620053684226",
+    "reading": "other"
+  },
+  {
+    "id": "2128492464663351738",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128492382735970494",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128492251064193175",
+    "reading": "report"
+  },
+  {
+    "id": "2128491994213450112",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128491937342661022",
+    "reading": "accept"
+  },
+  {
+    "id": "2128491536824574303",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128491285363507478",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128490439343046702",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128490394656858535",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128489823241637986",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128489168510779521",
+    "reading": "accept"
+  },
+  {
+    "id": "2128488144383472101",
+    "reading": "other"
+  },
+  {
+    "id": "2128487713225764942",
+    "reading": "other"
+  },
+  {
+    "id": "2128486109508411808",
+    "reading": "other"
+  },
+  {
+    "id": "2128486098712359086",
+    "reading": "other"
+  },
+  {
+    "id": "2128486011256881425",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128483893691211908",
+    "reading": "other"
+  },
+  {
+    "id": "2128482940913168889",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128482799015674200",
+    "reading": "leave",
+    "cue": "日本に来るな"
+  },
+  {
+    "id": "2128482701724532847",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128482336954343641",
+    "reading": "redirect",
+    "cue": "自分の国でやりなよ",
+    "reason": "The last line sends the activity back to the writer’s addressee’s own country. Only the captured portion was assessed."
+  },
+  {
+    "id": "2128482318247440624",
+    "reading": "accept"
+  },
+  {
+    "id": "2128481938906460616",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128480940800532886",
+    "reading": "accept"
+  },
+  {
+    "id": "2128480478936408567",
+    "reading": "conditionalWelcome",
+    "cue": "난 성지순례 장소에서는  괜찮다고 생각함",
+    "reason": "The writer explicitly accepts cosplay at locations associated with the work."
+  },
+  {
+    "id": "2128479554436313089",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128479344347709776",
+    "reading": "other"
+  },
+  {
+    "id": "2128479194271322399",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128478562474979770",
+    "reading": "leave",
+    "cue": "早く自国に帰れ"
+  },
+  {
+    "id": "2128478321235353696",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128477225691296252",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128476886510473465",
+    "reading": "leave",
+    "cue": "国へ帰れ"
+  },
+  {
+    "id": "2128476653944967205",
+    "reading": "other"
+  },
+  {
+    "id": "2128475973394047134",
+    "reading": "belonging",
+    "cue": "日本文化楽しまなくていいよ",
+    "reason": "The writer makes participation in Japanese culture contingent on knowing how to behave, without demanding physical departure."
+  },
+  {
+    "id": "2128475901675626863",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128475202564800938",
+    "reading": "conditionalExit",
+    "cue": "日本来なくていいよ"
+  },
+  {
+    "id": "2128475048302493743",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128474649906577661",
+    "reading": "other"
+  },
+  {
+    "id": "2128473698529333503",
+    "reading": "leave",
+    "cue": "国に帰ってやれよ"
+  },
+  {
+    "id": "2128473484665946399",
+    "reading": "report"
+  },
+  {
+    "id": "2128472968636309592",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128470143944818765",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128469783783829544",
+    "reading": "other"
+  },
+  {
+    "id": "2128469560307454260",
+    "reading": "accept"
+  },
+  {
+    "id": "2128469092042789221",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128468401555419302",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128468084742828440",
+    "reading": "other"
+  },
+  {
+    "id": "2128466867257811340",
+    "reading": "other"
+  },
+  {
+    "id": "2128465958956347567",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128464399237337477",
+    "reading": "other"
+  },
+  {
+    "id": "2128463817373880499",
+    "reading": "conditionalExit",
+    "cue": "分かるようになってから出直してこい",
+    "reason": "The writer demands a return home until the addressee understands local restrictions, then allows for another visit."
+  },
+  {
+    "id": "2128463746431381972",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128463357875486864",
+    "reading": "uncertain",
+    "cue": "外国人を排除するのと",
+    "reason": "The writer poses exclusion as one side of a choice. The question alone does not establish endorsement."
+  },
+  {
+    "id": "2128463235296751664",
+    "reading": "other"
+  },
+  {
+    "id": "2128463067399008342",
+    "reading": "other"
+  },
+  {
+    "id": "2128463026277765339",
+    "reading": "report"
+  },
+  {
+    "id": "2128462875375059397",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128460613424922817",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128460506214334782",
+    "reading": "report"
+  },
+  {
+    "id": "2128460476325798222",
+    "reading": "other"
+  },
+  {
+    "id": "2128458992179396668",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128458848906494136",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128458754744316380",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128458719398875362",
+    "reading": "leave",
+    "cue": "国へ帰れ"
+  },
+  {
+    "id": "2128457522516554050",
+    "reading": "other"
+  },
+  {
+    "id": "2128457256429895933",
+    "reading": "other"
+  },
+  {
+    "id": "2128457127769604122",
+    "reading": "other"
+  },
+  {
+    "id": "2128455661709345203",
+    "reading": "redirect",
+    "cue": "自分の国でやりなよ"
+  },
+  {
+    "id": "2128455423174840489",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128455102524776732",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128454983662108810",
+    "reading": "accept"
+  },
+  {
+    "id": "2128454483680076003",
+    "reading": "other"
+  },
+  {
+    "id": "2128451657918976130",
+    "reading": "other"
+  },
+  {
+    "id": "2128451315038630351",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128451300543353123",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128451121144271324",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128450382762545577",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128450064301609197",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128447828934660414",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128447407171981474",
+    "reading": "other"
+  },
+  {
+    "id": "2128446679645126842",
+    "reading": "other"
+  },
+  {
+    "id": "2128445765475565991",
+    "reading": "other"
+  },
+  {
+    "id": "2128445702149959723",
+    "reading": "leave",
+    "cue": "二度と日本に来るな"
+  },
+  {
+    "id": "2128445562739671356",
+    "reading": "other"
+  },
+  {
+    "id": "2128444164689859040",
+    "reading": "other"
+  },
+  {
+    "id": "2128443607191581132",
+    "reading": "report"
+  },
+  {
+    "id": "2128443311669318005",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128442605545385998",
+    "reading": "other"
+  },
+  {
+    "id": "2128441935442616791",
+    "reading": "report"
+  },
+  {
+    "id": "2128441775387779381",
+    "reading": "redirect",
+    "cue": "てめえの国でやれ"
+  },
+  {
+    "id": "2128441311476985885",
+    "reading": "other"
+  },
+  {
+    "id": "2128439396194201795",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128437491845960060",
+    "reading": "other"
+  },
+  {
+    "id": "2128437417028079683",
+    "reading": "conditionalExit",
+    "cue": "日本来ないで欲しい"
+  },
+  {
+    "id": "2128436231222812959",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128436224247636009",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128435142721179970",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128435108717932968",
+    "reading": "other"
+  },
+  {
+    "id": "2128434798037512310",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128434484592927229",
+    "reading": "conditionalExit",
+    "cue": "分からないなら日本に来るな"
+  },
+  {
+    "id": "2128434332251643913",
+    "reading": "other"
+  },
+  {
+    "id": "2128434243512770728",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128433965295894910",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128433269775774106",
+    "reading": "leave",
+    "cue": "今すぐ国に帰れ"
+  },
+  {
+    "id": "2128432910898442422",
+    "reading": "leave",
+    "cue": "帰れ"
+  },
+  {
+    "id": "2128432838689091849",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128432777330880767",
+    "reading": "accept"
+  },
+  {
+    "id": "2128431865208156234",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128429990559744311",
+    "reading": "report"
+  },
+  {
+    "id": "2128429235933151501",
+    "reading": "other"
+  },
+  {
+    "id": "2128429019419075025",
+    "reading": "leave",
+    "cue": "帰れ"
+  },
+  {
+    "id": "2128428728384381410",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128428474411205110",
+    "reading": "other"
+  },
+  {
+    "id": "2128426539339436527",
+    "reading": "other"
+  },
+  {
+    "id": "2128426462793613724",
+    "reading": "other"
+  },
+  {
+    "id": "2128425611022794900",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128425302426878352",
+    "reading": "conditionalExit",
+    "cue": "できないなら日本に来るな"
+  },
+  {
+    "id": "2128424999195419033",
+    "reading": "other"
+  },
+  {
+    "id": "2128424052381700247",
+    "reading": "leave",
+    "cue": "二度と来ないで"
+  },
+  {
+    "id": "2128423129215357388",
+    "reading": "leave",
+    "cue": "日本に関わらないでくれる？"
+  },
+  {
+    "id": "2128422728260792445",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128422638087512305",
+    "reading": "belonging",
+    "cue": "日本には相応しくない外人だ"
+  },
+  {
+    "id": "2128421108261208289",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128420897459482829",
+    "reading": "other"
+  },
+  {
+    "id": "2128420811552039300",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128419593672921576",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128415527903314243",
+    "reading": "redirect",
+    "cue": "あなたの住んでいる国でやってください"
+  },
+  {
+    "id": "2128414516153291220",
+    "reading": "other"
+  },
+  {
+    "id": "2128412369789628805",
+    "reading": "other"
+  },
+  {
+    "id": "2128409968806355139",
+    "reading": "other"
+  },
+  {
+    "id": "2128404997260153159",
+    "reading": "report"
+  },
+  {
+    "id": "2128403420549714159",
+    "reading": "missing"
+  },
+  {
+    "id": "2128403041846170104",
+    "reading": "accept"
+  },
+  {
+    "id": "2128384379416117443",
+    "reading": "accept"
+  },
+  {
+    "id": "2128383665512300831",
+    "reading": "report"
+  },
+  {
+    "id": "2128378949101351239",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128378918159999487",
+    "reading": "report"
+  },
+  {
+    "id": "2128376888423031169",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128371102250643673",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128369702468809136",
+    "reading": "accept"
+  },
+  {
+    "id": "2128348544809791739",
+    "reading": "report"
+  },
+  {
+    "id": "2128333615960555544",
+    "reading": "other"
+  },
+  {
+    "id": "2128333593747587380",
+    "reading": "other"
+  },
+  {
+    "id": "2128332696430739811",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128332677183140330",
+    "reading": "report"
+  },
+  {
+    "id": "2128332280037024069",
+    "reading": "other"
+  },
+  {
+    "id": "2128327844954779889",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128327250739364239",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128324514673234263",
+    "reading": "other"
+  },
+  {
+    "id": "2128324446436073760",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128322775240880324",
+    "reading": "report"
+  },
+  {
+    "id": "2128321847716622398",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128321512474059248",
+    "reading": "other"
+  },
+  {
+    "id": "2128319222380147002",
+    "reading": "other"
+  },
+  {
+    "id": "2128318825519325399",
+    "reading": "other"
+  },
+  {
+    "id": "2128318333644947536",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128317800934674780",
+    "reading": "accept"
+  },
+  {
+    "id": "2128310747365314581",
+    "reading": "other"
+  },
+  {
+    "id": "2128310039819784221",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128309545416130693",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128309159292739770",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128308423213432988",
+    "reading": "other"
+  },
+  {
+    "id": "2128305168546750844",
+    "reading": "belonging",
+    "cue": "あなたはコスプレイヤーの偽物ですね"
+  },
+  {
+    "id": "2128303261568639020",
+    "reading": "report"
+  },
+  {
+    "id": "2128295416294990320",
+    "reading": "other"
+  },
+  {
+    "id": "2128291467378786359",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128290903962054933",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128287298085404760",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128285397168095310",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128285079260774864",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128283750438191244",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128281572390666356",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128281222686077128",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128277124624900441",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128273092082577550",
+    "reading": "leave",
+    "cue": "二度と日本に来ないで欲しい"
+  },
+  {
+    "id": "2128272401683386618",
+    "reading": "other"
+  },
+  {
+    "id": "2128271514764247344",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128271040954638522",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128268434031165868",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128268315407864210",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128260763748086100",
+    "reading": "other"
+  },
+  {
+    "id": "2128258833768448399",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128258187962794466",
+    "reading": "other"
+  },
+  {
+    "id": "2128250058059763752",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128247055478919498",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128246080206766462",
+    "reading": "other"
+  },
+  {
+    "id": "2128224239199126015",
+    "reading": "other"
+  },
+  {
+    "id": "2128221247398121787",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128220209093955755",
+    "reading": "other"
+  },
+  {
+    "id": "2128220031569854778",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128217607191044460",
+    "reading": "conditionalExit",
+    "cue": "自国に帰ってやったらいいよ"
+  },
+  {
+    "id": "2128212376830849189",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128212221377249510",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128199340992999905",
+    "reading": "report"
+  },
+  {
+    "id": "2128198094873637038",
+    "reading": "other"
+  },
+  {
+    "id": "2128196286528504276",
+    "reading": "other"
+  },
+  {
+    "id": "2128193316047278188",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128185274836672879",
+    "reading": "other"
+  },
+  {
+    "id": "2128183843987288383",
+    "reading": "other"
+  },
+  {
+    "id": "2128183498406056274",
+    "reading": "accept"
+  },
+  {
+    "id": "2128177608680771915",
+    "reading": "accept"
+  },
+  {
+    "id": "2128165956144746615",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128164741403361431",
+    "reading": "conditionalWelcome"
+  },
+  {
+    "id": "2128164093853114454",
+    "reading": "other"
+  },
+  {
+    "id": "2128163950126940433",
+    "reading": "other"
+  },
+  {
+    "id": "2128163275363823836",
+    "reading": "uncertain",
+    "cue": "ban tourists because they take up space by taking photos",
+    "reason": "The proposed ban may parody the dispute. The brief wording does not resolve whether the writer means it."
+  },
+  {
+    "id": "2128163093192884447",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128162994060509390",
+    "reading": "other"
+  },
+  {
+    "id": "2128162992927756608",
+    "reading": "other"
+  },
+  {
+    "id": "2128162522066751735",
+    "reading": "other"
+  },
+  {
+    "id": "2128162498574795074",
+    "reading": "other"
+  },
+  {
+    "id": "2128161780883243497",
+    "reading": "other"
+  },
+  {
+    "id": "2128161290346512574",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128161261477400850",
+    "reading": "other"
+  },
+  {
+    "id": "2128161029461025196",
+    "reading": "adapt"
+  },
+  {
+    "id": "2128160851656126495",
+    "reading": "other"
+  },
+  {
+    "id": "2128160054364848579",
+    "reading": "other"
+  },
+  {
+    "id": "2128160006227071399",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2128159898911526992",
+    "reading": "report",
+    "cue": "more than welcome to break societal norms",
+    "reason": "The wording about being welcome to break norms introduces a warning about disapproval. No destination or visit is offered."
+  },
+  {
+    "id": "2128159268469899717",
+    "reading": "stereotype"
+  },
+  {
+    "id": "2128158806177894681",
+    "reading": "conditionalExit",
+    "cue": "日本に来なければいい",
+    "reason": "The writer suggests China and adds that someone who finds the norm oppressive need not visit Japan."
+  },
+  {
+    "id": "2128158553399792049",
+    "reading": "questionRules"
+  },
+  {
+    "id": "2128157304726159602",
+    "reading": "other"
+  },
+  {
+    "id": "2128155360825614839",
+    "reading": "report"
+  },
+  {
+    "id": "2128155179195486417",
+    "reading": "missing"
+  },
+  {
+    "id": "2128154496622825952",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128153645057274214",
+    "reading": "restrict"
+  },
+  {
+    "id": "2128121412032585902",
+    "reading": "other"
+  },
+  {
+    "id": "2128043689477808428",
+    "reading": "other"
+  },
+  {
+    "id": "2128028176672542983",
+    "reading": "other"
+  },
+  {
+    "id": "2127971807038935237",
+    "reading": "other"
+  },
+  {
+    "id": "2127965626119651715",
+    "reading": "other"
+  },
+  {
+    "id": "2127954719385784432",
+    "reading": "other"
+  },
+  {
+    "id": "2127943459575328873",
+    "reading": "other"
+  },
+  {
+    "id": "2127930907432783881",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2127901868156236000",
+    "reading": "other"
+  },
+  {
+    "id": "2127895990577578302",
+    "reading": "other"
+  },
+  {
+    "id": "2127880941502673350",
+    "reading": "other"
+  },
+  {
+    "id": "2127871885392371951",
+    "reading": "other"
+  },
+  {
+    "id": "2127863271659294761",
+    "reading": "other"
+  },
+  {
+    "id": "2127844638589379016",
+    "reading": "other"
+  },
+  {
+    "id": "2127834109577994472",
+    "reading": "uncertain"
+  },
+  {
+    "id": "2127817277470855184",
+    "reading": "accept"
+  },
+  {
+    "id": "2127810496766370076",
+    "reading": "other"
+  }
+]

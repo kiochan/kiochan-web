@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { languages, useLanguage } from "./language-provider";
+import { useLanguage } from "./language-provider";
 
 export function LanguageSwitcher() {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, languages, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLFieldSetElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);

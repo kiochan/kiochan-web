@@ -281,6 +281,13 @@ export const publicSections = {
     description:
       "Try browser-based tools for color, photo layouts and textures, explore interactive graphics, or play small games with readable source.",
   },
+  observations: {
+    path: "/observations",
+    name: "Social Observations",
+    title: "Social Observations",
+    description:
+      "Case studies of online public discourse with documented sources, sentiment analysis, and explicit observation windows.",
+  },
   about: {
     path: "/about",
     name: "About",
@@ -295,6 +302,1511 @@ export const publicSections = {
     description:
       "Find Kiochan on GitHub or LinkedIn, or start a conversation about a project.",
   },
+} as const;
+
+export const cosplayObservation = {
+  path: "/observations/tokyo-cosplay",
+  name: "Cosplay on a Tokyo train",
+  title: "Cosplay on a Tokyo Train · An X Case Study",
+  description:
+    "A study of 665 X posts about cosplay on a Tokyo train, comparing Japanese fan etiquette, event rules and transit guidance with practices elsewhere.",
+  openedAt: "2026-12-01T17:00:05.125Z",
+  cutoff: "2026-12-08T09:00:00Z",
+  cutoffLabel: "8 December 2026, 18:00 JST",
+  dashboard: {
+    path: "/observations/tokyo-cosplay/dashboard",
+    name: "Cosplay discussion dashboard",
+    title: "Cosplay Discussion Dashboard · Tokyo Train Case Study",
+    description:
+      "Compare invitations, exclusion, stance and tone across the languages of 665 captured X posts. Explore the wording and source links behind each result.",
+  },
+  status: "Original-language review",
+  questionCaption:
+    "Each percentage uses the readable posts discussing that question, including posts that mention it without taking a clear position. A post may contribute to several questions. In the language view each percentage uses the posts in that language discussing the same question.",
+  questionExample: {
+    id: "2128451315038630351",
+    label:
+      "A writer objects to wearing cosplay in public and criticizes the way other commenters reacted.",
+  },
+  data: {
+    path: "/observations/tokyo-cosplay/data",
+    name: "Cosplay discussion archive",
+    title: "Cosplay Post Archive · Tokyo Train Case Study",
+    description:
+      "Search the 665 third-party X posts in the Tokyo cosplay study by language, stance, tone and post type. Read the captured wording, analysis and original links.",
+  },
+  lead: "A Genshin Impact cosplay photo prompted a dispute over train photography, fan etiquette, and who gets to set the rules for shared space. The most visible reactions often criticized the conduct. The discussion also included support, criticism of the backlash, and identity-based hostility in several directions.",
+  coverage: [
+    { value: "671", label: "Unique posts" },
+    { value: "398", label: "Distinct public handles" },
+    { value: "665", label: "Third-party posts assessed" },
+  ],
+  collection:
+    "The 671 archived records were checked against their captured permalink, capture provenance, posting cutoff, type and threading metadata. They contain 200 direct quotes, 124 confirmed direct replies, two confirmed nested replies, and 345 replies with unresolved immediate parents. Six posts by the participant provide context outside the 665 third-party records.",
+  participantContext: [
+    {
+      id: "2128848539174473985",
+      label: "Expresses affection for Korea in a nested reply",
+    },
+    {
+      id: "2128158700124901830",
+      label:
+        "Says negative reactions were online and describes friendly encounters in person",
+    },
+    {
+      id: "2128164311235448993",
+      label: "Says the train was quiet and the shoot occupied little space",
+    },
+    {
+      id: "2128160985190125572",
+      label:
+        "Compares the reactions to cosplay with her experience of harassment",
+    },
+    {
+      id: "2128157517578641570",
+      label:
+        "Describes friendly encounters and questions restrictions on dressing up",
+    },
+    {
+      id: "2128105894915559479",
+      label: "Dismisses criticism from people online",
+    },
+  ],
+  coverageNote:
+    "The mirror displayed 418 quotes and 148 replies. Relative to those displayed counters, 200 captured direct quotes equal about 48% and 124 parent-confirmed direct replies equal about 84%. These comparison ratios use platform display counts with uncertain scope. The true coverage is unknown.",
+  languages:
+    "The second reading identified Japanese (412), English (145), Chinese (43), Russian (12), Spanish (11), Indonesian (6), Italian (4), Thai (3), Portuguese (3), Korean (2), German (1), French (1). Language describes the wording of a post. It cannot establish the writer’s nationality. The 22 remaining records have no language assignment.",
+  wording:
+    "We rechecked all 665 IDs on X in the in-app browser, using timelines and individual posts. We confirmed 114 in X’s original-language view and matched 529 more against the public mirror. Across the 643 readable posts, 630 matched the mirror exactly and 13 differed in how links appeared. X restricted access to two posts and reported one page missing. Nineteen more contained only links, mentions, emoji or punctuation. The archive retains all 665 links. The language, tone and stance comparisons use the 643 readable posts.",
+  revision:
+    "The most-liked third-party post was a Spanish summary. One Korean writer described a backlash against street cosplay and accepted it at locations associated with the work. Among the readable posts, 110 stance labels and 44 tone labels changed after review.",
+  tone: [
+    { label: "Concern or disapproval", count: 234 },
+    { label: "Hostility or contempt", count: 227 },
+    { label: "Matter-of-fact", count: 76 },
+    { label: "Sarcasm", count: 62 },
+    { label: "Appreciation or warmth", count: 26 },
+    { label: "Playfulness", count: 15 },
+    { label: "Unclear", count: 3 },
+  ],
+  stances: [
+    { key: "critical", count: 273 },
+    { key: "unclear", count: 125 },
+    { key: "opposes", count: 106 },
+    { key: "neutral", count: 56 },
+    { key: "mixed", count: 29 },
+    { key: "defends", count: 28 },
+    { key: "praise", count: 16 },
+    { key: "joke", count: 10 },
+    { key: "criticalOpposes", count: 0 },
+  ],
+  stance:
+    "The original coding assigned one overall response to each post. Of 643 readable posts, 273 (42.5%) criticized the conduct or the cosplayer. Another 28 (4.4%) defended wearing the costume or taking photos on the train. In 106 (16.5%), writers objected to the backlash or restrictions without clearly endorsing the shoot. The dashboard now separates the six questions. For example, a writer can object to public cosplay while also criticizing the backlash. Tone was coded independently. Of the 28 defenses, 7 used hostile or contemptuous language.",
+  comparison:
+    "Of 412 Japanese-language posts, 15 defended the conduct (3.6%). Of 28 posts defending it, 15 were in Japanese (53.6%). These figures describe the original overall response categories. The interactive chart uses a separate position for each question.",
+  engagement:
+    "Criticism accounted for 9 of the top 10, 21 of the top 25 and 37 of the top 50 captured third-party posts by likes. The leading Spanish-language summary had 17,687 likes. The 273 critical posts came from 195 distinct handles and had 25,247 recorded likes. Likes measure interactions. View counts were available for 126 of 671 posts.",
+  methods:
+    "The initial collection used the signed-in X quote feed, original thread, searches, selected reply branches and paginated mirror replies. The posting cutoff and ID list stayed fixed during the second reading. We matched the timestamp link to each ID, separated the writer’s words from quoted posts and recorded the source language. When available, we checked the original-language view on X. We compared visible text on X with the same post ID on the public mirror. This checks wording at review time. It cannot rule out earlier edits or prove that an account holder wrote in their first language. We kept the 15 earlier truncation flags as cautions. The interactive comparison assigns overlapping topics from review notes and checks of selected originals for all 643 readable posts. Its six stance questions are coded independently. Lack of a clear judgment on a question is recorded separately. Repeated authors, visibility limits and a single analyst limit generalization.",
+  cultureReview: {
+    title: "Cultural acceptance and exclusion",
+    question: "Who invites the cosplayer to their own country or region?",
+    findings: [
+      "We looked for invitations to the writer’s own country or region across all languages and destinations. Three direct replies offered a friendly invitation. One writer used 我们 (“we”) to describe local attitudes, suggesting a personal connection to the place (1 of 43 Chinese-language posts, 2.3%). The other two recommended a visit without saying whether they were local (2 of 43, 4.7%). All three named China. The destination alone cannot establish where a writer lives or what citizenship they hold.",
+      "Five Japanese-language posts (5 of 412, 1.2%) used an invitation or farewell as a dismissal. Two paired apparent courtesy with instructions to leave or never return. Three asked someone else to extend an invitation or take visitors elsewhere. Four of the five have an unverified immediate reply parent, so the five cannot all be attributed to direct exchanges with the cosplayer. Two Chinese-language posts separately told Japanese people to leave Earth or move to Mars.",
+      "A further 20 posts directly told someone to leave or stay away, all in Japanese. Another 18 made departure or avoidance conditional (16 Japanese, one English, one Chinese). The Chinese reply turned the argument back on a commenter. Sixteen posts moved the activity to another country without a clear offer to host anyone. These categories describe distinct primary readings. The earlier main-argument count of 43 uses a different question and overlaps this review.",
+      "Of 665 records, 42 defended the activity or saw no harm, and 18 expressed conditional acceptance. Another 91 objected to the activity in that setting or restricted where it belonged. A venue restriction alone does not establish a wish to exclude a visitor. One Korean post concerned mistaken identity. A second accepted cosplay at locations associated with the work.",
+    ],
+    method:
+      "One analyst reread all 665 records against the captured text, retaining one primary reading per post. 22 lacked assessable wording and 29 had an uncertain cultural reading. The 15 initial truncation flags are retained separately. The comparison uses all records in each text language, including unclear cases. Explicit invitations and exclusion take precedence over general statements of rules. Irony requires contextual support, such as a quoted mock offer surrounded by insults. A travel reference, a compliment or a tourism quotation alone does not qualify as a personal invitation. These interpretations cannot establish private intent, citizenship or population attitudes.",
+    sources: [
+      { label: "A local “we” in the invitation", id: "2129454692698816904" },
+      {
+        label: "Genshin invitation · local connection unclear",
+        id: "2129402303480275051",
+      },
+      {
+        label: "Metro reassurance · local connection unclear",
+        id: "2129122772937027883",
+      },
+      {
+        label: "A polite send-off followed by a ban on returning",
+        id: "2129395641256439917",
+      },
+      {
+        label: "A farewell paired with an order to leave",
+        id: "2128587647891468778",
+      },
+      {
+        label: "A demand that someone else issue an invitation",
+        id: "2128523673321845154",
+      },
+      {
+        label: "Mocking suggestion that China take the tourists",
+        id: "2128520921166344236",
+      },
+      {
+        label: "An invitation scripted for another commenter",
+        id: "2128516634403107033",
+      },
+      { label: "Quoted Nagoya tourism message", id: "2128710312882802897" },
+      {
+        label: "A figurative dismissal aimed at Japanese people",
+        id: "2128495167086919996",
+      },
+    ],
+  },
+  argumentAnalysis: [
+    {
+      label: "Disputes over etiquette, its authority and its consequences",
+      text: "Across 665 reviewed third-party records, 51 mainly argued that visitors should follow local or fan etiquette, 32 favored designated cosplay venues, and 44 challenged unwritten rules or the authority of those enforcing them. Fourteen asked how visitors can find the rules, while 42 focused on consequences such as reputational damage or tighter rules. Each record has one primary reading, including separate categories for jokes, praise, unclear or side remarks, and unavailable text.",
+      links: [
+        {
+          label: "Argues that an unwritten custom still matters",
+          id: "2128794355565744131",
+        },
+        {
+          label: "Asks which authority can enforce a fandom rule",
+          id: "2129096307826720908",
+        },
+        {
+          label: "Warns that cosplay opportunities may shrink",
+          id: "2128422728260792445",
+        },
+      ],
+    },
+    {
+      label: "Copyright infringement and respect are distinct claims",
+      text: "In an earlier close reading of six posts tagged for copyright or creator respect, one writer claimed copyright infringement, two said the cosplayer showed disrespect for the character, and one of those two also explicitly said she disrespected the creator. Three warned of harm to the work’s reputation or consequences for its creators. None of the six explicitly said copyright was irrelevant. Silence on copyright gives no basis for assigning that view.",
+      links: [
+        { label: "Infringement claim", id: "2128434484592927229" },
+        {
+          label: "Respect for the character and creator",
+          id: "2128310039819784221",
+        },
+        {
+          label: "Reputational or regulatory concern",
+          id: "2128479554436313089",
+        },
+      ],
+    },
+    {
+      label:
+        "Wearing a costume, filming and publishing raise different questions",
+      text: "In the earlier close reading of 19 posts on copyright, creator respect, public order or privacy, five writers flagged a passenger appearing in the photo or called for blurring. Another objected to both filming inside the train and posting the result online. Two writers called location or train photography disruptive, and two accepted riding in cosplay if others were undisturbed. These posts document the reasons people gave. Establishing harm or a rule violation would require evidence about the conduct, passengers, and the rule that applied.",
+      links: [
+        { label: "Request to blur a passenger", id: "2128157304726159602" },
+        {
+          label: "Objection to filming and publishing",
+          id: "2128434243512770728",
+        },
+        { label: "Acceptance of riding in costume", id: "2128164741403361431" },
+      ],
+    },
+    {
+      label: "Hostility can be directed at the cosplayer or at her critics",
+      text: "Of 227 posts coded as hostile or contemptuous, 86 targeted the cosplayer and 89 targeted other participants. In 11, the target was unclear. The expanded view adds 9 sarcastic posts with directed contempt. Targets can overlap. A privacy concern and an insult can appear in the same post.",
+      links: [
+        {
+          label: "Privacy claim paired with an insult toward the cosplayer",
+          id: "2128412369789628805",
+        },
+        {
+          label: "Hostile wording aimed at commenters",
+          id: "2128454483680076003",
+        },
+      ],
+    },
+    {
+      label: "The target differed across captured text languages",
+      text: "The cosplayer was a target in 82 of 157 hostile Japanese-language posts. In Chinese, 18 of 26 targeted Japan, Japanese people or Japanese culture. In English, 15 of 28 targeted other participants. These figures describe hostile posts within each language group. They cannot establish the authors’ nationalities.",
+      links: [
+        {
+          label: "Chinese-language comment about Japanese people",
+          id: "2130007940790677603",
+        },
+        {
+          label: "English example addressing other participants",
+          id: "2128454483680076003",
+        },
+      ],
+    },
+  ],
+  findings: [
+    {
+      label: "H1 · Language and criticism",
+      result: "Partially supported",
+      text: "In the original overall response coding, 238 of 412 Japanese-language posts were critical, compared with 35 of 231 readable posts in other languages. Repeated authors and selective visibility limit inference beyond this discussion.",
+    },
+    {
+      label: "H2 · Critics’ community affiliations",
+      result: "Insufficient evidence",
+      text: "An eight-profile check found one account with evidence of active cosplay. The small, purposive check cannot estimate the prevalence of cosplay or fan-creation roles among critics. Knowledge of an etiquette rule, language, and profile artwork cannot establish membership.",
+    },
+    {
+      label: "H3 · Etiquette and actual harm",
+      result: "Partially supported",
+      text: "In the initial 81-post argument review, etiquette and fan norms appeared in 53 and public order or privacy appeared in 14. Themes can overlap. A request to blur passengers documents a privacy concern. Actual disruption or a passenger complaint requires separate evidence.",
+    },
+    {
+      label: "H4 · Venue and copyright restrictions",
+      result: "Partially supported",
+      text: "Reviewed posts predicted reputational damage, legal restriction, or rights-holder intervention. The sources checked yielded no case-specific confirmation of a new restriction.",
+    },
+    {
+      label: "H5 · Reach of exclusionary language",
+      result: "Supported in the sample",
+      text: "The review includes an explicit demand that the cosplayer leave and never return, paired with a generalization about foreigners. That reply had 63 likes in the snapshot. Other exclusionary comments appeared among higher-liked posts, and the review also found language disparaging Japanese people.",
+    },
+    {
+      label: "H6 · China and the origin of the game",
+      result: "Partially supported",
+      text: "Chinese-language replies explicitly invited the cosplayer to China. One tied the invitation to the Genshin Impact character, and another Chinese-language reply invoked the game’s Chinese origin while criticizing the conduct. These examples establish the themes in the corpus, with uncertain prevalence.",
+    },
+    {
+      label: "H7 · Effects of a pile-on",
+      result: "Insufficient evidence",
+      text: "A backlash could discourage participation. Establishing that it actually reduced access would require later changes in permissions or participation, plus evidence linking those changes to the backlash.",
+    },
+  ],
+  evidence: [
+    {
+      label: "The original post and the participant’s account",
+      text: "On 1 December UTC, miquyo posted photos described as Vesna cosplay in the Tokyo metro. In a follow-up, the cosplayer said the negative reaction was online and reported friendly encounters in person. Those details are the participant’s account. The specific train operator remains unverified.",
+      links: [
+        { label: "Original post on X", source: "original" },
+        { label: "Participant’s follow-up", source: "response" },
+      ],
+    },
+    {
+      label: "Transit photography",
+      text: "Tokyo Metro’s hobby-photography guidance asks riders to avoid photographing passengers or staff without permission and sets safety conditions. No express costume ban appears in that document. Toei separately publishes restrictions for organized location shoots on its network. Applying any operator’s guidance to the event requires identifying the train, the conduct, and the applicable rule.",
+      links: [
+        { label: "Tokyo Metro photography guidance", source: "metro" },
+        { label: "Toei facility filming guidance", source: "toei" },
+      ],
+    },
+    {
+      label: "Convention rules and fan-content policy",
+      text: "Comic Market requires participants to change on site and bars arriving or leaving in costume. Its policy documents a specific convention’s requirements. HoYoverse’s help page discusses fan creation and directs readers to usage guidance. The cited material provides no evidence of an incident-specific statement or a general demand to keep all cosplay out of public view.",
+      links: [
+        { label: "Comic Market cosplay rules", source: "comiket" },
+        { label: "HoYoverse fan-content guidance", source: "publisher" },
+      ],
+    },
+    {
+      label: "What remains unverified",
+      text: "The sources checked did not establish a passenger complaint, venue or operator warning, HoYoverse objection, or case-linked loss of permission. They also did not establish a causal link between years of fan self-regulation and expanded access to venues.",
+      links: [],
+    },
+  ],
+  sources: {
+    original: "https://x.com/miquyo/status/2127809973451366744",
+    quotes: "https://x.com/miquyo/status/2127809973451366744/quotes",
+    mirror: "https://teapawt.org/i/status/2127809973451366744",
+    response: "https://x.com/miquyo/status/2128158700124901830",
+    metro:
+      "https://ssl.tokyometro.jp/support/faq_answer?faqno=OpenFAQ-000249&lang=ja",
+    toei: "https://www.kotsu.metro.tokyo.jp/other/shooting/",
+    comiket: "https://www.comiket.co.jp/info-a/TAFO/C108TAFO/cosplay.html",
+    publisher:
+      "https://support.hoyoverse.com/hc/en-us/articles/51005649400729-What-are-the-guidelines-for-creating-and-selling-fan-made-content",
+    search: "https://docs.x.com/x-api/posts/search/integrate/operators",
+  },
+} as const;
+
+export const practiceSources = {
+  machi: {
+    label: "Kikuchi & Shizuka · Miyashiro study, p. 25 (PDF, JA)",
+    href: "https://www.jstage.jst.go.jp/article/contentstourism/4/0/4_24/_pdf/-char/en#page=2",
+  },
+  comic: {
+    label: "Comic Market 108 · Changing and photography",
+    href: cosplayObservation.sources.comiket,
+  },
+  ike: {
+    label: "Ikebukuro Halloween 2026 · Participation rules",
+    href: "https://ikebukurocosplay.jp/en/rule/?id=faq",
+  },
+  city: {
+    label: "City of Nagoya · Public transport (JA)",
+    href: "https://cosplay-hosttown.nagoya/news/271/",
+  },
+  park: {
+    label: "acosta! Tsuruma Park · Arrival by car (JA)",
+    href: "https://acosta.jp/rule/tsuruma/",
+  },
+  metro: {
+    label: "Tokyo Metro · Photography FAQ (JA)",
+    href: cosplayObservation.sources.metro,
+  },
+  meicos: {
+    label: "Meicos · Travel and publication rules (JA)",
+    href: "https://worldcosplaysummit.jp/meicos/program/rules/",
+  },
+  jr: {
+    label: "JR East · Chigasaki event, §1(5) (PDF, JA)",
+    href: "https://www.jreast.co.jp/press/2025/yokohama/20251226_y01.pdf",
+  },
+  denmark: {
+    label: "Comic Con Denmark · Cosplay changing area",
+    href: "https://www.comiccondenmark.com/faq/",
+  },
+  sh: {
+    label: "Knews · Shanghai Metro response, 12 Jan 2024 (ZH)",
+    href: "https://m.kankanews.com/detail/ebyjZ7Oqpy3",
+  },
+  taipei: {
+    label: "Taipei Metro · Passenger dress guidance (ZH)",
+    href: "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=8DB65AD38053C356",
+  },
+  ny: {
+    label: "New York Comic Con · Cosplay Central",
+    href: "https://www.newyorkcomiccon.com/en-us/activities-and-interests/cosplay-central.html",
+  },
+  jpcc: {
+    label: "Japan Cosplay Committee · Posting photos (JA)",
+    href: "https://jpcc.or.jp/important-note/",
+  },
+} as const;
+
+export const practiceNavigation = {
+  "japan-etiquette": [
+    "Japan’s cosplay etiquette",
+    "日本的 Cosplay 惯例",
+    "日本のコスプレ慣習",
+    "Cosplay-Etikette in Japan",
+    "일본의 코스프레 관행",
+  ],
+  "international-practice": [
+    "Practices elsewhere",
+    "其他地区的做法",
+    "海外の事例",
+    "Internationale Beispiele",
+    "다른 지역의 사례",
+  ],
+  "japan-reasons": [
+    "Why these norms matter",
+    "日方给出的理由",
+    "慣習を守る理由",
+    "Begründungen aus Japan",
+    "일본에서 제시된 이유",
+  ],
+} as const;
+
+export const cosplayPractices = [
+  {
+    id: "japan-etiquette",
+    title: "Where does the custom apply in Japan?",
+    intro:
+      "Of 665 posts, 51 mainly urged people to follow local or fan etiquette, 32 favoured designated venues and 44 challenged unwritten rules or the authority behind them. Another 14 asked how visitors could find the rules. The dispute turns on whether a convention’s expectations follow someone onto an ordinary train. The operator in this case remains unconfirmed.",
+    items: [
+      {
+        scope: "Community practice",
+        title: "Where to change",
+        text: "A study of the Miyashiro street cosplay event describes a longstanding convention of keeping costumes and wigs within the event area. It also documents how organizers can turn a town into a venue. At Comic Market 108, participants had to arrive and leave out of costume and use designated changing rooms. The organizer could refuse entry to someone arriving in costume.",
+        sources: ["machi", "comic"],
+        posts: [
+          {
+            id: "2128324446436073760",
+            label:
+              "A writer calls this basic cosplay etiquette, even for an individual.",
+          },
+          {
+            id: "2128516262682841242",
+            label:
+              "Another argues that an event’s arrival rule ends at the event.",
+          },
+        ],
+      },
+      {
+        scope: "Public space",
+        title: "Where to walk and take pictures",
+        text: "Ikebukuro’s Halloween festival lets participants explore parts of the neighbourhood in costume. Its map identifies participating locations. Some shops remain off limits, and the festival generally requires changing on site, with an exception for a specific hotel plan. Streets shared with local residents still have everyday uses.",
+        sources: ["ike", "machi"],
+        posts: [],
+      },
+      {
+        scope: "Public transport",
+        title: "Who sets the conditions for the journey?",
+        text: "Nagoya asks costumed riders on the municipal subway and buses to consider other passengers. Staff may ask them to refrain from riding when crowds, safety or comfort are a concern. In the same city, acosta! at Tsuruma Park allows arrival in costume by car or taxi but bars participants from using shared trains or buses in costume. A participant can face both sets of conditions.",
+        sources: ["city", "park"],
+        posts: [
+          {
+            id: "2128716138905317415",
+            label:
+              "A commenter cites Nagoya’s municipal guidance in the debate.",
+          },
+        ],
+      },
+      {
+        scope: "Photography and publication",
+        title: "What changes when the camera comes out?",
+        text: "Tokyo Metro asks hobby photographers to avoid capturing passengers or staff without permission. Its photography FAQ contains no express costume ban. The Japan Cosplay Committee requires the subject’s permission to publish event photos online. JR East separately advertised a Chigasaki cosplay session with a plan allowing photos aboard a train moving into a rail yard. That permission was specific to the session.",
+        sources: ["metro", "jpcc", "jr"],
+        posts: [
+          {
+            id: "2128271040954638522",
+            label:
+              "This writer accepts unusual clothes but objects to taking pictures on a train.",
+          },
+          {
+            id: "2128164741403361431",
+            label:
+              "This reply considers riding in costume acceptable if other people are undisturbed.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "international-practice",
+    title: "How do other places handle the same decisions?",
+    intro:
+      "Compare arrival with arrival, riding with riding and photography with photography. These examples document particular events and networks. They cannot establish how common a practice is across a country.",
+    items: [
+      {
+        scope: "Arrival · Denmark",
+        title: "Comic Con Denmark encourages dressing before arrival",
+        text: "The organizer expects its changing area to be busy and advises visitors to arrive as fully dressed as possible. It reserves the space for finishing touches. Comic Market 108 directs visitors to change on site. The events give opposite advice about the very same step.",
+        sources: ["denmark", "comic"],
+        posts: [],
+      },
+      {
+        scope: "Travel · Shanghai",
+        title: "Metro staff described conditional access",
+        text: "In January 2024, Knews reported Shanghai Metro’s clarification after a cosplayer was stopped. Staff said passengers could ride in costume and might be asked to adjust a look likely to cause alarm, attract a crowd or disrupt service. This dated account qualifies the much broader assurance in one invitation to China.",
+        sources: ["sh"],
+        posts: [
+          {
+            id: "2129402303480275051",
+            label:
+              "A reply invites the cosplayer to China and reassures her about riding the metro in costume.",
+          },
+        ],
+      },
+      {
+        scope: "Travel · Taipei",
+        title: "The ordinary passenger rules apply by default",
+        text: "Taipei Metro explicitly includes cosplay among forms of dress generally treated like other passengers’ clothing. Staff can intervene over specific safety concerns and refuse carriage if those concerns remain after a warning. Neither transit example grants permission to photograph strangers.",
+        sources: ["taipei"],
+        posts: [],
+      },
+      {
+        scope: "Photography · New York",
+        title: "The person in costume still decides",
+        text: "New York Comic Con asks visitors to get permission before photographing a cosplayer or posing with them. Comic Market also requires permission for photos and asks people to keep walkways clear. The events share a consent principle even though arrival customs vary.",
+        sources: ["ny", "comic"],
+        posts: [],
+      },
+    ],
+  },
+  {
+    id: "japan-reasons",
+    title: "Why do some people in Japan defend these norms?",
+    intro:
+      "Organizers explain the conditions they set. Japanese-language contributors describe personal concerns, including possible consequences. Their language cannot establish nationality, and these examples do not measure Japanese public opinion. Expand a source below to compare the analysis with the captured wording.",
+    items: [
+      {
+        scope: "Shared space · Organizer and commenter",
+        title: "Give passersby a choice about joining in",
+        text: "Ikebukuro’s organizers point out that residents, shoppers and visitors still use the same streets. A Japanese-language writer says fans developed their own etiquette to avoid startling or inconveniencing people unfamiliar with cosplay.",
+        sources: ["ike", "machi"],
+        posts: [
+          {
+            id: "2128517844631711819",
+            label:
+              "The writer explains why fans try to avoid surprising bystanders.",
+          },
+        ],
+      },
+      {
+        scope: "Privacy · Operator and commenters",
+        title: "A quiet carriage can still have someone in the frame",
+        text: "Tokyo Metro cites personal information and privacy in its guidance. One writer asked for a bystander to be blurred. Another distinguished appearing in costume from photographing and posting. The image alone cannot tell us whether a passenger agreed or complained.",
+        sources: ["metro"],
+        posts: [
+          {
+            id: "2128157304726159602",
+            label: "A request to blur someone in the picture.",
+          },
+          {
+            id: "2128552714963747106",
+            label:
+              "A writer separates the clothing question from photography and bystanders.",
+          },
+        ],
+      },
+      {
+        scope: "Continued access · Organizer and commenters",
+        title: "Organizers want to keep future events possible",
+        text: "Ikebukuro’s organizers warn that breaches could make future events difficult to hold. Commenters describe trust earned over years and worry that complaints could lead to restrictions. We found no evidence that this post cost anyone a venue or triggered a new rule.",
+        sources: ["ike"],
+        posts: [
+          {
+            id: "2128649012756815926",
+            label: "A writer links community rules to trust built over time.",
+          },
+          {
+            id: "2128644071103295911",
+            label: "A writer fears that complaints could lead to restrictions.",
+          },
+        ],
+      },
+      {
+        scope: "Reputation · Research and fan interpretation",
+        title: "A character can become associated with the wearer’s conduct",
+        text: "Kikuchi and Shizuka describe concern about the impression a costume may leave of the original work. Meicos asks participants to protect the character’s image. One commenter frames restraint as respect for the creator. Another questions the leap from that expectation to a claim of infringement.",
+        sources: ["machi", "meicos"],
+        posts: [
+          {
+            id: "2128420811552039300",
+            label:
+              "A writer says a cosplayer can be seen as representing the work.",
+          },
+          {
+            id: "2128310039819784221",
+            label: "A critic invokes respect for the creator and character.",
+          },
+          {
+            id: "2128525486473240747",
+            label:
+              "A commenter asks for evidence behind claims about infringement.",
+          },
+        ],
+      },
+      {
+        scope: "Disagreement · Posts",
+        title:
+          "Should visitors know a custom they have never seen written down?",
+        text: "One writer compares following local etiquette to taking off shoes in a home. A second Japanese-language writer judges this particular costume by the space it occupies. An English-language reply asks how much unwritten etiquette a visitor could reasonably research. These are competing ways to judge the same journey.",
+        sources: [],
+        posts: [
+          {
+            id: "2128794355565744131",
+            label: "The analogy with removing shoes.",
+          },
+          {
+            id: "2128509553348341763",
+            label: "A comparison between bulky wings and ordinary clothing.",
+          },
+          {
+            id: "2128455423174840489",
+            label: "A visitor’s ability to anticipate unwritten expectations.",
+          },
+        ],
+      },
+    ],
+  },
+] as const satisfies readonly {
+  id: keyof typeof practiceNavigation;
+  title: string;
+  intro: string;
+  items: readonly {
+    scope: string;
+    title: string;
+    text: string;
+    sources: readonly (keyof typeof practiceSources)[];
+    posts: readonly { id: string; label: string }[];
+  }[];
+}[];
+
+export const wordingCopy = {
+  reasons: {
+    restricted: [
+      "X restricts who can view this post.",
+      "X 限制了这条帖子的可见范围。",
+      "X で閲覧が制限されています。",
+      "Auf X nur eingeschränkt sichtbar.",
+      "X에서 열람이 제한됩니다.",
+    ],
+    notFound: [
+      "X reported that the page was not found.",
+      "X 显示找不到该页面。",
+      "X ではページが見つかりません。",
+      "X meldete die Seite als nicht gefunden.",
+      "X에서 페이지를 찾을 수 없었습니다.",
+    ],
+  },
+  evidence: {
+    x: [
+      "Original view on X",
+      "X 原文模式",
+      "X の原文表示",
+      "Originalansicht auf X",
+      "X 원문 표시",
+    ],
+    matched: [
+      "X and mirror agree",
+      "X 与镜像正文一致",
+      "X とミラーが一致",
+      "X und Spiegel stimmen überein",
+      "X와 미러 일치",
+    ],
+    mirror: [
+      "Mirror text only",
+      "仅镜像正文",
+      "ミラー本文のみ",
+      "Nur Spiegeltext",
+      "미러 본문만 확인",
+    ],
+    nonverbal: [
+      "No words to assess",
+      "无可判读文字",
+      "判定できる文なし",
+      "Kein auswertbarer Text",
+      "판독할 문장 없음",
+    ],
+    unavailable: [
+      "Could not verify",
+      "无法核实",
+      "確認できず",
+      "Nicht verifizierbar",
+      "확인 불가",
+    ],
+  },
+  verification: [
+    "How was the wording checked?",
+    "正文是如何核实的？",
+    "本文の確認方法",
+    "Wie wurde der Wortlaut geprüft?",
+    "본문 확인 방법",
+  ],
+  mirrorLink: [
+    "View mirror",
+    "查看镜像",
+    "ミラーを見る",
+    "Spiegel öffnen",
+    "미러 보기",
+  ],
+  noAssessment: [
+    "Excluded from language, tone and stance comparisons.",
+    "未纳入语言、语气和立场对比。",
+    "言語・語調・立場の比較から除外しました。",
+    "Aus Sprach-, Ton- und Positionsvergleichen ausgeschlossen.",
+    "언어·어조·입장 비교에서 제외했습니다.",
+  ],
+  note: [
+    "Select a count to read the posts. The charts compare 643 texts checked on X. Posts without assessable wording are listed separately.",
+    "点击数字查看帖子。语言、语气和立场对比采用在 X 核对过的 643 条正文。无可判读文字和无法核实的记录单独列出。",
+    "件数を選ぶと投稿が読めます。言語・語調・立場の比較には X で確認した643件の本文を使い、判定できない投稿は別に示します。",
+    "Eine Zahl öffnet die Beiträge. Die Vergleiche beruhen auf 643 auf X geprüften Texten. Beiträge ohne auswertbaren Wortlaut sind separat aufgeführt.",
+    "숫자를 선택하면 게시물을 볼 수 있습니다. 언어·어조·입장은 X에서 확인한 본문 643건을 비교합니다. 판독하거나 확인할 수 없는 글은 별도로 표시합니다.",
+  ],
+} as const;
+
+export const cosplayArchiveCopy = {
+  navigation: [
+    "Study sections",
+    "研究分区",
+    "調査の各ページ",
+    "Bereiche der Studie",
+    "연구 메뉴",
+  ],
+  article: ["Research article", "研究文章", "調査記事", "Studie", "연구 기사"],
+  charts: [
+    "Interactive data",
+    "互动数据",
+    "対話型グラフ",
+    "Interaktive Daten",
+    "인터랙티브 데이터",
+  ],
+  data: ["All data", "全部数据", "全データ", "Alle Daten", "전체 데이터"],
+  all: ["All", "全部", "すべて", "Alle", "전체"],
+  search: [
+    "Search original text or a post ID",
+    "搜索原文或帖子 ID",
+    "収集本文・投稿 ID を検索",
+    "Text oder Beitrags-ID suchen",
+    "수집 본문 또는 게시물 ID 검색",
+  ],
+  reset: [
+    "Reset filters",
+    "重置筛选",
+    "絞り込みを解除",
+    "Filter zurücksetzen",
+    "필터 초기화",
+  ],
+  empty: [
+    "No posts match these filters.",
+    "没有符合当前条件的帖子。",
+    "該当する投稿はありません。",
+    "Keine passenden Beiträge.",
+    "조건에 맞는 게시물이 없습니다.",
+  ],
+  details: [
+    "View analysis and labels",
+    "查看分析与标注",
+    "分析と分類を見る",
+    "Analyse und Einordnung",
+    "분석 및 분류 보기",
+  ],
+  context: [
+    "Source post and six posts by the cosplayer · excluded from the 665",
+    "事件原帖与当事人的 6 条发言 · 不计入 665 条第三方帖子",
+    "元の投稿と本人の6件の投稿 · 第三者の665件には含みません",
+    "Ausgangsbeitrag und sechs Beiträge der Cosplayerin · separat von den 665",
+    "원글과 코스플레이어의 게시물 6건 · 제3자 게시물 665건에서 제외",
+  ],
+  original: [
+    "Original post",
+    "事件原帖",
+    "元の投稿",
+    "Ausgangsbeitrag",
+    "원글",
+  ],
+  limits: [
+    "Posts without verifiable wording retain their links and have no language, tone or stance rating.",
+    "无法核实或没有可判读文字的帖子只保留出处，不评定语种、语气和立场。",
+    "本文を確認できない場合も出典を残し、言語・語調・立場は判定しません。",
+    "Fehlt prüfbarer Wortlaut, bleiben die Links erhalten. Sprache, Ton und Haltung werden nicht bewertet.",
+    "본문을 확인할 수 없는 게시물은 출처를 보존하고 언어·어조·입장을 평가하지 않습니다.",
+  ],
+} as const;
+
+export const readingDeskCopy = {
+  topics: [
+    "Explore a question",
+    "选择想了解的问题",
+    "問いを選ぶ",
+    "Eine Frage auswählen",
+    "살펴볼 질문",
+  ],
+  subject: [
+    "What do the posts say about this?",
+    "发帖者对此怎么看？",
+    "この点をどう考えている？",
+    "Welche Positionen vertreten die Beiträge?",
+    "이 문제를 어떻게 보는가?",
+  ],
+  tone: [
+    "How do people talk about this?",
+    "谈到这件事时，是什么语气？",
+    "どんな語調で語られている？",
+    "In welchem Ton wird darüber gesprochen?",
+    "어떤 어조로 이야기하는가?",
+  ],
+  scope: [
+    "{n} posts discuss this topic",
+    "{n} 条帖子谈到这个话题",
+    "この話題に触れた投稿は {n} 件",
+    "{n} Beiträge zu diesem Thema",
+    "이 주제를 다룬 게시물 {n}건",
+  ],
+  nPosts: ["{n} posts", "{n} 条帖子", "{n} 件", "{n} Beiträge", "{n}건"],
+  whole: [
+    "All languages",
+    "所有语言合计",
+    "全言語の合計",
+    "Alle Sprachen",
+    "전체 언어 합계",
+  ],
+  languages: [
+    "Compare languages",
+    "分语言对比",
+    "言語別に比較",
+    "Sprachen vergleichen",
+    "언어별 비교",
+  ],
+  share: [
+    "Share of these posts. Select a bar to read the originals.",
+    "色条显示本组帖子占比。点一行，在下方读原文。",
+    "割合の分母はこのグループの投稿数です。行を選ぶと下に原文が表示されます。",
+    "Anteil an den Beiträgen der Gruppe. Eine Zeile öffnet die Originaltexte.",
+    "막대는 그룹 내 게시물 비율입니다. 행을 누르면 아래에서 원문을 볼 수 있습니다.",
+  ],
+  more: [
+    "Show all {n} languages",
+    "展开全部 {n} 种原文语言",
+    "{n} 言語すべてを表示",
+    "Alle {n} Sprachen anzeigen",
+    "전체 {n}개 언어 보기",
+  ],
+  fewer: [
+    "Show the three largest groups",
+    "只看帖数最多的三种语言",
+    "投稿数の多い3言語を表示",
+    "Nur die drei größten Gruppen",
+    "게시물이 많은 세 언어만 보기",
+  ],
+  extras: [
+    "Explore further",
+    "进一步探索",
+    "さらに詳しく",
+    "Weitere Auswertungen",
+    "더 살펴보기",
+  ],
+  advanced: [
+    "Build a comparison",
+    "自定义对比",
+    "条件を選んで比較",
+    "Eigener Vergleich",
+    "맞춤 비교",
+  ],
+  advancedHint: [
+    "Combine topics, languages, stances and tone",
+    "自由组合话题、语言、立场和语气",
+    "話題・言語・立場・語調を組み合わせる",
+    "Themen, Sprachen, Positionen und Ton kombinieren",
+    "주제·언어·입장·어조 조합",
+  ],
+  filters: [
+    "Filter posts",
+    "筛选帖子",
+    "投稿を絞り込む",
+    "Beiträge filtern",
+    "게시물 필터",
+  ],
+  applying: [
+    "Filters active",
+    "已启用筛选",
+    "絞り込み中",
+    "Filter aktiv",
+    "필터 적용 중",
+  ],
+  issue: {
+    wear: [
+      "Cosplay in public",
+      "公共场所穿装",
+      "公共の場でのコスプレ",
+      "Cosplay in der Öffentlichkeit",
+      "공공장소에서 의상 착용",
+    ],
+    shoot: [
+      "Taking photos on the train",
+      "在车厢内拍照",
+      "車内での撮影",
+      "Fotografieren im Zug",
+      "열차 안에서 촬영",
+    ],
+    attacks: [
+      "Online attacks on the cosplayer",
+      "网友对当事人的围攻",
+      "本人への集中攻撃",
+      "Onlinekritik an der Cosplayerin",
+      "당사자에 대한 온라인 비난",
+    ],
+    privacy: [
+      "Passenger privacy",
+      "乘客入镜与隐私",
+      "乗客の写り込み",
+      "Privatsphäre der Fahrgäste",
+      "승객 노출과 사생활",
+    ],
+    rights: [
+      "Copyright and permission",
+      "版权与授权",
+      "著作権と許諾",
+      "Urheberrecht und Erlaubnis",
+      "저작권과 이용 허락",
+    ],
+    respect: [
+      "Respect for the original work",
+      "对原作与作者的尊重",
+      "原作や作者への敬意",
+      "Respekt für Werk und Urheber",
+      "원작과 창작자 존중",
+    ],
+  },
+} as const;
+
+export const cosplayDashboardCopy = {
+  title: [
+    "Cosplay on a Tokyo train",
+    "东京列车 Cosplay 争议",
+    "東京の列車でのコスプレをめぐる議論",
+    "Cosplay in einem Zug in Tokio",
+    "도쿄 열차 코스프레 논쟁",
+  ],
+  section: [
+    "Social Observations",
+    "社会观察",
+    "社会観察",
+    "Gesellschaftsbeobachtungen",
+    "사회 관찰",
+  ],
+  report: [
+    "Read the research report",
+    "阅读研究报告",
+    "調査報告を読む",
+    "Forschungsbericht lesen",
+    "연구 보고서 읽기",
+  ],
+  intro: [
+    "Compare stances and tone in public reactions to a Genshin Impact cosplay post on a Tokyo train.",
+    "比较东京列车上《原神》Cosplay 帖子引发的公开讨论，查看不同群组的立场和语气。",
+    "東京の列車内で撮影された『原神』のコスプレ投稿に対する公開反応を、立場と語調で比較します。",
+    "Vergleiche Positionen und Ton öffentlicher Reaktionen auf einen Genshin-Impact-Cosplay-Post aus einem Zug in Tokio.",
+    "도쿄 전철에서 촬영한 《원신》 코스프레 게시물에 달린 공개 반응을 살펴보고 그룹별 입장과 어조를 비교해 보세요.",
+  ],
+  browseLanguages: [
+    "Browse all third-party posts by language",
+    "按语言查看全部第三方帖子",
+    "第三者の全投稿を言語別に見る",
+    "Alle Beiträge Dritter nach Sprache ansehen",
+    "제3자 게시물 전체를 언어별로 보기",
+  ],
+  captured: [
+    "Posts captured",
+    "收录帖子",
+    "収集した投稿",
+    "Erfasste Beiträge",
+    "수집한 게시물",
+  ],
+  assessed: [
+    "Readable third-party posts",
+    "已评估的第三方帖子",
+    "分類した第三者の投稿",
+    "Bewertete Beiträge Dritter",
+    "분석한 제3자 게시물",
+  ],
+  cutoff: [
+    "Posting cutoff (Tokyo time)",
+    "发帖截止（东京时间）",
+    "投稿の締切（日本時間）",
+    "Stichtag für Beiträge (Tokio)",
+    "게시물 마감 시각(도쿄 기준)",
+  ],
+  compare: [
+    "Compare reactions",
+    "立场、语气与语言对比",
+    "反応を比較",
+    "Reaktionen vergleichen",
+    "입장·어조·언어 비교",
+  ],
+  direct: [
+    "Side by side",
+    "并排对比",
+    "並べて比較",
+    "Direktvergleich",
+    "나란히 비교",
+  ],
+  matrix: ["Full matrix", "完整矩阵", "全項目の表", "Gesamttabelle", "전체 표"],
+  readChart: [
+    "How to read this chart",
+    "统计口径与分类说明",
+    "集計方法と分類",
+    "Zählweise und Kategorien",
+    "집계 기준과 분류 방법",
+  ],
+  ratio: [
+    "Each bar shows a share of the posts in its column. Select a value for the text and X link.",
+    "每列按本组帖数计算占比。点击数值，下方可查看正文和 X 原帖。",
+    "各列の投稿数に占める割合です。数値を選ぶと本文と X のリンクを下に表示します。",
+    "Jeder Balken zeigt den Anteil an den Beiträgen seiner Spalte. Ein Klick öffnet Text und X-Link unter der Grafik.",
+    "각 열의 전체 게시물 수를 기준으로 비율을 계산합니다. 수치를 누르면 아래에서 본문과 X 원문 링크를 볼 수 있습니다.",
+  ],
+  groupPage: [
+    "Groups {start}–{end} of {total}",
+    "第 {start}–{end} 组，共 {total} 组",
+    "全 {total} 組中 {start}〜{end} 組",
+    "Gruppen {start}–{end} von {total}",
+    "총 {total}개 그룹 중 {start}–{end}",
+  ],
+  nextGroups: [
+    "Next groups",
+    "下一组",
+    "次のグループ",
+    "Weitere Gruppen",
+    "다음 그룹",
+  ],
+  previousGroups: [
+    "Previous groups",
+    "上一组",
+    "前のグループ",
+    "Vorherige Gruppen",
+    "이전 그룹",
+  ],
+  topicLimit: [
+    "A post can discuss multiple topics. Each post counts once in the sample and once per matching topic.",
+    "一帖可涉及多个话题。样本量按帖子去重，各话题的数量不能直接相加。",
+    "1件に複数の話題が含まれるため、話題別の件数は合算できません。",
+    "Ein Beitrag kann mehrere Themen behandeln. Die Stichprobe zählt jeden Beitrag nur einmal.",
+    "한 게시물에 여러 주제가 포함될 수 있습니다. 표본 수는 중복을 제외합니다.",
+  ],
+  rowDimension: [
+    "Group posts by",
+    "分组依据",
+    "グループ分けの基準",
+    "Beiträge gruppieren nach",
+    "게시물 분류 기준",
+  ],
+  measure: [
+    "Compare within groups",
+    "组内对比指标",
+    "グループ内で比べる項目",
+    "Innerhalb der Gruppen vergleichen",
+    "그룹 내 비교 항목",
+  ],
+  swap: [
+    "Swap grouping and comparison",
+    "交换分组依据和对比指标",
+    "グループ分けと比較項目を入れ替える",
+    "Gruppierung und Vergleich tauschen",
+    "분류 기준과 비교 항목 바꾸기",
+  ],
+  filterLanguages: [
+    "Post languages · Select one or more",
+    "帖子原文语言（可多选）",
+    "投稿の原文言語（複数選択可）",
+    "Originalsprachen der Beiträge · Mehrfachauswahl",
+    "게시물 원문 언어 (복수 선택 가능)",
+  ],
+  filteredPosts: [
+    "Posts in this comparison · {count} of {total}",
+    "本次对比 {count} 条，共 {total} 条可读帖子",
+    "比較対象 {count} 件（本文を確認できた全 {total} 件）",
+    "Beiträge im Vergleich · {count} von {total}",
+    "비교 대상 {count}건 · 읽을 수 있는 전체 게시물 {total}건",
+  ],
+  denominator: [
+    "Rows are grouped by {rows}. Each percentage uses the post count (n) in that row.",
+    "每行按{rows}分组。百分比以该行的帖子总数（n）为分母。",
+    "{rows}で行を分けます。割合の分母は各行の投稿数（n）です。",
+    "Die Zeilen sind nach {rows} gruppiert. Jeder Prozentwert bezieht sich auf die Beitragszahl (n) seiner Zeile.",
+    "{rows}별로 행을 구분합니다. 각 행의 전체 게시물 수(n)를 기준으로 비율을 계산합니다.",
+  ],
+  chartHint: [
+    "Select a color segment or cell to see the posts behind it.",
+    "点击色块，下方可查看正文和 X 原帖。",
+    "色の区分やセルを選ぶと、該当する投稿を確認できます。",
+    "Wähle ein Segment oder eine Zelle, um die zugehörigen Beiträge zu sehen.",
+    "색상 영역을 누르면 아래에서 본문과 X 원문 링크를 볼 수 있습니다.",
+  ],
+  view: ["Chart display", "图表样式", "表示形式", "Darstellung", "차트 유형"],
+  composition: [
+    "Composition",
+    "构成图",
+    "構成比",
+    "Gestapelte Balken",
+    "구성비",
+  ],
+  heatmap: ["Heatmap", "热力图", "ヒートマップ", "Heatmap", "히트맵"],
+  breakdown: [
+    "Three positions on the shoot and the backlash",
+    "关于拍摄和围攻的三种立场",
+    "支持・批判・反発への批判",
+    "Unterstützung, Kritik und Gegenreaktion",
+    "촬영과 집단 공격에 관한 세 가지 입장",
+  ],
+  small: [
+    "Small sample",
+    "小样本",
+    "少数のサンプル",
+    "Kleine Stichprobe",
+    "소표본",
+  ],
+  smallNote: [
+    "Groups with fewer than 10 posts are marked as small samples.",
+    "少于 10 条的群组标为小样本。",
+    "10 件未満のグループには少数のサンプルと表示します。",
+    "Gruppen mit weniger als 10 Beiträgen sind als kleine Stichprobe markiert.",
+    "게시물이 10건 미만인 그룹에는 소표본 표시가 붙습니다.",
+  ],
+  noData: [
+    "No coded posts match this comparison.",
+    "没有符合这一对比条件的已编码帖子。",
+    "この条件に該当する判定済み投稿はありません。",
+    "Für diesen Vergleich liegen keine codierten Beiträge vor.",
+    "조건에 맞는 게시물이 없습니다.",
+  ],
+  sourcePosts: [
+    "Matching posts",
+    "对应帖子",
+    "該当する投稿",
+    "Zugehörige Beiträge",
+    "해당 게시물",
+  ],
+  sourceTextNote: [
+    "Posts appear in their original language with links to X.",
+    "仅展示帖子原文和出处。",
+    "投稿は原文と出典を表示します。",
+    "Die Beiträge erscheinen in der Originalsprache mit Quellenlink.",
+    "게시물은 원문과 출처로 표시합니다.",
+  ],
+  sourceNoText: [
+    "No readable text was available in the capture.",
+    "采集时没有可读文字。",
+    "収集時に読めるテキストがありませんでした。",
+    "Bei der Erfassung war kein lesbarer Text verfügbar.",
+    "수집 당시 읽을 수 있는 본문이 없었습니다.",
+  ],
+  closeSources: ["Close", "关闭", "閉じる", "Schließen", "닫기"],
+  openSource: [
+    "Open on X",
+    "查看 X 原帖",
+    "X で元の投稿を開く",
+    "Auf X öffnen",
+    "X에서 원문 보기",
+  ],
+  sourceLoading: [
+    "Loading post links…",
+    "正在加载原帖链接…",
+    "投稿リンクを読み込み中…",
+    "Beitragslinks werden geladen…",
+    "원문 링크를 불러오는 중…",
+  ],
+  sourceError: [
+    "Post links could not be loaded.",
+    "未能加载原帖链接。",
+    "投稿リンクを読み込めませんでした。",
+    "Die Beitragslinks konnten nicht geladen werden.",
+    "원문 링크를 불러오지 못했습니다.",
+  ],
+  retrySources: ["Retry", "重试", "再試行", "Erneut versuchen", "다시 시도"],
+  moreSources: [
+    "Show more posts",
+    "查看更多帖子",
+    "さらに投稿を表示",
+    "Weitere Beiträge anzeigen",
+    "게시물 더 보기",
+  ],
+  sourceProgress: [
+    "Showing {count} of {total}",
+    "已显示 {count} 条，共 {total} 条",
+    "{total} 件中 {count} 件を表示",
+    "{count} von {total} angezeigt",
+    "총 {total}건 중 {count}건 표시",
+  ],
+  countOf: [
+    "{count} of {total} posts",
+    "{total} 条帖子中有 {count} 条",
+    "{total} 件中 {count} 件",
+    "{count} von {total} Beiträgen",
+    "게시물 {total}건 중 {count}건",
+  ],
+  coverageNote: [
+    "The charts describe the captured X sample. The research report explains collection gaps and includes research sources.",
+    "图表描述的是本次采集的 X 样本。研究报告说明采集缺口，并附研究出处。",
+    "グラフは収集できた X のサンプルを示しています。収集上の制約と出典は調査報告に記載しています。",
+    "Die Diagramme beschreiben die erfasste X-Stichprobe. Der Forschungsbericht erläutert Erfassungslücken und nennt die Quellen.",
+    "이 차트는 수집한 X 게시물 표본을 보여 줍니다. 수집 범위의 한계와 출처는 연구 보고서에서 확인할 수 있습니다.",
+  ],
+  dimensions: {
+    language: ["Language", "语言", "言語", "Sprache", "언어"],
+    topic: ["Topic", "话题", "話題", "Thema", "주제"],
+    postType: [
+      "Post type",
+      "帖子类型",
+      "投稿の種類",
+      "Beitragsart",
+      "게시물 유형",
+    ],
+    likes: ["Likes", "点赞数", "いいね数", "Likes", "좋아요 수"],
+    date: ["Posting date", "发帖日期", "投稿日", "Datum", "게시일"],
+    stance: ["Stance", "立场", "立場", "Position", "입장"],
+    tone: [
+      "Emotional tone",
+      "情绪语气",
+      "感情的な語調",
+      "Emotionaler Ton",
+      "감정과 어조",
+    ],
+  },
+  notes: {
+    language: [
+      "Language describes the checked text, and gives no evidence of citizenship.",
+      "语种指复核正文所用语言，无法据此推断国籍。",
+      "言語は確認した本文に基づき、国籍を示しません。",
+      "Die Sprache des geprüften Texts gibt keinen Aufschluss über die Staatsangehörigkeit.",
+      "확인한 본문의 언어로 국적을 판단할 수 없습니다.",
+    ],
+    topic: [
+      "Topics were assigned from review notes and checks of selected originals for all 643 readable posts. Topics can overlap.",
+      "根据逐帖复核记录及部分原文回查，为 643 条可读帖子标注话题。一帖可以涉及多个话题。",
+      "本文を確認できた643件を記録と一部の原文から分類しました。複数の話題を含む投稿もあります。",
+      "Alle 643 lesbaren Beiträge wurden anhand der Prüfnotizen und ausgewählter Originale thematisch eingeordnet. Mehrere Themen sind möglich.",
+      "읽을 수 있는 643건의 검토 기록과 일부 원문을 바탕으로 분류했습니다. 여러 주제에 해당할 수 있습니다.",
+    ],
+    postType: [
+      "Replies with an unverified immediate parent appear in separate groups.",
+      "无法确认直接回复对象的帖子单独分组。",
+      "直接の返信先を確認できなかった投稿は別のグループに表示します。",
+      "Antworten mit ungeklärtem direktem Bezug stehen in separaten Gruppen.",
+      "어떤 글에 직접 답했는지 확인되지 않은 답글은 별도 그룹으로 분류합니다.",
+    ],
+    likes: [
+      "Groups use the like count recorded at capture time. Each post counts once.",
+      "按采集时记录的点赞数分组，每帖计一次。",
+      "収集時点のいいね数で分け、各投稿を一度ずつ数えます。",
+      "Die Gruppen verwenden die bei der Erfassung sichtbaren Likes. Jeder Beitrag zählt einmal.",
+      "수집 당시의 좋아요 수로 구분하며 게시물마다 한 번씩 집계합니다.",
+    ],
+    date: [
+      "Dates use Tokyo time. The opening and cutoff dates cover partial days.",
+      "日期按东京时间计算，首日和截止日仅覆盖部分时段。",
+      "日付は日本時間です。開始日と締切日は一日の一部のみを集計しています。",
+      "Die Daten folgen der Ortszeit in Tokio. Der erste und der letzte Tag sind nur teilweise erfasst.",
+      "날짜는 도쿄 시간 기준입니다. 첫날과 마감일은 하루 중 일부 시간만 포함합니다.",
+    ],
+    stance: [
+      "Each question is coded separately. No clear position includes silence and ambiguity. The research report also preserves the earlier overall response categories.",
+      "每个问题单独判断。未明确表态包括没有提及和无法确定。研究报告另列最初的整体回应分类。",
+      "問いごとに判断します。言及のない場合や曖昧な場合は立場不明です。調査報告には当初の総合分類も掲載しています。",
+      "Jede Frage wird einzeln bewertet. Fehlende oder mehrdeutige Aussagen gelten als unklar. Der Forschungsbericht enthält auch die ursprüngliche Gesamteinordnung.",
+      "문제별로 따로 판단합니다. 언급이 없거나 모호하면 입장 불명으로 분류합니다. 연구 보고서에는 초기 분류도 보존했습니다.",
+    ],
+    tone: [
+      "Tone describes how the writer expresses a view. A writer may direct hostility at the cosplayer, other commenters, or a wider group.",
+      "语气标签说明发帖者怎样表达。发帖者的敌意可能指向这位 Cosplayer、其他评论者或某个群体。",
+      "語調は投稿者の表現の仕方を示します。投稿者はコスプレイヤー、別の投稿者、または集団に敵意を向けることがあります。",
+      "Der Ton beschreibt die Ausdrucksweise der Verfassenden. Ihre Feindseligkeit kann sich gegen die Cosplayerin, andere Kommentierende oder eine Gruppe richten.",
+      "어조는 작성자가 의견을 표현하는 방식입니다. 적대감이 향하는 대상은 코스플레이어, 다른 댓글 작성자 또는 특정 집단일 수 있습니다.",
+    ],
+  },
+  groups: {
+    ja: ["Japanese", "日语", "日本語", "Japanisch", "일본어"],
+    en: ["English", "英语", "英語", "Englisch", "영어"],
+    zh: ["Chinese", "中文", "中国語", "Chinesisch", "중국어"],
+    it: ["Italian", "意大利语", "イタリア語", "Italienisch", "이탈리아어"],
+    pt: [
+      "Portuguese",
+      "葡萄牙语",
+      "ポルトガル語",
+      "Portugiesisch",
+      "포르투갈어",
+    ],
+    fr: ["French", "法语", "フランス語", "Französisch", "프랑스어"],
+    es: ["Spanish", "西班牙语", "スペイン語", "Spanisch", "스페인어"],
+    ru: ["Russian", "俄语", "ロシア語", "Russisch", "러시아어"],
+    de: ["German", "德语", "ドイツ語", "Deutsch", "독일어"],
+    th: ["Thai", "泰语", "タイ語", "Thailändisch", "태국어"],
+    ko: ["Korean", "韩语", "韓国語", "Koreanisch", "한국어"],
+    und: ["Undetermined", "未确定", "判定不能", "Unbestimmt", "언어 미상"],
+    in: [
+      "Indonesian",
+      "印度尼西亚语",
+      "インドネシア語",
+      "Indonesisch",
+      "인도네시아어",
+    ],
+    publicOrder: [
+      "Public order or privacy",
+      "公共秩序或隐私",
+      "公共の秩序・プライバシー",
+      "Öffentliche Ordnung oder Privatsphäre",
+      "공공질서 또는 사생활",
+    ],
+    etiquette: [
+      "Etiquette and fan norms",
+      "礼仪与社群规范",
+      "マナーとファンの規範",
+      "Etikette und Fan-Normen",
+      "예절과 팬 커뮤니티 규범",
+    ],
+    consequences: [
+      "Predicted consequences",
+      "预期后果",
+      "予想される影響",
+      "Erwartete Folgen",
+      "예상되는 결과",
+    ],
+    copyright: [
+      "Copyright and creator respect",
+      "版权与对创作者的尊重",
+      "著作権と制作者への敬意",
+      "Urheberrecht und Respekt vor Kreativen",
+      "저작권과 창작자 존중",
+    ],
+    freedom: [
+      "Freedom or critique of overreach",
+      "自由或对过度约束的批评",
+      "自由・過度な制約への批判",
+      "Freiheit oder Kritik an übermäßigen Regeln",
+      "자유 또는 과도한 규제에 대한 비판",
+    ],
+    exclusion: [
+      "Exclusion or personal/identity rhetoric",
+      "排斥或针对个人与身份的言论",
+      "排除・個人や属性をめぐる言説",
+      "Ausgrenzung oder Aussagen über Personen und Identität",
+      "배척이나 개인·정체성을 겨냥한 발언",
+    ],
+    international: [
+      "International comparison",
+      "跨国比较",
+      "国際比較",
+      "Ländervergleich",
+      "국가 간 비교",
+    ],
+    quote: [
+      "Direct quote",
+      "直接引用帖",
+      "直接の引用投稿",
+      "Direktes Zitat",
+      "직접 인용 글",
+    ],
+    reply: [
+      "Direct reply",
+      "直接回复",
+      "直接の返信",
+      "Direkte Antwort",
+      "직접 답글",
+    ],
+    nested_reply: [
+      "Confirmed nested reply",
+      "已确认的嵌套回复",
+      "確認済みの入れ子返信",
+      "Bestätigte verschachtelte Antwort",
+      "답글에 달린 답글로 확인됨",
+    ],
+    thread_reply: [
+      "Thread reply · parent unverified",
+      "主题串回复 · 对象未确认",
+      "スレッドの返信 · 返信先未確認",
+      "Thread-Antwort · Bezug ungeklärt",
+      "스레드 내 답글 · 직접 답한 대상 미확인",
+    ],
+    conversation_reply: [
+      "Conversation reply · parent unverified",
+      "会话回复 · 对象未确认",
+      "会話内の返信 · 返信先未確認",
+      "Gesprächsantwort · Bezug ungeklärt",
+      "대화 내 답글 · 직접 답한 대상 미확인",
+    ],
+    zero: ["0 likes", "0 个赞", "いいね 0 件", "0 Likes", "좋아요 0개"],
+    low: [
+      "1–4 likes",
+      "1–4 个赞",
+      "いいね 1〜4 件",
+      "1–4 Likes",
+      "좋아요 1~4개",
+    ],
+    middle: [
+      "5–24 likes",
+      "5–24 个赞",
+      "いいね 5〜24 件",
+      "5–24 Likes",
+      "좋아요 5~24개",
+    ],
+    high: [
+      "25+ likes",
+      "25 个赞及以上",
+      "いいね 25 件以上",
+      "Mindestens 25 Likes",
+      "좋아요 25개 이상",
+    ],
+    missing: [
+      "Likes unavailable",
+      "点赞数未知",
+      "いいね数不明",
+      "Likes unbekannt",
+      "좋아요 수 미상",
+    ],
+    critical: [
+      "The writer criticizes the train shoot or the cosplayer",
+      "发帖者批评地铁拍摄或这位 Cosplayer",
+      "投稿者は車内撮影やコスプレイヤーを批判",
+      "Die Verfassenden kritisieren die Aufnahmen im Zug oder die Cosplayerin",
+      "작성자가 전철 내 촬영이나 해당 코스플레이어를 비판함",
+    ],
+    defends: [
+      "The writer defends wearing the costume or taking the photos on the train",
+      "发帖者支持在列车上穿这套服装或拍照",
+      "投稿者は車内での衣装の着用または撮影を擁護",
+      "Die Verfassenden verteidigen das Kostüm oder die Fotos im Zug",
+      "작성자가 열차 내 의상 착용 또는 촬영을 옹호함",
+    ],
+    criticalOpposes: [
+      "The writer criticizes the train shoot or the cosplayer and opposes the pile-on",
+      "发帖者批评地铁拍摄或这位 Cosplayer，同时反对网友围攻她",
+      "投稿者は車内撮影やコスプレイヤーを批判しつつ、集団攻撃には反対",
+      "Die Verfassenden kritisieren die Aufnahmen oder die Cosplayerin und lehnen kollektive Angriffe auf sie ab",
+      "작성자가 촬영이나 코스플레이어를 비판하면서도 집단 공격에 반대함",
+    ],
+    opposes: [
+      "The writer opposes attacks on the cosplayer or restrictions on public cosplay",
+      "发帖者反对网友围攻这位 Cosplayer，或反对限制公共场所 Cosplay",
+      "投稿者はコスプレイヤーへの集団攻撃や公共の場でのコスプレ規制に反対",
+      "Die Verfassenden lehnen Angriffe auf die Cosplayerin oder Einschränkungen von Cosplay im öffentlichen Raum ab",
+      "작성자가 코스플레이어에 대한 집단 공격이나 공공장소 코스프레 제한에 반대함",
+    ],
+    mixed: [
+      "The writer expresses mixed views",
+      "发帖者表达多种立场",
+      "投稿者は複数の立場を表明",
+      "Die Verfassenden äußern gemischte Ansichten",
+      "작성자가 여러 입장을 함께 밝힘",
+    ],
+    neutral: [
+      "The writer reports or summarizes the discussion neutrally",
+      "发帖者中立陈述或转述讨论内容",
+      "投稿者は中立的に報告または要約",
+      "Die Verfassenden berichten neutral über die Diskussion",
+      "작성자가 중립적으로 서술하거나 논의를 요약함",
+    ],
+    praise: [
+      "The writer praises the costume",
+      "发帖者称赞这套 Cosplay 服装",
+      "投稿者はコスプレ衣装を称賛",
+      "Die Verfassenden loben das Kostüm",
+      "작성자가 코스프레 의상을 칭찬함",
+    ],
+    joke: [
+      "The writer mainly makes a joke",
+      "发帖者以开玩笑为主",
+      "投稿者は主に冗談を述べる",
+      "Die Verfassenden machen vor allem einen Scherz",
+      "작성자가 주로 농담을 함",
+    ],
+    unclear: [
+      "The writer’s stance is unclear",
+      "发帖者的立场不明确",
+      "投稿者の立場は不明",
+      "Die Position der Verfassenden bleibt unklar",
+      "작성자의 입장이 불분명함",
+    ],
+  },
+  stanceKeys: [
+    "defends",
+    "critical",
+    "opposes",
+    "criticalOpposes",
+    "mixed",
+    "neutral",
+    "praise",
+    "joke",
+    "unclear",
+  ],
+  toneLabels: [
+    [
+      "Hostility or contempt",
+      "敌意或轻蔑",
+      "敵意・軽蔑",
+      "Feindseligkeit oder Verachtung",
+      "적대감 또는 경멸",
+    ],
+    [
+      "Concern or disapproval",
+      "担忧或不认同",
+      "懸念・不賛同",
+      "Besorgnis oder Missbilligung",
+      "우려 또는 반대",
+    ],
+    ["Sarcasm", "讽刺", "皮肉", "Sarkasmus", "비꼼"],
+    [
+      "Matter-of-fact",
+      "平实陈述",
+      "淡々とした記述",
+      "Sachlichkeit",
+      "담담한 서술",
+    ],
+    [
+      "Appreciation or warmth",
+      "欣赏或友善",
+      "称賛・好意",
+      "Wertschätzung oder Wärme",
+      "호감 또는 친근함",
+    ],
+    ["Playfulness", "轻松调侃", "遊び心", "Verspieltheit", "가벼운 농담"],
+    [
+      "Unclear or unavailable",
+      "语气不明或缺失",
+      "語調不明・取得不可",
+      "Unklar oder nicht verfügbar",
+      "어조 불명 또는 본문 누락",
+    ],
+  ],
 } as const;
 
 export const panelTools = {
@@ -539,8 +2051,33 @@ export function readingTime(note: Note) {
 // Browser-selected translations; English remains the static rendering default.
 export const translations: Record<
   string,
-  { zh: string; ja: string; de: string }
+  { zh: string; ja: string; de: string; ko?: string }
 > = {
+  "Case studies of online public discourse with documented sources, sentiment analysis, and explicit observation windows.":
+    {
+      zh: "通过有明确截止时间的案例研究，结合原帖与情绪分析，观察网上的公共讨论。",
+      ja: "対象期間を定めた事例を通じ、出典と語調の分析からオンラインの議論を読み解きます。",
+      de: "Fallstudien zu öffentlichen Online-Debatten mit Quellen, Stimmungsanalysen und klaren Beobachtungszeiträumen.",
+      ko: "명시된 관찰 기간과 출처, 감정 분석을 바탕으로 온라인 공론을 살펴보는 사례 연구입니다.",
+    },
+  "Social Observations": {
+    ko: "사회 관찰",
+    zh: "社会观察",
+    ja: "社会観察",
+    de: "Gesellschaftsbeobachtungen",
+  },
+  "Open the interactive dashboard": {
+    ko: "대시보드 열기",
+    zh: "打开互动图表",
+    ja: "インタラクティブなグラフを開く",
+    de: "Interaktives Dashboard öffnen",
+  },
+  "Read the research report": {
+    ko: "연구 보고서 읽기",
+    zh: "阅读研究报告",
+    ja: "調査報告を読む",
+    de: "Forschungsbericht lesen",
+  },
   "Code, tools & little experiments.": {
     zh: "写点代码，玩点有趣的。",
     ja: "コードとツール、ちょっとした実験。",
@@ -935,6 +2472,7 @@ export const translations: Record<
     },
 
   "Source on GitHub": {
+    ko: "GitHub 소스 코드",
     zh: "GitHub 源码",
     ja: "GitHub のソース",
     de: "Quellcode auf GitHub",
@@ -1059,11 +2597,13 @@ export const translations: Record<
     de: "Alle Notizen",
   },
   Lab: {
+    ko: "실험실",
     zh: "实验室",
     ja: "ラボ",
     de: "Labor",
   },
   Projects: {
+    ko: "프로젝트",
     zh: "项目",
     ja: "プロジェクト",
     de: "Projekte",
@@ -1079,21 +2619,25 @@ export const translations: Record<
     de: "Notizen",
   },
   About: {
+    ko: "소개",
     zh: "关于",
     ja: "紹介",
     de: "Über mich",
   },
   Contact: {
+    ko: "연락처",
     zh: "联系",
     ja: "連絡先",
     de: "Kontakt",
   },
   "Made with care. Always a work in progress.": {
+    ko: "정성을 다해 만들고 꾸준히 개선하고 있습니다.",
     zh: "用心构建，持续完善。",
     ja: "丁寧に作り、少しずつ育てています。",
     de: "Mit Sorgfalt gemacht. Immer in Arbeit.",
   },
   "Get in touch": {
+    ko: "문의하기",
     zh: "联系我",
     ja: "連絡する",
     de: "Kontakt aufnehmen",
@@ -1502,27 +3046,32 @@ export const translations: Record<
       de: "Dieser Kanal behält nur den neuesten Build. Die Downloadadresse bleibt bei einer neuen Veröffentlichung gleich.",
     },
   "Analytics preferences": {
+    ko: "분석 설정",
     zh: "访问统计偏好",
     ja: "アクセス解析の設定",
     de: "Analyse-Einstellungen",
   },
   "This site counts total page views without cookies. Allow Google Analytics to also measure website usage with cookies? You can change your choice in the footer.":
     {
+      ko: "이 사이트는 쿠키 없이 전체 페이지 조회 수를 집계합니다. Google Analytics에서 쿠키를 이용해 사이트 사용량도 측정하도록 허용하시겠어요? 페이지 하단에서 언제든지 선택을 변경할 수 있습니다.",
       zh: "本站不使用 Cookie 即可统计页面浏览总量。是否也允许 Google Analytics 使用 Cookie 分析网站使用情况？你可以在页脚更改选择。",
       ja: "このサイトは Cookie を使わずにページ閲覧数を集計します。Google Analytics による Cookie を使った利用状況の測定も許可しますか？選択はフッターで変更できます。",
       de: "Diese Website zählt Seitenaufrufe ohne Cookies. Darf Google Analytics die Nutzung zusätzlich mit Cookies messen? Du kannst deine Auswahl in der Fußzeile ändern.",
     },
   "Decline analytics": {
+    ko: "분석 거부",
     zh: "拒绝统计",
     ja: "解析を拒否",
     de: "Analyse ablehnen",
   },
   "Allow analytics": {
+    ko: "분석 허용",
     zh: "允许统计",
     ja: "解析を許可",
     de: "Analyse erlauben",
   },
   "Skip to content": {
+    ko: "본문 바로 가기",
     zh: "跳转到内容",
     ja: "本文へスキップ",
     de: "Zum Inhalt springen",
@@ -1569,26 +3118,31 @@ export const translations: Record<
     de: "Experiment wird geladen",
   },
   Theme: {
+    ko: "테마",
     zh: "主题",
     ja: "テーマ",
     de: "Design",
   },
   Light: {
+    ko: "라이트",
     zh: "浅色",
     ja: "ライト",
     de: "Hell",
   },
   Dark: {
+    ko: "다크",
     zh: "深色",
     ja: "ダーク",
     de: "Dunkel",
   },
   Auto: {
+    ko: "자동",
     zh: "自动",
     ja: "自動",
     de: "Automatisch",
   },
   Language: {
+    ko: "언어",
     zh: "语言",
     ja: "言語",
     de: "Sprache",

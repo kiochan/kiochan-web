@@ -24,6 +24,18 @@
   --kio-pattern-base: #e8e2f1;
   --kio-pattern-stripe: #6d55aa;
   --kio-pattern-line: #716b84;
+  --kio-tone-hostility: #a92d45;
+  --kio-tone-concern: #f6b94b;
+  --kio-tone-sarcasm: #7651a5;
+  --kio-tone-factual: #3f6595;
+  --kio-tone-warmth: #08735f;
+  --kio-tone-playfulness: #51c2df;
+  --kio-tone-unclear: #858995;
+  --kio-tone-on-dark: #ffffff;
+  --kio-tone-on-light: #141322;
+  --kio-stance-neutral: #586477;
+  --kio-stance-humor: #a74180;
+  --kio-language-olive: #54652c;
 }
 
 [data-theme="dark"] {

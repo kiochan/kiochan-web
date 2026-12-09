@@ -1,6 +1,12 @@
 import { experiments, textureWorkspace } from "@/content/lab";
-import { meowRide, meowRidePath, publicSections } from "@/content/site";
+import {
+  cosplayObservation,
+  meowRide,
+  meowRidePath,
+  publicSections,
+} from "@/content/site";
 import { listProjects } from "@/lib/projects";
+import { reportLocales, reportPath } from "@/lib/report-locale";
 import { labPath, projectPath, publicUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +29,9 @@ export async function GET() {
     ...[
       "/",
       ...Object.values(publicSections).map(({ path }) => path),
+      ...reportLocales.map(reportPath),
+      cosplayObservation.dashboard.path,
+      cosplayObservation.data.path,
       ...experiments.map(({ slug }) => labPath(slug)),
       textureWorkspace.path,
       ...meowRide.models.map(({ slug }) => meowRidePath(slug)),

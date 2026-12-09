@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import {
   createContext,
   type ReactNode,
@@ -8,33 +9,53 @@ import {
   useEffect,
   useState,
 } from "react";
-import { translations } from "@/content/site";
+import { publicSections, translations } from "@/content/site";
 
-export const languages = [
+import { reportLocaleForPath, reportPath } from "@/lib/report-locale";
+
+const siteLanguages = [
   { code: "en", short: "EN", name: "English" },
   { code: "zh", short: "中", name: "中文" },
   { code: "ja", short: "あ", name: "日本語" },
   { code: "de", short: "DE", name: "Deutsch" },
 ] as const;
-type Language = (typeof languages)[number]["code"];
+const observationLanguages = [
+  ...siteLanguages,
+  { code: "ko", short: "한", name: "한국어" },
+] as const;
+type SiteLanguage = (typeof siteLanguages)[number]["code"];
+type Language = (typeof observationLanguages)[number]["code"];
+const koreanKey = "kiochan-observations-korean";
 const storageKey = "kiochan-language";
 const LanguageContext = createContext({
   language: "en" as Language,
+  languages: siteLanguages as readonly (typeof observationLanguages)[number][],
   setLanguage: (_language: Language) => {},
 });
-function isLanguage(value: string | null): value is Language {
-  return languages.some(({ code }) => code === value);
+function isLanguage(value: string | null): value is SiteLanguage {
+  return siteLanguages.some(({ code }) => code === value);
 }
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
+  const pathname = usePathname();
+  const router = useRouter();
+  const edition = reportLocaleForPath(pathname);
+  const section = publicSections.observations.path;
+  const observations =
+    pathname === section || pathname.startsWith(`${section}/`);
+  const languages = observations ? observationLanguages : siteLanguages;
+  const [siteLanguage, setLanguage] = useState<SiteLanguage>("en");
+  const [korean, setKorean] = useState(false);
+  const language = edition ?? (observations && korean ? "ko" : siteLanguage);
   useEffect(() => {
     try {
+      setKorean(localStorage.getItem(koreanKey) === "true");
       const saved = localStorage.getItem(storageKey);
       if (isLanguage(saved)) setLanguage(saved);
     } catch {
       /* Keep the default when storage is unavailable. */
     }
     const sync = (event: StorageEvent) => {
+      if (event.key === koreanKey) setKorean(event.newValue === "true");
       if (event.key === storageKey)
         setLanguage(isLanguage(event.newValue) ? event.newValue : "en");
     };
@@ -44,16 +65,34 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
-  function selectLanguage(value: Language) {
-    setLanguage(value);
+  const remember = useCallback((value: Language) => {
+    setKorean(value === "ko");
+    if (value !== "ko") setLanguage(value);
     try {
-      localStorage.setItem(storageKey, value);
+      if (value === "ko") localStorage.setItem(koreanKey, "true");
+      else {
+        localStorage.removeItem(koreanKey);
+        localStorage.setItem(storageKey, value);
+      }
     } catch {
       /* Selection still works without storage. */
     }
+  }, []);
+  useEffect(() => {
+    if (edition) remember(edition);
+  }, [edition, remember]);
+  function selectLanguage(value: Language) {
+    remember(value);
+    if (edition && edition !== value)
+      router.replace(
+        reportPath(value) + window.location.search + window.location.hash,
+        { scroll: false },
+      );
   }
   return (
-    <LanguageContext.Provider value={{ language, setLanguage: selectLanguage }}>
+    <LanguageContext.Provider
+      value={{ language, languages, setLanguage: selectLanguage }}
+    >
       {children}
     </LanguageContext.Provider>
   );

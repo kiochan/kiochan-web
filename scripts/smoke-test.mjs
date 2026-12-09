@@ -1,6 +1,47 @@
 import assert from "node:assert/strict";
 import { setTimeout } from "node:timers/promises";
-import { meowRide } from "../apps/web/src/content/site.ts";
+import {
+  emptyFilters,
+  histogram,
+  inScope,
+  sum,
+} from "../apps/web/src/app/observations/tokyo-cosplay/dashboard/comparison-model.ts";
+import {
+  cosplayDashboardCopy,
+  cosplayObservation,
+  cosplayPractices,
+  meowRide,
+  practiceNavigation,
+  practiceSources,
+} from "../apps/web/src/content/site.ts";
+import audit from "../apps/web/src/content/tokyo-cosplay-audit.json" with {
+  type: "json",
+};
+import {
+  auditClaims,
+  auditTargets,
+} from "../apps/web/src/content/tokyo-cosplay-audit.ts";
+import culture from "../apps/web/src/content/tokyo-cosplay-culture.json" with {
+  type: "json",
+};
+import {
+  cultureLabels,
+  cultureViews,
+} from "../apps/web/src/content/tokyo-cosplay-culture.ts";
+import {
+  matchesSlice,
+  overviewGroups,
+  positionFor,
+  positionNames,
+  positionsFor,
+  readingFor,
+  subjectByTopic,
+  subjects,
+  topicNames,
+} from "../apps/web/src/content/tokyo-cosplay-positions.ts";
+import sources from "../apps/web/src/content/tokyo-cosplay-sources.json" with {
+  type: "json",
+};
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
@@ -16,6 +57,284 @@ const modelPath = (slug) => `${galleryPath}/${slug}`;
 const modelCard = (slug) => `/social/meow-ride-${slug}.jpg`;
 const galleryCard = "/social/meow-ride-gallery.jpg";
 assert.ok(["connected", "disconnected"].includes(expectedDatabase));
+
+assert.equal(cosplayDashboardCopy.groups.ko[4], "한국어");
+assert.deepEqual(
+  audit
+    .filter((post) => post.language === "ko")
+    .map((post) => [post.id, post.hostile])
+    .sort(([a], [b]) => b.localeCompare(a)),
+  [
+    ["2128851343020642809", false],
+    ["2128480478936408567", false],
+  ].sort(([a], [b]) => b.localeCompare(a)),
+);
+const reviewById = new Map(audit.map((post) => [post.id, post]));
+const readable = sources.filter((p) => p.text);
+assert.equal(readable.length, 643);
+assert.equal(sources.filter((r) => r.evidence === "x").length, 114);
+assert.equal(sources.filter((r) => r.evidence === "matched").length, 529);
+assert.equal(sources.filter((r) => r.reason === "restricted").length, 2);
+assert.equal(sources.filter((r) => r.reason === "notFound").length, 1);
+assert.equal(sources.filter((r) => r.evidence === "nonverbal").length, 19);
+assert.equal(sources.filter((r) => r.changedLanguage).length, 29);
+assert.equal(new Set(sources.map((p) => p.id)).size, 665);
+for (const post of sources) {
+  const reading = reviewById.get(post.id);
+  assert.equal(post.evidence, reading.evidence);
+  assert.equal(post.language, reading.language);
+  for (const key of [
+    "translations",
+    "translation",
+    "previousDisplay",
+    "hasTranslation",
+    "translationLang",
+  ]) {
+    assert.ok(!(key in post) && !(key in reading), key);
+  }
+  if (post.changedLanguage) assert.equal(post.evidence, "x");
+  assert.equal(Boolean(post.text), ["x", "matched"].includes(post.evidence));
+  if (post.mirror) assert.ok(post.mirror.endsWith(`/status/${post.id}#m`));
+  if (!post.text) assert.equal(post.language, "und");
+}
+for (const { key, count } of cosplayObservation.stances)
+  assert.equal(count, readable.filter((p) => p.stance === key).length, key);
+for (const [i, labels] of cosplayDashboardCopy.toneLabels.entries())
+  assert.equal(
+    cosplayObservation.tone.find(
+      ({ label }) => label === labels[0] || (i === 6 && label === "Unclear"),
+    )?.count,
+    readable.filter((p) => p.tone === i).length,
+  );
+const korean = sources.find((p) => p.id === "2128480478936408567");
+assert.ok(korean.text.includes("길코"));
+assert.equal(korean.changedLanguage, true);
+assert.equal(
+  sources.find((p) => p.id === "2128668192620810440").language,
+  "es",
+);
+const practiceIds = cosplayPractices.map(({ id }) => id);
+assert.deepEqual(practiceIds, Object.keys(practiceNavigation));
+const citedPosts = new Set();
+for (const part of cosplayPractices) {
+  assert.equal(practiceNavigation[part.id].length, 5);
+  for (const { title, posts, sources: references } of part.items) {
+    assert.ok(posts.length || references.length, title);
+    for (const key of references) {
+      assert.equal(new URL(practiceSources[key].href).protocol, "https:");
+    }
+    for (const { id } of posts) {
+      const capture = sources.find((post) => post.id === id);
+      assert.ok(capture?.text.trim(), id);
+      assert.equal(capture.language, reviewById.get(id)?.language, id);
+      assert.ok(!reviewById.get(id)?.truncated, id);
+      citedPosts.add(id);
+    }
+  }
+}
+assert.equal(reviewById.size, audit.length);
+assert.equal(audit.length, sources.length);
+const cultureById = new Map(culture.map((row) => [row.id, row]));
+for (const post of sources) {
+  const reading = readingFor(post.id);
+  assert.equal(
+    Boolean(reading.topic.length),
+    Boolean(post.text.trim()),
+    post.id,
+  );
+  assert.equal(new Set(reading.topic).size, reading.topic.length);
+  for (const topic of reading.topic)
+    assert.equal(topicNames[topic]?.length, 5, topic);
+  for (const subject of subjects) {
+    const value = positionFor(reading, subject);
+    assert.ok(positionsFor(subject).includes(value));
+    assert.equal(positionNames[value]?.length, 5);
+    if (value !== "unrated")
+      assert.ok(
+        reading.topic.some((key) => subjectByTopic[key] === subject),
+        post.id,
+      );
+  }
+}
+assert.deepEqual(readingFor("2128451315038630351").positions, {
+  wear: "wear_against",
+  attacks: "attacks_against",
+});
+assert.equal(
+  positionFor(readingFor("2128909625000910919"), "shoot"),
+  "unrated",
+);
+assert.equal(
+  positionFor(readingFor("2128434484592927229"), "rights"),
+  "rights_against",
+);
+const readableRows = sources
+  .filter((post) => post.text.trim())
+  .map((post) => ({
+    ...post,
+    topic: readingFor(post.id).topic,
+    stance: positionFor(readingFor(post.id), "wear"),
+    language: reviewById.get(post.id)?.language ?? post.language,
+  }));
+const overviewRows = readableRows.map((post) => ({
+  ...readingFor(post.id),
+  language: post.language,
+  tone: post.tone,
+}));
+for (const subject of subjects) {
+  for (const metric of ["stance", "tone"]) {
+    const { all, languages } = overviewGroups(overviewRows, subject, metric);
+    assert.equal(
+      all.total,
+      languages.reduce((n, group) => n + group.total, 0),
+    );
+    for (const bucket of [all, ...languages]) {
+      assert.equal(bucket.total, sum([...bucket.counts.values()]));
+      for (const [key, count] of bucket.counts) {
+        const slice = { subject, metric, language: bucket.language, key };
+        assert.equal(
+          overviewRows.filter((row) => matchesSlice(row, slice)).length,
+          count,
+        );
+      }
+    }
+  }
+}
+const wearOverview = overviewGroups(overviewRows, "wear", "stance").all;
+assert.equal(wearOverview.total, 151);
+assert.equal(wearOverview.counts.get("wear_against"), 60);
+const rightsCase = {
+  subject: "rights",
+  metric: "stance",
+  language: "ja",
+  key: "rights_against",
+};
+assert.deepEqual(
+  readableRows
+    .filter((_, i) => matchesSlice(overviewRows[i], rightsCase))
+    .map((p) => p.id),
+  ["2128434484592927229"],
+);
+const bilingual = { ...emptyFilters, languages: ["ja", "ko"] };
+const pair = readableRows.filter((post) =>
+  inScope(post, bilingual, "language"),
+);
+assert.equal(pair.length, 414);
+const pairCounts = histogram(pair, "language", "stance", positionsFor("wear"));
+assert.equal(sum(pairCounts.ja), 412);
+assert.equal(sum(pairCounts.ko), 2);
+assert.equal(
+  readableRows.filter((post) => inScope(post, emptyFilters, "topic")).length,
+  643,
+);
+assert.equal(
+  readableRows.filter((p) =>
+    inScope(p, { ...emptyFilters, stance: "stated" }, "language"),
+  ).length,
+  95,
+);
+const narrowed = {
+  ...bilingual,
+  topic: "norms",
+  tone: "0",
+  stance: "wear_against",
+};
+const selectedPosts = readableRows.filter((post) =>
+  inScope(post, narrowed, "topic"),
+);
+assert.equal(selectedPosts.length, 11);
+assert.deepEqual(
+  histogram(selectedPosts, "topic", "language", ["ja", "ko"], narrowed.topic),
+  { norms: [11, 0] },
+);
+assert.equal(
+  readableRows.filter((post) =>
+    inScope(post, { ...narrowed, languages: ["ko"] }, "language"),
+  ).length,
+  0,
+);
+const categories = Object.values(cultureViews).flat();
+assert.equal(culture.length, 665);
+assert.equal(cultureById.size, sources.length);
+assert.equal(categories.length, new Set(categories).size);
+assert.deepEqual(categories.toSorted(), Object.keys(cultureLabels).toSorted());
+for (const label of Object.values(cultureLabels)) {
+  assert.equal(label.length, 5);
+  assert.ok(label.every((value) => value.trim()));
+}
+const culturalCounts = Object.groupBy(culture, (post) => post.reading);
+assert.deepEqual(
+  Object.fromEntries(
+    categories.map((key) => [key, culturalCounts[key]?.length]),
+  ),
+  {
+    other: 221,
+    resistExclusion: 11,
+    conditionalWelcome: 18,
+    restrict: 91,
+    stereotype: 37,
+    accept: 42,
+    adapt: 40,
+    questionRules: 45,
+    conditionalExit: 18,
+    report: 40,
+    uncertain: 29,
+    inviteHome: 1,
+    invite: 2,
+    mock: 5,
+    missing: 22,
+    leave: 20,
+    redirect: 16,
+    belonging: 5,
+    figurative: 2,
+  },
+);
+for (const { id } of cosplayObservation.cultureReview.sources)
+  assert.ok(cultureById.has(id));
+for (const [reading, language] of [
+  ["inviteHome", "zh"],
+  ["invite", "zh"],
+  ["mock", "ja"],
+  ["figurative", "zh"],
+]) {
+  for (const post of culturalCounts[reading]) {
+    assert.equal(reviewById.get(post.id)?.language, language);
+    assert.ok(post.reason?.trim());
+  }
+}
+assert.equal(cultureById.get("2129454692698816904").reading, "inviteHome");
+assert.ok(cultureById.get("2129454692698816904").cue.includes("我们"));
+for (const id of ["2129402303480275051", "2129122772937027883"])
+  assert.equal(cultureById.get(id).reading, "invite");
+assert.equal(cultureById.get("2128710312882802897").reading, "report");
+assert.equal(cultureById.get("2128516634403107033").reading, "mock");
+assert.equal(cultureById.get("2128851343020642809").reading, "other");
+for (const source of sources) {
+  const reading = cultureById.get(source.id);
+  assert.ok(reading && categories.includes(reading.reading), source.id);
+  assert.equal(reading.reading === "missing", !source.text.trim(), source.id);
+  if (cultureViews.invitations.includes(reading.reading))
+    assert.ok(reading.cue?.trim(), source.id);
+  if (reading.cue) assert.ok(source.text.includes(reading.cue), source.id);
+  const post = reviewById.get(source.id);
+  assert.ok(
+    post?.note?.trim() && Object.hasOwn(auditClaims, post.claim),
+    source.id,
+  );
+  assert.deepEqual(post.topics, source.topic, source.id);
+  assert.equal(post.hostile, source.tone === 0, source.id);
+  if (post.hostile) assert.ok(post.targets.length > 0, source.id);
+  assert.ok(
+    post.targets.every((target) => Object.hasOwn(auditTargets, target)),
+    source.id,
+  );
+}
+assert.equal(
+  audit.filter((post) => !post.hostile && post.targets.length).length,
+  9,
+);
+assert.equal(audit.filter((post) => post.truncated).length, 15);
+assert.equal(audit.filter((post) => post.claim === "U").length, 22);
 
 function verifyMetadata(html, path, imagePath = socialImagePath) {
   const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
@@ -92,7 +411,7 @@ async function verify() {
   assert.ok(mainNavigation);
   assert.deepEqual(
     [...mainNavigation.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-    ["/projects", "/lab", "/about", "/contact"],
+    ["/projects", "/lab", "/observations", "/about", "/contact"],
   );
   assert.ok(!header.includes('href="/notes"'));
   assert.ok(!html.includes('href="/notes'));
@@ -120,6 +439,19 @@ async function verify() {
     ["/projects/kio-color-picker", "Kio Color Picker"],
     ["/projects/run-actions", "Run Actions CEP"],
     ["/about", "Kiochan"],
+    ["/observations", "Social Observations"],
+    [cosplayObservation.path, cosplayObservation.cutoffLabel],
+    ...Object.entries({
+      zh: "东京列车上的 Cosplay",
+      ja: "東京の電車でのコスプレ",
+      de: "Cosplay in einem Zug in Tokio",
+      ko: "도쿄 전철 안의 코스프레",
+    }).map(([locale, title]) => [
+      `${cosplayObservation.path}/${locale}`,
+      title,
+    ]),
+    [cosplayObservation.dashboard.path, "Compare reactions"],
+    [cosplayObservation.data.path, "Browse all third-party posts by language"],
     ["/contact", "conversation"],
     ["/sitemap.xml", "https://kiochan.one/projects"],
     ["/robots.txt", "Sitemap: https://kiochan.one/sitemap.xml"],
@@ -132,6 +464,180 @@ async function verify() {
     assert.equal(response.status, 200, path);
     const body = await response.text();
     assert.ok(body.includes(content), path);
+    if (path.startsWith("/observations")) {
+      for (const part of [
+        cosplayObservation,
+        cosplayObservation.dashboard,
+        cosplayObservation.data,
+      ]) {
+        assert.ok(body.includes(`href="${part.path}"`), part.path);
+      }
+    }
+    if (
+      ["zh", "ja", "de", "ko"].some(
+        (locale) => path === `${cosplayObservation.path}/${locale}`,
+      )
+    ) {
+      const language = path.split("/").at(-1);
+      const head = body.split("</head>")[0];
+      assert.ok(
+        body.includes(`<article`) && body.includes(`lang="${language}"`),
+        path,
+      );
+      assert.ok(
+        head.includes(`rel="canonical" href="https://kiochan.one${path}"`),
+        path,
+      );
+      for (const locale of ["en", "zh", "ja", "de", "ko", "x-default"])
+        assert.ok(head.toLowerCase().includes(`hreflang="${locale}"`), path);
+      for (const id of citedPosts)
+        assert.ok(body.includes(`href="https://x.com/i/status/${id}"`), id);
+      for (const subject of subjects)
+        assert.ok(body.includes(`id="question-${subject}"`), subject);
+    }
+    if (path === cosplayObservation.data.path) {
+      assert.ok(body.includes('id="archive-results"'));
+      assert.ok(body.includes('aria-controls="archive-results"'));
+      assert.ok(body.includes('translate="no"'));
+      for (const post of sources.slice(0, 12)) {
+        assert.ok(
+          body.includes(`href="https://x.com/i/status/${post.id}"`),
+          post.id,
+        );
+      }
+    }
+    if (
+      path === cosplayObservation.data.path ||
+      path === cosplayObservation.dashboard.path
+    ) {
+      assert.doesNotMatch(
+        body,
+        /corrected-posts|Posts with corrected language labels|Language corrected/,
+      );
+      assert.doesNotMatch(
+        body,
+        /X translation|Has a translation|Earlier display · likely translation|hasTranslation/,
+      );
+    }
+    if (path === cosplayObservation.path) {
+      for (const subject of subjects) {
+        assert.ok(body.includes(`id="question-${subject}"`));
+        assert.ok(
+          body.includes(
+            `href="${cosplayObservation.dashboard.path}#question-${subject}"`,
+          ),
+        );
+      }
+      for (const { id, title } of cosplayPractices) {
+        assert.ok(body.includes(`id="${id}"`) && body.includes(title), id);
+      }
+      for (const { href } of Object.values(practiceSources)) {
+        assert.ok(
+          body.includes(`href="${href.replaceAll("&", "&amp;")}"`),
+          href,
+        );
+      }
+      for (const id of citedPosts) {
+        assert.ok(body.includes(`href="https://x.com/i/status/${id}"`), id);
+      }
+      assert.ok(body.includes("Which text did we analyze?"), path);
+      assert.ok(body.includes("Cultural acceptance and exclusion"), path);
+      assert.ok(
+        body.includes(`href="${cosplayObservation.dashboard.path}#culture"`),
+        path,
+      );
+      for (const { id } of cosplayObservation.cultureReview.sources)
+        assert.ok(body.includes(`https://x.com/i/status/${id}`), id);
+      assert.ok(
+        body.includes("Copyright infringement and respect are distinct claims"),
+        path,
+      );
+      assert.ok(
+        body.includes("https://x.com/i/status/2128434484592927229"),
+        path,
+      );
+    }
+    if (path === cosplayObservation.dashboard.path) {
+      assert.ok(body.includes('id="overview-question"'));
+      assert.ok(body.includes("151 posts discuss this topic"));
+      assert.ok(body.includes("Compare languages"));
+      assert.equal(
+        (body.match(/<details name="study-charts"/g) ?? []).length,
+        4,
+      );
+      for (const id of practiceIds) {
+        assert.ok(body.includes(`href="${cosplayObservation.path}#${id}"`), id);
+      }
+      assert.ok(body.includes("Language, arguments and hostility"), path);
+      assert.ok(body.includes('id="culture"'), path);
+      assert.doesNotMatch(
+        body,
+        /Cultural acceptance and exclusion(?:<!-- -->|\s|·)*665/,
+      );
+      for (const label of [
+        "Invitations and dismissal · 64",
+        "Acceptance and rules · 247",
+        "Belonging and other cases · 354",
+        "Full matrix · All 665 posts",
+      ])
+        assert.ok(body.includes(label), label);
+      assert.ok(
+        body.includes(
+          "The writer speaks as a local and invites her to their own country or region · Chinese · 1 / 43 · 2.3%",
+        ),
+        path,
+      );
+      assert.ok(
+        body.includes(
+          "The writer invites her to visit without saying whether they are local · Chinese · 2 / 43 · 4.7%",
+        ),
+        path,
+      );
+      assert.ok(
+        body.includes(
+          "The writer uses a mock invitation or farewell to send someone away · Japanese · 5 / 412 · 1.2%",
+        ),
+        path,
+      );
+      assert.ok(body.includes("82 / 157"), path);
+      assert.ok(body.includes("18 / 26"), path);
+      assert.ok(
+        body.includes("The writer claims public cosplay infringes copyright"),
+        path,
+      );
+      assert.ok(body.includes("Only posts taking a position"), path);
+      for (const text of [
+        "Language × Stance",
+        "Passenger privacy and image sharing",
+        "Copyright and licensing",
+        "Treatment of the work and its creators",
+        "Wearing cosplay in public",
+        "No clear position on this question",
+        "Group posts by",
+        "Compare within groups",
+        "Swap grouping and comparison",
+        "Post languages · Select one or more",
+        "Posts in this comparison · 643 of 643",
+      ])
+        assert.ok(body.includes(text), text);
+      assert.ok(!body.includes('value="language:stance"'), path);
+      assert.ok(
+        body.includes("Each bar shows a share of the posts in its column"),
+        path,
+      );
+      assert.ok(body.includes("Who did hostile posts target?"), path);
+      assert.ok(body.includes("Full matrix"), path);
+      assert.ok(!body.includes('id="sample-languages"'), path);
+      assert.ok(!body.includes('id="archive-results"'), path);
+      assert.ok(body.includes('"inLanguage":["en","zh","ja","de","ko"]'), path);
+      assert.ok(body.includes("55 of 412 posts"), path);
+      assert.ok(body.includes("9 of 412 posts"), path);
+      assert.ok(body.includes('aria-controls="matching-posts"'), path);
+      assert.ok(body.includes('id="matching-posts-title"'), path);
+      assert.ok(body.includes(`href="${cosplayObservation.path}"`), path);
+      assert.doesNotMatch(body, /research\.sqlite|posts\.jsonl/);
+      assert.doesNotMatch(body, /2128668192620810440|2130213639487721631/);
+    }
     if (
       response.headers.get("content-type")?.startsWith("text/html") &&
       path !== "/releases"
@@ -163,6 +669,15 @@ async function verify() {
       }
     }
     if (path === "/llms.txt") {
+      assert.ok(
+        body.includes(`https://kiochan.one${cosplayObservation.data.path}`),
+      );
+      assert.ok(body.includes(`https://kiochan.one${cosplayObservation.path}`));
+      assert.ok(
+        body.includes(
+          `https://kiochan.one${cosplayObservation.dashboard.path}`,
+        ),
+      );
       assert.match(response.headers.get("content-type"), /^text\/plain/);
       assert.match(response.headers.get("cache-control"), /no-store/);
       assert.match(
@@ -263,6 +778,16 @@ async function verify() {
       );
     }
     if (path === "/sitemap.xml") {
+      for (const observationPath of [
+        "/observations",
+        cosplayObservation.path,
+        cosplayObservation.dashboard.path,
+        cosplayObservation.data.path,
+      ]) {
+        assert.ok(
+          body.includes(`<loc>https://kiochan.one${observationPath}</loc>`),
+        );
+      }
       assert.match(response.headers.get("content-type"), /^application\/xml/);
       assert.match(response.headers.get("cache-control"), /no-store/);
       const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(

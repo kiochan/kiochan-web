@@ -3,11 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Localized } from "@/components/language-provider";
+import { publicSections } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/projects", label: "Projects" },
   { href: "/lab", label: "Lab" },
+  {
+    href: publicSections.observations.path,
+    label: publicSections.observations.name,
+  },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

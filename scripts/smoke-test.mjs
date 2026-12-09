@@ -16,6 +16,7 @@ import {
   meowRide,
   meowRideLegacyRedirects,
   metroEvidenceKinds,
+  observationViews,
   practiceNavigation,
   practiceSources,
 } from "../apps/web/src/content/site.ts";
@@ -47,7 +48,13 @@ import {
 import sources from "../apps/web/src/content/tokyo-cosplay-sources.json" with {
   type: "json",
 };
-import { reportLocaleForPath } from "../apps/web/src/lib/report-locale.ts";
+import {
+  cityLocaleForPath,
+  cityPath,
+  reportLocaleForPath,
+  reportLocales,
+  reportPath,
+} from "../apps/web/src/lib/report-locale.ts";
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
@@ -218,7 +225,6 @@ assert.ok(
       !rule.topics.includes("metro") || rule.metroEvidence === "network",
   ),
 );
-const citedPosts = new Set();
 for (const part of cosplayPractices) {
   assert.equal(practiceNavigation[part.id].length, 5);
   for (const { title, posts, sources: references } of part.items) {
@@ -231,7 +237,6 @@ for (const part of cosplayPractices) {
       assert.ok(capture?.text.trim(), id);
       assert.equal(capture.language, reviewById.get(id)?.language, id);
       assert.ok(!reviewById.get(id)?.truncated, id);
-      citedPosts.add(id);
     }
   }
 }
@@ -553,6 +558,10 @@ async function verify() {
       `${cosplayObservation.path}/${locale}`,
       title,
     ]),
+    ...reportLocales.map((locale, i) => [
+      cityPath(locale),
+      observationViews.cityTitle[i],
+    ]),
     [cosplayObservation.dashboard.path, "Compare reactions"],
     [cosplayObservation.data.path, "Browse all third-party posts by language"],
     ["/contact", "conversation"],
@@ -567,18 +576,30 @@ async function verify() {
     assert.equal(response.status, 200, path);
     const body = await response.text();
     assert.ok(body.includes(content), path);
+    const language = reportLocaleForPath(path);
+    const cityLocale = cityLocaleForPath(path);
     if (path.startsWith("/observations")) {
       for (const part of [
-        cosplayObservation,
+        { path: reportPath(cityLocale ?? language ?? "en") },
         cosplayObservation.dashboard,
         cosplayObservation.data,
       ]) {
         assert.ok(body.includes(`href="${part.path}"`), part.path);
       }
     }
-    const language = reportLocaleForPath(path);
-    if (language) {
-      const index = ["en", "zh", "ja", "de", "ko"].indexOf(language);
+    if (cityLocale) {
+      const index = reportLocales.indexOf(cityLocale);
+      assert.ok(
+        !body.includes('id="reaction-comparison"') &&
+          !body.includes("<article"),
+        path,
+      );
+      const head = body.split("</head>")[0];
+      for (const locale of reportLocales)
+        assert.ok(
+          head.includes(`href="https://kiochan.one${cityPath(locale)}"`),
+          locale,
+        );
       const tables =
         body
           .match(/<table\b[^>]*>[\s\S]*?<\/table>/g)
@@ -641,6 +662,24 @@ async function verify() {
           }
         }
       }
+      for (const entry of regionalCases) {
+        for (const key of entry.sources)
+          assert.ok(
+            body.includes(
+              `href="${practiceSources[key].href.replaceAll("&", "&amp;")}"`,
+            ),
+            key,
+          );
+        for (const { id } of entry.posts)
+          assert.ok(body.includes(`href="https://x.com/i/status/${id}"`), id);
+      }
+    }
+    if (language) {
+      assert.ok(body.includes(`href="${cityPath(language)}"`), path);
+      assert.doesNotMatch(
+        body,
+        /id="(?:practice-globe|practice-topic|reaction-comparison|globe-city|archive-results|question-[a-z]+)"|data-city="/,
+      );
       const cover = body.match(
         /<figure\b[^>]*>\s*<img\b([^>]+)>\s*<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/,
       );
@@ -675,10 +714,12 @@ async function verify() {
       );
       for (const locale of ["en", "zh", "ja", "de", "ko", "x-default"])
         assert.ok(head.toLowerCase().includes(`hreflang="${locale}"`), path);
-      for (const id of citedPosts)
-        assert.ok(body.includes(`href="https://x.com/i/status/${id}"`), id);
-      for (const subject of subjects)
-        assert.ok(body.includes(`id="question-${subject}"`), subject);
+      for (const part of cosplayPractices.filter(
+        (part) => part.id !== "international-practice",
+      ))
+        for (const item of part.items)
+          for (const { id } of item.posts)
+            assert.ok(body.includes(`href="https://x.com/i/status/${id}"`), id);
     }
     if (path === cosplayObservation.data.path) {
       assert.ok(body.includes('id="archive-results"'));
@@ -705,32 +746,24 @@ async function verify() {
       );
     }
     if (path === cosplayObservation.path) {
-      for (const subject of subjects) {
-        assert.ok(body.includes(`id="question-${subject}"`));
-        assert.ok(
-          body.includes(
-            `href="${cosplayObservation.dashboard.path}#question-${subject}"`,
-          ),
-        );
-      }
       for (const { id, title } of cosplayPractices) {
         assert.ok(body.includes(`id="${id}"`) && body.includes(title), id);
       }
-      for (const { href } of Object.values(practiceSources)) {
-        assert.ok(
-          body.includes(`href="${href.replaceAll("&", "&amp;")}"`),
-          href,
-        );
-      }
-      for (const id of citedPosts) {
-        assert.ok(body.includes(`href="https://x.com/i/status/${id}"`), id);
+      for (const section of cosplayPractices.filter(
+        (part) => part.id !== "international-practice",
+      )) {
+        for (const item of section.items)
+          for (const key of item.sources)
+            assert.ok(
+              body.includes(
+                `href="${practiceSources[key].href.replaceAll("&", "&amp;")}"`,
+              ),
+              key,
+            );
       }
       assert.ok(body.includes("Which text did we analyze?"), path);
       assert.ok(body.includes("Cultural acceptance and exclusion"), path);
-      assert.ok(
-        body.includes(`href="${cosplayObservation.dashboard.path}#culture"`),
-        path,
-      );
+
       for (const { id } of cosplayObservation.cultureReview.sources)
         assert.ok(body.includes(`https://x.com/i/status/${id}`), id);
       assert.ok(
@@ -748,11 +781,14 @@ async function verify() {
       assert.ok(body.includes("Compare languages"));
       assert.equal(
         (body.match(/<details name="study-charts"/g) ?? []).length,
-        4,
+        5,
       );
-      for (const id of practiceIds) {
-        assert.ok(body.includes(`href="${cosplayObservation.path}#${id}"`), id);
-      }
+      assert.ok(body.includes(`href="${cityPath("en")}"`));
+      assert.ok(body.includes(observationViews.sample[0]));
+      assert.ok(
+        !body.includes('id="practice-globe"') &&
+          !body.includes('id="japan-etiquette"'),
+      );
       assert.ok(body.includes("Language, arguments and hostility"), path);
       assert.ok(body.includes('id="culture"'), path);
       assert.doesNotMatch(
@@ -854,6 +890,11 @@ async function verify() {
       }
     }
     if (path === "/llms.txt") {
+      for (const locale of reportLocales)
+        assert.ok(
+          body.includes(`https://kiochan.one${cityPath(locale)}`),
+          locale,
+        );
       assert.ok(
         body.includes(`https://kiochan.one${cosplayObservation.data.path}`),
       );
@@ -968,6 +1009,7 @@ async function verify() {
         cosplayObservation.path,
         cosplayObservation.dashboard.path,
         cosplayObservation.data.path,
+        ...reportLocales.map(cityPath),
       ]) {
         assert.ok(
           body.includes(`<loc>https://kiochan.one${observationPath}</loc>`),

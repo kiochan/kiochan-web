@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import {
   cosplayDashboardCopy as copy,
   cosplayObservation,
   readingDeskCopy as desk,
-  practiceNavigation,
+  observationViews,
 } from "@/content/site";
 import { argumentCopy } from "@/content/tokyo-cosplay-arguments";
 import { type AuditLabels, auditCopy } from "@/content/tokyo-cosplay-audit";
@@ -23,9 +22,12 @@ import {
   subjectNames,
   topicNames,
 } from "@/content/tokyo-cosplay-positions";
-import { reportPath } from "@/lib/report-locale";
 import { type SourcePost, SourceRecord } from "../source-post";
-import { StudyNavigation, useStudyLanguage } from "../study-navigation";
+import {
+  DataNavigation,
+  StudyNavigation,
+  useStudyLanguage,
+} from "../study-navigation";
 import { ComparisonControls } from "./comparison-controls";
 import { ComparisonGrid, languageColor } from "./comparison-grid";
 import {
@@ -42,6 +44,7 @@ import { DiscussionArguments, type Evidence } from "./discussion-arguments";
 import { DiscussionAudit, reviewedTextLanguage } from "./discussion-audit";
 import { DiscussionCulture } from "./discussion-culture";
 import { QuestionOverview, stanceColor, toneColors } from "./question-overview";
+import { SampleOverview, type SampleSlice } from "./sample-overview";
 
 function MoreCharts({
   title,
@@ -116,6 +119,7 @@ export function DiscussionDashboard({
   const [selection, setSelection] = useState<
     | { overview: OverviewSlice; count: number; total: number }
     | { group: string; category: number }
+    | { sample: SampleSlice }
     | {
         evidence: Evidence;
         origin: "audit" | "arguments" | "culture";
@@ -293,74 +297,89 @@ export function DiscussionDashboard({
   const evidenceOrigin =
     selection && "evidence" in selection ? selection.origin : null;
   const chartSelection = selection && "group" in selection ? selection : null;
+  const sample = selection && "sample" in selection ? selection.sample : null;
   const matches =
-    sources && overviewSelection
+    sources && sample
       ? sources.filter(
           (post) =>
-            post.text.trim() &&
-            matchesSlice(
-              {
-                ...readingFor(post.id),
-                language: post.language,
-                tone: post.tone,
-              },
-              overviewSelection.overview,
-            ),
+            post.text.trim() && String(post[sample.field]) === sample.key,
         )
-      : sources && evidence
-        ? sources.filter((post) => evidence.posts.includes(post.id))
-        : chartSelection && sources
-          ? sources.filter((post) => {
-              if (!post.text.trim()) return false;
-              const reading = readingFor(post.id);
-              const row = {
-                ...post,
-                topic: reading.topic,
-                stance: positionFor(reading, filters.subject),
-              };
-              return (
-                matchesGroup(
-                  row,
-                  metric,
-                  series[chartSelection.category].key,
-                ) &&
-                matchesGroup(row, dimension, chartSelection.group) &&
-                inScope(row, filters, dimension)
-              );
-            })
-          : [];
-  const selectionDescription = overviewSelection
-    ? [
-        localize(desk.issue[overviewSelection.overview.subject]),
-        overviewSelection.overview.language
-          ? groupName(overviewSelection.overview.language)
-          : localize(desk.whole),
-        localize(
-          overviewSelection.overview.metric === "tone"
-            ? copy.toneLabels[Number(overviewSelection.overview.key)]
-            : positionNames[overviewSelection.overview.key],
-        ),
-        localize(copy.countOf)
-          .replace("{count}", integer.format(overviewSelection.count))
-          .replace("{total}", integer.format(overviewSelection.total)),
-      ].join(" · ")
-    : evidence
-      ? [
-          localize(evidence.label),
-          evidence.context && localize(evidence.context),
-          evidence.target &&
-            `${localize(argumentCopy.hostileTarget)} · ${localize(evidence.target)}`,
-        ]
-          .filter(Boolean)
-          .join(" · ")
-      : chartSelection
-        ? categoryDescription(
-            chartSelection.group,
-            chartSelection.category,
-            groups[chartSelection.group][chartSelection.category],
-            sum(groups[chartSelection.group]),
+      : sources && overviewSelection
+        ? sources.filter(
+            (post) =>
+              post.text.trim() &&
+              matchesSlice(
+                {
+                  ...readingFor(post.id),
+                  language: post.language,
+                  tone: post.tone,
+                },
+                overviewSelection.overview,
+              ),
           )
-        : "";
+        : sources && evidence
+          ? sources.filter((post) => evidence.posts.includes(post.id))
+          : chartSelection && sources
+            ? sources.filter((post) => {
+                if (!post.text.trim()) return false;
+                const reading = readingFor(post.id);
+                const row = {
+                  ...post,
+                  topic: reading.topic,
+                  stance: positionFor(reading, filters.subject),
+                };
+                return (
+                  matchesGroup(
+                    row,
+                    metric,
+                    series[chartSelection.category].key,
+                  ) &&
+                  matchesGroup(row, dimension, chartSelection.group) &&
+                  inScope(row, filters, dimension)
+                );
+              })
+            : [];
+  const selectionDescription = sample
+    ? [
+        localize(
+          sample.field === "stance"
+            ? observationViews.overall
+            : copy.dimensions[sample.field],
+        ),
+        groupName(sample.key),
+      ].join(" · ")
+    : overviewSelection
+      ? [
+          localize(desk.issue[overviewSelection.overview.subject]),
+          overviewSelection.overview.language
+            ? groupName(overviewSelection.overview.language)
+            : localize(desk.whole),
+          localize(
+            overviewSelection.overview.metric === "tone"
+              ? copy.toneLabels[Number(overviewSelection.overview.key)]
+              : positionNames[overviewSelection.overview.key],
+          ),
+          localize(copy.countOf)
+            .replace("{count}", integer.format(overviewSelection.count))
+            .replace("{total}", integer.format(overviewSelection.total)),
+        ].join(" · ")
+      : evidence
+        ? [
+            localize(evidence.label),
+            evidence.context && localize(evidence.context),
+            evidence.target &&
+              `${localize(argumentCopy.hostileTarget)} · ${localize(evidence.target)}`,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        : chartSelection
+          ? categoryDescription(
+              chartSelection.group,
+              chartSelection.category,
+              groups[chartSelection.group][chartSelection.category],
+              sum(groups[chartSelection.group]),
+            )
+          : "";
 
   const directRows = series
     .map((item, category) => ({
@@ -491,6 +510,7 @@ export function DiscussionDashboard({
       lang={language}
     >
       <StudyNavigation />
+      <DataNavigation />
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">
           {localize(copy.title)}
@@ -905,30 +925,17 @@ export function DiscussionDashboard({
           />
           {evidenceOrigin === "arguments" && sourcePanel}
         </MoreCharts>
+        <MoreCharts title={localize(observationViews.sample)}>
+          <SampleOverview
+            rows={data}
+            selected={sample}
+            open={(slice, trigger) => showSources({ sample: slice }, trigger)}
+          />
+          {sample && sourcePanel}
+        </MoreCharts>
       </div>
-      <nav
-        aria-label={localize(copy.report)}
-        className="mt-4 text-sm text-brand"
-      >
-        <p className="font-medium text-ink-muted">{localize(copy.report)}</p>
-        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-          {Object.entries(practiceNavigation).map(([id, label]) => (
-            <li key={id}>
-              <Link
-                className="text-link"
-                href={`${reportPath(language)}#${id}`}
-              >
-                {localize(label)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
       <p className="mt-5 max-w-3xl text-sm leading-relaxed text-ink-muted">
-        {localize(copy.coverageNote)}{" "}
-        <Link className="text-brand text-link" href={reportPath(language)}>
-          {localize(copy.report)}
-        </Link>
+        {localize(copy.coverageNote)}
       </p>
     </div>
   );

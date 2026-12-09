@@ -6,7 +6,7 @@ import {
   publicSections,
 } from "@/content/site";
 import { listProjects } from "@/lib/projects";
-import { reportLocales, reportPath } from "@/lib/report-locale";
+import { cityPath, reportLocales, reportPath } from "@/lib/report-locale";
 import { labPath, projectPath, publicUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +30,7 @@ export async function GET() {
       "/",
       ...Object.values(publicSections).map(({ path }) => path),
       ...reportLocales.map(reportPath),
+      ...reportLocales.map(cityPath),
       cosplayObservation.dashboard.path,
       cosplayObservation.data.path,
       ...experiments.map(({ slug }) => labPath(slug)),

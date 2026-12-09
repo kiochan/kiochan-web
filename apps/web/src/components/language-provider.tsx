@@ -11,7 +11,12 @@ import {
 } from "react";
 import { publicSections, translations } from "@/content/site";
 
-import { reportLocaleForPath, reportPath } from "@/lib/report-locale";
+import {
+  cityLocaleForPath,
+  cityPath,
+  reportLocaleForPath,
+  reportPath,
+} from "@/lib/report-locale";
 
 const siteLanguages = [
   { code: "en", short: "EN", name: "English" },
@@ -38,7 +43,8 @@ function isLanguage(value: string | null): value is SiteLanguage {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const edition = reportLocaleForPath(pathname);
+  const cityEdition = cityLocaleForPath(pathname);
+  const edition = cityEdition ?? reportLocaleForPath(pathname);
   const section = publicSections.observations.path;
   const observations =
     pathname === section || pathname.startsWith(`${section}/`);
@@ -85,7 +91,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     remember(value);
     if (edition && edition !== value)
       router.replace(
-        reportPath(value) + window.location.search + window.location.hash,
+        (cityEdition ? cityPath(value) : reportPath(value)) +
+          window.location.search +
+          window.location.hash,
         { scroll: false },
       );
   }

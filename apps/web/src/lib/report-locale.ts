@@ -14,3 +14,10 @@ export function reportPath(locale: ReportLocale) {
 export function reportLocaleForPath(path: string) {
   return reportLocales.find((locale) => reportPath(locale) === path);
 }
+
+export function cityPath(locale: ReportLocale) {
+  return `${reportBase}/dashboard/cities/${locale}`;
+}
+export function cityLocaleForPath(path: string) {
+  return reportLocales.find((locale) => cityPath(locale) === path);
+}

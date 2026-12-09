@@ -1270,6 +1270,72 @@ export type PracticeRule = {
   quote: string;
   summary: PracticeText;
 };
+export const observationViews = {
+  posts: [
+    "Discussion on X",
+    "X 帖子分析",
+    "Xの投稿分析",
+    "Beiträge auf X",
+    "X 게시물 분석",
+  ],
+  cities: [
+    "City rules",
+    "城市规定",
+    "都市別の規則",
+    "Regeln nach Stadt",
+    "도시별 규정",
+  ],
+  cityTitle: [
+    "Cosplay on public transport and at events",
+    "穿角色服乘车与参加活动的城市规定",
+    "コスプレでの乗車とイベント参加の規則",
+    "Cosplay im Nahverkehr und bei Veranstaltungen",
+    "코스프레 차림의 대중교통 이용과 행사 참가 규정",
+  ],
+  cityDescription: [
+    "Compare what transport operators and event organizers say about cosplay in 42 locations. Select a city to read the original wording, scope and source.",
+    "对照 42 个地点的交通方和活动主办方怎样规定 Cosplay。选择城市，可查阅原文、适用范围和出处。",
+    "42地点の交通機関と主催者によるコスプレの案内を比較。都市を選ぶと原文、適用範囲、出典を確認できる。",
+    "Für 42 Orte lassen sich die Auskünfte von Verkehrsbetrieben und Veranstaltern zu Cosplay vergleichen. Zu jeder Stadt sind Wortlaut, Geltungsbereich und Quellen abrufbar.",
+    "42곳의 교통 기관과 행사 주최 측이 코스프레를 어떻게 안내하는지 비교한다. 도시를 선택하면 원문, 적용 범위와 출처를 확인할 수 있다.",
+  ],
+  cityFinding: [
+    "Everyday travel in costume was directly addressed in 8 of the 42 places reviewed. London’s transport authority encourages it. Taipei Metro accepts it and explains when staff may intervene over safety. Four other cities gave advice limited to a particular festival. São Paulo, for example, asked carnival passengers to leave others room to move. A general passenger code alone leaves the costume question open.",
+    "在核查的 42 个地点中，8 个有交通方直接谈到日常穿角色服乘车。伦敦交通局公开鼓励这样出行，台北捷运则说明，穿角色服可以乘车，出现特定安全疑虑时站方可介入。另有 4 城的答复限于特定节庆。例如，圣保罗提醒狂欢节乘客，服装大小要给他人留出通行空间。只有一般乘客守则的地方，能否穿角色服乘车仍缺少明确答案。",
+    "調査した42地点のうち、日常のコスプレ乗車に交通側が直接言及したのは8地点だった。ロンドン交通局は仮装での利用を歓迎し、台北メトロは認めたうえで安全上の懸念に係員が対応する条件を示す。ほかの4都市の案内は特定の催しに限られる。サンパウロはカーニバルの乗客に、衣装で他の人の通行を妨げないよう呼びかけた。一般的な乗車規則だけでは、コスプレ乗車の扱いは判断できない。",
+    "An 8 der 42 untersuchten Orte äußerte sich die zuständige Stelle ausdrücklich zu Alltagsfahrten im Kostüm. Transport for London ermuntert dazu. Die Metro Taipeh erlaubt solche Fahrten und nennt Sicherheitsbedenken, bei denen das Personal eingreifen kann. Vier weitere Städte gaben Hinweise für bestimmte Feste. São Paulo bat die Fahrgäste zum Karneval, mit ihren Kostümen anderen Platz zu lassen. Allgemeine Beförderungsbedingungen allein lassen die Kostümfrage offen.",
+    "조사한 42곳 중 8곳에서 교통 기관이 평소 코스프레 차림으로 탑승하는 일을 직접 언급했다. 런던 교통 당국은 이를 장려하고, 타이베이 메트로는 허용하면서 안전 우려가 있을 때 직원이 개입할 수 있는 조건을 밝혔다. 다른 네 도시는 특정 축제에 한정해 안내했다. 상파울루는 카니발 승객에게 의상이 다른 사람의 통행을 막지 않도록 당부했다. 일반 여객 규정만으로는 코스프레 탑승에 대한 답을 알 수 없다.",
+  ],
+  sample: [
+    "Sample and overall responses",
+    "样本与整体回应",
+    "標本と全体の反応",
+    "Stichprobe und Gesamtreaktionen",
+    "표본과 전체 반응",
+  ],
+  languages: [
+    "Languages of readable posts",
+    "可读帖子的原文语言",
+    "判読できた投稿の言語",
+    "Sprachen der lesbaren Beiträge",
+    "판독 가능한 게시물의 원문 언어",
+  ],
+  overall: [
+    "Overall stance",
+    "整体立场",
+    "投稿全体の立場",
+    "Gesamthaltung",
+    "전체 입장",
+  ],
+  stanceFinding: [
+    "Of the 151 readable posts discussing cosplay in public, 60 opposed it, 25 accepted it and 10 accepted it under conditions such as leaving others undisturbed. The other 56 mentioned the issue without taking a clear position.",
+    "151 条可读帖子谈到公共场所穿角色服。其中 60 条反对，25 条认可，10 条在不打扰他人等条件下接受。另有 56 条提到了这个问题，立场并不明确。",
+    "公共の場でのコスプレに触れた判読可能な151件のうち、60件は反対、25件は賛成、10件は他人の迷惑にならないことなどを条件に容認した。残る56件は立場を明示しなかった。",
+    "Von 151 lesbaren Beiträgen zu Cosplay im öffentlichen Raum lehnten 60 es ab, 25 befürworteten es und 10 akzeptierten es unter Bedingungen wie der Rücksicht auf andere. Die übrigen 56 erwähnten das Thema ohne eindeutige Haltung.",
+    "공공장소에서의 코스프레를 언급한 판독 가능한 게시물 151건 중 60건은 반대했고 25건은 찬성했으며 10건은 다른 사람에게 방해가 되지 않는 등의 조건으로 수용했다. 나머지 56건의 입장은 분명하지 않았다.",
+  ],
+} as const;
+
 export const comparisonLabels = {
   ordinary: [
     "Everyday travel",
@@ -4302,7 +4368,13 @@ export const cosplayArchiveCopy = {
     "Interaktive Daten",
     "인터랙티브 데이터",
   ],
-  data: ["All data", "全部数据", "全データ", "Alle Daten", "전체 데이터"],
+  data: [
+    "Post archive",
+    "原帖档案",
+    "投稿アーカイブ",
+    "Beitragsarchiv",
+    "원문 아카이브",
+  ],
   all: ["All", "全部", "すべて", "Alle", "전체"],
   search: [
     "Search original text or a post ID",
@@ -4831,11 +4903,11 @@ export const cosplayDashboardCopy = {
       "날짜는 도쿄 시간 기준입니다. 첫날과 마감일은 하루 중 일부 시간만 포함합니다.",
     ],
     stance: [
-      "Each question is coded separately. No clear position includes silence and ambiguity. The research report also preserves the earlier overall response categories.",
-      "每个问题单独判断。未明确表态包括没有提及和无法确定。研究报告另列最初的整体回应分类。",
-      "問いごとに判断します。言及のない場合や曖昧な場合は立場不明です。調査報告には当初の総合分類も掲載しています。",
-      "Jede Frage wird einzeln bewertet. Fehlende oder mehrdeutige Aussagen gelten als unklar. Der Forschungsbericht enthält auch die ursprüngliche Gesamteinordnung.",
-      "문제별로 따로 판단합니다. 언급이 없거나 모호하면 입장 불명으로 분류합니다. 연구 보고서에는 초기 분류도 보존했습니다.",
+      "Each question is coded separately. No clear position includes silence and ambiguity. The sample summary preserves the original overall response categories.",
+      "每个问题单独判断。未明确表态包括没有提及和无法确定。样本概览保留最初的整体回应分类。",
+      "問いごとに判断する。言及のない場合や曖昧な場合は立場不明とした。標本の概要には当初の総合分類を掲載する。",
+      "Jede Frage wird einzeln bewertet. Fehlende oder mehrdeutige Aussagen gelten als unklar. Die Stichprobenübersicht enthält die ursprüngliche Gesamteinordnung.",
+      "문제별로 따로 판단한다. 언급이 없거나 모호하면 입장 불명으로 분류한다. 표본 개요에서 초기의 전체 반응 분류를 확인할 수 있다.",
     ],
     tone: [
       "Tone describes how the writer expresses a view. A writer may direct hostility at the cosplayer, other commenters, or a wider group.",

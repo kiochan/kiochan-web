@@ -3,11 +3,17 @@ import {
   cosplayObservation,
   meowRide,
   meowRidePath,
+  observationViews,
   profile,
   publicSections,
 } from "@/content/site";
 import { listProjects } from "@/lib/projects";
-import { languageNames, reportLocales, reportPath } from "@/lib/report-locale";
+import {
+  cityPath,
+  languageNames,
+  reportLocales,
+  reportPath,
+} from "@/lib/report-locale";
 import { labPath, projectPath, publicUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -58,6 +64,13 @@ export async function GET() {
       cosplayObservation.dashboard.name,
       cosplayObservation.dashboard.path,
       cosplayObservation.dashboard.description,
+    ),
+    ...reportLocales.map((locale, i) =>
+      entry(
+        observationViews.cityTitle[i],
+        cityPath(locale),
+        observationViews.cityDescription[i],
+      ),
     ),
     entry(
       cosplayObservation.data.name,

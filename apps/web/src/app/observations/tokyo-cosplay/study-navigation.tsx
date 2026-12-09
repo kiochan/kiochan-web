@@ -6,12 +6,13 @@ import { useLanguage } from "@/components/language-provider";
 import {
   cosplayArchiveCopy as copy,
   cosplayDashboardCopy,
+  observationViews,
   publicSections,
   cosplayObservation as study,
 } from "@/content/site";
 import type { AuditLabels } from "@/content/tokyo-cosplay-audit";
 
-import { reportPath } from "@/lib/report-locale";
+import { cityLocaleForPath, cityPath, reportPath } from "@/lib/report-locale";
 
 const sections = [
   [study.path, copy.article],
@@ -52,15 +53,44 @@ export function StudyNavigation({ index = false }: { index?: boolean }) {
               aria-current={
                 (i === 0 ? reportPath(language) : path) === pathname
                   ? "page"
-                  : undefined
+                  : i === 1 && cityLocaleForPath(pathname)
+                    ? "true"
+                    : undefined
               }
-              className="flex h-full min-h-11 items-center justify-center gap-2 rounded-lg px-1 py-2 text-ink-muted [overflow-wrap:anywhere] hover:bg-surface hover:text-ink aria-[current=page]:bg-brand aria-[current=page]:text-on-brand"
+              className="flex h-full min-h-11 items-center justify-center gap-2 rounded-lg px-1 py-2 text-ink-muted [overflow-wrap:anywhere] hover:bg-surface hover:text-ink aria-[current]:bg-brand aria-[current]:text-on-brand"
             >
               {localize(label)}
             </Link>
           </li>
         ))}
       </ol>
+    </nav>
+  );
+}
+export function DataNavigation() {
+  const { language, localize } = useStudyLanguage();
+  const path = usePathname();
+  return (
+    <nav
+      className="mb-6 flex flex-wrap gap-5 border-b border-edge text-sm"
+      aria-label={localize(copy.charts)}
+    >
+      {(
+        [
+          [study.dashboard.path, observationViews.posts],
+          [cityPath(language), observationViews.cities],
+        ] as const
+      ).map(([href, label]) => (
+        <Link
+          key={href}
+          href={href}
+          data-link-control
+          aria-current={path === href ? "page" : undefined}
+          className="-mb-px border-b-2 border-transparent py-2 font-medium text-ink-muted hover:text-ink aria-[current=page]:border-brand aria-[current=page]:text-ink"
+        >
+          {localize(label)}
+        </Link>
+      ))}
     </nav>
   );
 }

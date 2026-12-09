@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import {
   type ComparisonTopic,
   comparisonTopics,
@@ -129,6 +129,25 @@ export function CityComparison({
   );
   const [selectedId, setSelectedId] = useState("");
   const [tableVisit, setTableVisit] = useState(0);
+  useEffect(() => {
+    function revealSource() {
+      const hash = window.location.hash.slice(1);
+      const target = document.getElementById(hash);
+      if (!target) return;
+      if (hash === "metro-review-notes" || hash === "metro-city-archive") {
+        if (target instanceof HTMLDetailsElement) target.open = true;
+      } else if (hash.startsWith("practice-city-")) {
+        const archive = target.closest("details");
+        if (archive) archive.open = true;
+        const evidence = target.querySelector("details");
+        if (evidence) evidence.open = true;
+      } else return;
+      target.scrollIntoView();
+    }
+    revealSource();
+    window.addEventListener("hashchange", revealSource);
+    return () => window.removeEventListener("hashchange", revealSource);
+  }, []);
   const metro = topic === "metro";
   const rows = cities.map((city) => {
     const matched = city.rules.filter((rule) => rule.topics.includes(topic));

@@ -1,0 +1,13 @@
+.observations a[href] {
+  text-decoration: underline solid currentColor;
+  text-decoration-thickness: max(1.5px, 0.09em);
+  text-underline-offset: 0.2em;
+}
+
+.observations a[href]:not([aria-current="page"], [data-filled-link]) {
+  color: var(--kio-color-link);
+}
+
+.observations a[href]:is(:hover, :focus-visible) {
+  text-decoration-thickness: max(2px, 0.13em);
+}

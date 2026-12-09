@@ -7,6 +7,7 @@
   --kio-color-surface: #fcfbff;
   --kio-color-surface-muted: #e8e2f1;
   --kio-color-brand: #6d55aa;
+  --kio-color-link: #174ba6;
   --kio-color-on-brand: #fcfbff;
   --kio-color-border: #d8d0e5;
   --kio-color-focus: #6d55aa;
@@ -46,6 +47,7 @@
   --kio-color-surface: #23212f;
   --kio-color-surface-muted: #302c3d;
   --kio-color-brand: #c2a9ef;
+  --kio-color-link: #8bcdff;
   --kio-color-on-brand: #261b3b;
   --kio-color-border: #443c55;
   --kio-color-focus: #c2a9ef;
@@ -70,6 +72,7 @@
     --kio-color-surface: #23212f;
     --kio-color-surface-muted: #302c3d;
     --kio-color-brand: #c2a9ef;
+    --kio-color-link: #8bcdff;
     --kio-color-on-brand: #261b3b;
     --kio-color-border: #443c55;
     --kio-color-focus: #c2a9ef;

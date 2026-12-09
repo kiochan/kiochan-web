@@ -270,6 +270,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
             </p>
             <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
               <Link
+                data-filled-link
                 className="rounded-full bg-brand px-4 py-2.5 text-on-brand"
                 href={study.dashboard.path}
               >

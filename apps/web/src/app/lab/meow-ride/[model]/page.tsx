@@ -9,7 +9,7 @@ import { breadcrumb, pageMetadata } from "@/lib/seo";
 import {
   MeowRideBack,
   MeowRideBackLink,
-  MeowRideModelSelect,
+  MeowRideModelPicker,
   MeowRideModelSwitch,
 } from "../gallery";
 import { MeowRideOriginalPrompt } from "../original-prompt";
@@ -79,8 +79,8 @@ export default async function ModelPage({ params }: Props) {
               <ArrowIcon diagonal />
             </a>
           </Button>
-          <Suspense fallback={<MeowRideModelSelect slug={model.slug} />}>
-            <MeowRideModelSwitch slug={model.slug} />
+          <Suspense fallback={<MeowRideModelPicker model={model} />}>
+            <MeowRideModelSwitch model={model} />
           </Suspense>
         </div>
       </header>

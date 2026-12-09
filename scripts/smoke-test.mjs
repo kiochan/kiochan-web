@@ -286,6 +286,10 @@ async function verify() {
       assert.ok(!body.includes("https://kiochan.one/releases"));
     }
     if (path === galleryPath) {
+      assert.match(
+        body,
+        /Make me a cute webpage using SVG that shows a catgirl riding a bicycle\./,
+      );
       for (const [slug, name] of modelRoutes) {
         assert.ok(body.includes(`href="${modelPath(slug)}"`), slug);
         assert.ok(body.includes(name), slug);
@@ -311,12 +315,19 @@ async function verify() {
       );
       assert.ok(body.includes("Open demo in a new tab"), path);
       assert.ok(body.includes(`href="${galleryPath}#${slug}"`), path);
-      assert.ok(body.includes("Original prompt"), path);
+      assert.match(body, /Original prompt \(English translation\)/, path);
+      assert.match(
+        body,
+        /Make me a cute webpage using SVG that shows a catgirl riding a bicycle\./,
+        path,
+      );
       const source = await fetch(new URL(`/${asset}.html`, baseUrl));
       assert.equal(source.status, 200);
       if (asset.startsWith("meow-ride-originals/"))
         assert.equal(source.headers.get("x-robots-tag"), "noindex");
-      assert.match(await source.text(), /<svg\b/);
+      const demo = await source.text();
+      assert.match(demo, /<svg\b/);
+      assert.ok(!/\p{Script=Han}/u.test(demo), `Untranslated demo for ${path}`);
     }
     if (path === "/lab") {
       const cards = [

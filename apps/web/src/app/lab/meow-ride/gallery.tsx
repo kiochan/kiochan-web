@@ -1,14 +1,15 @@
 "use client";
 
-import { useRouter } from "@bprogress/next/app";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { Localized } from "@/components/language-provider";
 import { ArrowIcon } from "@/components/site-shell";
 import { meowRide, meowRidePath } from "@/content/site";
 
 type Model = (typeof meowRide.models)[number];
+type ModelChoice = Pick<Model, "slug" | "name" | "asset">;
 
 const filterGroups = [
   {
@@ -48,52 +49,98 @@ function matchesFilters(model: Model, filters: URLSearchParams) {
   );
 }
 
-export function MeowRideModelSelect({
-  slug,
-  onSelect,
+export function MeowRideModelPicker({
+  model,
+  suffix = "",
 }: {
-  slug: string;
-  onSelect?: (slug: string) => void;
+  model: ModelChoice;
+  suffix?: string;
 }) {
+  const disclosure = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function dismissOutside(event: PointerEvent) {
+      const element = disclosure.current;
+      if (element?.open && !element.contains(event.target as Node)) {
+        element.open = false;
+      }
+    }
+
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => document.removeEventListener("pointerdown", dismissOutside);
+  }, []);
+
+  function closePicker() {
+    const element = disclosure.current;
+    if (!element?.open) return;
+    element.open = false;
+    element.querySelector("summary")?.focus({ preventScroll: true });
+  }
+
   return (
-    <label className="flex min-w-0 max-w-full flex-col gap-1 text-sm font-medium">
-      <Localized text="Switch model" />
-      <select
-        name="model"
-        className="h-10 max-w-full rounded-md border border-edge bg-surface px-3 text-ink"
-        value={slug}
-        disabled={!onSelect}
-        onChange={(event) => onSelect?.(event.currentTarget.value)}
-      >
-        {meowRide.providers.map((provider) => (
-          <optgroup key={provider} label={provider}>
-            {meowRide.models
-              .filter((model) => model.provider === provider)
-              .map((model) => (
-                <option key={model.slug} value={model.slug}>
-                  {model.name}
-                </option>
-              ))}
-          </optgroup>
+    <details
+      ref={disclosure}
+      className="group/picker relative min-w-0 max-w-full"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && event.currentTarget.open) {
+          event.stopPropagation();
+          closePicker();
+        }
+      }}
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-md border border-edge bg-surface px-3 py-2 text-left hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus [&::-webkit-details-marker]:hidden">
+        <Image
+          src={`/${model.asset}.png`}
+          alt=""
+          width={80}
+          height={45}
+          unoptimized
+          className="h-9 w-16 shrink-0 rounded-sm object-cover"
+        />
+        <span className="min-w-0">
+          <span className="block text-xs text-ink-muted">
+            <Localized text="Switch model" />
+          </span>
+          <span className="block text-sm font-medium">{model.name}</span>
+        </span>
+        <span
+          aria-hidden="true"
+          className="mb-1 size-2 shrink-0 rotate-45 border-r-2 border-b-2 text-ink-muted group-open/picker:mt-2 group-open/picker:rotate-[225deg]"
+        />
+      </summary>
+      <ul className="absolute top-full right-0 z-30 mt-2 grid max-h-64 w-88 max-w-[calc(100vw_-_2rem)] grid-cols-2 gap-2 overflow-y-auto overscroll-contain rounded-xl border border-edge bg-surface p-3 shadow-lg sm:max-h-[min(60svh,32rem)]">
+        {meowRide.models.map((option) => (
+          <li key={option.slug} className="min-w-0">
+            <Link
+              href={meowRidePath(option.slug) + suffix}
+              aria-current={option.slug === model.slug ? "page" : undefined}
+              prefetch={false}
+              scroll={false}
+              onClick={closePicker}
+              className="block h-full rounded-lg border border-edge p-1.5 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus aria-current:border-brand aria-current:bg-surface-muted"
+            >
+              <Image
+                src={`/${option.asset}.png`}
+                alt=""
+                width={160}
+                height={90}
+                unoptimized
+                className="aspect-video h-auto w-full rounded-sm object-cover"
+              />
+              <span className="block px-1 py-1.5 text-xs leading-4 font-medium">
+                {option.name}
+              </span>
+            </Link>
+          </li>
         ))}
-      </select>
-    </label>
+      </ul>
+    </details>
   );
 }
 
-export function MeowRideModelSwitch({ slug }: { slug: string }) {
-  const router = useRouter();
+export function MeowRideModelSwitch({ model }: { model: ModelChoice }) {
   const filters = readFilters(useSearchParams());
-  return (
-    <MeowRideModelSelect
-      slug={slug}
-      onSelect={(nextSlug) => {
-        router.push(meowRidePath(nextSlug) + filterSuffix(filters), {
-          scroll: false,
-        });
-      }}
-    />
-  );
+  return <MeowRideModelPicker model={model} suffix={filterSuffix(filters)} />;
 }
 
 export function MeowRideCards({

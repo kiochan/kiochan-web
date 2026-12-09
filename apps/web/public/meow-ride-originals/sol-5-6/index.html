@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffd8e5" />
+  <title>Catgirl’s Breezy Ride</title>
+  <meta name="description" content="A cute catgirl cycles into the breeze between petals and clouds." />
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #59455d;
+      --muted: #8d748e;
+      --cream: #fffaf2;
+      --pink: #f783a5;
+      --pink-dark: #d85e86;
+      --sky-1: #bdeaff;
+      --sky-2: #fff4f8;
+      --grass: #9edda8;
+      --card: rgba(255,255,255,.72);
+      --shadow: rgba(102,74,111,.18);
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Nunito", "Hiragino Maru Gothic ProN", "Yuanti SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,.9) 0 7%, transparent 7.3%),
+        linear-gradient(160deg, #ffe8f0, #eaf8ff 55%, #fff8df);
+    }
+    button, input { font: inherit; }
+    .page {
+      width: min(1180px, calc(100% - 28px));
+      min-height: 100svh;
+      margin: auto;
+      padding: clamp(18px, 3vw, 36px) 0 22px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+    }
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 6px;
+    }
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--pink-dark);
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3.35rem);
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+    .subtitle {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: clamp(.92rem, 1.7vw, 1.08rem);
+    }
+    .weather-pill {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 8px 24px rgba(100,75,115,.1);
+      font-size: .85rem;
+      font-weight: 800;
+      backdrop-filter: blur(12px);
+    }
+    .weather-pill i {
+      width: 10px; height: 10px; border-radius: 50%; background: #ffc859;
+      box-shadow: 0 0 0 4px rgba(255,200,89,.2);
+    }
+    .scene-card {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.88);
+      border-radius: clamp(24px, 4vw, 42px);
+      background: var(--card);
+      box-shadow: 0 28px 70px var(--shadow), inset 0 1px 0 #fff;
+      isolation: isolate;
+    }
+    .scene-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      z-index: 3;
+      pointer-events: none;
+      border: 1px dashed rgba(216,94,134,.22);
+      border-radius: calc(clamp(24px, 4vw, 42px) - 10px);
+    }
+    svg { display: block; width: 100%; height: 100%; min-height: 520px; }
+    #scene { transition: filter .6s ease; }
+    .cloud { animation: cloudDrift 12s ease-in-out infinite alternate; }
+    .cloud.two { animation-delay: -5s; animation-duration: 15s; }
+    .wheel { transform-box: fill-box; transform-origin: center; animation: spin 1.7s linear infinite; }
+    .pedal { transform-box: fill-box; transform-origin: 50% 50%; animation: spin 1.7s linear infinite; }
+    .leg-back { transform-box: fill-box; transform-origin: 55% 8%; animation: pedalBack 1.7s ease-in-out infinite; }
+    .leg-front { transform-box: fill-box; transform-origin: 55% 8%; animation: pedalFront 1.7s ease-in-out infinite; }
+    .bike-and-rider { animation: bob .85s ease-in-out infinite alternate; }
+    .tail { transform-box: fill-box; transform-origin: 100% 20%; animation: tailWag 1.9s ease-in-out infinite alternate; }
+    .hair-flick { transform-box: fill-box; transform-origin: 100% 30%; animation: hairBreeze 1.35s ease-in-out infinite alternate; }
+    .blink { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; }
+    .petal { animation: petalFloat 5.5s linear infinite; }
+    .petal.p2 { animation-delay: -1.7s; animation-duration: 6.4s; }
+    .petal.p3 { animation-delay: -3.2s; animation-duration: 4.8s; }
+    .speed-line { animation: dash 2.6s linear infinite; }
+    .star { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .star.pop { animation: starPop .9s ease-out; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { to { transform: translateY(-4px); } }
+    @keyframes cloudDrift { to { transform: translateX(26px); } }
+    @keyframes tailWag { to { transform: rotate(-12deg) translateY(-3px); } }
+    @keyframes hairBreeze { to { transform: rotate(8deg) translateX(-6px); } }
+    @keyframes pedalBack { 50% { transform: rotate(13deg); } }
+    @keyframes pedalFront { 50% { transform: rotate(-16deg); } }
+    @keyframes blink { 0%, 45%, 48%, 100% { transform: scaleY(1); } 46.5% { transform: scaleY(.08); } }
+    @keyframes dash { to { transform: translateX(-120px); } }
+    @keyframes petalFloat {
+      0% { transform: translate(0, -30px) rotate(0deg); opacity: 0; }
+      12% { opacity: .9; }
+      100% { transform: translate(-150px, 135px) rotate(260deg); opacity: 0; }
+    }
+    @keyframes starPop {
+      0% { opacity: 0; transform: scale(.2) rotate(0); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.8) rotate(95deg) translateY(-12px); }
+    }
+    .controls {
+      position: absolute;
+      z-index: 5;
+      left: 50%; bottom: 20px;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 30px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid rgba(255,255,255,.88);
+      border-radius: 999px;
+      background: rgba(255,255,255,.74);
+      box-shadow: 0 14px 36px rgba(89,69,93,.2);
+      backdrop-filter: blur(15px);
+    }
+    .control-btn {
+      min-height: 42px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255,255,255,.7);
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, color .18s ease;
+    }
+    .control-btn:hover { transform: translateY(-2px); background: #fff; }
+    .control-btn:focus-visible { outline: 3px solid rgba(247,131,165,.45); outline-offset: 2px; }
+    .control-btn.primary { color: #fff; background: linear-gradient(135deg, #f994b1, #e86891); box-shadow: 0 7px 16px rgba(216,94,134,.28); }
+    .speed-control {
+      display: flex; align-items: center; gap: 9px; padding: 0 8px 0 12px;
+      font-size: .8rem; font-weight: 900; white-space: nowrap;
+    }
+    input[type="range"] { accent-color: var(--pink); width: 86px; cursor: pointer; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 0 8px; color: var(--muted); font-size: .82rem; }
+    footer p { margin: 0; }
+    body.night { --card: rgba(39,44,86,.74); --ink: #fff7ff; --muted: #d6c6df; --shadow: rgba(28,26,70,.36); background: radial-gradient(circle at 12% 10%, rgba(255,255,255,.12), transparent 16%), linear-gradient(160deg, #312e69, #253866 55%, #513c69); }
+    body.night #scene { filter: hue-rotate(25deg) saturate(.88) brightness(.77); }
+    body.night .scene-card { border-color: rgba(255,255,255,.25); }
+    body.night .weather-pill i { background: #f6e8ac; box-shadow: -4px 2px 0 1px #34396e, 0 0 0 4px rgba(246,232,172,.15); }
+    body.night .controls { background: rgba(42,40,78,.75); border-color: rgba(255,255,255,.18); }
+    body.night .control-btn { color: #fff; background: rgba(255,255,255,.12); }
+    body.night .control-btn.primary { background: linear-gradient(135deg, #f994b1, #d95f97); }
+    @media (max-width: 720px) {
+      .page { width: min(100% - 16px, 680px); padding-top: 16px; }
+      header { align-items: flex-start; }
+      .weather-pill { display: none; }
+      .scene-card, svg { min-height: 590px; }
+      svg { width: 132%; margin-left: -17%; }
+      .controls { bottom: 14px; flex-wrap: wrap; justify-content: center; border-radius: 24px; }
+      .speed-control { width: 100%; justify-content: center; order: 3; }
+      footer { justify-content: center; text-align: center; }
+      footer p:last-child { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <p class="eyebrow">WINDY DAY · MEOW</p>
+        <h1>Catgirl’s Breezy Ride</h1>
+        <p class="subtitle">Ding! Let’s carry some good cheer a little farther today.</p>
+      </div>
+      <div class="weather-pill" aria-label="Weather: Sunny with a light breeze"><i></i><span>Sunny · A gentle breeze</span></div>
+    </header>
+
+    <section class="scene-card" aria-label="An animated illustration of a catgirl riding a pink bicycle">
+      <svg id="scene" viewBox="0 0 1200 650" role="img" aria-labelledby="svgTitle svgDesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="svgTitle">A catgirl riding a bicycle</title>
+        <desc id="svgDesc">A short-haired catgirl rides a pink bicycle with a basket of flowers past clouds and flower fields.</desc>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bcecff"/><stop offset=".68" stop-color="#f9f4ff"/><stop offset="1" stop-color="#fff5e0"/></linearGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ebb6"/><stop offset="1" stop-color="#78c698"/></linearGradient>
+          <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffafc5"/><stop offset="1" stop-color="#ef719a"/></linearGradient>
+          <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75576f"/><stop offset="1" stop-color="#4d3b55"/></linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#6c5677" flood-opacity=".2"/></filter>
+          <filter id="smallShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#5d4b68" flood-opacity=".22"/></filter>
+          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#fff" opacity=".55"/></pattern>
+        </defs>
+
+        <rect width="1200" height="650" fill="url(#sky)"/>
+        <circle cx="1040" cy="95" r="49" fill="#ffe899" opacity=".9"/>
+        <circle cx="1040" cy="95" r="68" fill="none" stroke="#fff4bf" stroke-width="12" opacity=".38"/>
+
+        <g class="cloud" fill="#fff" opacity=".92">
+          <ellipse cx="190" cy="115" rx="88" ry="29"/><circle cx="150" cy="92" r="34"/><circle cx="208" cy="78" r="47"/><circle cx="256" cy="101" r="30"/>
+        </g>
+        <g class="cloud two" fill="#fff" opacity=".72">
+          <ellipse cx="830" cy="154" rx="78" ry="24"/><circle cx="795" cy="137" r="28"/><circle cx="842" cy="121" r="38"/><circle cx="881" cy="143" r="25"/>
+        </g>
+
+        <path d="M0 395 Q145 300 308 374 T620 350 T910 380 T1200 325 V650 H0Z" fill="#d3efc5"/>
+        <path d="M0 445 Q175 350 338 420 T650 405 T975 430 T1200 385 V650 H0Z" fill="url(#hill)"/>
+        <path d="M0 527 Q300 492 620 526 T1200 504 V650 H0Z" fill="#fff1dc"/>
+        <path d="M0 551 Q280 522 590 551 T1200 535" fill="none" stroke="#e7cdb5" stroke-width="5" stroke-linecap="round" stroke-dasharray="18 28" class="speed-line"/>
+        <g opacity=".75">
+          <path d="M92 468v-31M80 450l12-14 12 14" stroke="#5da976" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="77" cy="435" r="8" fill="#ff91b5"/><circle cx="105" cy="436" r="8" fill="#ffd45e"/><circle cx="91" cy="422" r="8" fill="#a994dd"/>
+          <path d="M1090 438v-34M1077 421l13-16 13 16" stroke="#5da976" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="1074" cy="404" r="9" fill="#ff91b5"/><circle cx="1105" cy="406" r="9" fill="#ffd45e"/><circle cx="1090" cy="390" r="9" fill="#fff"/>
+        </g>
+
+        <g class="petal p1"><path d="M1070 205q18-15 28 4-8 19-28 4Z" fill="#ff8eaf"/></g>
+        <g class="petal p2"><path d="M930 246q16-14 25 3-7 18-25 4Z" fill="#fff"/></g>
+        <g class="petal p3"><path d="M1110 300q14-12 22 3-7 15-22 3Z" fill="#ffc6d6"/></g>
+
+        <g class="bike-and-rider" filter="url(#softShadow)">
+          <g class="wheel" aria-hidden="true">
+            <circle cx="402" cy="514" r="113" fill="#fffaf4" stroke="#5b5364" stroke-width="12"/>
+            <circle cx="402" cy="514" r="99" fill="none" stroke="#e8dde3" stroke-width="3"/>
+            <g stroke="#c6b7c1" stroke-width="2"><path d="M402 415v198M303 514h198M332 444l140 140M332 584l140-140"/></g>
+            <circle cx="402" cy="514" r="13" fill="#f0789c" stroke="#5b5364" stroke-width="5"/>
+          </g>
+          <g class="wheel" aria-hidden="true">
+            <circle cx="835" cy="514" r="113" fill="#fffaf4" stroke="#5b5364" stroke-width="12"/>
+            <circle cx="835" cy="514" r="99" fill="none" stroke="#e8dde3" stroke-width="3"/>
+            <g stroke="#c6b7c1" stroke-width="2"><path d="M835 415v198M736 514h198M765 444l140 140M765 584l140-140"/></g>
+            <circle cx="835" cy="514" r="13" fill="#f0789c" stroke="#5b5364" stroke-width="5"/>
+          </g>
+
+          <g fill="none" stroke="#df658d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M402 514 535 337 646 514 478 514 551 408 744 408 835 514"/>
+            <path d="M744 408 718 323"/>
+          </g>
+          <path d="M692 322h83" stroke="#5b5364" stroke-width="12" stroke-linecap="round"/>
+          <path d="M518 334h71" stroke="#5b5364" stroke-width="15" stroke-linecap="round"/>
+          <circle cx="646" cy="514" r="34" fill="#fff4f7" stroke="#5b5364" stroke-width="7"/>
+          <g class="pedal"><path d="M646 480v68" stroke="#5b5364" stroke-width="7" stroke-linecap="round"/><path d="M626 480h40M626 548h40" stroke="#5b5364" stroke-width="8" stroke-linecap="round"/></g>
+
+          <g filter="url(#smallShadow)">
+            <path d="M790 338h117l-18 83H808Z" fill="#c98d5d" stroke="#5b5364" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M802 357h96M798 380h96" stroke="#f1c79f" stroke-width="5" opacity=".8"/>
+            <path d="M813 338q30-62 67 0" fill="none" stroke="#8e6648" stroke-width="7"/>
+            <g><path d="M820 336q2-36 19-51M847 337q1-44 17-64M873 337q10-38 28-50" fill="none" stroke="#4f9d6d" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="836" cy="291" r="18" fill="#ff90af"/><circle cx="866" cy="284" r="18" fill="#ffd45c"/><circle cx="895" cy="299" r="18" fill="#fff"/><circle cx="852" cy="312" r="16" fill="#aa95df"/></g>
+          </g>
+
+          <g class="tail">
+            <path d="M561 330q-95 10-78-63 14-57-52-43" fill="none" stroke="#5c465d" stroke-width="36" stroke-linecap="round"/>
+            <path d="M561 330q-95 10-78-63 14-57-52-43" fill="none" stroke="#7c6078" stroke-width="21" stroke-linecap="round"/>
+          </g>
+
+          <g class="leg-back">
+            <path d="M594 375q32 61 57 112" fill="none" stroke="#f3bb9d" stroke-width="30" stroke-linecap="round"/>
+            <path d="M651 487q35 18 48 52" fill="none" stroke="#f3bb9d" stroke-width="27" stroke-linecap="round"/>
+            <path d="M681 527q27 3 48 21" fill="none" stroke="#604d60" stroke-width="22" stroke-linecap="round"/>
+          </g>
+
+          <g>
+            <path d="M551 270q-24 64 1 124 72 22 132-4-10-83-56-124Z" fill="url(#dress)" stroke="#5b5364" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M557 293q55 23 99-2" fill="none" stroke="#fff" stroke-width="8" opacity=".9"/>
+            <path d="M555 331q62 25 117 2v59q-57 24-120 2Z" fill="url(#dots)" opacity=".65"/>
+            <path d="M566 274q36 28 66-2" fill="#fffaf3" stroke="#5b5364" stroke-width="6"/>
+            <circle cx="595" cy="310" r="5" fill="#fff"/><circle cx="601" cy="337" r="5" fill="#fff"/>
+          </g>
+
+          <g class="leg-front">
+            <path d="M638 382q9 64 0 121" fill="none" stroke="#f5c2a7" stroke-width="31" stroke-linecap="round"/>
+            <path d="M638 501q-2 32 19 52" fill="none" stroke="#f5c2a7" stroke-width="27" stroke-linecap="round"/>
+            <path d="M646 547q25 12 52 6" fill="none" stroke="#604d60" stroke-width="22" stroke-linecap="round"/>
+          </g>
+
+          <g>
+            <path d="M621 278q55 24 93 66" fill="none" stroke="#f5c2a7" stroke-width="26" stroke-linecap="round"/>
+            <path d="M705 340q24 15 42-5" fill="none" stroke="#f5c2a7" stroke-width="24" stroke-linecap="round"/>
+            <circle cx="742" cy="333" r="15" fill="#f5c2a7"/>
+            <path d="M561 283q-25 50-42 71" fill="none" stroke="#f5c2a7" stroke-width="25" stroke-linecap="round"/>
+            <path d="M519 354q-10 18 7 28" fill="none" stroke="#f5c2a7" stroke-width="23" stroke-linecap="round"/>
+          </g>
+
+          <g>
+            <path d="M558 163 529 94q-7-22 14-12l46 40" fill="url(#hair)" stroke="#5b5364" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M633 155 674 91q12-19 20 3l1 70" fill="url(#hair)" stroke="#5b5364" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M549 122l-7-25 27 24M660 122l23-26-1 35" fill="#f5a8b9" opacity=".8"/>
+            <ellipse cx="613" cy="199" rx="76" ry="84" fill="url(#hair)" stroke="#5b5364" stroke-width="7"/>
+            <path class="hair-flick" d="M666 165q54 14 80-18-8 52-67 58Z" fill="#5b455c" stroke="#5b5364" stroke-width="7"/>
+            <ellipse cx="610" cy="210" rx="58" ry="65" fill="#f6c6ad"/>
+            <path d="M551 191q10-65 63-63 51 3 60 59-24-9-46-35-23 27-77 39Z" fill="url(#hair)"/>
+            <path d="M564 193q-7 62 23 85-47-10-46-68Z" fill="#5b455c"/>
+            <path d="M665 188q16 51-16 88 49-20 39-77Z" fill="#5b455c"/>
+            <g class="blink" fill="#4c5267"><ellipse cx="587" cy="213" rx="7" ry="11"/><ellipse cx="636" cy="213" rx="7" ry="11"/></g>
+            <circle cx="584" cy="210" r="2.5" fill="#fff"/><circle cx="633" cy="210" r="2.5" fill="#fff"/>
+            <path d="M607 225q4 4 8 0" fill="none" stroke="#d47f83" stroke-width="3" stroke-linecap="round"/>
+            <path d="M602 239q12 10 24-1" fill="none" stroke="#bf6576" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="568" cy="232" rx="14" ry="7" fill="#f49a9c" opacity=".38"/><ellipse cx="650" cy="232" rx="14" ry="7" fill="#f49a9c" opacity=".38"/>
+            <path d="M579 185q13-9 24-1M625 183q13-7 24 3" fill="none" stroke="#574455" stroke-width="5" stroke-linecap="round"/>
+            <path d="M654 165q22 15 28 40" fill="none" stroke="#8c6a82" stroke-width="7" stroke-linecap="round"/>
+            <path d="M575 273v22M639 273v23" stroke="#f5c2a7" stroke-width="18"/>
+          </g>
+
+          <g id="bellStars">
+            <path class="star" d="M771 286l6 11 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#ffd455"/>
+            <path class="star" d="M807 258l5 8 9 2-7 6 2 10-9-5-8 5 1-10-7-6 10-2Z" fill="#ff8dad"/>
+            <path class="star" d="M836 300l4 7 8 1-6 6 1 8-7-4-7 4 2-8-6-6 8-1Z" fill="#9d88df"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="controls" aria-label="Ride controls">
+        <button class="control-btn primary" id="bellBtn" type="button">🔔 Ring the bell</button>
+        <button class="control-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Night ride</button>
+        <label class="speed-control" for="speed">Riding speed <input id="speed" type="range" min="1" max="3" step="1" value="2" aria-label="Riding speed" /></label>
+      </div>
+    </section>
+
+    <footer><p>May every breeze bring a little luck.</p><p>Original SVG · Made with ♡</p></footer>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.querySelector('#themeBtn');
+    const bellBtn = document.querySelector('#bellBtn');
+    const speed = document.querySelector('#speed');
+    const wheels = [...document.querySelectorAll('.wheel, .pedal')];
+    const moving = [...document.querySelectorAll('.bike-and-rider, .tail, .hair-flick, .leg-back, .leg-front')];
+
+    themeBtn.addEventListener('click', () => {
+      const night = document.body.classList.toggle('night');
+      themeBtn.textContent = night ? '☀️ Day ride' : '🌙 Night ride';
+      themeBtn.setAttribute('aria-pressed', String(night));
+    });
+
+    speed.addEventListener('input', () => {
+      const durations = {1: '2.7s', 2: '1.7s', 3: '.95s'};
+      wheels.forEach(el => el.style.animationDuration = durations[speed.value]);
+      moving.forEach(el => el.style.animationDuration = speed.value === '3' ? '.7s' : speed.value === '1' ? '1.35s' : '');
+    });
+
+    bellBtn.addEventListener('click', () => {
+      document.querySelectorAll('.star').forEach((star, i) => {
+        star.classList.remove('pop');
+        setTimeout(() => star.classList.add('pop'), i * 75 + 10);
+      });
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        [880, 1174].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0, ctx.currentTime + i * .1);
+          gain.gain.linearRampToValueAtTime(.08, ctx.currentTime + i * .1 + .01);
+          gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + i * .1 + .5);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + i * .1); osc.stop(ctx.currentTime + i * .1 + .55);
+        });
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

@@ -3,7 +3,8 @@ export const meowRide = {
   title: "Meow Ride · Compare AI-Generated SVG Scenes",
   description:
     "Compare SVG takes on the same catgirl cycling prompt. Filter by provider or interaction and open any ride.",
-  prompt: "Make me a cute webpage using SVG that shows a catgirl riding a bicycle.",
+  prompt:
+    "Make me a cute webpage using SVG that shows a catgirl riding a bicycle.",
   providers: ["OpenAI", "Google", "Anthropic"],
   interactions: [
     "Pause",
@@ -160,6 +161,34 @@ export const meowRide = {
       highlights:
         "Explore the illustrated route and cycling-club sections below the main scene.",
       interactions: [],
+    },
+    {
+      slug: "terra-5-6",
+      name: "GPT-5.6 Terra Medium",
+      provider: "OpenAI",
+      tool: "OpenAI",
+      asset: "meow-ride-originals/terra-5-6/index",
+      description:
+        "A pink cat in a mint dress rides a pink bicycle with a yellow basket across green hills.",
+      imageAlt:
+        "Pink cat in a mint dress riding a pink bicycle with a yellow basket against green hills",
+      highlights:
+        "Switch between sunshine and dusk, adjust the cycling animation, or tap the meow button for a message.",
+      interactions: ["Speed control", "Scene themes"],
+    },
+    {
+      slug: "sol-5-6",
+      name: "GPT-5.6 Sol Medium",
+      provider: "OpenAI",
+      tool: "OpenAI",
+      asset: "meow-ride-originals/sol-5-6/index",
+      description:
+        "A short-haired catgirl on a pink bicycle with a flower basket rides through rolling green hills.",
+      imageAlt:
+        "Dark-haired catgirl on a pink bicycle with a basket of flowers under a sunny sky",
+      highlights:
+        "Switch between day and night, adjust the cycling speed, or ring the bell to make the stars sparkle.",
+      interactions: ["Speed control", "Sound", "Scene themes"],
     },
     {
       slug: "gpt5",

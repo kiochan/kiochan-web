@@ -125,8 +125,13 @@ assert.equal(new Set(regionalCases.map((item) => item.city)).size, 26);
 assert.ok(
   regionalCases.every((item) => Object.hasOwn(cityPractices, item.city)),
 );
-assert.equal(Object.keys(cityPractices).length, 30);
-for (const [city, { rules }] of Object.entries(cityPractices)) {
+assert.equal(Object.keys(cityPractices).length, 42);
+const centres = new Set();
+for (const [city, { center, rules }] of Object.entries(cityPractices)) {
+  assert.ok(center.length === 2 && center.every(Number.isFinite), city);
+  assert.ok(Math.abs(center[0]) <= 180 && Math.abs(center[1]) <= 90, city);
+  assert.ok(!centres.has(center.join(",")), city);
+  centres.add(center.join(","));
   const categories = new Set(
     rules
       .filter(
@@ -537,6 +542,15 @@ async function verify() {
         .match(/<table\b[^>]*>[\s\S]*?<\/table>/g)
         ?.find((html) => html.includes('data-city="taipei"'));
       assert.ok(table, path);
+      assert.ok(
+        body.includes('id="practice-globe"') &&
+          body.includes(comparisonLabels.globeTitle[index]),
+        path,
+      );
+      const picker = body.match(
+        /<select id="globe-city"[\s\S]*?<\/select>/,
+      )?.[0];
+      assert.ok(picker, path);
       assert.equal(
         (table.match(/data-city="/g) ?? []).length,
         Object.keys(cityPractices).length,
@@ -547,6 +561,8 @@ async function verify() {
         path,
       );
       for (const city of Object.keys(cityPractices)) {
+        assert.ok(picker.includes(`value="${city}"`), city);
+        assert.ok(table.includes(`id="practice-city-${city}"`), city);
         const row = table.split(`data-city="${city}"`)[1]?.split("</tbody>")[0];
         assert.ok(row?.includes(cityPractices[city].names[index]), city);
         for (const rule of cityPractices[city].rules) {

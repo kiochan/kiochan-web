@@ -139,6 +139,7 @@ function PracticeComparison({
       const item = items.find((entry) => entry.city === id);
       return {
         id,
+        center: city.center,
         name: city.names[language],
         venue: "venue" in city ? city.venue : undefined,
         rules: city.rules.map(({ source, summary, ...rule }) => ({
@@ -352,6 +353,12 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               >
                 {t("Read the original posts")} →
               </Link>
+              <a
+                className="text-link self-center px-2 py-2"
+                href="#practice-globe"
+              >
+                {comparisonLabels.globeTitle[index]} ↓
+              </a>
             </div>
           </div>
           <figure className="mx-auto w-full max-w-sm">

@@ -3,14 +3,18 @@
 import { type ReactNode, useState } from "react";
 import {
   type ComparisonTopic,
-  type comparisonLabels,
   comparisonTopics,
   type MetroEvidenceKind,
   metroEvidenceKinds,
   type PracticeRule,
 } from "@/content/site";
+import {
+  type Centre,
+  CityGlobe,
+  type GlobeCopy as Copy,
+  type GlobePoint,
+} from "./city-globe";
 
-type Copy = { [K in keyof typeof comparisonLabels]: string };
 type Rule = Omit<PracticeRule, "summary" | "source"> & {
   summary: string;
   href: string;
@@ -18,11 +22,24 @@ type Rule = Omit<PracticeRule, "summary" | "source"> & {
 };
 export type ComparisonCity = {
   id: string;
+  center: Centre;
   name: string;
   rules: Rule[];
   context: ReactNode;
   venue?: string;
 };
+
+function entryContext(
+  city: ComparisonCity,
+  topic: ComparisonTopic,
+  matched: Rule[],
+) {
+  if (topic !== "metro" || matched.some((rule) => rule.authority === "event"))
+    return;
+  return city.rules.find(
+    (rule) => rule.authority === "event" && rule.topics.includes("entry"),
+  );
+}
 
 const borders = {
   allow: "border-s-[var(--kio-tone-warmth)]",
@@ -69,6 +86,8 @@ export function CityComparison({
 }) {
   const [topic, setTopic] = useState<ComparisonTopic>("metro");
   const [knownOnly, setKnownOnly] = useState(false);
+  const [selectedId, setSelectedId] = useState("");
+  const [tableVisit, setTableVisit] = useState(0);
   const [metroFilter, setMetroFilter] = useState<
     MetroEvidenceKind | "allCities"
   >("allCities");
@@ -89,6 +108,20 @@ export function CityComparison({
           (row) => metroFilter === "allCities" || row.category === metroFilter,
         )
       : [...covered, ...(knownOnly ? [] : remaining)];
+  const points: GlobePoint[] = visible.map(({ city, category, matched }) => ({
+    id: city.id,
+    name: city.name,
+    center: city.center,
+    kind:
+      topic === "metro" && category
+        ? category
+        : matched.length
+          ? "globeDocumented"
+          : "missing",
+  }));
+  const selected = visible.find(({ city }) => city.id === selectedId);
+  const selectedVenue =
+    selected && entryContext(selected.city, topic, selected.matched);
   return (
     <div className="mt-6">
       <div className="rounded-2xl border border-edge bg-surface-muted p-4 sm:p-5">
@@ -157,6 +190,65 @@ export function CityComparison({
           </div>
         )}
       </div>
+      <CityGlobe
+        key={tableVisit}
+        points={points}
+        selected={points.find((point) => point.id === selectedId)}
+        onSelect={setSelectedId}
+        copy={copy}
+      >
+        {selected && (
+          <div
+            key={selected.city.id}
+            className="border-t border-edge bg-surface-muted p-4 sm:px-6"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-xl font-semibold">{selected.city.name}</h4>
+              <a
+                className="text-link text-sm"
+                href={`#practice-city-${selected.city.id}`}
+                onClick={() => {
+                  const details = document.querySelector<HTMLDetailsElement>(
+                    `#practice-city-${selected.city.id} details`,
+                  );
+                  if (details) details.open = true;
+                }}
+              >
+                {copy.globeTable} ↓
+              </a>
+            </div>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              {(["operator", "event"] as const).map((authority) => {
+                const entry = authority === "event" && selectedVenue;
+                const rules = entry
+                  ? [entry]
+                  : selected.matched.filter(
+                      (rule) => rule.authority === authority,
+                    );
+                return (
+                  <div
+                    key={authority}
+                    className="space-y-3 rounded-xl border border-edge bg-surface p-3"
+                  >
+                    <h5 className="font-semibold">{copy[authority]}</h5>
+                    {entry && (
+                      <p className="text-sm font-semibold text-ink-muted">
+                        {copy.entryOnly}
+                      </p>
+                    )}
+                    {rules.map((rule) => (
+                      <Source key={rule.quote} rule={rule} copy={copy} />
+                    ))}
+                    {!rules.length && (
+                      <p className="text-sm text-ink-muted">{copy.missing}</p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </CityGlobe>
       <table className="mt-5 block w-full table-fixed border-separate border-spacing-0 text-start sm:table">
         <caption className="sr-only">{copy[topic]}</caption>
         <thead className="sr-only sm:not-sr-only sm:table-header-group">
@@ -182,23 +274,17 @@ export function CityComparison({
           </tr>
         </thead>
         {visible.map(({ city, matched, category }) => {
-          const venueContext =
-            topic === "metro" &&
-            !matched.some((rule) => rule.authority === "event")
-              ? city.rules.find(
-                  (rule) =>
-                    rule.authority === "event" && rule.topics.includes("entry"),
-                )
-              : undefined;
+          const venueContext = entryContext(city, topic, matched);
           const other = city.rules.filter(
             (rule) => !rule.topics.includes(topic) && rule !== venueContext,
           );
           return (
             <tbody
               key={city.id}
+              id={`practice-city-${city.id}`}
               data-city={city.id}
               data-metro-category={category}
-              className="block border-b border-edge py-4 sm:table-row-group"
+              className="block scroll-mt-24 border-b border-edge py-4 sm:table-row-group"
             >
               <tr className="block align-top sm:table-row">
                 <th
@@ -206,6 +292,18 @@ export function CityComparison({
                   className="block px-2 pb-2 text-start font-semibold sm:table-cell sm:pt-4"
                 >
                   {city.name}
+                  {/* biome-ignore lint/a11y/useValidAnchor: This link navigates to the globe section and selects the corresponding city. */}
+                  <a
+                    className="text-link mt-1 block w-fit text-xs font-normal"
+                    href="#practice-globe"
+                    onClick={() => {
+                      setSelectedId(city.id);
+                      setTableVisit((value) => value + 1);
+                    }}
+                  >
+                    {copy.globeOnMap}
+                    <span className="sr-only"> · {city.name}</span>
+                  </a>
                 </th>
                 {(["operator", "event"] as const).map((authority) => {
                   let answers = matched.filter(

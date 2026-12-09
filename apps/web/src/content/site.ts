@@ -791,6 +791,117 @@ export const cosplayObservation = {
 } as const;
 
 export const practiceSources = {
+  losAngelesGeneral: {
+    label: "Metro · Customer Code of Conduct",
+    href: "https://www.metro.net/riding/customer-code-of-conduct/",
+    originalTitle: true,
+  },
+  losAngelesEntry: {
+    label: "Anime Expo · Legal",
+    href: "https://www.anime-expo.org/legal/",
+    originalTitle: true,
+  },
+  atlantaGeneral: {
+    label: "MARTA · Ride with Respect",
+    href: "https://itsmarta.com/marta-ride-with-respect.aspx",
+    originalTitle: true,
+  },
+  atlantaEntry: {
+    label: "Dragon Con Policies",
+    href: "https://www.dragoncon.org/about/dragon-con-policies/",
+    originalTitle: true,
+  },
+  torontoGeneral: {
+    label: "TTC By-law No. 1 · §3.11(a)",
+    href: "https://www.ttc.ca/by-law-no-1",
+    originalTitle: true,
+  },
+  torontoEntry: {
+    label: "TTC · Toronto’s spookiest train",
+    href: "https://www.ttc.ca/news/2024/October/Torontos-spookiest-train-is-on-its-way-for-a-hauntingly-fun-weekend",
+    originalTitle: true,
+  },
+  mexicoCityGeneral: {
+    label: "Reglamento de la Ley de Movilidad · art. 229",
+    href: "https://prontuario.cdmx.gob.mx/pdf/7d8c_REGLAMENTO%20DE%20LA%20LEY%20DE%20MOVILIDAD%20DE%20LA%20CIUDAD%20DE%20M%C3%89XICO%2015112024.pdf#page=86",
+    originalTitle: true,
+  },
+  mexicoCityEntry: {
+    label: "La Mole · Políticas de seguridad",
+    href: "https://lamole.com.mx/politicas-de-seguridad/",
+    originalTitle: true,
+  },
+  rioDeJaneiroAttire: {
+    label: "MetrôRio · Guia do Cliente",
+    href: "https://www.metrorio.com.br/GuiaDoCliente/SuaViagem?p_interna=4",
+    originalTitle: true,
+  },
+  buenosAiresGeneral: {
+    label: "Emova · Guía del usuario 2026",
+    href: "https://emova.com.ar/wp-content/uploads/2026/04/Guia-del-usuario-2026-a.pdf#page=13",
+    originalTitle: true,
+  },
+  buenosAiresPublish: {
+    label: "Argentina Comic Con · Reglamento de cosplay",
+    href: "https://comic-con.com.ar/reglamentodecosplay/",
+    originalTitle: true,
+  },
+  capeTownNetwork: {
+    label: "City of Cape Town · Metrorail",
+    href: "https://www.capetown.gov.za/explore-and-enjoy/transport-and-vehicles/public-transport-services/metrorail/",
+    originalTitle: true,
+  },
+  capeTownPhoto: {
+    label: "Comic Con Cape Town · FAQs",
+    href: "https://www.comicconafrica.co.za/en-gb/faqs.html",
+    originalTitle: true,
+  },
+  cairoGeneral: {
+    label: "مترو القاهرة · سلوكيات حضارية",
+    href: "https://www.cairometro.gov.eg/ar/passengers/1",
+    originalTitle: true,
+  },
+  dubaiGeneral: {
+    label: "RTA · About Dubai Metro",
+    href: "https://www.rta.ae/wps/portal/rta/ae/public-transport/metro/about-metro",
+    originalTitle: true,
+  },
+  delhiGeneral: {
+    label: "The Metro Railways (Carriage and Ticket) Rules · Baggage",
+    href: "https://backend.delhimetrorail.com/documents/1073/The_Metro_RailwaysCarriage_and_Ticket__Rules2014-2021_1.pdf#page=1",
+    originalTitle: true,
+  },
+  delhiPhoto: {
+    label: "Comic Con India · FAQs 2026",
+    href: "https://www.comicconindia.com/faqs-2026",
+    originalTitle: true,
+  },
+  kualaLumpurGeneral: {
+    label: "Rapid KL · Safety Booklet",
+    href: "https://myrapid.com.my/wp-content/uploads/2023/08/SAFETY_BOOKLET_HSE_2023-_Updated.pdf#page=8",
+    originalTitle: true,
+  },
+  kualaLumpurEntry: {
+    label: "Comic Fiesta · Terms & Conditions",
+    href: "https://comicfiesta.org/kbase/tnc",
+    originalTitle: true,
+  },
+  madridGeneral: {
+    label: "Reglamento de Viajeros · art. 2(b)",
+    href: "https://www.boe.es/eli/es-md/d/1987/05/08/49",
+    originalTitle: true,
+  },
+  madridEntry: {
+    label: "Japan Weekend Madrid · Preguntas frecuentes",
+    href: "https://www.japanweekend.com/madrid/faq/",
+    originalTitle: true,
+  },
+  rioDeJaneiroArchive: {
+    label:
+      "ANPTrilhos · Operadores metroferroviários realizam ações durante o carnaval",
+    href: "https://anptrilhos.org.br/operadores-metroferroviarios-realizam-acoes-durante-o-carnaval/",
+    originalTitle: true,
+  },
   berlinGeneral: {
     label: "VBB-Tarif 2026 · Teil A, § 4 Abs. 2 Nr. 6",
     href: "https://www.bvg.de/dam/jcr%3A2de8d060-e4e6-4886-a06c-bd64ae91e13a/vbb-tarifbroschuere-01-01-2026.pdf#page=12",
@@ -1100,6 +1211,92 @@ export type PracticeRule = {
   summary: PracticeText;
 };
 export const comparisonLabels = {
+  globeTitle: [
+    "Explore cities",
+    "用地球仪看各地规定",
+    "地球儀で各地の案内を見る",
+    "Städte auf dem Globus erkunden",
+    "지구본으로 도시별 안내 보기",
+  ],
+  globeHelp: [
+    "Drag to rotate. Select a dot or choose a city to read its sources.",
+    "拖动地球仪可旋转。点击圆点或选择城市，即可阅读原文。",
+    "ドラッグで回転。点を押すか都市を選ぶと原文が読めます。",
+    "Zum Drehen ziehen. Einen Punkt oder eine Stadt auswählen, um die Quellen zu lesen.",
+    "드래그하여 회전하고 점을 누르거나 도시를 선택해 원문을 읽으세요.",
+  ],
+  globeCity: [
+    "Choose a city",
+    "选择城市",
+    "都市を選ぶ",
+    "Stadt auswählen",
+    "도시 선택",
+  ],
+  globeNotes: [
+    "Dots mark approximate city centres. Colours show what the cited sources cover for the selected activity.",
+    "圆点标示城市的大致中心。颜色表示所选行为在当地有哪些资料。",
+    "点は都市のおおよその中心です。色は選んだ行動に関する資料の種類を示します。",
+    "Die Punkte markieren ungefähre Stadtzentren. Die Farben zeigen die Quellenlage zur gewählten Handlung.",
+    "점은 대략적인 도심 위치입니다. 색상은 선택한 행동에 어떤 자료가 있는지 나타냅니다.",
+  ],
+  globeEast: [
+    "Rotate east",
+    "向东旋转",
+    "東に回す",
+    "Nach Osten drehen",
+    "동쪽으로 회전",
+  ],
+  globeWest: [
+    "Rotate west",
+    "向西旋转",
+    "西に回す",
+    "Nach Westen drehen",
+    "서쪽으로 회전",
+  ],
+  globeIn: ["Zoom in", "放大", "拡大", "Vergrößern", "확대"],
+  globeOut: ["Zoom out", "缩小", "縮小", "Verkleinern", "축소"],
+  globeReset: [
+    "Reset view",
+    "重置视图",
+    "初期表示に戻す",
+    "Ansicht zurücksetzen",
+    "보기 초기화",
+  ],
+  globeTable: [
+    "View city in comparison table",
+    "在对照表中查看该城市",
+    "この都市を比較表で見る",
+    "Stadt in der Vergleichstabelle ansehen",
+    "비교표에서 이 도시 보기",
+  ],
+  globeOnMap: [
+    "Locate on globe",
+    "在地球仪上定位",
+    "地球儀で表示",
+    "Auf dem Globus anzeigen",
+    "지구본에서 보기",
+  ],
+  globeCoverage: [
+    "Locations in this view",
+    "本次筛选的地点",
+    "表示対象の地点",
+    "Orte in dieser Auswahl",
+    "선택 범위의 지역",
+  ],
+  globeDocumented: [
+    "Sources on this activity",
+    "有此项资料",
+    "この行動の資料あり",
+    "Quellen zur Handlung",
+    "해당 행동에 관한 자료 있음",
+  ],
+  globeNoMatch: [
+    "No city matches this filter.",
+    "该筛选条件下没有城市。",
+    "条件に一致する都市はありません。",
+    "Keine Stadt entspricht dieser Auswahl.",
+    "조건에 맞는 도시가 없습니다.",
+  ],
   allCities: [
     "All locations",
     "全部地点",
@@ -1115,11 +1312,11 @@ export const comparisonLabels = {
     "교통 측이 코스프레·의상을 언급",
   ],
   attire: [
-    "Masks, makeup or Halloween dress",
-    "交通方谈及面具、妆容或万圣节服装",
-    "交通側が仮面・メイク・ハロウィーン衣装に言及",
-    "Verkehrsregeln zu Masken, Schminke oder Halloween-Kleidung",
-    "교통 측이 가면·분장·핼러윈 복장을 언급",
+    "Other dress, masks or makeup",
+    "交通方谈及其他着装、面具或妆容",
+    "交通側がその他の服装・仮面・メイクに言及",
+    "Andere Kleidung, Masken oder Schminke",
+    "그 밖의 옷차림·가면·분장 규정",
   ],
   general: [
     "General passenger rules",
@@ -1290,7 +1487,488 @@ export const comparisonLabels = {
 } satisfies Record<string, PracticeText>;
 
 export const cityPractices = {
+  "los-angeles": {
+    center: [-118.24, 34.05],
+    names: [
+      "Los Angeles",
+      "洛杉矶",
+      "ロサンゼルス",
+      "Los Angeles",
+      "로스앤젤레스",
+    ],
+    rules: [
+      {
+        source: "losAngelesGeneral",
+        actor: "Metro",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "en",
+        quote: "Don’t block aisles, doors, or exits.",
+        summary: [
+          "Metro asks riders to keep aisles, doors and exits clear.",
+          "Metro 要求乘客保持走道、车门和出口畅通。",
+          "通路、ドア、出口をふさがないよう乗客に求めている。",
+          "Metro verlangt, Gänge, Türen und Ausgänge freizuhalten.",
+          "통로와 문, 출구를 가로막지 말아야 한다.",
+        ],
+      },
+      {
+        source: "losAngelesEntry",
+        actor: "Anime Expo",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "en",
+        quote:
+          "Please follow local laws, rules, and regulations when selecting your costume.",
+        summary: [
+          "Anime Expo asks visitors to consider local laws and regulations when choosing a costume for the convention.",
+          "Anime Expo 提醒观众，选择参展服装时须遵守当地法规。",
+          "Anime Expo は会場で着る衣装を選ぶ際、現地の法令を守るよう求めている。",
+          "Die Anime Expo verlangt bei der Kostümwahl die Einhaltung der örtlichen Vorschriften.",
+          "Anime Expo는 행사 의상을 고를 때 현지 법규를 따르도록 안내한다.",
+        ],
+      },
+    ],
+  },
+  atlanta: {
+    center: [-84.39, 33.75],
+    names: ["Atlanta", "亚特兰大", "アトランタ", "Atlanta", "애틀랜타"],
+    rules: [
+      {
+        source: "atlantaGeneral",
+        actor: "MARTA",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "en",
+        quote: "Place luggage on the floor or in a designated area.",
+        summary: [
+          "MARTA asks riders to put luggage on the floor or in a designated area.",
+          "MARTA 要求乘客把行李放在地上或指定区域。",
+          "MARTA は荷物を床か指定場所に置くよう案内している。",
+          "MARTA bittet Fahrgäste, Gepäck auf dem Boden oder in einem vorgesehenen Bereich abzustellen.",
+          "MARTA는 짐을 바닥이나 지정된 공간에 두도록 안내한다.",
+        ],
+      },
+      {
+        source: "atlantaEntry",
+        actor: "Dragon Con",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "en",
+        quote: "All weapons must be non-working and peace bonded.",
+        summary: [
+          "Dragon Con requires weapon props to be inoperable and secured at the convention.",
+          "Dragon Con 要求武器类道具不能使用，并须按大会规定固定。",
+          "Dragon Con の会場では武器類は作動しないものに限り、固定処置が必要。",
+          "Auf der Dragon Con müssen Waffen funktionsunfähig und gesichert sein.",
+          "Dragon Con 행사장에서는 무기류 소품이 작동하지 않아야 하며 고정 조치를 해야 한다.",
+        ],
+      },
+    ],
+  },
+  toronto: {
+    center: [-79.38, 43.65],
+    names: ["Toronto", "多伦多", "トロント", "Toronto", "토론토"],
+    rules: [
+      {
+        source: "torontoGeneral",
+        actor: "TTC",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "en",
+        quote:
+          "other large object which may inconvenience other passengers or jeopardize the safety of other passengers or TTC employees",
+        summary: [
+          "At peak hours or in an emergency, TTC requires authorization for bulky items that could inconvenience riders or endanger riders or staff.",
+          "高峰时段或紧急情况下，携带可能妨碍乘客或危及乘客、员工安全的大件物品须获 TTC 许可。",
+          "混雑時間帯や緊急時、乗客の迷惑になる大型の物や乗客・職員に危険を及ぼす大型の物の持ち込みには TTC の許可が要る。",
+          "Zu Stoßzeiten oder im Notfall ist für sperrige Gegenstände, die Fahrgäste stören oder Personen gefährden könnten, eine Genehmigung der TTC nötig.",
+          "혼잡 시간이나 비상시에는 승객에게 불편을 주거나 승객·직원을 위험하게 할 수 있는 큰 짐을 가져오려면 TTC의 허가가 필요하다.",
+        ],
+      },
+      {
+        source: "torontoEntry",
+        actor: "TTC Halloween Fest 2024",
+        authority: "event",
+        topics: ["entry"],
+        status: "allow",
+        language: "en",
+        quote: "Costumes are welcomed but optional",
+        summary: [
+          "TTC welcomed costumes at its 2024 Halloween Fest at Bay Lower Station. Dressing up for this event was optional.",
+          "TTC 在 Bay Lower 站举办的 2024 年万圣节活动欢迎穿装，参加者可自行决定。",
+          "TTC が Bay Lower 駅で開いた2024年のハロウィーンイベントでは仮装を歓迎し、着用は任意だった。",
+          "Beim Halloween Fest 2024 der TTC in der Station Bay Lower waren Kostüme willkommen und freiwillig.",
+          "TTC가 Bay Lower역에서 개최한 2024년 핼러윈 행사에서는 분장을 환영했으며 착용은 선택 사항이었다.",
+        ],
+      },
+    ],
+  },
+  "mexico-city": {
+    center: [-99.13, 19.43],
+    names: [
+      "Mexico City",
+      "墨西哥城",
+      "メキシコシティ",
+      "Mexiko-Stadt",
+      "멕시코시티",
+    ],
+    rules: [
+      {
+        source: "mexicoCityGeneral",
+        actor: "Ciudad de México",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "es",
+        quote:
+          "deben circular en las estaciones y las zonas de acceso o salida destinadas para el efecto y en el sentido que se encuentre señalado",
+        summary: [
+          "Passengers must use the designated station routes and follow the indicated direction.",
+          "乘客在车站及出入口须使用指定动线，按标示方向通行。",
+          "乗客は駅構内や出入口で指定の通路を使い、表示された方向に進む。",
+          "Fahrgäste müssen in Stationen und an Zugängen die vorgesehenen Wege in der ausgeschilderten Richtung nutzen.",
+          "승객은 역과 출입구에서 지정된 통로를 이용하고 표시된 방향으로 이동해야 한다.",
+        ],
+      },
+      {
+        source: "mexicoCityEntry",
+        actor: "La Mole Convention",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "es",
+        quote: "Todas las armas deberán ser presentadas en la mesa de revisión",
+        summary: [
+          "La Mole requires attendees to present weapon props at the inspection desk.",
+          "La Mole 要求携带武器类道具的参加者前往检查台送检。",
+          "La Mole は武器型小道具を検査台に提示するよう求めている。",
+          "Bei La Mole müssen Teilnehmende Waffenattrappen an der Kontrollstelle vorzeigen.",
+          "La Mole에서는 무기 형태의 소품을 검사대에 제시해야 한다.",
+        ],
+      },
+    ],
+  },
+  "rio-de-janeiro": {
+    center: [-43.17, -22.91],
+    names: [
+      "Rio de Janeiro",
+      "里约热内卢",
+      "リオデジャネイロ",
+      "Rio de Janeiro",
+      "리우데자네이루",
+    ],
+    rules: [
+      {
+        source: "rioDeJaneiroAttire",
+        actor: "MetrôRio",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "attire",
+        language: "pt",
+        quote: "Não é permitido embarcar sem camisa ou com trajes de banho.",
+        summary: [
+          "MetrôRio bars boarding shirtless or in swimwear. The clause addresses those two forms of dress.",
+          "MetrôRio 禁止赤膊或穿泳装乘车。这条规定列出的是这两种着装情况。",
+          "MetrôRio は上半身裸または水着での乗車を禁じている。条文の対象はこの二つの服装。",
+          "MetrôRio verbietet das Einsteigen mit freiem Oberkörper oder in Badekleidung. Die Klausel nennt diese beiden Fälle.",
+          "MetrôRio는 상의를 벗거나 수영복을 입은 채 탑승하는 것을 금지한다. 해당 조항은 이 두 가지 차림을 다룬다.",
+        ],
+      },
+      {
+        source: "rioDeJaneiroArchive",
+        actor: "MetrôRio / ANPTrilhos · 2020",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "archive",
+        language: "pt",
+        quote:
+          "A medida tem como objetivo a prevenção de acidentes com fantasias e adereços, muito comuns nesta época do ano.",
+        summary: [
+          "During Carnival 2020, MetrôRio switched off some escalators to prevent accidents involving costumes and accessories.",
+          "2020 年狂欢节期间，MetrôRio 停用部分自动扶梯，以防服装或配饰引发事故。",
+          "2020年のカーニバル期間中、MetrôRio は衣装や装飾品による事故を防ぐため、一部のエスカレーターを停止した。",
+          "Zum Karneval 2020 schaltete MetrôRio einige Rolltreppen ab, um Unfälle mit Kostümen und Zubehör zu verhindern.",
+          "2020년 카니발 기간에 MetrôRio는 의상과 장신구로 인한 사고를 막기 위해 일부 에스컬레이터를 정지했다.",
+        ],
+      },
+    ],
+  },
+  "buenos-aires": {
+    center: [-58.38, -34.6],
+    names: [
+      "Buenos Aires",
+      "布宜诺斯艾利斯",
+      "ブエノスアイレス",
+      "Buenos Aires",
+      "부에노스아이레스",
+    ],
+    venue: "https://comic-con.com.ar/faq/",
+    rules: [
+      {
+        source: "buenosAiresGeneral",
+        actor: "Emova",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "es",
+        quote:
+          "un tamaño máximo de 50 x 50 x 80 cm, siempre y cuando se acceda a través del molinete.",
+        summary: [
+          "Emova’s guide gives a maximum baggage size of 50 × 50 × 80 cm and requires entry through the turnstile.",
+          "Emova 的乘客指南列出的行李上限为 50 × 50 × 80 厘米，乘客须经闸机进站。",
+          "Emova の案内では荷物の上限は50 × 50 × 80 cmで、回転式改札を通って入場する。",
+          "Emova nennt für Gepäck höchstens 50 × 50 × 80 cm und verlangt den Zugang durch das Drehkreuz.",
+          "Emova는 짐 크기를 최대 50 × 50 × 80cm로 안내하며 회전식 개찰구로 입장하도록 한다.",
+        ],
+      },
+      {
+        source: "buenosAiresPublish",
+        actor: "Argentina Comic Con",
+        authority: "event",
+        topics: ["publish"],
+        status: "guide",
+        language: "es",
+        quote:
+          "Las personas participantes ceden a la organización el uso de fotos, audios y videos del concurso para difusión en medios y redes sociales.",
+        summary: [
+          "Entrants in the December 2026 cosplay contest grant the organizer use of contest photos and recordings for publicity in media and on social networks.",
+          "参加 2026 年 12 月角色扮演比赛的选手同意主办方使用比赛照片和录音录像在媒体及社交平台宣传。",
+          "2026年12月の大会出場者は、主催者が大会の写真や音声・映像をメディアやSNSでの広報に使うことに同意する。",
+          "Die Teilnehmenden am Wettbewerb im Dezember 2026 gestatten dem Veranstalter, Wettbewerbsfotos und Aufnahmen in Medien und sozialen Netzwerken zu verbreiten.",
+          "2026년 12월 대회 참가자는 주최 측이 대회 사진·녹음·영상을 언론과 소셜 미디어 홍보에 사용하도록 동의한다.",
+        ],
+      },
+    ],
+  },
+  "cape-town": {
+    center: [18.42, -33.93],
+    names: ["Cape Town", "开普敦", "ケープタウン", "Kapstadt", "케이프타운"],
+    rules: [
+      {
+        source: "capeTownNetwork",
+        actor: "City of Cape Town",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "network",
+        language: "en",
+        quote: "Metrorail is the Western Cape's train provider.",
+        summary: [
+          "Cape Town is served by the regional Metrorail commuter railway. This entry identifies the local transport network.",
+          "开普敦的 Metrorail 是区域通勤铁路，此处记录的是当地交通方式。",
+          "ケープタウンには広域通勤鉄道 Metrorail がある。ここでは現地の交通機関を確認した。",
+          "In Kapstadt verkehrt die regionale Pendlerbahn Metrorail. Die Quelle beschreibt das örtliche Verkehrsangebot.",
+          "케이프타운의 Metrorail은 광역 통근철도다. 이 자료는 현지 교통망을 설명한다.",
+        ],
+      },
+      {
+        source: "capeTownPhoto",
+        actor: "Comic Con Cape Town",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "en",
+        quote: "Always ask permission before photographing another attendee.",
+        summary: [
+          "Comic Con Cape Town asks photographers to obtain the other attendee’s permission before taking a photo.",
+          "开普敦漫展要求拍摄其他参加者前先征得本人同意。",
+          "ケープタウンのコミコンでは、ほかの参加者を撮影する前に本人の許可を取るよう求めている。",
+          "Auf der Comic Con Cape Town soll vor dem Fotografieren anderer Gäste deren Zustimmung eingeholt werden.",
+          "케이프타운 코믹콘에서는 다른 참가자를 촬영하기 전에 본인의 동의를 구하도록 안내한다.",
+        ],
+      },
+    ],
+  },
+  cairo: {
+    center: [31.24, 30.04],
+    names: ["Cairo", "开罗", "カイロ", "Kairo", "카이로"],
+    rules: [
+      {
+        source: "cairoGeneral",
+        actor: "مترو القاهرة",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "ar",
+        quote: "أحترام خصوصيات الركاب الاخرين",
+        summary: [
+          "Cairo Metro asks passengers to respect other riders’ privacy.",
+          "开罗地铁要求乘客尊重其他乘客的隐私。",
+          "カイロ地下鉄は、ほかの乗客のプライバシーを尊重するよう求めている。",
+          "Die Metro Kairo bittet Fahrgäste, die Privatsphäre anderer zu respektieren.",
+          "카이로 지하철은 다른 승객의 사생활을 존중하도록 안내한다.",
+        ],
+      },
+    ],
+  },
+  dubai: {
+    center: [55.27, 25.2],
+    names: ["Dubai", "迪拜", "ドバイ", "Dubai", "두바이"],
+    rules: [
+      {
+        source: "dubaiGeneral",
+        actor: "RTA",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "en",
+        quote:
+          "All luggage must be stowed in the dedicated luggage area, which can be found in each cabin.",
+        summary: [
+          "RTA directs passengers to use the designated luggage area in each carriage.",
+          "迪拜道路交通管理局要求乘客将行李放在车厢内的指定区域。",
+          "ドバイ道路交通局は、荷物を各車両の指定スペースに置くよう求めている。",
+          "Die RTA verlangt, Gepäck im dafür vorgesehenen Bereich des jeweiligen Wagens zu verstauen.",
+          "두바이 도로교통청은 짐을 각 객차의 지정된 공간에 두도록 한다.",
+        ],
+      },
+    ],
+  },
+  delhi: {
+    center: [77.21, 28.61],
+    names: ["Delhi", "德里", "デリー", "Delhi", "델리"],
+    venue: "https://shop.comicconindia.com/events/delhi-comic-con-2026",
+    rules: [
+      {
+        source: "delhiGeneral",
+        actor: "Delhi Metro",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "en",
+        quote:
+          "personal belongings not exceeding 80 centimetres x 50 centimetres x 30 centimetres",
+        summary: [
+          "On ordinary metro services, a rider may carry one bag up to 80 × 50 × 30 cm and 25 kg. Larger baggage needs prior approval. The Airport Express has separate limits.",
+          "普通地铁线路每人可带一件不超过 80 × 50 × 30 厘米、25 公斤的行李。超限须事先获批。机场快线另有标准。",
+          "一般路線は1人1個、80 × 50 × 30 cm・25 kgまで。超過には事前許可が必要。空港急行線は別基準。",
+          "Im regulären Metroverkehr gilt ein Gepäckstück bis 80 × 50 × 30 cm und 25 kg pro Person. Überschreitungen erfordern vorherige Genehmigung. Für den Airport Express gelten eigene Grenzen.",
+          "일반 노선은 1인당 80 × 50 × 30cm, 25kg 이하 짐 한 개까지 허용한다. 초과 시 사전 승인이 필요하며 공항 급행은 별도 기준을 적용한다.",
+        ],
+      },
+      {
+        source: "delhiPhoto",
+        actor: "Comic Con India",
+        authority: "event",
+        topics: ["photo"],
+        status: "limit",
+        language: "en",
+        quote:
+          "please ensure that you get permission from your fellow attendees before taking pictures.",
+        summary: [
+          "Comic Con India asks attendees to seek permission before photographing fellow visitors.",
+          "Comic Con India 要求参加者在拍摄其他观众前先征得同意。",
+          "Comic Con India は、ほかの来場者を撮影する前に許可を取るよう案内している。",
+          "Comic Con India bittet vor Aufnahmen anderer Gäste um deren Einwilligung.",
+          "Comic Con India는 다른 참가자를 촬영하기 전 동의를 구하도록 안내한다.",
+        ],
+      },
+    ],
+  },
+  "kuala-lumpur": {
+    center: [101.69, 3.14],
+    names: [
+      "Kuala Lumpur",
+      "吉隆坡",
+      "クアラルンプール",
+      "Kuala Lumpur",
+      "쿠알라룸푸르",
+    ],
+    rules: [
+      {
+        source: "kualaLumpurGeneral",
+        actor: "Rapid KL",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "ms",
+        quote:
+          "Jika beg anda besar, sila letakkan beg di bawah agar tidak mengganggu penumpang lain.",
+        summary: [
+          "Rapid KL asks riders with large bags to put them down so they do not get in other passengers’ way.",
+          "Rapid KL 要求乘客把大包放下，以免妨碍其他乘客。",
+          "Rapid KL は、大きな荷物を下に置いてほかの乗客の妨げにならないよう呼びかけている。",
+          "Rapid KL bittet darum, große Taschen abzustellen, damit sie andere Fahrgäste nicht behindern.",
+          "Rapid KL은 큰 가방을 내려놓아 다른 승객을 방해하지 않도록 안내한다.",
+        ],
+      },
+      {
+        source: "kualaLumpurEntry",
+        actor: "Comic Fiesta",
+        authority: "event",
+        topics: ["entry"],
+        status: "allow",
+        language: "en",
+        quote: "Comic Fiesta only has jurisdiction over the convention area.",
+        summary: [
+          "Comic Fiesta encourages cosplay and specifies that its rules apply within the convention area.",
+          "Comic Fiesta 鼓励角色扮演，并明确主办方的管理范围为展会区域。",
+          "Comic Fiesta はコスプレを歓迎し、主催者の管轄範囲を会場内と明記している。",
+          "Comic Fiesta begrüßt Cosplay und beschränkt seinen Zuständigkeitsbereich auf das Veranstaltungsgelände.",
+          "Comic Fiesta는 코스프레를 장려하며 주최 측의 관할 범위를 행사장 안으로 명시한다.",
+        ],
+      },
+    ],
+  },
+  madrid: {
+    center: [-3.7, 40.42],
+    names: ["Madrid", "马德里", "マドリード", "Madrid", "마드리드"],
+    rules: [
+      {
+        source: "madridGeneral",
+        actor: "Comunidad de Madrid",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "es",
+        quote:
+          "SIEMPRE QUE ESTOS NO SUPONGAN MOLESTIAS O PELIGRO PARA OTROS VIAJEROS",
+        summary: [
+          "Hand baggage may be taken on the metro if it does not inconvenience or endanger other passengers.",
+          "地铁允许携带手提行李，条件是不会妨碍其他乘客或危及其安全。",
+          "ほかの乗客の迷惑や危険にならない範囲で手荷物を持ち込める。",
+          "Handgepäck ist zulässig, sofern es andere Fahrgäste weder stört noch gefährdet.",
+          "다른 승객에게 불편이나 위험을 초래하지 않는 범위에서 휴대 수하물을 반입할 수 있다.",
+        ],
+      },
+      {
+        source: "madridEntry",
+        actor: "Japan Weekend Madrid",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "es",
+        quote: "Japan Weekend nunca ha dado entrada gratuita por ser cosplayer",
+        summary: [
+          "Japan Weekend Madrid charges admission even when a visitor comes in cosplay.",
+          "在马德里 Japan Weekend，观众穿角色服入场也需要购票。",
+          "マドリードの Japan Weekend は、コスプレで来場する場合も入場券が必要と案内している。",
+          "Auch Gäste im Kostüm benötigen für die Japan Weekend Madrid eine Eintrittskarte.",
+          "마드리드 Japan Weekend는 코스프레 차림의 관객도 입장권이 필요하다고 안내한다.",
+        ],
+      },
+    ],
+  },
   berlin: {
+    center: [13.41, 52.52],
     names: ["Berlin", "柏林", "ベルリン", "Berlin", "베를린"],
     rules: [
       {
@@ -1330,6 +2008,7 @@ export const cityPractices = {
     ],
   },
   hamburg: {
+    center: [9.99, 53.55],
     names: ["Hamburg", "汉堡", "ハンブルク", "Hamburg", "함부르크"],
     rules: [
       {
@@ -1369,6 +2048,7 @@ export const cityPractices = {
     ],
   },
   munich: {
+    center: [11.58, 48.14],
     names: ["Munich", "慕尼黑", "ミュンヘン", "München", "뮌헨"],
     rules: [
       {
@@ -1409,6 +2089,7 @@ export const cityPractices = {
     ],
   },
   vienna: {
+    center: [16.37, 48.21],
     names: ["Vienna", "维也纳", "ウィーン", "Wien", "빈"],
     rules: [
       {
@@ -1449,6 +2130,7 @@ export const cityPractices = {
     ],
   },
   copenhagen: {
+    center: [12.57, 55.68],
     names: [
       "Copenhagen",
       "哥本哈根",
@@ -1494,6 +2176,7 @@ export const cityPractices = {
     ],
   },
   shanghai: {
+    center: [121.47, 31.23],
     names: ["Shanghai", "上海", "上海", "Shanghai", "상하이"],
     rules: [
       {
@@ -1517,6 +2200,7 @@ export const cityPractices = {
     ],
   },
   taipei: {
+    center: [121.56, 25.04],
     names: ["Taipei", "台北", "台北", "Taipeh", "타이베이"],
     rules: [
       {
@@ -1539,6 +2223,7 @@ export const cityPractices = {
     ],
   },
   "new-york": {
+    center: [-74.01, 40.71],
     names: ["New York City", "纽约", "ニューヨーク", "New York City", "뉴욕"],
     rules: [
       {
@@ -1579,6 +2264,7 @@ export const cityPractices = {
     ],
   },
   chengdu: {
+    center: [104.07, 30.67],
     names: ["Chengdu", "成都", "成都", "Chengdu", "청두"],
     rules: [
       {
@@ -1601,6 +2287,7 @@ export const cityPractices = {
     ],
   },
   xian: {
+    center: [108.94, 34.34],
     names: ["Xi’an", "西安", "西安", "Xi’an", "시안"],
     rules: [
       {
@@ -1623,6 +2310,7 @@ export const cityPractices = {
     ],
   },
   guangzhou: {
+    center: [113.26, 23.13],
     names: ["Guangzhou", "广州", "広州", "Guangzhou", "광저우"],
     rules: [
       {
@@ -1645,6 +2333,7 @@ export const cityPractices = {
     ],
   },
   shenzhen: {
+    center: [114.06, 22.54],
     names: ["Shenzhen", "深圳", "深圳", "Shenzhen", "선전"],
     rules: [
       {
@@ -1684,6 +2373,7 @@ export const cityPractices = {
     ],
   },
   hangzhou: {
+    center: [120.16, 30.27],
     names: ["Hangzhou", "杭州", "杭州", "Hangzhou", "항저우"],
     rules: [
       {
@@ -1740,6 +2430,7 @@ export const cityPractices = {
     ],
   },
   beijing: {
+    center: [116.41, 39.9],
     names: ["Beijing", "北京", "北京", "Peking", "베이징"],
     rules: [
       {
@@ -1779,6 +2470,7 @@ export const cityPractices = {
     ],
   },
   "hong-kong": {
+    center: [114.17, 22.32],
     names: ["Hong Kong", "香港", "香港", "Hongkong", "홍콩"],
     rules: [
       {
@@ -1818,6 +2510,7 @@ export const cityPractices = {
     ],
   },
   tokyo: {
+    center: [139.69, 35.69],
     names: ["Tokyo", "东京", "東京", "Tokio", "도쿄"],
     rules: [
       {
@@ -1889,6 +2582,7 @@ export const cityPractices = {
     ],
   },
   nagoya: {
+    center: [136.91, 35.18],
     names: ["Nagoya", "名古屋", "名古屋", "Nagoya", "나고야"],
     rules: [
       {
@@ -1962,6 +2656,7 @@ export const cityPractices = {
     ],
   },
   toyako: {
+    center: [140.76, 42.55],
     names: ["Tōyako", "洞爷湖町", "洞爺湖町", "Tōyako", "도야코정"],
     rules: [
       {
@@ -2034,6 +2729,7 @@ export const cityPractices = {
     ],
   },
   izumisano: {
+    center: [135.33, 34.41],
     names: ["Izumisano", "泉佐野", "泉佐野", "Izumisano", "이즈미사노"],
     rules: [
       {
@@ -2091,6 +2787,7 @@ export const cityPractices = {
     ],
   },
   fukuoka: {
+    center: [130.4, 33.59],
     names: ["Fukuoka", "福冈", "福岡", "Fukuoka", "후쿠오카"],
     rules: [
       {
@@ -2130,6 +2827,7 @@ export const cityPractices = {
     ],
   },
   chigasaki: {
+    center: [139.4, 35.33],
     names: ["Chigasaki", "茅崎", "茅ヶ崎", "Chigasaki", "치가사키"],
     rules: [
       {
@@ -2168,6 +2866,7 @@ export const cityPractices = {
     ],
   },
   "san-diego": {
+    center: [-117.16, 32.72],
     names: ["San Diego", "圣迭戈", "サンディエゴ", "San Diego", "샌디에이고"],
     rules: [
       {
@@ -2208,6 +2907,7 @@ export const cityPractices = {
     ],
   },
   villepinte: {
+    center: [2.54, 48.96],
     names: ["Villepinte", "维勒班特", "ヴィルパント", "Villepinte", "빌팽트"],
     venue: "https://paris.japan-expo.com/fr/acces",
     rules: [
@@ -2248,6 +2948,7 @@ export const cityPractices = {
     ],
   },
   london: {
+    center: [-0.13, 51.51],
     names: ["London", "伦敦", "ロンドン", "London", "런던"],
     rules: [
       {
@@ -2288,6 +2989,7 @@ export const cityPractices = {
     ],
   },
   leipzig: {
+    center: [12.37, 51.34],
     names: ["Leipzig", "莱比锡", "ライプツィヒ", "Leipzig", "라이프치히"],
     rules: [
       {
@@ -2362,6 +3064,7 @@ export const cityPractices = {
     ],
   },
   goyang: {
+    center: [126.83, 37.66],
     names: ["Goyang", "高阳", "高陽", "Goyang", "고양"],
     venue: "https://comicw.net/c/337",
     rules: [
@@ -2402,6 +3105,7 @@ export const cityPractices = {
     ],
   },
   singapore: {
+    center: [103.82, 1.35],
     names: ["Singapore", "新加坡", "シンガポール", "Singapur", "싱가포르"],
     rules: [
       {
@@ -2458,6 +3162,7 @@ export const cityPractices = {
     ],
   },
   montreal: {
+    center: [-73.57, 45.5],
     names: ["Montréal", "蒙特利尔", "モントリオール", "Montréal", "몬트리올"],
     rules: [
       {
@@ -2498,6 +3203,7 @@ export const cityPractices = {
     ],
   },
   sydney: {
+    center: [151.21, -33.87],
     names: ["Sydney", "悉尼", "シドニー", "Sydney", "시드니"],
     venue: "https://www.supanova.com.au/events/sydney-2026/ticket-info/",
     rules: [
@@ -2539,6 +3245,7 @@ export const cityPractices = {
     ],
   },
   "sao-paulo": {
+    center: [-46.63, -23.55],
     names: ["São Paulo", "圣保罗", "サンパウロ", "São Paulo", "상파울루"],
     rules: [
       {
@@ -2579,7 +3286,12 @@ export const cityPractices = {
   },
 } as const satisfies Record<
   string,
-  { names: PracticeText; venue?: string; rules: readonly PracticeRule[] }
+  {
+    center: readonly [number, number];
+    names: PracticeText;
+    venue?: string;
+    rules: readonly PracticeRule[];
+  }
 >;
 
 export const regionalPracticeCases = {
@@ -2853,8 +3565,7 @@ export const cosplayPractices = [
   {
     id: "international-practice",
     title: "Cosplay rules by city",
-    intro:
-      "Select an activity to compare passenger rules with instructions for event attendees. The metro comparison covers 30 locations. Each excerpt applies to the operator, venue or edition named. Sources checked on 9 December 2026.",
+    intro: `Select an activity to compare passenger rules with instructions for event attendees. The metro comparison covers ${Object.keys(cityPractices).length} locations. Each excerpt applies to the operator, venue or edition named. Sources checked on 9 December 2026.`,
     items: [
       {
         scope: "Arrival · Denmark",

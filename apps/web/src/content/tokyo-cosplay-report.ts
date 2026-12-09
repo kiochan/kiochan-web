@@ -1026,10 +1026,10 @@ const editions = new Map<string, readonly [string, string, string, string]>([
   [
     practices[1].intro,
     [
-      "选择一种行为，并排查看交通方对乘客的规定，以及主办方或场馆对参加者的要求。地铁对照已核对 30 个地点。每条原文只适用于所列运营方、场馆或届次。资料核对日期为 2026 年 12 月 9 日。",
-      "行動を選ぶと、乗客向けの規則と、主催者・会場から参加者への案内を見比べられます。地下鉄の比較は30地点が対象です。原文の適用範囲は記載の事業者・会場・開催回です。資料確認日：2026年12月9日。",
-      "Wählen Sie eine Handlung, um Fahrgastregeln mit Vorgaben für Veranstaltungsgäste zu vergleichen. Der U-Bahn-Vergleich umfasst 30 Orte. Jeder Auszug gilt für den genannten Betrieb, Veranstaltungsort oder Termin. Quellenstand: 9. Dezember 2026.",
-      "행동을 선택하면 승객에게 적용되는 교통 규정과 행사 참가자에게 적용되는 주최 측·행사장 지침을 나란히 볼 수 있습니다. 지하철 비교는 총 30개 지역을 대상으로 합니다. 각 발췌문은 명시된 운영사·장소·회차에 적용됩니다. 자료 확인일은 2026년 12월 9일입니다.",
+      "选择一种行为，并排查看交通方对乘客的规定，以及主办方或场馆对参加者的要求。地铁对照已核对 42 个地点。每条原文只适用于所列运营方、场馆或届次。资料核对日期为 2026 年 12 月 9 日。",
+      "行動を選ぶと、乗客向けの規則と、主催者・会場から参加者への案内を見比べられます。地下鉄の比較は42地点が対象です。原文の適用範囲は記載の事業者・会場・開催回です。資料確認日：2026年12月9日。",
+      "Wählen Sie eine Handlung, um Fahrgastregeln mit Vorgaben für Veranstaltungsgäste zu vergleichen. Der U-Bahn-Vergleich umfasst 42 Orte. Jeder Auszug gilt für den genannten Betrieb, Veranstaltungsort oder Termin. Quellenstand: 9. Dezember 2026.",
+      "행동을 선택하면 승객에게 적용되는 교통 규정과 행사 참가자에게 적용되는 주최 측·행사장 지침을 나란히 볼 수 있습니다. 지하철 비교는 총 42개 지역을 대상으로 합니다. 각 발췌문은 명시된 운영사·장소·회차에 적용됩니다. 자료 확인일은 2026년 12월 9일입니다.",
     ],
   ],
   [

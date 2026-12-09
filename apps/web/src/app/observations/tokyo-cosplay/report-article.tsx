@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { StructuredData } from "@/components/structured-data";
 import {
@@ -257,7 +258,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
             </Link>
           ))}
         </nav>
-        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(15rem,.75fr)] lg:gap-14">
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(16rem,.7fr)] lg:gap-14">
           <div>
             <p className="mb-3 text-xs font-semibold tracking-wider text-brand">
               {t("Post cutoff")} · <time dateTime={study.cutoff}>{cutoff}</time>
@@ -284,49 +285,25 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               </Link>
             </div>
           </div>
-          <figure className="rounded-2xl border border-edge bg-canvas p-5">
-            <figcaption className="text-sm font-semibold">
-              {t("Source languages")}
+          <figure className="mx-auto w-full max-w-sm">
+            <Image
+              src={study.cover.src}
+              alt={t(study.cover.alt)}
+              width={study.cover.width}
+              height={study.cover.height}
+              preload
+              unoptimized
+              className="block h-auto w-full rounded-xl border border-edge"
+            />
+            <figcaption className="mt-2 text-sm leading-relaxed text-ink-muted">
+              <p>{t(study.cover.caption)}</p>
+              <a
+                className="text-link font-semibold"
+                href={study.sources.original}
+              >
+                {t("Original post on X")} ↗
+              </a>
             </figcaption>
-            <p className="my-4 flex flex-wrap items-baseline gap-2">
-              <strong className="text-5xl font-medium tracking-tight tabular-nums">
-                {readable.length}
-              </strong>
-              <span className="text-sm text-ink-muted">
-                {t("readable posts")}
-              </span>
-            </p>
-            <div
-              aria-hidden="true"
-              className="flex h-3 overflow-hidden rounded-full"
-            >
-              {heroCounts.map((count, i) => (
-                <span
-                  key={heroLanguages[i]}
-                  style={{
-                    width: `${(100 * count) / readable.length}%`,
-                    backgroundColor: languageColor(heroLanguages[i]),
-                  }}
-                />
-              ))}
-            </div>
-            <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-              {heroLanguages.map((code, i) => (
-                <li className="flex items-center gap-2" key={code}>
-                  <span
-                    className="size-2 shrink-0 rounded-full"
-                    aria-hidden="true"
-                    style={{ backgroundColor: languageColor(code) }}
-                  />
-                  <span>
-                    {code === "other"
-                      ? t("Other languages")
-                      : cosplayDashboardCopy.groups[code][index]}
-                  </span>
-                  <b className="ms-auto tabular-nums">{heroCounts[i]}</b>
-                </li>
-              ))}
-            </ul>
           </figure>
         </div>
       </header>
@@ -381,6 +358,50 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
                 </div>
               ))}
             </dl>
+            <figure className="mt-5 rounded-2xl border border-edge bg-surface p-5">
+              <figcaption className="text-sm font-semibold">
+                {t("Source languages")}
+              </figcaption>
+              <p className="my-4 flex flex-wrap items-baseline gap-2">
+                <strong className="text-5xl font-medium tracking-tight tabular-nums">
+                  {readable.length}
+                </strong>
+                <span className="text-sm text-ink-muted">
+                  {t("readable posts")}
+                </span>
+              </p>
+              <div
+                aria-hidden="true"
+                className="flex h-3 overflow-hidden rounded-full"
+              >
+                {heroCounts.map((count, i) => (
+                  <span
+                    key={heroLanguages[i]}
+                    style={{
+                      width: `${(100 * count) / readable.length}%`,
+                      backgroundColor: languageColor(heroLanguages[i]),
+                    }}
+                  />
+                ))}
+              </div>
+              <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+                {heroLanguages.map((code, i) => (
+                  <li className="flex items-center gap-2" key={code}>
+                    <span
+                      className="size-2 shrink-0 rounded-full"
+                      aria-hidden="true"
+                      style={{ backgroundColor: languageColor(code) }}
+                    />
+                    <span>
+                      {code === "other"
+                        ? t("Other languages")
+                        : cosplayDashboardCopy.groups[code][index]}
+                    </span>
+                    <b className="ms-auto tabular-nums">{heroCounts[i]}</b>
+                  </li>
+                ))}
+              </ul>
+            </figure>
             <div className="article-copy mt-5">
               <p>{t(study.collection)}</p>
               <p>

@@ -439,6 +439,14 @@ export const cosplayObservation = {
   path: "/observations/tokyo-cosplay",
   name: "Cosplay on a Tokyo train",
   title: "Cosplay on a Tokyo Train · An X Case Study",
+  cover: {
+    src: "/social/vesna-train-anime.webp",
+    width: 840,
+    height: 1120,
+    caption:
+      "AI-generated illustration in anime style. The costume and pose are based on @miquyo’s first photo.",
+    alt: "The cosplayer stands in front of the train doors dressed as Vesna, wearing a silver tiara, blond curls and a teal costume, with both white-gloved thumbs raised.",
+  },
   description:
     "A study of 665 X posts about cosplay on a Tokyo train, comparing Japanese fan etiquette, event rules and transit guidance with practices elsewhere.",
   openedAt: "2026-12-01T17:00:05.125Z",

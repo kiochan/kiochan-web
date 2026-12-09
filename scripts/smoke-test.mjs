@@ -42,6 +42,7 @@ import {
 import sources from "../apps/web/src/content/tokyo-cosplay-sources.json" with {
   type: "json",
 };
+import { reportLocaleForPath } from "../apps/web/src/lib/report-locale.ts";
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
@@ -474,12 +475,31 @@ async function verify() {
         assert.ok(body.includes(`href="${part.path}"`), part.path);
       }
     }
-    if (
-      ["zh", "ja", "de", "ko"].some(
-        (locale) => path === `${cosplayObservation.path}/${locale}`,
-      )
-    ) {
-      const language = path.split("/").at(-1);
+    const language = reportLocaleForPath(path);
+    if (language) {
+      const cover = body.match(
+        /<figure\b[^>]*>\s*<img\b([^>]+)>\s*<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/,
+      );
+      assert.ok(cover, path);
+      assert.ok(
+        cover[1].includes(`src="${cosplayObservation.cover.src}"`),
+        path,
+      );
+      assert.match(cover[1], /alt="[^"]*Vesna[^"]*"/);
+      const disclosure = {
+        en: "AI-generated illustration",
+        zh: "AI 示意图",
+        ja: "AI生成イラスト",
+        de: "KI-generierte Illustration",
+        ko: "AI가 그린 삽화",
+      };
+      assert.ok(cover[2].includes(disclosure[language]), path);
+      assert.ok(
+        cover[2].includes(`href="${cosplayObservation.sources.original}"`),
+        path,
+      );
+    }
+    if (language && language !== "en") {
       const head = body.split("</head>")[0];
       assert.ok(
         body.includes(`<article`) && body.includes(`lang="${language}"`),

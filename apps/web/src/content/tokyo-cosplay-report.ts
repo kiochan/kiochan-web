@@ -13,6 +13,24 @@ const evidence = study.evidence;
 
 const editions = new Map<string, readonly [string, string, string, string]>([
   [
+    study.cover.caption,
+    [
+      "二次元风格的 AI 示意图。服装与手势取自 @miquyo 原帖中的第一张照片。",
+      "アニメ調のAI生成イラスト。衣装とポーズは @miquyo の元投稿の1枚目を参考にしています。",
+      "KI-generierte Illustration im Anime-Stil. Kostüm und Pose sind dem ersten Foto von @miquyo nachempfunden.",
+      "애니메이션 스타일로 AI가 그린 삽화입니다. 의상과 손동작은 @miquyo의 원 게시물에 실린 첫 번째 사진을 참고했습니다.",
+    ],
+  ],
+  [
+    study.cover.alt,
+    [
+      "扮演 Vesna 的 Coser 站在车门前，戴银色头饰，留着浅金色卷发，身穿青蓝色服装，双手戴白手套竖起拇指。",
+      "銀色のティアラに金髪の巻き髪、青緑色の衣装でVesnaに扮したコスプレイヤーが、電車のドアの前で白い手袋をはめた両手の親指を立てている。",
+      "Die als Vesna verkleidete Cosplayerin steht mit silbernem Diadem, blonden Locken und türkisfarbenem Kostüm vor den Zugtüren. Mit weißen Handschuhen hebt sie beide Daumen.",
+      "Vesna로 분장한 코스플레이어가 은빛 관과 금발 가발, 청록색 의상을 착용하고 전철 문 앞에서 흰 장갑을 낀 양손의 엄지를 세우고 있다.",
+    ],
+  ],
+  [
     study.name,
     [
       "东京列车上的 Cosplay",

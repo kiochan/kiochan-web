@@ -134,21 +134,28 @@ function PracticeComparison({
       editions[language],
     ]),
   ) as Record<keyof typeof comparisonLabels, string>;
-  const cities: ComparisonCity[] = items.map((item) => {
-    const city = cityPractices[item.city];
-    return {
-      id: item.city,
-      name: city.names[language],
-      venue: "venue" in city ? city.venue : undefined,
-      rules: city.rules.map(({ source, summary, ...rule }) => ({
-        ...rule,
-        summary: summary[language],
-        href: practiceSources[source].href,
-        sourceLabel: t(practiceSources[source].label),
-      })),
-      context: <PracticeEntries items={[item]} t={t} heading="h4" />,
-    };
-  });
+  const cities: ComparisonCity[] = Object.entries(cityPractices).map(
+    ([id, city]) => {
+      const item = items.find((entry) => entry.city === id);
+      return {
+        id,
+        name: city.names[language],
+        venue: "venue" in city ? city.venue : undefined,
+        rules: city.rules.map(({ source, summary, ...rule }) => ({
+          ...rule,
+          summary: summary[language],
+          href: practiceSources[source].href,
+          sourceLabel:
+            "originalTitle" in practiceSources[source]
+              ? practiceSources[source].label
+              : t(practiceSources[source].label),
+        })),
+        context: item ? (
+          <PracticeEntries items={[item]} t={t} heading="h4" />
+        ) : null,
+      };
+    },
+  );
   const collator = new Intl.Collator(locale);
   cities.sort((a, b) => collator.compare(a.name, b.name));
   return <CityComparison cities={cities} copy={copy} />;

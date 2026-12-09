@@ -755,6 +755,156 @@ export const cosplayObservation = {
 } as const;
 
 export const practiceSources = {
+  berlinGeneral: {
+    label: "VBB-Tarif 2026 · Teil A, § 4 Abs. 2 Nr. 6",
+    href: "https://www.bvg.de/dam/jcr%3A2de8d060-e4e6-4886-a06c-bd64ae91e13a/vbb-tarifbroschuere-01-01-2026.pdf#page=12",
+    originalTitle: true,
+  },
+  hamburgGeneral: {
+    label: "hvv-Gemeinschaftstarif · Teil A, § 11 Abs. 6",
+    href: "https://www.hvv.de/resource/blob/83262/1d792d218b6fdd7b227c9bde81b2ef1c/hvv_tarif_bekanntmachung.pdf#page=15",
+    originalTitle: true,
+  },
+  munichGeneral: {
+    label: "MVG · Beförderungsbedingungen",
+    href: "https://www.mvg.de/dam/jcr%3A817fac4d-1c5e-4f3b-8df7-5cdcd48e587b/Bef%25C3%25B6rderungsbedingungen_dt-eng-Web.pdf#page=1",
+    originalTitle: true,
+  },
+  viennaGeneral: {
+    label: "Beförderungsbedingungen · H.1 Handgepäck",
+    href: "https://tramwm.wienerlinien.at/web/guest/befoerderungsbedingungen",
+    originalTitle: true,
+  },
+  copenhagenGeneral: {
+    label: "Fælles landsdækkende rejseregler · Bagage",
+    href: "https://www.rejsekortrejseplan.dk/media/swrbj1nr/faelles-landsdaekkende-rejseregler.pdf#page=17",
+    originalTitle: true,
+  },
+  newYorkGeneral: {
+    label: "NYCTA Rules of Conduct · § 1050.6(a)",
+    href: "https://www.mta.info/document/54241#page=4",
+    originalTitle: true,
+  },
+  shenzhenAttire: {
+    label: "极目新闻 · 地铁客服就万圣节妆扮的答复（2023）",
+    href: "https://www.ctdsb.net/c1476_202310/1926863.html",
+    originalTitle: true,
+  },
+  beijingAttire: {
+    label: "极目新闻 · 地铁客服就惊悚妆容的答复（2023）",
+    href: "https://www.ctdsb.net/c1476_202310/1926863.html",
+    originalTitle: true,
+  },
+  hangzhouGeneral: {
+    label: "杭州市地铁乘车规则 · 第十三条",
+    href: "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2025/06/05/20250605_5182e244b99fe4603fdaad5efa94c693.pdf#page=11",
+    originalTitle: true,
+  },
+  hangzhouArchive: {
+    label: "钱江晚报 · 第十一届中国国际动漫节报道（ASIFA 转载，2015）",
+    href: "https://asifa.cn/detail-7-789-c.html",
+    originalTitle: true,
+  },
+  hongKongGeneral: {
+    label: "日日安全搭港鐵 · 乘客安全指南",
+    href: "https://www.mtr.com.hk/archive/corporate/ch/publications/images/MTR-TravelSafely-Booklet-tc.pdf",
+    originalTitle: true,
+  },
+  tokyoGeneral: {
+    label: "旅客営業規程 · 第172条、第1号",
+    href: "https://www.tokyometro.jp/ticket/terms/pdf/ryokyaku_eigyo_260614.pdf#page=40",
+    originalTitle: true,
+  },
+  fukuokaGeneral: {
+    label: "お客さまへのお願い · 乗車マナー",
+    href: "https://subway.city.fukuoka.lg.jp/subway/barrier/manner/attention.php",
+    originalTitle: true,
+  },
+  londonCostume: {
+    label: "Fancy dress in London, set the trend and be the trend",
+    href: "https://londonblog.tfl.gov.uk/2022/11/25/fancy-dress/",
+    originalTitle: true,
+  },
+  goyangGeneral: {
+    label: "광역철도 여객운송 약관 · 제31조 및 제32조",
+    href: "https://info.korail.com/crosseditor_u/binary/files/000001/%EA%B4%91%EC%97%AD%EC%B2%A0%EB%8F%84_%EC%97%AC%EA%B0%9D%EC%9A%B4%EC%86%A1_%EC%95%BD%EA%B4%80%28%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%EC%9A%A9%29.pdf#page=29",
+    originalTitle: true,
+  },
+  singaporeGeneral: {
+    label: "Rapid Transit Systems Regulations · regulation 7(1)(a)",
+    href: "https://sso.agc.gov.sg/SL/RTSA1995-RG1?DocDate=20190131&ProvIds=P1III-",
+    originalTitle: true,
+  },
+  montrealGeneral: {
+    label: "Règlement R-036 · Sécurité et comportement",
+    href: "https://www.stm.info/a-propos/documents-donnees/reglements-politiques/r-036",
+    originalTitle: true,
+  },
+  sydneyGeneral: {
+    label: "Safety when travelling by metro and train",
+    href: "https://transportnsw.info/travel-info/safety-security/safety-when-travelling-by-metro-train",
+    originalTitle: true,
+  },
+  saoPauloGeneral: {
+    label: "Guia do Passageiro · Proibições e Delitos no Metrô",
+    href: "https://www.metro.sp.gov.br/wp-content/uploads/2026/11/guia_do_passageiro_online.html",
+    originalTitle: true,
+  },
+  leipzigNetwork: {
+    label: "LVB · Fahrpläne und Netzpläne",
+    href: "https://www.l.de/verkehrsbetriebe/fahren/",
+    originalTitle: true,
+  },
+  sanDiegoNetwork: {
+    label: "MTS · Trolley",
+    href: "https://www.sdmts.com/transit-services/trolley",
+    originalTitle: true,
+  },
+  villepinteNetwork: {
+    label: "Grand Paris Express · calendrier de la ligne 17",
+    href: "https://www.grandparisexpress.fr/ligne-17",
+    originalTitle: true,
+  },
+  toyakoNetwork: {
+    label: "洞爺湖温泉へのアクセス",
+    href: "https://www.laketoya.com/access/",
+    originalTitle: true,
+  },
+  chigasakiNetwork: {
+    label: "茅ヶ崎市 · 交通・アクセス",
+    href: "https://www.city.chigasaki.kanagawa.jp/_res/projects/default_project/_page_/001/061/545/R6_4_bujkai_1-2betten.pdf#page=21",
+    originalTitle: true,
+  },
+  izumisanoNetwork: {
+    label: "泉佐野市地域公共交通計画 · 市内の鉄道",
+    href: "https://www.city.izumisano.lg.jp/material/files/group/41/keikakugaiyouban.pdf#page=1",
+    originalTitle: true,
+  },
+  berlinEntry: {
+    label: "MMC Berlin · Cosplay- und Cosplay-Waffen-Regeln",
+    href: "https://www.mmc-berlin.com/cosplay-und-cosplay-waffen-regeln/",
+    originalTitle: true,
+  },
+  hamburgEntry: {
+    label: "POLARIS 2026 · Regeln für Cosplays, Waffen und Requisiten",
+    href: "https://polaris-con.de/wp-content/uploads/2026/01/POLARIS-Cosplayregeln-08.01.2026.pdf#page=1",
+    originalTitle: true,
+  },
+  munichEntry: {
+    label: "CCC Munich Cosplay Championship · Teilnahmebedingungen",
+    href: "https://ccc-munich.com/championship-regeln/",
+    originalTitle: true,
+  },
+  viennaJourney: {
+    label: "VIECC · Verhaltensrichtlinien, Kostümierung / Kleidung",
+    href: "https://viecc.com/behavioral-guidelines/",
+    originalTitle: true,
+  },
+  leipzigNetworkDetail: {
+    label: "City-Tunnel Leipzig",
+    href: "https://www.leipzig.travel/poi/city-tunnel-leipzig/",
+    originalTitle: true,
+  },
   chengdu: {
     label: "Shangyou News via The Paper (2024)",
     href: "https://www.thepaper.cn/newsDetail_forward_28555856",
@@ -895,7 +1045,15 @@ export const comparisonTopics = [
   "space",
 ] as const;
 export type ComparisonTopic = (typeof comparisonTopics)[number];
+export const metroEvidenceKinds = [
+  "costume",
+  "attire",
+  "general",
+  "network",
+] as const;
+export type MetroEvidenceKind = (typeof metroEvidenceKinds)[number];
 export type PracticeRule = {
+  metroEvidence?: MetroEvidenceKind | "archive";
   source: keyof typeof practiceSources;
   actor: string;
   authority: "operator" | "event";
@@ -906,6 +1064,76 @@ export type PracticeRule = {
   summary: PracticeText;
 };
 export const comparisonLabels = {
+  allCities: [
+    "All locations",
+    "全部地点",
+    "すべての地点",
+    "Alle Orte",
+    "전체 지역",
+  ],
+  costume: [
+    "Operator mentions costumes",
+    "交通方谈及角色服",
+    "交通側が仮装・衣装に言及",
+    "Verkehrsbetrieb erwähnt Kostüme",
+    "교통 측이 코스프레·의상을 언급",
+  ],
+  attire: [
+    "Masks, makeup or Halloween dress",
+    "交通方谈及面具、妆容或万圣节服装",
+    "交通側が仮面・メイク・ハロウィーン衣装に言及",
+    "Verkehrsregeln zu Masken, Schminke oder Halloween-Kleidung",
+    "교통 측이 가면·분장·핼러윈 복장을 언급",
+  ],
+  general: [
+    "General passenger rules",
+    "一般乘客守则",
+    "一般の乗車規則",
+    "Allgemeine Fahrgastregeln",
+    "일반 승객 규정",
+  ],
+  network: [
+    "No local metro service",
+    "当地无地铁服务",
+    "現地に地下鉄なし",
+    "Kein örtlicher U-Bahn-Betrieb",
+    "현지 지하철 없음",
+  ],
+  archive: [
+    "Past festival only",
+    "仅适用于当届的历史记录",
+    "過去の開催回のみ",
+    "Nur für eine frühere Ausgabe",
+    "과거 해당 행사에 한정",
+  ],
+  metroScope: [
+    "Filter by transport evidence",
+    "按交通方资料筛选",
+    "交通資料の種類で絞り込む",
+    "Nach Verkehrsquelle filtern",
+    "교통 자료 유형으로 보기",
+  ],
+  metroMethod: [
+    "Each location counts once. General rules cover conduct or belongings and give no costume-specific ruling. Event instructions and historical festival reports are shown separately.",
+    "每个地点只计一次。「一般乘客守则」说明随身物品或乘车行为，所引条款没有对角色服作出专门规定。活动方要求和往届记录另列。",
+    "各地点は1回のみ集計。一般規則は携帯品・乗車マナーの条文で、衣装そのものの可否は示していません。主催者の指示と過去の開催記録は別に示します。",
+    "Jeder Ort zählt einmal. Allgemeine Fahrgastregeln betreffen Gepäck oder Verhalten. Die zitierten Klauseln regeln Kostüme nicht eigens. Veranstalterhinweise und frühere Festivalauskünfte sind gesondert gekennzeichnet.",
+    "한 지역은 한 번만 집계한다. 일반 승객 규정은 소지품이나 행동에 관한 조항으로 복장 자체를 별도로 규정하지 않는다. 행사 지침과 과거 행사 기록은 별도로 표시한다.",
+  ],
+  entryOnly: [
+    "At the venue",
+    "仅限到场或入场",
+    "会場への到着・入場のみ",
+    "Nur Ankunft oder Einlass",
+    "행사장 도착·입장에 한정",
+  ],
+  results: [
+    "Locations shown",
+    "当前显示地点",
+    "表示中の地点",
+    "Angezeigte Orte",
+    "표시된 지역",
+  ],
   choose: [
     "Compare an activity",
     "选择要比较的行为",
@@ -1026,6 +1254,164 @@ export const comparisonLabels = {
 } satisfies Record<string, PracticeText>;
 
 export const cityPractices = {
+  berlin: {
+    names: ["Berlin", "柏林", "ベルリン", "Berlin", "베를린"],
+    rules: [
+      {
+        source: "berlinGeneral",
+        actor: "BVG / VBB",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "de",
+        quote:
+          "die Benutzbarkeit der Betriebseinrichtungen, der Durchgänge und der Ein- und Ausgänge durch z. B. sperrige Gegenstände zu beeinträchtigen,",
+        summary: [
+          "Passengers must keep passages, entrances and exits usable, including when carrying bulky objects.",
+          "携带大件物品时，仍须保持通道和出入口畅通。",
+          "大型の荷物が通路や出入口の利用を妨げてはならない。",
+          "Sperrige Gegenstände dürfen die Nutzung von Durchgängen und Ein- und Ausgängen nicht beeinträchtigen.",
+          "부피가 큰 물건으로 통로나 출입구 이용을 방해해서는 안 된다.",
+        ],
+      },
+      {
+        source: "berlinEntry",
+        actor: "MMC Berlin",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "de",
+        quote: "Röcke/Kleider: maximal 2 Meter Durchmesser",
+        summary: [
+          "MMC Berlin limits skirts and dresses at the convention to two metres in diameter.",
+          "MMC Berlin 对会场内的服装设有尺寸限制，裙装直径最多两米。",
+          "MMC Berlinは会場のスカート・ドレスの直径を2m以内としている。",
+          "Bei der MMC Berlin dürfen Röcke und Kleider auf dem Veranstaltungsgelände höchstens zwei Meter Durchmesser haben.",
+          "MMC 베를린은 행사장 내 치마와 드레스의 지름을 2m 이하로 제한한다.",
+        ],
+      },
+    ],
+  },
+  hamburg: {
+    names: ["Hamburg", "汉堡", "ハンブルク", "Hamburg", "함부르크"],
+    rules: [
+      {
+        source: "hamburgGeneral",
+        actor: "hvv",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "de",
+        quote:
+          "dass die Sicherheit und Ordnung des Betriebes nicht gefährdet und andere Fahrgäste nicht belästigt werden können.",
+        summary: [
+          "Passengers must stow and supervise belongings so they do not jeopardize service or disturb other riders.",
+          "乘客须放好并看管随身物品，避免危及运营安全或打扰其他乘客。",
+          "持ち物は運行の安全を損なわず、ほかの乗客の迷惑にならないよう管理する。",
+          "Mitgeführte Sachen müssen so verstaut und beaufsichtigt werden, dass sie den Betrieb nicht gefährden und andere Fahrgäste nicht belästigen.",
+          "소지품은 운행 안전을 해치거나 다른 승객에게 불편을 주지 않도록 보관하고 관리해야 한다.",
+        ],
+      },
+      {
+        source: "hamburgEntry",
+        actor: "POLARIS 2026",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "de",
+        quote: "Die Kostüme und Waffen werden am Cosplay-Check kontrolliert",
+        summary: [
+          "POLARIS inspects costumes and prop weapons at its cosplay checkpoint. The rule applies to admission to the 2026 convention.",
+          "POLARIS 2026 在会场的 Cosplay 检查点检查服装和武器道具，适用于当届漫展入场。",
+          "POLARIS 2026は会場の入場チェックで衣装と武器型小道具を検査する。",
+          "Bei der POLARIS 2026 werden Kostüme und Waffenrequisiten vor dem Zutritt zum Gelände am Cosplay-Check geprüft.",
+          "폴라리스 2026은 행사 입장 시 코스프레 검사대에서 복장과 무기 소품을 확인한다.",
+        ],
+      },
+    ],
+  },
+  munich: {
+    names: ["Munich", "慕尼黑", "ミュンヘン", "München", "뮌헨"],
+    rules: [
+      {
+        source: "munichGeneral",
+        actor: "MVG",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "de",
+        quote:
+          "Sie dürfen Ein- und Ausgänge sowie die Gänge im Fahrzeug nicht blockieren.",
+        summary: [
+          "Items carried aboard must leave doors and aisles clear. MVG also requires that they pose no safety risk.",
+          "携带物品不得堵住车门或车内通道，也不得影响安全。",
+          "持ち物で乗降口や車内通路をふさがず、安全を損なわないこと。",
+          "Mitgeführte Gegenstände dürfen weder die Sicherheit beeinträchtigen noch Türen oder Gänge blockieren.",
+          "소지품은 차량 출입구와 통로를 막거나 안전을 해쳐서는 안 된다.",
+        ],
+      },
+      {
+        source: "munichEntry",
+        actor: "CCC Munich · Championship 2026",
+        authority: "event",
+        topics: ["entry"],
+        status: "limit",
+        language: "de",
+        quote:
+          "Alle Kostüme und Requisiten müssen der allgemeinen Hausordnung der Motorworld München entsprechen.",
+        summary: [
+          "The 2026 championship requires contestants’ costumes and props to comply with Motorworld München’s house rules.",
+          "2026 年 CCC 比赛要求参赛者的角色服和道具符合 Motorworld München 场馆守则。",
+          "2026年のCCC大会は出場者の衣装・小道具に会場Motorworld Münchenの規則を適用。",
+          "Für Teilnehmende der Championship 2026 gelten für Kostüme und Requisiten die Hausregeln der Motorworld München.",
+          "2026년 CCC 대회는 참가자의 의상과 소품이 모터월드 뮌헨의 시설 규정을 따르도록 한다.",
+        ],
+      },
+    ],
+  },
+  vienna: {
+    names: ["Vienna", "维也纳", "ウィーン", "Wien", "빈"],
+    rules: [
+      {
+        source: "viennaGeneral",
+        actor: "Wiener Linien",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "de",
+        quote:
+          "Sie dürfen mit diesen Gegenständen andere Fahrgäste nicht behindern, verschmutzen, belästigen oder gefährden.",
+        summary: [
+          "Hand luggage must fit in the hand or on the lap. It must not obstruct, soil, disturb or endanger other passengers.",
+          "手提物品须能拿在手中或放在膝上，不得妨碍、弄脏、打扰其他乘客或危及其安全。",
+          "手荷物は手で持つか膝に置けるもの。他の乗客を妨げたり、汚したり、迷惑や危険を及ぼしたりしてはならない。",
+          "Handgepäck muss sich auf dem Schoß oder in der Hand halten lassen, ohne andere Fahrgäste zu behindern, zu verschmutzen, zu belästigen oder zu gefährden.",
+          "휴대품은 손에 들거나 무릎에 놓을 수 있어야 하며 다른 승객을 방해하거나 더럽히거나 불편·위험을 초래해서는 안 된다.",
+        ],
+      },
+      {
+        source: "viennaJourney",
+        actor: "VIECC · Vienna Comic Con",
+        authority: "event",
+        topics: ["metro", "transit", "entry"],
+        status: "limit",
+        language: "de",
+        quote:
+          "Während der An- und Abreise sind sie jedoch aufgrund der aktuellen Gesetzeslage nicht erlaubt (ausgenommen FFP2-Masken).",
+        summary: [
+          "VIECC tells guests that face coverings are allowed inside Messe Wien but must be removed for travel to and from the event, except FFP2 masks. This is the organizer’s instruction about face coverings.",
+          "VIECC 告知参加者，场内可遮面，往返展会途中须取下遮面装扮（FFP2 口罩除外）。这是主办方对遮面的要求。",
+          "VIECCは会場内で顔を覆うことを認める一方、来退場の道中はFFP2マスクを除いて外すよう参加者に案内。主催者による顔の覆いについての指示。",
+          "Die VIECC erlaubt Gesichtsverhüllung in der Messe Wien. Für den Hin- und Rückweg weist der Veranstalter Gäste an, das Gesicht freizulassen; FFP2-Masken sind ausgenommen.",
+          "VIECC는 행사장 안에서는 얼굴을 가릴 수 있지만 행사 왕복 중에는 FFP2 마스크를 제외한 얼굴 가리개를 벗도록 안내한다. 주최 측의 얼굴 가림 지침이다.",
+        ],
+      },
+    ],
+  },
   copenhagen: {
     names: [
       "Copenhagen",
@@ -1035,6 +1421,23 @@ export const cityPractices = {
       "코펜하겐",
     ],
     rules: [
+      {
+        source: "copenhagenGeneral",
+        actor: "Metroselskabet · fælles rejseregler",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "da",
+        quote: "Bagagen mm. skal placeres, så de ikke er til gene eller fare.",
+        summary: [
+          "Under the joint travel rules, luggage must be placed where it creates no nuisance or danger.",
+          "统一乘车守则要求妥善放置行李，避免造成妨碍或危险。",
+          "共通乗車規則は、荷物を迷惑や危険にならない場所に置くよう定める。",
+          "Nach den gemeinsamen Reisebestimmungen muss Gepäck so abgestellt werden, dass es niemanden stört oder gefährdet.",
+          "공통 승차 규정에 따라 짐은 불편이나 위험을 초래하지 않도록 두어야 한다.",
+        ],
+      },
       {
         source: "denmark",
         actor: "Comic Con Denmark",
@@ -1059,6 +1462,7 @@ export const cityPractices = {
     rules: [
       {
         source: "sh",
+        metroEvidence: "costume",
         actor: "上海地铁",
         authority: "operator",
         topics: ["metro"],
@@ -1081,6 +1485,7 @@ export const cityPractices = {
     rules: [
       {
         source: "taipei",
+        metroEvidence: "costume",
         actor: "臺北捷運",
         authority: "operator",
         topics: ["metro"],
@@ -1100,6 +1505,24 @@ export const cityPractices = {
   "new-york": {
     names: ["New York City", "纽约", "ニューヨーク", "New York City", "뉴욕"],
     rules: [
+      {
+        source: "newYorkGeneral",
+        actor: "MTA · New York City Transit",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "en",
+        quote:
+          "obstructs or may tend to obstruct the flow of traffic on facilities or conveyances",
+        summary: [
+          "The conduct rules prohibit blocking movement in stations or vehicles.",
+          "行为守则禁止妨碍车站或车厢内的通行。",
+          "駅や車内で人の流れを妨げる行為は禁止されている。",
+          "Die Verhaltensregeln untersagen es, den Verkehrsfluss in Stationen oder Fahrzeugen zu behindern.",
+          "역이나 차량 안에서 통행을 가로막는 행위는 금지된다.",
+        ],
+      },
       {
         source: "ny",
         actor: "New York Comic Con",
@@ -1124,6 +1547,7 @@ export const cityPractices = {
     rules: [
       {
         source: "chengdu",
+        metroEvidence: "costume",
         actor: "成都地铁",
         authority: "operator",
         topics: ["metro"],
@@ -1145,6 +1569,7 @@ export const cityPractices = {
     rules: [
       {
         source: "xian",
+        metroEvidence: "costume",
         actor: "西安地铁",
         authority: "operator",
         topics: ["metro"],
@@ -1166,6 +1591,7 @@ export const cityPractices = {
     rules: [
       {
         source: "guangzhou",
+        metroEvidence: "attire",
         actor: "广州市交通运输局",
         authority: "operator",
         topics: ["metro"],
@@ -1185,6 +1611,24 @@ export const cityPractices = {
   shenzhen: {
     names: ["Shenzhen", "深圳", "深圳", "Shenzhen", "선전"],
     rules: [
+      {
+        source: "shenzhenAttire",
+        actor: "深圳地铁 · 极目新闻采访，2023",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "attire",
+        language: "zh",
+        quote:
+          "正常万圣节化妆和穿万圣节衣服是可以进站的，但具体执行需要视情况而定。",
+        summary: [
+          "In a 2023 interview, staff said ordinary Halloween dress and makeup could enter, subject to the circumstances. The reply concerned Halloween.",
+          "2023 年客服受访时说，一般万圣节妆容、服装可以进站，具体看现场情况。这次答复针对万圣节。",
+          "2023年の取材で、通常のハロウィーン衣装・メイクは状況に応じて入場できると回答。ハロウィーンについての案内。",
+          "2023 erklärte der Kundendienst, übliche Halloween-Kostüme und Schminke seien je nach Situation beim Einlass möglich. Die Auskunft bezog sich auf Halloween.",
+          "2023년 고객센터는 일반적인 핼러윈 분장과 복장은 현장 상황에 따라 입장이 가능하다고 답했다. 핼러윈에 관한 답변이다.",
+        ],
+      },
       {
         source: "shenzhen",
         actor: "深圳地铁 · 港铁（深圳）",
@@ -1207,6 +1651,41 @@ export const cityPractices = {
     names: ["Hangzhou", "杭州", "杭州", "Hangzhou", "항저우"],
     rules: [
       {
+        source: "hangzhouGeneral",
+        actor: "杭州市交通运输局",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "zh",
+        quote: "禁止携带充气气球等影响地铁运营秩序和安全的物品",
+        summary: [
+          "The municipal code bars items such as inflated balloons that affect safe operation. It gives no cosplay-specific instruction in this clause.",
+          "市级乘车规则禁止携带影响运营秩序和安全的充气气球等物品。这一条没有专门规定角色服。",
+          "市の乗車規則は膨らませた風船など運行の安全・秩序に影響する物品を禁止。この条文に衣装の指定はない。",
+          "Die städtische Regel untersagt etwa aufgeblasene Ballons, wenn sie den Betrieb beeinträchtigen. Die Klausel enthält keine Kostümvorgabe.",
+          "시 승차 규정은 운행 질서와 안전에 영향을 주는 공기 주입 풍선 등의 반입을 금지한다. 이 조항에는 코스프레 복장 규정이 없다.",
+        ],
+      },
+      {
+        source: "hangzhouArchive",
+        actor: "杭州地铁 · 钱江晚报，2015",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "archive",
+        language: "zh",
+        quote:
+          "不过如果穿着和携带可能会影响其他乘客，涉及到乘车安全等，站务人员也将劝阻进站。",
+        summary: [
+          "For the 2015 festival, Qianjiang Evening News reported case-by-case screening of cosplayers. This describes that edition only.",
+          "《钱江晚报》报道，2015 年动漫节期间地铁对穿角色服进站酌情处理，影响安全可能被劝阻。此记录限当届。",
+          "2015年の動漫節期間、衣装での入場は個別判断と報道された。当時の開催回に限る記録。",
+          "Für das Festival 2015 berichtete die Qianjiang Evening News von Einzelfallentscheidungen beim Einlass in Kostüm. Der Bericht gilt für diese Ausgabe.",
+          "2015년 축제 기간에는 코스프레 복장 입장을 개별적으로 판단했다고 현지 신문이 보도했다. 당시 행사에 한정된 기록이다.",
+        ],
+      },
+      {
         source: "hangzhou",
         actor: "中国国际动漫节",
         authority: "event",
@@ -1227,6 +1706,23 @@ export const cityPractices = {
   beijing: {
     names: ["Beijing", "北京", "北京", "Peking", "베이징"],
     rules: [
+      {
+        source: "beijingAttire",
+        actor: "北京地铁 · 极目新闻采访，2023",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "attire",
+        language: "zh",
+        quote: "具体能否进站，则以安检员现场判定为准。",
+        summary: [
+          "Asked about frightening Halloween makeup in 2023, staff said a look that draws a crowd and compromises safety can be refused at screening.",
+          "2023 年客服就万圣节惊悚妆容答复，夸张妆容若引发围观、影响安全，安检员可当场拒绝入站。",
+          "2023年の取材では、ハロウィーンの怖いメイクが人だかりを招き安全に影響する場合は、保安検査で入場を断ることがあると回答。",
+          "Zur Halloween-Schminke erklärte der Kundendienst 2023, dass die Kontrolle bei Menschenansammlungen und Sicherheitsrisiken den Zutritt verweigern kann.",
+          "2023년 고객센터는 공포스러운 핼러윈 분장이 인파를 모아 안전에 영향을 준다면 현장 보안요원이 입장을 거부할 수 있다고 답했다.",
+        ],
+      },
       {
         source: "beijing",
         actor: "北京环球度假区",
@@ -1250,6 +1746,23 @@ export const cityPractices = {
     names: ["Hong Kong", "香港", "香港", "Hongkong", "홍콩"],
     rules: [
       {
+        source: "hongKongGeneral",
+        actor: "港鐵 MTR",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "zh-Hant",
+        quote: "小心看管隨身物品，特別是體積較大或有尖角的物品",
+        summary: [
+          "MTR asks passengers to keep close control of belongings, especially large items and objects with sharp corners.",
+          "港铁要求乘客看管随身物品，特别注意体积较大或有尖角的物件。",
+          "港鉄は大型の荷物や角の尖った物を特に注意して管理するよう呼びかけている。",
+          "Die MTR bittet Fahrgäste, besonders auf große Gegenstände und solche mit scharfen Ecken zu achten.",
+          "MTR은 특히 크거나 모서리가 날카로운 소지품을 주의 깊게 관리하도록 안내한다.",
+        ],
+      },
+      {
         source: "hongkong",
         actor: "ACGHK",
         authority: "event",
@@ -1271,6 +1784,23 @@ export const cityPractices = {
   tokyo: {
     names: ["Tokyo", "东京", "東京", "Tokio", "도쿄"],
     rules: [
+      {
+        source: "tokyoGeneral",
+        actor: "東京メトロ",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "ja",
+        quote: "他の旅客に危害を及ぼすおそれがあるもの。",
+        summary: [
+          "Tokyo Metro excludes items that may harm other passengers under its hand-luggage rules.",
+          "东京 Metro 的手提物品条款禁止携带可能危害其他乘客的物品上车。",
+          "東京メトロの手回り品規定は、他の旅客に危害を及ぼすおそれのある物の車内持ち込みを禁じている。",
+          "Tokyo Metro schließt Gegenstände aus, die anderen Fahrgästen schaden könnten.",
+          "도쿄메트로는 다른 승객에게 위해를 줄 수 있는 물품의 차내 반입을 금지한다.",
+        ],
+      },
       {
         source: "comic",
         actor: "Comic Market 108",
@@ -1327,6 +1857,7 @@ export const cityPractices = {
     rules: [
       {
         source: "city",
+        metroEvidence: "costume",
         actor: "名古屋市",
         authority: "operator",
         topics: ["metro", "transit"],
@@ -1398,6 +1929,23 @@ export const cityPractices = {
     names: ["Tōyako", "洞爷湖町", "洞爺湖町", "Tōyako", "도야코정"],
     rules: [
       {
+        source: "toyakoNetwork",
+        actor: "洞爺湖温泉観光協会",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "network",
+        language: "ja",
+        quote: "洞爺駅からは道南バスまたはタクシーをご利用ください。",
+        summary: [
+          "The festival district is reached from JR Tōya Station by bus or taxi. There is no local metro service.",
+          "到温泉街需从 JR 洞爷站换乘公交或出租车，当地没有地铁。",
+          "温泉街へはJR洞爺駅からバスまたはタクシーで向かう。町内に地下鉄はない。",
+          "Zum Thermalviertel fährt man vom JR-Bahnhof Tōya per Bus oder Taxi. Eine örtliche U-Bahn gibt es nicht.",
+          "온천가에는 JR 도야역에서 버스나 택시로 이동한다. 현지 지하철은 없다.",
+        ],
+      },
+      {
         source: "toyako",
         actor: "TOYAKO マンガ・アニメフェスタ",
         authority: "event",
@@ -1453,6 +2001,24 @@ export const cityPractices = {
     names: ["Izumisano", "泉佐野", "泉佐野", "Izumisano", "이즈미사노"],
     rules: [
       {
+        source: "izumisanoNetwork",
+        actor: "泉佐野市",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "network",
+        language: "ja",
+        quote:
+          "本市には、JR阪和線、JR関西空港線、南海電鉄空港線、南海電鉄南海本線の4路線が乗り入れ",
+        summary: [
+          "The city lists four JR and Nankai railway lines. The event’s instruction for public trains and buses applies to its attendees’ journey.",
+          "市方列出的四条铁路由 JR 和南海电铁运营，当地没有地铁。活动方另对参加者往返时搭乘电车和公交作出要求。",
+          "市内の鉄道はJR・南海の4路線で、地下鉄はない。イベントは参加者の往復の電車・バス利用を別に定める。",
+          "Die Stadt führt vier JR- und Nankai-Bahnlinien auf. Die Anreisevorgabe des Veranstalters für Bahn und Bus gilt für seine Gäste.",
+          "시내에는 JR과 난카이의 4개 철도 노선이 있으며 지하철은 없다. 행사 측의 전철·버스 지침은 참가자의 왕복에 적용된다.",
+        ],
+      },
+      {
         source: "osaka",
         actor: "Osaka Night Gateway",
         authority: "event",
@@ -1492,6 +2058,24 @@ export const cityPractices = {
     names: ["Fukuoka", "福冈", "福岡", "Fukuoka", "후쿠오카"],
     rules: [
       {
+        source: "fukuokaGeneral",
+        actor: "福岡市地下鉄",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "ja",
+        quote:
+          "混雑時には、手荷物の持ち方について、周りの方へのご配慮をお願いします。",
+        summary: [
+          "The subway asks riders to carry bags considerately when trains are crowded and bars dangerous items in stations and trains.",
+          "福冈市地下铁请乘客在拥挤时留意拿行李的方式，并禁止携带危险物进入车站和列车。",
+          "福岡市地下鉄は、混雑時の手荷物の持ち方に配慮するよう呼びかけ、駅と車内への危険物の持ち込みを禁止している。",
+          "Die U-Bahn bittet bei Gedränge um Rücksicht mit Gepäck. Gefährliche Gegenstände sind in Stationen und Zügen untersagt.",
+          "후쿠오카시 지하철은 혼잡할 때 소지품을 드는 방식에 유의하도록 하고, 역과 열차 내 위험물 반입을 금지한다.",
+        ],
+      },
+      {
         source: "hakata",
         actor: "Cosplay City Hakata 2025",
         authority: "event",
@@ -1513,6 +2097,23 @@ export const cityPractices = {
     names: ["Chigasaki", "茅崎", "茅ヶ崎", "Chigasaki", "치가사키"],
     rules: [
       {
+        source: "chigasakiNetwork",
+        actor: "茅ヶ崎市",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "network",
+        language: "ja",
+        quote: "鉄道は、ＪＲ東日本が運営する２路線（東海道本線、相模線）があり",
+        summary: [
+          "The city lists two JR East railway lines, the Tōkaidō and Sagami lines. Neither is a municipal metro.",
+          "市方列出 JR 东日本的东海道本线与相模线两条铁路，当地没有地铁。",
+          "市内の鉄道はJR東日本の東海道本線と相模線。地下鉄の路線はない。",
+          "Die Stadt nennt die JR-Linien Tōkaidō und Sagami. Eine U-Bahn gibt es hier nicht.",
+          "시가 안내하는 철도는 JR동일본의 도카이도 본선과 사가미선이며 별도의 지하철은 없다.",
+        ],
+      },
+      {
         source: "jr",
         actor: "JR東日本",
         authority: "event",
@@ -1533,6 +2134,24 @@ export const cityPractices = {
   "san-diego": {
     names: ["San Diego", "圣迭戈", "サンディエゴ", "San Diego", "샌디에이고"],
     rules: [
+      {
+        source: "sanDiegoNetwork",
+        actor: "San Diego Metropolitan Transit System",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "network",
+        language: "en",
+        quote:
+          "Trolley light rail service that connects San Diego’s downtown with East County",
+        summary: [
+          "MTS classifies the Trolley as light rail. Its Comic-Con costume guidance is under the bus and light-rail activity.",
+          "MTS 将 Trolley 归为轻轨。运营方关于漫展服装的说明在「穿角色服坐公交或轻轨」项下。",
+          "MTSはトロリーをライトレールに分類。コミコンの衣装に関する案内はバス・ライトレールの項目に掲載。",
+          "MTS führt den Trolley als Stadtbahn. Die Comic-Con-Kostümhinweise stehen unter Bus und Stadtbahn.",
+          "MTS는 트롤리를 경전철로 분류한다. 코믹콘 복장 지침은 버스·경전철 항목에서 볼 수 있다.",
+        ],
+      },
       {
         source: "sanDiego",
         actor: "San Diego MTS",
@@ -1557,6 +2176,23 @@ export const cityPractices = {
     venue: "https://paris.japan-expo.com/fr/acces",
     rules: [
       {
+        source: "villepinteNetwork",
+        actor: "Société des grands projets",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "network",
+        language: "fr",
+        quote: "De Bourget Aéroport à Parc des Expositions en 2029.",
+        summary: [
+          "The exhibition centre is served by RER B. The project schedules metro line 17 to reach it in 2029.",
+          "展览中心目前由 RER B 区域铁路服务。按工程时间表，地铁 17 号线预计 2029 年才通到展览中心。",
+          "展示会場には現在RER B線が乗り入れる。地下鉄17号線の会場駅への延伸は計画上2029年。",
+          "Das Messegelände wird vom RER B bedient. Laut Projektplan soll die Métro-Linie 17 den Standort 2029 erreichen.",
+          "전시장은 현재 광역철도 RER B가 운행한다. 계획상 지하철 17호선이 전시장에 오는 시기는 2029년이다.",
+        ],
+      },
+      {
         source: "paris",
         actor: "Japan Expo",
         authority: "event",
@@ -1579,6 +2215,24 @@ export const cityPractices = {
     names: ["London", "伦敦", "ロンドン", "London", "런던"],
     rules: [
       {
+        source: "londonCostume",
+        actor: "Transport for London · Community Team",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "costume",
+        language: "en",
+        quote:
+          "Avengers assemble on our network with your creative fancy dress costumes!",
+        summary: [
+          "TfL’s community blog encourages fancy dress on its network. This is travel advice, not a clause granting unconditional access.",
+          "伦敦交通局的社区文章鼓励乘客穿创意角色服出行。这是出行建议，文章没有规定无条件准入。",
+          "TfLの広報記事は衣装で交通網を利用する楽しみを紹介。運送約款ではなく利用者向けの記事。",
+          "Der Community-Blog von TfL ermuntert zu Kostümen im Netz. Das ist ein redaktioneller Reisetipp; die Beförderungsbedingungen regelt der Beitrag nicht.",
+          "TfL 커뮤니티 글은 교통망에서 창의적인 분장을 즐기라고 권한다. 이용자 안내 글이며 무조건적인 승차 권리를 규정하지는 않는다.",
+        ],
+      },
+      {
         source: "london",
         actor: "London Anime & Gaming Con",
         authority: "event",
@@ -1600,6 +2254,42 @@ export const cityPractices = {
   leipzig: {
     names: ["Leipzig", "莱比锡", "ライプツィヒ", "Leipzig", "라이프치히"],
     rules: [
+      {
+        source: "leipzigNetwork",
+        actor: "Leipziger Verkehrsbetriebe",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "network",
+        language: "de",
+        quote:
+          "Netzpläne sowie Aushang- und Tabellenfahrpläne für unsere Straßenbahnen und Busse",
+        summary: [
+          "Leipzig’s local network uses trams and buses. The City-Tunnel carries S-Bahn trains. There is no separate U-Bahn service to assess.",
+          "莱比锡本地运营方提供有轨电车和公交；市中心隧道运行的是 S-Bahn 市郊铁路。当地没有单独的 U-Bahn 地铁。",
+          "市内交通はトラム・バスが中心。シティトンネルはSバーンが走り、独立のUバーンはない。",
+          "Die LVB betreiben Straßenbahnen und Busse. Durch den City-Tunnel fährt die S-Bahn. Ein eigenes U-Bahn-Angebot gibt es hier nicht.",
+          "시내 교통은 트램과 버스가 중심이며 시티터널에는 S반이 운행한다. 별도 U반 지하철은 없다.",
+        ],
+      },
+      {
+        source: "leipzigNetworkDetail",
+        actor: "Leipzig Tourismus und Marketing",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "network",
+        language: "de",
+        quote:
+          "Der City-Tunnel Leipzig ist das Herzstück des Mitteldeutschen S-Bahn-Netzes",
+        summary: [
+          "The City-Tunnel is part of the central German S-Bahn network.",
+          "市中心隧道属于德国中部 S-Bahn 路网。",
+          "シティトンネルは中部ドイツのSバーン網の一部。",
+          "Der City-Tunnel gehört zur mitteldeutschen S-Bahn.",
+          "시티터널은 독일 중부 S반 노선망의 일부다.",
+        ],
+      },
       {
         source: "leipzig",
         actor: "Leipziger Messe",
@@ -1640,6 +2330,23 @@ export const cityPractices = {
     venue: "https://comicw.net/c/337",
     rules: [
       {
+        source: "goyangGeneral",
+        actor: "KORAIL · 일산선",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "ko",
+        quote: "158cm를 초과하는 물품은 휴대하고 승차할 수 없습니다.",
+        summary: [
+          "On KORAIL’s Ilsan Line, the metropolitan rail terms ordinarily limit carried items to 32 kg and a total of 158 cm across three dimensions. Exceptions are listed separately.",
+          "高阳一山线适用 KORAIL 广域铁路条款。一般携带物上限为 32 公斤、长宽高合计 158 厘米，另列例外。",
+          "KORAIL一山線の広域鉄道規約では、一般の携帯品は32kg・三辺合計158cmまで。例外は別に定める。",
+          "Auf der Ilsan-Linie begrenzen die KORAIL-Bedingungen normales Gepäck auf 32 kg und insgesamt 158 cm Kantenlänge. Ausnahmen sind gesondert geregelt.",
+          "코레일 일산선의 광역철도 약관은 일반 휴대품을 중량 32kg, 세 변의 합 158cm까지로 제한하며 예외를 별도로 정한다.",
+        ],
+      },
+      {
         source: "comicWorld",
         actor: "코믹월드",
         authority: "event",
@@ -1661,6 +2368,24 @@ export const cityPractices = {
   singapore: {
     names: ["Singapore", "新加坡", "シンガポール", "Singapur", "싱가포르"],
     rules: [
+      {
+        source: "singaporeGeneral",
+        actor: "Singapore · Rapid Transit Systems Regulations",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "en",
+        quote:
+          "causes a nuisance or inconvenience to other persons using the railway premises",
+        summary: [
+          "Regulation 7 covers luggage and articles that exceed posted limits or cause nuisance to other railway users.",
+          "第 7 条限制超出车站公示限额，或给其他使用者造成妨碍的行李及物品。",
+          "第7条は駅で掲示された制限を超える荷物や、ほかの利用者に迷惑をかける物品を制限。",
+          "Vorschrift 7 beschränkt Gepäck und Gegenstände, die ausgehängte Grenzen überschreiten oder andere Reisende beeinträchtigen.",
+          "제7조는 역에 게시된 제한을 넘거나 다른 이용자에게 불편을 주는 짐과 물품을 제한한다.",
+        ],
+      },
       {
         source: "singapore",
         actor: "Singapore Comic Con",
@@ -1700,6 +2425,24 @@ export const cityPractices = {
     names: ["Montréal", "蒙特利尔", "モントリオール", "Montréal", "몬트리올"],
     rules: [
       {
+        source: "montrealGeneral",
+        actor: "Société de transport de Montréal (STM)",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "fr",
+        quote:
+          "gêner, de nuire ou d’entraver la libre circulation d’une ou des personnes",
+        summary: [
+          "STM prohibits conduct that obstructs the movement of other people.",
+          "STM 禁止妨碍其他乘客自由通行的行为。",
+          "STMはほかの人の自由な通行を妨げる行為を禁じている。",
+          "Die STM untersagt Verhaltensweisen, die andere Menschen am freien Durchkommen hindern.",
+          "STM은 다른 사람의 자유로운 통행을 방해하는 행동을 금지한다.",
+        ],
+      },
+      {
         source: "montreal",
         actor: "Otakuthon 2026",
         authority: "event",
@@ -1723,6 +2466,24 @@ export const cityPractices = {
     venue: "https://www.supanova.com.au/events/sydney-2026/ticket-info/",
     rules: [
       {
+        source: "sydneyGeneral",
+        actor: "Transport for NSW",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "en",
+        quote:
+          "If you have luggage, use the lifts to get to and from the platform.",
+        summary: [
+          "The metro safety guide directs passengers with luggage to use lifts to reach or leave the platform.",
+          "地铁安全指南请携带行李的乘客使用升降机进出站台。",
+          "地下鉄の安全案内は荷物のある乗客にホームとの往来ではエレベーターを使うよう求める。",
+          "Der Sicherheitsleitfaden empfiehlt Reisenden mit Gepäck den Aufzug zum und vom Bahnsteig.",
+          "지하철 안전 안내는 짐이 있는 승객에게 승강장 이동 시 엘리베이터를 이용하도록 한다.",
+        ],
+      },
+      {
         source: "australia",
         actor: "Supanova",
         authority: "event",
@@ -1744,6 +2505,23 @@ export const cityPractices = {
   "sao-paulo": {
     names: ["São Paulo", "圣保罗", "サンパウロ", "São Paulo", "상파울루"],
     rules: [
+      {
+        source: "saoPauloGeneral",
+        actor: "Companhia do Metropolitano de São Paulo",
+        authority: "operator",
+        topics: ["metro"],
+        status: "guide",
+        metroEvidence: "general",
+        language: "pt",
+        quote: "Transportar volumes com dimensões superiores a 150x60x30cm",
+        summary: [
+          "The guide prohibits baggage over 150 × 60 × 30 cm and smaller items that cause disruption or pose a risk to other passengers.",
+          "乘客指南禁止携带超过 150 × 60 × 30 厘米的物品；尺寸以内但会造成妨碍或危险的物品也受限。",
+          "150 × 60 × 30cmを超える荷物は禁止。範囲内でもほかの乗客の迷惑や危険になる物は持ち込めない。",
+          "Gepäck über 150 × 60 × 30 cm ist untersagt. Kleinere Gegenstände dürfen andere Fahrgäste weder behindern noch gefährden.",
+          "150 × 60 × 30cm 초과 물품은 금지되며 이보다 작아도 다른 승객에게 불편이나 위험을 초래하면 제한된다.",
+        ],
+      },
       {
         source: "brazil",
         actor: "CCXP 2026",
@@ -2040,7 +2818,7 @@ export const cosplayPractices = [
     id: "international-practice",
     title: "Cosplay rules by city",
     intro:
-      "Select an activity to compare passenger rules with instructions for event attendees. Cities with a source for that activity appear first. Each excerpt applies to the operator, venue or edition named. Sources checked on 9 December 2026.",
+      "Select an activity to compare passenger rules with instructions for event attendees. The metro comparison covers 30 locations. Each excerpt applies to the operator, venue or edition named. Sources checked on 9 December 2026.",
     items: [
       {
         scope: "Arrival · Denmark",

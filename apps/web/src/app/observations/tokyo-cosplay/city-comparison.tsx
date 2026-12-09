@@ -5,6 +5,8 @@ import {
   type ComparisonTopic,
   type comparisonLabels,
   comparisonTopics,
+  type MetroEvidenceKind,
+  metroEvidenceKinds,
   type PracticeRule,
 } from "@/content/site";
 
@@ -27,13 +29,20 @@ const borders = {
   limit: "border-s-[var(--kio-tone-concern)]",
   bar: "border-s-[var(--kio-tone-hostility)]",
   guide: "border-s-[var(--kio-tone-factual)]",
+  general: "border-s-[var(--kio-tone-factual)]",
+  network: "border-s-[var(--kio-tone-unclear)]",
+  archive: "border-s-[var(--kio-tone-unclear)]",
 };
 
 function Source({ rule, copy }: { rule: Rule; copy: Copy }) {
   return (
     <div className="min-w-0">
       <p className="text-xs font-semibold text-ink-muted">
-        {copy[rule.authority]} · {rule.actor}
+        {rule.metroEvidence === "network" ? copy.network : copy[rule.authority]}{" "}
+        · {rule.actor}
+        {rule.metroEvidence && rule.metroEvidence !== "network" && (
+          <> · {copy[rule.metroEvidence]}</>
+        )}
       </p>
       <p className="mt-1 text-sm">{rule.summary}</p>
       <blockquote
@@ -60,12 +69,26 @@ export function CityComparison({
 }) {
   const [topic, setTopic] = useState<ComparisonTopic>("metro");
   const [knownOnly, setKnownOnly] = useState(false);
+  const [metroFilter, setMetroFilter] = useState<
+    MetroEvidenceKind | "allCities"
+  >("allCities");
   const rows = cities.map((city) => ({
     city,
     matched: city.rules.filter((rule) => rule.topics.includes(topic)),
+    category: metroEvidenceKinds.find((kind) =>
+      city.rules.some(
+        (rule) => rule.authority === "operator" && rule.metroEvidence === kind,
+      ),
+    ),
   }));
   const covered = rows.filter((row) => row.matched.length);
   const remaining = rows.filter((row) => !row.matched.length);
+  const visible =
+    topic === "metro"
+      ? rows.filter(
+          (row) => metroFilter === "allCities" || row.category === metroFilter,
+        )
+      : [...covered, ...(knownOnly ? [] : remaining)];
   return (
     <div className="mt-6">
       <div className="rounded-2xl border border-edge bg-surface-muted p-4 sm:p-5">
@@ -84,23 +107,55 @@ export function CityComparison({
             </option>
           ))}
         </select>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-edge pt-3 text-sm">
-          <p aria-live="polite">
-            {copy.coverage}{" "}
-            <strong className="ms-1 tabular-nums">
-              {covered.length} / {cities.length}
-            </strong>
-          </p>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              className="size-4 accent-[var(--kio-color-brand)]"
-              checked={knownOnly}
-              onChange={(event) => setKnownOnly(event.target.checked)}
-            />
-            {copy.known}
-          </label>
-        </div>
+        {topic === "metro" ? (
+          <fieldset className="mt-4 border-t border-edge pt-2">
+            <legend className="px-1 text-sm font-semibold">
+              {copy.metroScope}
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {(["allCities", ...metroEvidenceKinds] as const).map((kind) => (
+                <button
+                  key={kind}
+                  type="button"
+                  aria-pressed={metroFilter === kind}
+                  onClick={() => setMetroFilter(kind)}
+                  className="rounded-lg border border-edge bg-surface px-3 py-1.5 text-start text-sm aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
+                >
+                  {copy[kind]}{" "}
+                  <strong className="ms-1 tabular-nums">
+                    {kind === "allCities"
+                      ? rows.length
+                      : rows.filter((row) => row.category === kind).length}
+                  </strong>
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              {copy.metroMethod}
+            </p>
+            <p className="sr-only" aria-live="polite">
+              {copy.results} {visible.length}
+            </p>
+          </fieldset>
+        ) : (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-edge pt-3 text-sm">
+            <p aria-live="polite">
+              {copy.coverage}{" "}
+              <strong className="ms-1 tabular-nums">
+                {covered.length} / {cities.length}
+              </strong>
+            </p>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                className="size-4 accent-[var(--kio-color-brand)]"
+                checked={knownOnly}
+                onChange={(event) => setKnownOnly(event.target.checked)}
+              />
+              {copy.known}
+            </label>
+          </div>
+        )}
       </div>
       <table className="mt-5 block w-full table-fixed border-separate border-spacing-0 text-start sm:table">
         <caption className="sr-only">{copy[topic]}</caption>
@@ -126,109 +181,132 @@ export function CityComparison({
             </th>
           </tr>
         </thead>
-        {[...covered, ...(knownOnly ? [] : remaining)].map(
-          ({ city, matched }) => {
-            const other = city.rules.filter(
-              (rule) => !rule.topics.includes(topic),
-            );
-            return (
-              <tbody
-                key={city.id}
-                data-city={city.id}
-                className="block border-b border-edge py-4 sm:table-row-group"
-              >
-                <tr className="block align-top sm:table-row">
-                  <th
-                    scope="row"
-                    className="block px-2 pb-2 text-start font-semibold sm:table-cell sm:pt-4"
-                  >
-                    {city.name}
-                  </th>
-                  {(["operator", "event"] as const).map((authority) => {
-                    const answers = matched.filter(
-                      (rule) => rule.authority === authority,
-                    );
-                    return (
-                      <td
-                        key={authority}
-                        data-authority={authority}
-                        className="block px-2 py-2 text-sm sm:table-cell sm:px-3 sm:pt-4"
-                      >
-                        <span className="mb-1 block text-xs font-semibold text-ink-muted sm:hidden">
-                          {copy[authority]}
-                        </span>
-                        {answers.length ? (
-                          answers.map((rule) => (
-                            <div
-                              key={rule.quote}
-                              className={`mb-2 border-s-[3px] ps-3 last:mb-0 ${borders[rule.status]}`}
-                            >
-                              <p className="font-semibold">
-                                {copy[rule.status]}{" "}
-                                <span className="font-normal text-ink-muted">
-                                  · {rule.actor}
-                                </span>
-                              </p>
-                              <p className="mt-1 leading-relaxed">
-                                {rule.summary}
-                              </p>
-                            </div>
-                          ))
-                        ) : (
-                          <span className="text-ink-muted">{copy.missing}</span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-                <tr className="block sm:table-row">
-                  <td
-                    colSpan={3}
-                    className="block px-2 sm:table-cell sm:border-b sm:border-edge sm:pb-3"
-                  >
-                    <details className="group mt-1">
-                      <summary className="w-fit cursor-pointer py-1 text-sm font-semibold text-brand underline underline-offset-4">
-                        {copy.evidence}
-                        <span className="sr-only"> · {city.name}</span>
-                      </summary>
-                      <div className="mt-2 space-y-4 rounded-xl border border-edge bg-surface p-4">
-                        {matched.map((rule) => (
-                          <Source key={rule.quote} rule={rule} copy={copy} />
-                        ))}
-                        {other.length > 0 && (
-                          <div className="space-y-4">
-                            <h3 className="font-semibold">{copy.other}</h3>
-                            {other.map((rule) => (
-                              <Source
-                                key={rule.quote}
-                                rule={rule}
-                                copy={copy}
-                              />
-                            ))}
-                          </div>
-                        )}
-                        {city.venue && (
-                          <a
-                            className="text-link block text-sm"
-                            href={city.venue}
+        {visible.map(({ city, matched, category }) => {
+          const venueContext =
+            topic === "metro" &&
+            !matched.some((rule) => rule.authority === "event")
+              ? city.rules.find(
+                  (rule) =>
+                    rule.authority === "event" && rule.topics.includes("entry"),
+                )
+              : undefined;
+          const other = city.rules.filter(
+            (rule) => !rule.topics.includes(topic) && rule !== venueContext,
+          );
+          return (
+            <tbody
+              key={city.id}
+              data-city={city.id}
+              data-metro-category={category}
+              className="block border-b border-edge py-4 sm:table-row-group"
+            >
+              <tr className="block align-top sm:table-row">
+                <th
+                  scope="row"
+                  className="block px-2 pb-2 text-start font-semibold sm:table-cell sm:pt-4"
+                >
+                  {city.name}
+                </th>
+                {(["operator", "event"] as const).map((authority) => {
+                  let answers = matched.filter(
+                    (rule) => rule.authority === authority,
+                  );
+                  const venueOnly = authority === "event" && venueContext;
+                  if (venueOnly) answers = [venueOnly];
+                  if (
+                    topic === "metro" &&
+                    category === "network" &&
+                    authority === "operator"
+                  )
+                    answers = answers.slice(0, 1);
+                  return (
+                    <td
+                      key={authority}
+                      data-authority={authority}
+                      className="block px-2 py-2 text-sm sm:table-cell sm:px-3 sm:pt-4"
+                    >
+                      <span className="mb-1 block text-xs font-semibold text-ink-muted sm:hidden">
+                        {copy[authority]}
+                      </span>
+                      {answers.length ? (
+                        answers.map((rule) => (
+                          <div
+                            key={rule.quote}
+                            className={`mb-2 border-s-[3px] ps-3 last:mb-0 ${borders[rule.metroEvidence === "general" || rule.metroEvidence === "network" || rule.metroEvidence === "archive" ? rule.metroEvidence : rule.status]}`}
                           >
-                            {copy.venue} ↗
-                          </a>
-                        )}
+                            <p className="font-semibold">
+                              {venueOnly
+                                ? copy.entryOnly
+                                : copy[rule.metroEvidence ?? rule.status]}{" "}
+                              <span className="font-normal text-ink-muted">
+                                · {rule.actor}
+                              </span>
+                            </p>
+                            <p className="mt-1 leading-relaxed">
+                              {rule.summary}
+                            </p>
+                          </div>
+                        ))
+                      ) : (
+                        <span className="text-ink-muted">{copy.missing}</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+              <tr className="block sm:table-row">
+                <td
+                  colSpan={3}
+                  className="block px-2 sm:table-cell sm:border-b sm:border-edge sm:pb-3"
+                >
+                  <details className="group mt-1">
+                    <summary className="w-fit cursor-pointer py-1 text-sm font-semibold text-brand underline underline-offset-4">
+                      {copy.evidence}
+                      <span className="sr-only"> · {city.name}</span>
+                    </summary>
+                    <div className="mt-2 space-y-4 rounded-xl border border-edge bg-surface p-4">
+                      {matched.map((rule) => (
+                        <Source key={rule.quote} rule={rule} copy={copy} />
+                      ))}
+                      {venueContext && (
+                        <div>
+                          <h3 className="mb-2 font-semibold">
+                            {copy.entryOnly}
+                          </h3>
+                          <Source rule={venueContext} copy={copy} />
+                        </div>
+                      )}
+                      {other.length > 0 && (
+                        <div className="space-y-4">
+                          <h3 className="font-semibold">{copy.other}</h3>
+                          {other.map((rule) => (
+                            <Source key={rule.quote} rule={rule} copy={copy} />
+                          ))}
+                        </div>
+                      )}
+                      {city.venue && (
+                        <a
+                          className="text-link block text-sm"
+                          href={city.venue}
+                        >
+                          {copy.venue} ↗
+                        </a>
+                      )}
+                      {city.context && (
                         <details className="border-t border-edge pt-2">
                           <summary className="w-fit cursor-pointer text-sm font-medium">
                             {copy.context}
                           </summary>
                           {city.context}
                         </details>
-                      </div>
-                    </details>
-                  </td>
-                </tr>
-              </tbody>
-            );
-          },
-        )}
+                      )}
+                    </div>
+                  </details>
+                </td>
+              </tr>
+            </tbody>
+          );
+        })}
       </table>
     </div>
   );

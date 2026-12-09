@@ -14,6 +14,7 @@ import {
   cosplayObservation,
   cosplayPractices,
   meowRide,
+  metroEvidenceKinds,
   practiceNavigation,
   practiceSources,
 } from "../apps/web/src/content/site.ts";
@@ -125,10 +126,30 @@ const regionalCases = cosplayPractices.find(
 ).items;
 assert.equal(regionalCases.length, 26);
 assert.equal(new Set(regionalCases.map((item) => item.city)).size, 26);
-assert.deepEqual(
-  new Set(regionalCases.map((item) => item.city)),
-  new Set(Object.keys(cityPractices)),
+assert.ok(
+  regionalCases.every((item) => Object.hasOwn(cityPractices, item.city)),
 );
+assert.equal(Object.keys(cityPractices).length, 30);
+for (const [city, { rules }] of Object.entries(cityPractices)) {
+  const categories = new Set(
+    rules
+      .filter(
+        (rule) =>
+          rule.authority === "operator" &&
+          metroEvidenceKinds.includes(rule.metroEvidence),
+      )
+      .map((rule) => rule.metroEvidence),
+  );
+  assert.equal(categories.size, 1, city);
+}
+for (const city of ["berlin", "hamburg", "munich", "vienna"]) {
+  assert.ok(
+    cityPractices[city].rules.some((rule) => rule.metroEvidence === "general"),
+  );
+  assert.ok(
+    cityPractices[city].rules.some((rule) => rule.authority === "event"),
+  );
+}
 for (const { names, rules } of Object.values(cityPractices)) {
   assert.equal(names.length, 5);
   assert.ok(rules.length);
@@ -151,7 +172,8 @@ assert.deepEqual(
 assert.equal(cityPractices.taipei.rules[0].source, "taipei");
 assert.ok(
   cityPractices["san-diego"].rules.every(
-    (rule) => !rule.topics.includes("metro"),
+    (rule) =>
+      !rule.topics.includes("metro") || rule.metroEvidence === "network",
   ),
 );
 const citedPosts = new Set();
@@ -521,14 +543,14 @@ async function verify() {
       assert.ok(table, path);
       assert.equal(
         (table.match(/data-city="/g) ?? []).length,
-        regionalCases.length,
+        Object.keys(cityPractices).length,
       );
       assert.ok(
         table.includes(comparisonLabels.operator[index]) &&
           table.includes(comparisonLabels.event[index]),
         path,
       );
-      for (const { city } of regionalCases) {
+      for (const city of Object.keys(cityPractices)) {
         const row = table.split(`data-city="${city}"`)[1]?.split("</tbody>")[0];
         assert.ok(row?.includes(cityPractices[city].names[index]), city);
         for (const rule of cityPractices[city].rules) {
@@ -543,6 +565,19 @@ async function verify() {
               row.includes('translate="no"'),
             city,
           );
+          if (rule.metroEvidence) {
+            assert.ok(
+              row.includes(
+                rule.quote
+                  .replaceAll("&", "&amp;")
+                  .replaceAll('"', "&quot;")
+                  .replaceAll("'", "&#x27;")
+                  .replaceAll("<", "&lt;")
+                  .replaceAll(">", "&gt;"),
+              ),
+              rule.source,
+            );
+          }
         }
       }
       const cover = body.match(

@@ -47,10 +47,11 @@ const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
 const faviconPath = "/favicon-k-dot.png";
 const socialImagePath = "/social/kiochan-share.jpg";
-const modelRoutes = meowRide.models.map(({ slug, name, asset }) => [
-  slug,
-  name,
-  asset,
+const modelRoutes = meowRide.models.map((model) => [
+  model.slug,
+  model.name,
+  model.asset,
+  "sourceArchive" in model ? model.sourceArchive : undefined,
 ]);
 const galleryPath = meowRide.path;
 const modelPath = (slug) => `${galleryPath}/${slug}`;
@@ -817,13 +818,23 @@ async function verify() {
       );
       for (const [slug, name] of modelRoutes) {
         assert.ok(body.includes(`href="${modelPath(slug)}"`), slug);
-        assert.ok(body.includes(name), slug);
+        assert.ok(body.includes(name.replaceAll("&", "&amp;")), slug);
       }
+      const announcedDates = [
+        ...body.matchAll(/<time\b[^>]*datetime="([^"]+)"/gi),
+      ].map(([, date]) => date);
+      assert.deepEqual(
+        announcedDates,
+        meowRide.models
+          .map(({ announcement }) => announcement.date)
+          .sort()
+          .reverse(),
+      );
       assert.doesNotMatch(body, /<iframe\b/);
     }
     const model = modelRoutes.find(([slug]) => modelPath(slug) === path);
     if (model) {
-      const [slug, , asset] = model;
+      const [slug, , asset, sourceArchive] = model;
       assert.match(
         body,
         /<iframe\b[^>]*sandbox="allow-scripts allow-downloads"/,
@@ -857,6 +868,17 @@ async function verify() {
       const demo = await source.text();
       assert.match(demo, /<svg\b/);
       assert.ok(!/\p{Script=Han}/u.test(demo), `Untranslated demo for ${path}`);
+      if (sourceArchive) {
+        assert.ok(body.includes(`href="/${sourceArchive}"`), path);
+        const archive = await fetch(new URL(`/${sourceArchive}`, baseUrl));
+        assert.equal(archive.status, 200);
+        assert.equal(
+          Buffer.from(await archive.arrayBuffer())
+            .subarray(0, 4)
+            .toString("hex"),
+          "504b0304",
+        );
+      }
     }
     if (path === "/lab") {
       const cards = [

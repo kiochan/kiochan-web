@@ -6,7 +6,11 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Localized, useLanguage } from "@/components/language-provider";
 import { ArrowIcon } from "@/components/site-shell";
-import { meowRide, meowRidePath } from "@/content/site";
+import {
+  meowRide,
+  meowRideModelsByAnnouncement,
+  meowRidePath,
+} from "@/content/site";
 
 type Model = (typeof meowRide.models)[number];
 type ModelChoice = Pick<Model, "slug" | "name" | "asset">;
@@ -109,7 +113,7 @@ export function MeowRideModelPicker({
         />
       </summary>
       <ul className="absolute top-full right-0 z-30 mt-2 grid max-h-64 w-88 max-w-[calc(100vw_-_2rem)] grid-cols-2 gap-2 overflow-y-auto overscroll-contain rounded-xl border border-edge bg-surface p-3 shadow-lg sm:max-h-[min(60svh,32rem)]">
-        {meowRide.models.map((option) => (
+        {meowRideModelsByAnnouncement.map((option) => (
           <li key={option.slug} className="min-w-0">
             <Link
               href={meowRidePath(option.slug) + suffix}
@@ -129,6 +133,12 @@ export function MeowRideModelPicker({
               />
               <span className="block px-1 py-1.5 text-xs leading-4 font-medium">
                 {option.name}
+                <time
+                  dateTime={option.announcement.date}
+                  className="block text-ink-muted"
+                >
+                  {option.announcement.date}
+                </time>
               </span>
             </Link>
           </li>
@@ -185,6 +195,7 @@ export function MeowRideCards({
                 <h2 className="mt-1 text-xl font-semibold tracking-tight">
                   {model.name}
                 </h2>
+                <MeowRideAnnouncement announcement={model.announcement} />
               </div>
               <p className="text-sm leading-6 text-ink-muted">
                 <Localized text={model.description} />
@@ -208,9 +219,29 @@ export function MeowRideCards({
   );
 }
 
+export function MeowRideAnnouncement({
+  announcement,
+}: {
+  announcement: Model["announcement"];
+}) {
+  return (
+    <p className="mt-1 text-xs text-ink-muted">
+      <Localized text="Model announced" />{" "}
+      <a
+        className="text-brand text-link"
+        href={announcement.url}
+        target="_blank"
+        rel="noopener"
+      >
+        <time dateTime={announcement.date}>{announcement.date}</time>
+      </a>
+    </p>
+  );
+}
+
 export function MeowRideFilters() {
   const filters = readFilters(useSearchParams());
-  const models = meowRide.models.filter((model) =>
+  const models = meowRideModelsByAnnouncement.filter((model) =>
     matchesFilters(model, filters),
   );
 

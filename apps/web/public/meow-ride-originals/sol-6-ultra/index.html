@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff8f1" />
+    <meta name="description" content="A tiny, cheerful SVG daydream starring a catgirl on a bicycle." />
+    <title>Little Wheely Day — a catgirl bicycle daydream</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #443850;
+        --rose: #ee7892;
+        --rose-dark: #d45877;
+        --cream: #fff8f1;
+        --peach: #ffe8de;
+        --lilac: #e9d8f6;
+        --mint: #c9efde;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 8% 82%, #ffe1d8 0 7%, transparent 25%),
+          radial-gradient(circle at 97% 5%, #f7e6fa 0 7%, transparent 28%),
+          var(--cream);
+        font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+        font-size: 16px;
+      }
+
+      .page-shell { max-width: 1440px; margin: auto; padding: 0 clamp(20px, 5vw, 76px); }
+      .site-header {
+        min-height: 92px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 900; letter-spacing: -.055em; font-size: 1.15rem; }
+      .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: #ffe4e4; border: 2px solid #fff; box-shadow: 0 3px 0 #f4c7c7; transform: rotate(-8deg); }
+      .brand-mark svg { width: 26px; height: 26px; }
+      .header-note { color: #806f87; font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+      .hero {
+        min-height: calc(100svh - 150px);
+        display: grid;
+        grid-template-columns: minmax(290px, .75fr) minmax(450px, 1.25fr);
+        align-items: center;
+        gap: clamp(20px, 3.4vw, 56px);
+        padding: 30px 0 40px;
+      }
+      .hero-copy { position: relative; z-index: 1; padding: 16px 0 42px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #a45b78; font-size: .82rem; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+      .eyebrow::before { content: "✿"; font-size: 1.35rem; line-height: 0; color: #ed8aa3; }
+      h1 { margin: 22px 0 22px; max-width: 650px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.9rem, 6.2vw, 7.3rem); font-weight: 700; line-height: .96; letter-spacing: -.075em; }
+      h1 span { color: var(--rose); font-style: italic; font-weight: 500; }
+      .intro { max-width: 440px; margin: 0; color: #766b7f; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.8; }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 32px; }
+      .bell-button {
+        appearance: none;
+        border: 0;
+        border-radius: 100px;
+        padding: 14px 23px 14px 16px;
+        min-height: 58px;
+        display: inline-flex;
+        align-items: center;
+        gap: 13px;
+        background: var(--rose);
+        color: white;
+        box-shadow: 0 6px 0 var(--rose-dark), 0 14px 25px #e9759252;
+        font: 900 1rem "Trebuchet MS", system-ui, sans-serif;
+        cursor: pointer;
+        transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      }
+      .bell-button:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--rose-dark), 0 18px 28px #e9759260; background: #f186a0; }
+      .bell-button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--rose-dark), 0 6px 16px #e9759252; }
+      .bell-button:focus-visible { outline: 4px solid #6751a8; outline-offset: 5px; }
+      .bell-icon { display: grid; place-items: center; width: 34px; height: 34px; background: #fff; color: var(--rose); border-radius: 50%; }
+      .bell-icon svg { width: 20px; height: 20px; }
+      .action-aside { color: #9c879a; font-size: .88rem; font-weight: 700; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+      .postcard {
+        position: relative;
+        min-height: 570px;
+        border: 3px solid #fff;
+        border-radius: 34px;
+        background:
+          radial-gradient(circle at 77% 18%, #fff8c8 0 11%, transparent 11.2%),
+          linear-gradient(176deg, #fdeaf5 0%, #fff0e5 61%, #e6f4e3 100%);
+        box-shadow: 0 0 0 1px #eecfd5, 0 22px 65px #c87b8c20;
+        isolation: isolate;
+      }
+      .postcard::before {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border: 1.5px dashed #e6b9c9;
+        border-radius: 24px;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .postcard::after {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        left: -7%; right: -7%; bottom: -7%; height: 31%;
+        border-radius: 50% 50% 0 0;
+        background: #d8edcc;
+        opacity: .7;
+        filter: blur(1px);
+      }
+      .postcard-label { position: absolute; z-index: 4; left: 36px; top: 34px; display: flex; align-items: center; gap: 8px; color: #8e718c; font-size: .75rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+      .postcard-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ec8fa5; }
+      .illustration { position: absolute; z-index: 2; inset: 10px -8px -15px; width: calc(100% + 16px); height: calc(100% + 5px); object-fit: contain; object-position: center bottom; filter: drop-shadow(0 13px 10px #87647418); }
+      .stamp { position: absolute; z-index: 5; right: 29px; bottom: 26px; padding: 12px 16px; border: 2px solid #fff; border-radius: 13px; background: #fffcf3e8; box-shadow: 0 6px 16px #a8878540; color: #bb6b86; font-size: .8rem; font-weight: 900; transform: rotate(-5deg); }
+      .tiny-flower { position: absolute; z-index: 4; pointer-events: none; color: #e994af; font-size: 28px; animation: bob 4s ease-in-out infinite; }
+      .flower-one { top: 17%; right: 10%; }
+      .flower-two { bottom: 14%; left: 5%; color: #d7a1ce; animation-delay: -2s; font-size: 20px; }
+      .speech { position: absolute; z-index: 6; top: 18%; left: 35%; background: white; color: var(--rose-dark); border: 2px solid #efb9c8; border-radius: 20px 20px 20px 5px; padding: 12px 18px; box-shadow: 0 7px 0 #f8d7e1; font-weight: 900; opacity: 0; transform: translateY(10px) rotate(-5deg) scale(.8); pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.2,1.4,.4,1); }
+      .speech.show { opacity: 1; transform: translateY(0) rotate(-5deg) scale(1); }
+      .burst { position: absolute; z-index: 6; pointer-events: none; font-size: 26px; font-weight: 900; animation: sparkle 950ms ease-out forwards; }
+
+      .footer { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0 32px; color: #9e8d9b; font-size: .78rem; font-weight: 800; letter-spacing: .04em; }
+      .footer-heart { color: var(--rose); }
+      @keyframes bob { 50% { transform: translateY(-12px) rotate(12deg); } }
+      @keyframes sparkle { 0% { opacity: 0; transform: translate(0, 8px) scale(.4) rotate(-20deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(30deg); } }
+
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; gap: 2px; padding-top: 10px; }
+        .hero-copy { padding: 30px 0 22px; }
+        h1 { max-width: 700px; font-size: clamp(3.8rem, 10vw, 6rem); }
+        .postcard { min-height: clamp(450px, 67vw, 650px); }
+      }
+      @media (max-width: 540px) {
+        .site-header { min-height: 78px; }
+        .header-note { display: none; }
+        .brand { font-size: 1.05rem; }
+        .hero { padding-bottom: 20px; }
+        h1 { font-size: clamp(3.55rem, 13.2vw, 5.2rem); }
+        .intro { font-size: 1rem; }
+        .postcard { min-height: 380px; border-radius: 27px; }
+        .postcard::before { inset: 11px; border-radius: 20px; }
+        .postcard-label { left: 25px; top: 23px; font-size: .64rem; }
+        .stamp { right: 20px; bottom: 16px; padding: 9px 10px; font-size: .67rem; }
+        .illustration { inset: 35px -12px -10px; width: calc(100% + 24px); height: calc(100% - 25px); }
+        .speech { top: 21%; left: 28%; font-size: .83rem; }
+        .footer { flex-direction: column; padding-top: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Little Wheely Day, back to top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-9-5.3-12.5-9.5-12.5-14a6.1 6.1 0 0 1 11-3.7L16 11l1.5-1.7a6.1 6.1 0 0 1 11 3.7c0 4.5-3.5 8.7-12.5 14Z" fill="#ed7894"/><path d="M9 15h.1M22.8 15h.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M14 19c1.2 1.2 2.8 1.2 4 0" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          little wheely day
+        </a>
+        <span class="header-note">a tiny place to feel happy ✿</span>
+      </header>
+
+      <main id="top" class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">a little daydream</span>
+          <h1>Have a <span>wheelie</span> lovely day.</h1>
+          <p class="intro">Meet Momo. She has flowers in her basket, sunshine in her pockets, and absolutely nowhere to rush.</p>
+          <div class="actions">
+            <button type="button" class="bell-button" id="ring-bell">
+              <span class="bell-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 16h10l-1.2-2V9a3.8 3.8 0 0 0-7.6 0v5L7 16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0M18 7c1 .6 1.5 1.5 1.5 2.5M6 7c-1 .6-1.5 1.5-1.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              Ring her bell
+            </button>
+            <span class="action-aside">Go on, she loves it ♡</span>
+          </div>
+          <span id="bell-status" class="sr-only" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="postcard" id="ride" role="img" aria-label="A smiling catgirl riding a mint green bicycle with flowers in the basket on a sunny day">
+          <span class="postcard-label">somewhere between here & happy</span>
+          <span class="tiny-flower flower-one" aria-hidden="true">✿</span>
+          <span class="tiny-flower flower-two" aria-hidden="true">✦</span>
+          <img class="illustration" src="./catgirl-scene.svg" alt="" />
+          <span class="speech" id="speech" aria-hidden="true">ding ding! ♡</span>
+          <span class="stamp">✿ happy miles only</span>
+        </div>
+      </main>
+
+      <footer class="footer"><span>Take the scenic route. Stop for flowers.</span><span>Made with a <span class="footer-heart">♥</span> and a little SVG magic.</span></footer>
+    </div>
+    <script>
+      const button = document.getElementById('ring-bell');
+      const postcard = document.querySelector('.postcard');
+      const speech = document.getElementById('speech');
+      const status = document.getElementById('bell-status');
+      let hideSpeech;
+
+      button.addEventListener('click', () => {
+        speech.classList.add('show');
+        status.textContent = 'Ding ding! Momo waves hello.';
+        clearTimeout(hideSpeech);
+        hideSpeech = setTimeout(() => speech.classList.remove('show'), 1900);
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const symbols = ['♥', '✿', '✦', '♥', '✧', '✿'];
+        for (let i = 0; i < symbols.length; i++) {
+          const burst = document.createElement('span');
+          burst.className = 'burst';
+          burst.textContent = symbols[i];
+          burst.style.color = ['#ef8da6', '#e7aa56', '#a88ed6'][i % 3];
+          burst.style.left = `${39 + Math.random() * 22}%`;
+          burst.style.top = `${28 + Math.random() * 22}%`;
+          burst.style.setProperty('--dx', `${(Math.random() - .5) * 150}px`);
+          burst.style.setProperty('--dy', `${-60 - Math.random() * 100}px`);
+          postcard.appendChild(burst);
+          burst.addEventListener('animationend', () => burst.remove(), { once: true });
+        }
+      });
+    </script>
+  </body>
+</html>

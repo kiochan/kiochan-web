@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf5">
+  <meta name="description" content="Take the scenic route with Miso, a little catgirl on a flower-filled bicycle. An original interactive SVG illustration.">
+  <title>Petal &amp; Pedal — A little joyride</title>
+  <style>
+    :root{color-scheme:light;--ink:#294b40;--muted:#6d7f72;--paper:#f8faf5;--pink:#f2b4b5;--sky:#e2eee7;--hill-back:#c5d8bf;--hill-front:#acc5a4;--sun:#f5d789;--path:#f9efdc;--line:#dce4d9}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:3px solid #406c57;outline-offset:5px}button{touch-action:manipulation}svg{display:block}button svg{width:20px;height:20px;flex-shrink:0}button:disabled{cursor:default}
+    .page{max-width:1328px;margin:auto;padding:0 52px}.topbar{height:100px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:700;letter-spacing:-1px}.brand-mark{width:38px;height:38px}.brand em{font-weight:400}.top-note{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:1.9px;text-transform:uppercase}.top-note svg{width:20px;height:20px}.intro{position:relative;text-align:center;padding:42px 10px 31px}.eyebrow{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 0 15px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}.eyebrow svg{height:17px;width:17px}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(38px,4.35vw,64px);letter-spacing:-2.7px;line-height:1.12;margin:0 0 17px}h1 em{font-weight:400;color:#738e65}.intro p{margin:0 auto;color:var(--muted);max-width:560px;font-size:16px;line-height:1.65}.intro-spark{position:absolute;width:37px;height:48px;left:8%;top:70px;transform:rotate(-15deg)}.intro-flower{position:absolute;width:44px;height:44px;right:9%;top:67px;transform:rotate(15deg)}
+    .ride-card{position:relative;border:1px solid #cddcd0;border-radius:26px;overflow:hidden;background:var(--sky);box-shadow:0 8px 0 #eaf0e5;transition:background .8s}.art-window{position:relative;overflow:hidden;aspect-ratio:1200/530}.art-window>svg{width:100%;height:100%;object-fit:cover}.scene-art-svg{transition:filter .8s}.postcard-stamp{position:absolute;left:30px;top:28px;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#466751;z-index:2;pointer-events:none}.postcard-stamp svg{width:21px;height:21px}.scene-caption{position:absolute;right:29px;top:29px;display:flex;align-items:center;gap:8px;font-size:12px;color:#52725b;z-index:2}.scene-caption svg{width:16px;height:16px}.bell-note{position:absolute;top:27%;left:62%;font-family:Georgia,serif;font-style:italic;transform:rotate(-8deg) translateY(8px);font-size:25px;opacity:0;pointer-events:none;color:var(--ink)}.ringing .bell-note{animation:ding-note 1.8s ease-out both}.petal{position:absolute;pointer-events:none;left:50%;top:43%;width:11px;height:7px;border-radius:90% 15% 90% 15%;background:#eda2ae;opacity:0}.ringing .petal{animation:petal-flight 2s ease-out both}.ringing .petal:nth-of-type(2){animation-delay:.15s;--drift:160px}.ringing .petal:nth-of-type(3){animation-delay:.3s;--drift:-130px}.controls{background:#fbfcf8;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 27px;border-top:1px solid #d5dfd1}.ride-info{display:flex;gap:13px;align-items:center;min-width:215px}.ride-info-icon{height:39px;width:39px;border:1px solid #e0e8da;display:grid;place-items:center;border-radius:50%;background:#f1f5ec}.ride-info-icon svg{width:22px;height:22px}.ride-info strong{display:block;font-size:14px;font-weight:600;line-height:1.5}.ride-info span{font-size:12px;color:var(--muted);line-height:1.7}.ride-actions{display:flex;gap:10px;align-items:center}.mood-toggle{display:flex;padding:4px;background:#eef2e9;border-radius:50px;gap:2px}.mood-toggle button{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;background:transparent;border:0;border-radius:40px;padding:10px 14px;min-height:40px;color:#74816d;white-space:nowrap;transition:background .2s,box-shadow .2s,color .2s}.mood-toggle button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #294b4010;color:var(--ink)}.mood-toggle button svg{width:16px;height:16px}.pause-button{border:1px solid #dae2d5;border-radius:50%;background:transparent;display:grid;place-items:center;width:44px;height:44px;flex-shrink:0}.pause-button:hover{background:#eef2e9}.bell-button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e4a6a6;background:#f4c3bf;border-radius:50px;padding:11px 18px;font-size:13px;font-weight:700;min-height:44px;white-space:nowrap;transition:background .2s,transform .2s}.bell-button:hover{background:#efaead;transform:translateY(-1px)}.bell-button:active{transform:translateY(1px)}.bell-button svg{width:17px;height:17px}.afterword{display:flex;justify-content:space-between;align-items:center;padding:27px 2px 30px;font-size:12px;color:#7a8777}.afterword p{margin:0}.afterword .note{display:flex;align-items:center;gap:8px}.afterword .note svg{width:14px;height:14px}.afterword em{font-family:Georgia,serif;font-size:16px;color:#677e61}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+    body[data-mood=sunset]{--sky:#f4ddd0;--hill-back:#d4c7a6;--hill-front:#b4bd96;--sun:#efb16e;--path:#fae3c6}body[data-mood=sunset] .ride-card{border-color:#e3c9b9}body[data-mood=sunset] .scene-caption,body[data-mood=sunset] .postcard-stamp{color:#7d6250}body[data-mood=sunset] h1 em{color:#bd807b}.art-window svg :is(path,circle,ellipse,rect){transition:fill .8s ease}
+    .wheel-spokes{transform-box:fill-box;transform-origin:center;animation:wheel-turn 4s linear infinite}.rider-bob{transform-box:fill-box;transform-origin:center;animation:ride-bob 2s ease-in-out infinite}.cloud-drift{animation:cloud-drift 12s ease-in-out infinite alternate}.scarf-tail{transform-box:fill-box;transform-origin:right center;animation:scarf-flutter 2s ease-in-out infinite alternate}.paused :is(.wheel-spokes,.rider-bob,.cloud-drift,.scarf-tail){animation-play-state:paused}
+    @keyframes wheel-turn{to{transform:rotate(360deg)}}@keyframes ride-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes cloud-drift{to{transform:translateX(15px)}}@keyframes scarf-flutter{to{transform:rotate(2deg) translateY(-2px)}}@keyframes ding-note{0%{opacity:0;transform:rotate(-8deg) translateY(8px)}18%,65%{opacity:1}100%{opacity:0;transform:rotate(-8deg) translateY(-24px)}}@keyframes petal-flight{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--drift,220px),-110px) rotate(230deg)}}
+    @media(min-width:1450px){.intro{padding-top:48px;padding-bottom:38px}}@media(max-width:1000px){.page{padding:0 30px}.controls{padding:17px 20px;gap:12px}.ride-info{min-width:0}.ride-info-icon{display:none}.ride-actions{gap:8px}.mood-toggle button{padding:9px 10px}.bell-button{padding:10px 13px}.intro-spark{left:1%}.intro-flower{right:1%}.art-window{aspect-ratio:1200/600}}@media(max-width:740px){.page{padding:0 20px}.topbar{height:79px}.brand{font-size:23px}.brand-mark{width:32px;height:32px}.top-note{font-size:10px;letter-spacing:1.2px}.top-note svg{display:none}.intro{padding:33px 0 27px}.eyebrow{font-size:10px;margin-bottom:14px}h1{font-size:clamp(38px,7vw,49px);letter-spacing:-1.6px;max-width:500px;margin:0 auto 15px}.intro p{font-size:14px;max-width:350px}.intro-spark,.intro-flower{display:none}.ride-card{border-radius:20px}.art-window{aspect-ratio:1.15}.art-window>svg{width:100%;height:100%}.postcard-stamp{top:20px;left:18px;font-size:9px;letter-spacing:1.4px}.scene-caption{top:20px;right:18px;font-size:10px}.controls{flex-wrap:wrap;padding:16px}.ride-info{width:calc(100% - 60px);padding-bottom:2px}.ride-info-icon{display:grid;width:35px;height:35px}.ride-info strong{font-size:13px}.ride-info span{font-size:11px}.ride-actions{display:contents}.mood-toggle{flex:1;justify-content:center;order:3;margin-top:3px}.mood-toggle button{flex:1;justify-content:center;padding:9px 8px;font-size:12px}.pause-button{order:2;width:40px;height:40px}.bell-button{order:4;min-height:44px;margin-top:3px;padding:11px 13px;font-size:12px}.bell-note{left:65%;top:26%;font-size:19px}.afterword{padding:25px 0;font-size:10px;gap:12px}.afterword em{font-size:14px}.afterword .note svg{display:none}}@media(max-width:370px){.top-note{max-width:95px;text-align:right;line-height:1.5}.page{padding:0 14px}.bell-button{padding:11px 10px}.bell-button svg{display:none}.mood-toggle button{gap:4px;font-size:11px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.ringing .petal{display:none}.ringing .bell-note{animation-duration:.01ms}}
+    .mood-toggle button,.bell-button{font-size:14px}
+    @media(max-width:740px){.scene-caption{display:none}.mood-toggle{min-width:0;flex:1 1 0%}.mood-toggle button{font-size:14px;padding:9px 7px;gap:5px}.bell-button{width:44px;min-width:44px;height:44px;flex:0 0 44px;padding:11px}.bell-button .bell-label{display:none}.bell-button svg{display:block;width:19px;height:19px}.afterword .note{max-width:75%}.afterword em{white-space:nowrap}}
+    @media(max-width:370px){.mood-toggle button svg{display:none}}
+  </style>
+</head>
+<body data-mood="spring">
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 18 7 6l12 8a21 21 0 0 1 7 0L37 6l-1 13c5 16-2 23-14 23S3 34 8 18Z" fill="#d5e4ce" stroke="#294b40" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 13 1 7 5-3m14-4-1 7-5-3" fill="#f2b4b5"/><path d="M13 27q3-4 6 0m7 0q3-4 6 0m-12 5 2 2 2-2m-13-1-6-1m28 1 6-1" fill="none" stroke="#294b40" stroke-width="1.7" stroke-linecap="round"/></svg><span>petal <em>&amp;</em> pedal</span></div>
+    <div class="top-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3v18M3 12h18M5.5 5.5l13 13m0-13-13 13"/><circle cx="12" cy="12" r="4" fill="#f8faf5"/></svg>A little joyride</div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Z"/></svg>For the joy of going nowhere</div>
+      <h1 id="page-title">A little pedal. <em>A lot of joy.</em></h1>
+      <p>Meet Miso. Two wheels, a basket of blooms,<br class="desktop-break"> and absolutely no place she needs to be.</p>
+      <svg class="intro-spark" viewBox="0 0 40 52" fill="none" stroke="#b4c6a4" stroke-width="1.5" aria-hidden="true"><path d="M20 2q0 23 16 24-16 0-16 24 0-24-16-24 16-1 16-24Z"/><path d="m34 1 1 7 5 1-5 1-1 7-1-7-5-1 5-1Z" fill="#b4c6a4" stroke="none"/></svg>
+      <svg class="intro-flower" viewBox="0 0 48 48" aria-hidden="true"><g fill="#f0c4bd" stroke="#d69b99" stroke-width="1"><ellipse cx="24" cy="15" rx="6" ry="11"/><ellipse cx="24" cy="33" rx="6" ry="11"/><ellipse cx="15" cy="24" rx="11" ry="6"/><ellipse cx="33" cy="24" rx="11" ry="6"/></g><circle cx="24" cy="24" r="6" fill="#eed992"/></svg>
+    </section>
+    <section class="ride-card" aria-label="Miso's interactive bicycle ride">
+      <div class="art-window">
+        <div class="postcard-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 13q4-8 9-8t9 8M3 13h18M8 13q1-5 4-5t4 5m-4-8V2m-7 5L3 5m16 2 2-2M5 18h14m-11 3h8"/></svg><span id="scene-location">Somewhere in spring</span></div>
+        <div class="scene-caption"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 7h12c5 0 4-6 1-5M2 11h9c5 0 4 6 1 5M3 15h3" stroke-linecap="round"/></svg><span id="weather">A very gentle breeze</span></div>
+        <svg class="scene-art-svg" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="scene-title scene-description">
+  <title id="scene-title">A little ride through the flower meadow</title>
+  <desc id="scene-description">A smiling catgirl with chestnut hair, fluffy ears, and a pink scarf rides a coral bicycle. A basket of daisies leads the way through green hills and wildflowers.</desc>
+  <defs>
+    <linearGradient id="sky-wash" x2="0" y2="1"><stop stop-color="var(--sky,#e2eee7)"/><stop offset="1" stop-color="var(--sky-low,#f6f4df)"/></linearGradient>
+    <linearGradient id="hair-wash" x1="0" x2="1" y2="1"><stop stop-color="#795449"/><stop offset="1" stop-color="#543e39"/></linearGradient>
+    <linearGradient id="basket-wash" x2="0" y2="1"><stop stop-color="#e4ba83"/><stop offset="1" stop-color="#c99564"/></linearGradient>
+    <g id="daisy"><g fill="#fffdf1"><ellipse cy="-7" rx="3.6" ry="6"/><ellipse cy="7" rx="3.6" ry="6"/><ellipse cx="-7" rx="6" ry="3.6"/><ellipse cx="7" rx="6" ry="3.6"/><ellipse cy="-7" rx="3.6" ry="6" transform="rotate(45)"/><ellipse cy="7" rx="3.6" ry="6" transform="rotate(45)"/><ellipse cx="-7" rx="6" ry="3.6" transform="rotate(45)"/><ellipse cx="7" rx="6" ry="3.6" transform="rotate(45)"/></g><circle r="4.8" fill="#edbd58"/></g>
+    <g id="pink-flower"><g fill="#eea5a5"><ellipse cy="-6" rx="4.5" ry="7"/><ellipse cy="-6" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cy="-6" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cy="-6" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cy="-6" rx="4.5" ry="7" transform="rotate(288)"/></g><circle r="3.5" fill="#fff6cf"/></g>
+    <g id="sprig" stroke="#6b956f" stroke-width="2.5" stroke-linecap="round"><path d="M0 0Q-1-21 7-39" fill="none"/><path d="M1-13Q-16-29-12-16Q-8-7 1-13M3-25Q18-38 17-28Q13-18 3-25" fill="#7fa683" stroke="none"/></g>
+    <g id="spokes" stroke="#9cae9c" stroke-width="1.7"><path d="M-80 0H80M0-80V80M-56.57-56.57 56.57 56.57M-56.57 56.57 56.57-56.57M-74-30 74 30M-30-74 30 74M30-74-30 74M74-30-74 30"/></g>
+    <g id="tiny-butterfly"><path d="M0 0C-22-21-26 7-2 7C-19 19-4 28 1 8C8 27 23 14 5 5C29 8 21-19 3 0" fill="#edb6aa"/><path d="M2 0 1 11" stroke="#6c7d60" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <g id="scene-art">
+    <path fill="url(#sky-wash)" d="M0 0H1200V650H0z"/>
+    <g opacity=".55" fill="none" stroke="var(--sun,#f5d789)" stroke-width="2" stroke-linecap="round">
+      <path d="M965 78V67M965 194v-11M907 136H896M1034 136h-11M924 95l-8-8M1014 185l-8-8M924 177l-8 8M1014 87l-8 8"/>
+    </g>
+    <circle cx="965" cy="136" r="39" fill="var(--sun,#f5d789)"/>
+    <g class="cloud-drift" fill="#fffdf2" opacity=".82">
+      <path d="M139 119c-2-15 9-28 25-28 7-23 42-25 51-3 19-5 36 11 33 31z"/>
+      <path d="M804 84c-3-13 8-24 21-23 7-16 31-16 38 1 15-1 24 9 23 22z"/>
+      <path d="M1031 239c-2-16 10-28 25-27 8-26 45-27 56-3 17-4 36 12 33 30z"/>
+      <path d="M284 223c-1-11 7-18 17-18 7-17 29-17 37-1 11-2 20 7 20 19z" opacity=".7"/>
+    </g>
+    <g fill="none" stroke="#8da996" stroke-width="2.6" stroke-linecap="round" opacity=".7"><path d="M731 165q8-11 16 0q8-11 16 0M325 122q6-8 12 0q6-8 12 0"/></g>
+    <path d="M0 382Q137 281 269 351T550 363Q711 282 856 337T1200 316V650H0Z" fill="var(--hill-back,#c5d8bf)"/>
+    <path d="M0 427Q155 363 323 415Q464 455 613 405Q810 332 1012 404Q1126 442 1200 389V650H0Z" fill="var(--hill-front,#acc5a4)"/>
+    <!-- A tiny cottage tucked into the hillside. -->
+    <g transform="translate(211 328)" stroke="#91a98a" stroke-linejoin="round" stroke-width="2">
+      <path d="M-45 21H40V81H-45Z" fill="#f8edcf"/><path d="m-58 23 54-45 59 45Z" fill="#d5a99a"/><path d="M-11 47h22v34h-22Z" fill="#b1ba9c"/>
+      <path d="M-34 40h14v16h-14ZM22 40h12v16H22Z" fill="#d9dcba"/><path d="M-27 40v16m-7-8h14M28 40v16m-6-8h12"/>
+      <path d="M26-3v-15h11V8" fill="#dbb59b"/>
+    </g>
+    <g fill="#91b095"><path d="M92 416v-85h4v85Z"/><ellipse cx="94" cy="332" rx="30" ry="44"/><path d="M1097 439V330h5v109Z"/><ellipse cx="1099" cy="330" rx="37" ry="54"/></g>
+    <g fill="#b4c9a7"><circle cx="127" cy="416" r="25"/><circle cx="155" cy="420" r="22"/><circle cx="1049" cy="429" r="26"/><circle cx="1076" cy="433" r="19"/></g>
+    <path d="M0 516Q250 461 490 500T1200 484V650H0Z" fill="var(--meadow,#c8d6b1)"/>
+    <path d="M0 566Q292 477 600 540Q922 605 1200 514V650H0Z" fill="var(--path,#f9efdc)"/>
+    <path d="M0 565Q292 476 600 539Q922 604 1200 513" fill="none" stroke="#a5be9a" stroke-width="3" opacity=".65"/>
+    <g stroke="#99b28d" stroke-width="2" stroke-linecap="round" opacity=".65"><path d="m59 472-3-12m4 10 5-7m120 28-3-12m3 9 4-5m736-2 2-12m0 9 5-6m143 32 2-11m-2 7-5-5M1012 469l-2-10m1 8 5-4"/></g>
+    <g fill="#e2d4b8" opacity=".7"><ellipse cx="328" cy="606" rx="11" ry="3"/><ellipse cx="884" cy="618" rx="13" ry="3"/><ellipse cx="960" cy="574" rx="7" ry="2"/><ellipse cx="211" cy="552" rx="8" ry="2"/></g>
+    <ellipse cx="607" cy="586" rx="245" ry="18" fill="#7d9877" opacity=".15"/>
+    <!-- Bicycle wheels and frame. -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g fill="#f8f6e5" fill-opacity=".34" stroke="#355147" stroke-width="10"><circle cx="442" cy="493" r="88"/><circle cx="764" cy="493" r="88"/></g>
+      <g fill="none" stroke="#fff8e4" stroke-width="2.5"><circle cx="442" cy="493" r="81"/><circle cx="764" cy="493" r="81"/></g>
+      <g transform="translate(442 493)"><g class="wheel-spokes"><use href="#spokes"/><circle r="7" fill="#6b8271"/></g></g>
+      <g transform="translate(764 493)"><g class="wheel-spokes"><use href="#spokes"/><circle r="7" fill="#6b8271"/></g></g>
+      <path d="M349 478a94 94 0 0 1 187 0M672 478a94 94 0 0 1 185 0" fill="none" stroke="#e7b5a7" stroke-width="7"/>
+      <path d="m442 493 94-99 66 99H442l139-18 112-100-91 118" fill="none" stroke="#36574b" stroke-width="13"/>
+      <path d="m442 493 94-99 66 99H442l139-18 112-100-91 118" fill="none" stroke="#df8f8e" stroke-width="8"/>
+      <path d="m531 383 5 11m158-19 70 118" fill="none" stroke="#edaaa0" stroke-width="9"/>
+      <path d="m690 374 10-42 30-7" fill="none" stroke="#355147" stroke-width="6"/>
+      <path d="m718 325 20-5" fill="none" stroke="#775951" stroke-width="9"/>
+      <path d="m528 383-6-17" stroke="#506c5a" stroke-width="6"/>
+      <path d="M500 364q10-8 44-4 13 1 11 9-29 8-55 3-6-3 0-8" fill="#6e5448"/>
+      <path d="M695 347q41 13 41 59" fill="none" stroke="#577260" stroke-width="2"/>
+      <path d="M704 350h67m-51 26 5 33" fill="none" stroke="#708775" stroke-width="3"/>
+      <path d="m730 368-5-21" stroke="#5d7461" stroke-width="3"/>
+      <circle cx="706" cy="331" r="7" fill="#f1cb73" stroke="#607255" stroke-width="2"/>
+      <circle cx="602" cy="493" r="22" fill="#eab2a0" stroke="#5c7963" stroke-width="3"/>
+      <circle cx="602" cy="493" r="6" fill="#5b7765"/>
+      <path d="m602 493 26 22m-26-22-24-20" fill="none" stroke="#5c7460" stroke-width="5"/>
+      <path d="M617 516h27m-80-43h26" stroke="#455f50" stroke-width="7"/>
+      <path d="M419 411h33m-20 1-6 14m28-14 3 10" fill="none" stroke="#6f8a6e" stroke-width="3"/>
+    </g>
+    <!-- Basket blooms, with small leaves woven between the daisies. -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g fill="none" stroke="#779373" stroke-width="3"><path d="m785 367-4-62m-6 65 21-65m-3 64 29-43m-47 41-19-40m42 45 14-29"/></g>
+      <g fill="#84a17d"><path d="M782 340q-25-16-21-1 8 13 22 9M791 331q4-23 16-23 7 15-16 23M796 352q18-20 26-10 3 12-27 15M775 355q-25-7-23 4 11 10 26 3"/></g>
+      <use href="#daisy" transform="translate(781 304) scale(1.05)"/><use href="#pink-flower" transform="translate(800 313) scale(.9)"/><use href="#daisy" transform="translate(820 325) scale(.9)"/><use href="#pink-flower" transform="translate(758 327)"/><use href="#daisy" transform="translate(778 332) scale(.8)"/>
+      <path d="m740 361 11 55q34 12 68-1l10-54Z" fill="url(#basket-wash)" stroke="#997657" stroke-width="3"/>
+      <path d="m748 375 74 0m-71 12h69m-66 12h63m-60 12h58m-55-45 4 49m10-49 2 52m12-52v52m13-52-2 51m15-51-4 48" fill="none" stroke="#b68b61" stroke-width="2" opacity=".65"/>
+      <path d="M739 359q44 8 90 0l-1 8q-45 8-87 0Z" fill="#e8c694" stroke="#997657" stroke-width="2.5"/>
+      <path d="m778 383 9 2-2 16-9-2Z" fill="#f8e7bf"/>
+      <path d="m777 383 11-1" stroke="#b69469" stroke-width="2"/>
+    </g>
+    <g class="rider-bob" stroke="#634b41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Tail, far arm and far leg sit behind the nearer silhouette. -->
+      <path d="M528 378c-44 20-89 2-91-30-1-17-20-19-25-3-16 49 48 90 111 64" fill="url(#hair-wash)" stroke-width="3.5"/>
+      <path d="M418 339c-10 3-13 15-9 24l9-3 2 9 10-4q-5-14-12-26" fill="#fff2d6" stroke="none"/>
+      <path d="M552 389q27-9 48 17l-15 42 46 28-9 17-62-34q-6-6-2-20l8-26-22-4Z" fill="#e8b99a"/>
+      <path d="m619 473 17 4 7 12q14 2 14 11l-42-1q-4-10 4-26Z" fill="#805c4b"/><path d="m616 498 40 1" stroke="#fff3d4" stroke-width="5"/>
+      <path d="M598 316q26 2 42 24l36 7 6 14-49-4-40-21" fill="#ebc2a2"/>
+      <path d="m671 344 14 2q6-9 12-4l4 9-10 9-18-1" fill="#f4ceb0"/>
+      <!-- Hair moving in the breeze. -->
+      <path d="M494 174q-27 26-31 70-2 26-29 42 22 0 27-9-3 26-27 37 25 4 39-12-6 24-20 30 34 9 51-15 14 19 40 7l13-98Z" fill="url(#hair-wash)"/>
+      <path d="M487 231q-2 39-21 57m28-39q2 28-10 51" fill="none" stroke="#9b7260" stroke-width="2.5"/>
+      <!-- Near leg and skirt. -->
+      <path d="M562 394q25 4 49 29l29 23q8 8 3 20l-24 44-18-6 19-45-49-28-30-20Z" fill="#f5ceb0"/>
+      <path d="m604 494 21 9-4 19q13 6 9 14l-42-6q-5-11 9-21Z" fill="#785747"/>
+      <path d="m589 528 40 7" stroke="#fff3d4" stroke-width="5"/>
+      <path d="M524 364q35-2 70 12l18 42q-10 8-21 6l-12-7q-17 9-35 2l-15-6-17 1q-4-25 12-50" fill="#587761" stroke="#385447"/>
+      <path d="m540 382-8 28m23-26 3 33m15-30 15 31" fill="none" stroke="#739077" stroke-width="2.3"/>
+      <!-- Relaxed cream cardigan. -->
+      <path d="m542 277 32-1q21 13 33 38l4 57q-37 18-88-6l6-42q-10-25 13-46" fill="#fff8e2"/>
+      <path d="m540 300-5 55m51-41 8 46" fill="none" stroke="#e6d9ba" stroke-width="2.5"/>
+      <path d="m551 279 1 25 15 6 18-18-11-16" fill="#edc0a0"/>
+      <path d="m542 283 12 21-11 13-11-23m42-10-11 20 12 14 18-17" fill="#fffdf0" stroke="#d8cdb0" stroke-width="2"/>
+      <circle cx="559" cy="325" r="2" fill="#b7a785" stroke="none"/><circle cx="557" cy="343" r="2" fill="#b7a785" stroke="none"/>
+      <!-- Near sleeve, forearm and hand resting on the handlebar. -->
+      <path d="M589 300q14-6 23 8l26 38-21 15-34-31q-11-18 6-30Z" fill="#fff8e2"/>
+      <path d="m617 351 18-12 8 12-19 13Z" fill="#efe3c6" stroke="#d4c8a9" stroke-width="2"/>
+      <path d="m633 347 30 14 48-20 7 14-51 26q-7 2-13-2l-33-19" fill="#f5ceb0"/>
+      <path d="m706 342 10-5q7-4 13 0l11 8q2 5-3 7l-9-3-10 7-7-1" fill="#f5ceb0"/>
+      <path d="m728 343 6 5" fill="none" stroke="#ca9a7e" stroke-width="2"/>
+      <!-- Neck scarf and ribbon tails. -->
+      <g class="scarf-tail"><path d="M552 282q-53 20-102-13l-39-5 15 17-14 10q45-6 74 15 37 9 73-9" fill="#e9a1a0"/><path d="M439 278q33 7 47 17m-11-13q36 8 58 2" fill="none" stroke="#f7c4b9" stroke-width="3"/></g>
+      <path d="M547 273q16 4 32-2l8 13q-19 18-43 4Z" fill="#efa9a4"/>
+      <path d="m546 283-10 12 12 13 13-17" fill="#df9291"/>
+      <!-- Ears and face, three-quarter view with a lively little smile. -->
+      <path d="m482 176-8-62q27 3 54 37m39-1 36-39q11 28 9 70" fill="#725245" stroke-width="3.5"/>
+      <path d="m487 153-4-26q17 7 29 24m75 0 13-23 2 31" fill="#dba9a0" stroke="none"/>
+      <path d="M491 183q18-35 64-33 47 1 60 41l-2 29 11 13-12 8q-4 30-38 35-33 3-52-20l-19-17Z" fill="#f8d7b6"/>
+      <path d="M510 215q-11-15-19-4-9 13 3 26 9 9 18 2" fill="#f3c9a9"/>
+      <path d="M501 217q-7 1-4 10" fill="none" stroke="#d6a88a" stroke-width="2"/>
+      <path d="M484 205q-10-42 24-60 24-19 62-6 38 3 47 37 7 17-2 30-11-5-23-30 4 21 8 31-24-5-40-29 1 22 6 30-25-6-35-27-4 28-20 44Z" fill="url(#hair-wash)"/>
+      <path d="M502 163q23-19 47-13m15 4q27 6 34 21" fill="none" stroke="#a87b66" stroke-width="3"/>
+      <path d="M518 237q5 18 17 23l-5-28" fill="#785448" stroke="none"/>
+      <path d="M571 211q10-7 20 0" fill="none" stroke="#6a5041" stroke-width="2.5"/>
+      <ellipse cx="582" cy="225" rx="8" ry="11" fill="#395a49" stroke="none"/><ellipse cx="585" cy="222" rx="2.5" ry="4" fill="#fffdf0" stroke="none"/>
+      <path d="m573 217 3 1m13-1 4-3" fill="none" stroke="#634b41" stroke-width="2.2"/>
+      <path d="M544 224q6-6 13-1" fill="none" stroke="#6c5142" stroke-width="2.5"/>
+      <ellipse cx="559" cy="241" rx="10" ry="5.5" fill="#edaaa2" stroke="none" opacity=".8"/>
+      <ellipse cx="609" cy="242" rx="5" ry="4" fill="#edaaa2" stroke="none" opacity=".7"/>
+      <path d="M591 249q9 7 15-2" fill="none" stroke="#a66c60" stroke-width="2.5"/>
+      <path d="m609 229 4 3-5 1" fill="none" stroke="#d3a184" stroke-width="2"/>
+      <!-- A flower tucked beside one ear. -->
+      <use href="#daisy" transform="translate(502 193) scale(.9)" stroke="none"/>
+    </g>
+    <!-- Air marks and friendly little visitors. -->
+    <g fill="none" stroke="#96ac91" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M359 350h40m-63 17h30m-25 63h36"/></g>
+    <use href="#tiny-butterfly" transform="translate(899 318) rotate(-17)"/>
+    <use href="#tiny-butterfly" transform="translate(348 260) scale(.65) rotate(18)"/>
+    <g fill="none" stroke="#9fb092" stroke-width="1.5" stroke-dasharray="3 7" opacity=".55"><path d="M903 327q-5 33 23 43t18-14q-15-19-32 14"/><path d="M344 271q-3 30-25 28"/></g>
+    <!-- Wildflowers frame the road without covering the bicycle. -->
+    <g stroke="#779475" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M89 584q12-43 7-69m-2 38-22-12m23 0 15-11M132 593l8-50m-6 34-17-10M1057 597q-10-52 2-88m-7 60 20-18m-20-9-14-12M1110 582l13-46m-19 25-12-13"/></g>
+    <g fill="#86a17c"><path d="M87 557q-22-24-25-10 1 13 25 18M97 544q17-26 25-15 1 14-25 23M130 578q-18-20-24-9 2 12 24 16M1051 554q-21-25-29-13 0 14 29 22M1058 573q24-32 33-15 0 14-33 22M1106 563q-22-20-26-8 2 14 25 17"/></g>
+    <use href="#daisy" transform="translate(96 515) scale(1.05)"/><use href="#pink-flower" transform="translate(140 543) scale(.8)"/><use href="#daisy" transform="translate(1059 509) scale(1.1)"/><use href="#pink-flower" transform="translate(1123 536)"/>
+    <g fill="#f9f4d8"><circle cx="249" cy="493" r="4"/><circle cx="279" cy="481" r="3"/><circle cx="942" cy="489" r="4"/><circle cx="991" cy="509" r="3"/><circle cx="1178" cy="457" r="4"/></g>
+    <g fill="#ebaf9c"><circle cx="227" cy="506" r="3"/><circle cx="293" cy="500" r="3"/><circle cx="971" cy="490" r="3"/><circle cx="1175" cy="482" r="3"/></g>
+    <use href="#sprig" transform="translate(41 612) rotate(-20) scale(1.2)"/><use href="#sprig" transform="translate(1169 609) rotate(19) scale(1.25)"/>
+    <g fill="#9db48c" opacity=".65"><ellipse cx="20" cy="591" rx="24" ry="6" transform="rotate(-20 20 591)"/><ellipse cx="1189" cy="578" rx="27" ry="7" transform="rotate(18 1189 578)"/></g>
+  </g>
+</svg>
+
+        <div class="bell-note" aria-hidden="true">ding, ding!</div>
+        <i class="petal" aria-hidden="true"></i><i class="petal" aria-hidden="true"></i><i class="petal" aria-hidden="true"></i>
+      </div>
+      <div class="controls">
+        <div class="ride-info"><div class="ride-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m6 16 5-9 5 9H6l-2-9m4 0H2m12-3h3l2 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Miso’s afternoon ride</strong><span>Taking the scenic route, as always.</span></div></div>
+        <div class="ride-actions">
+          <div class="mood-toggle" role="group" aria-label="Choose the scenery">
+            <button type="button" data-theme="spring" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.5 3.5 5 5m10 10 1.5 1.5m0-13L15 5M5 15l-1.5 1.5" stroke-linecap="round"/></svg>Spring day</button>
+            <button type="button" data-theme="sunset" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 13a7 7 0 0 1 14 0M1 13h18M4 16h12m-9 3h6M10 1v3M2 5l2 2m14-2-2 2" stroke-linecap="round"/></svg>Golden hour</button>
+          </div>
+          <button type="button" class="pause-button" id="pause" aria-label="Pause ride" aria-pressed="false"><svg id="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="bell-button" id="bell" aria-label="Ring my bell"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 13h12c-2-2-2-3-2-5a4 4 0 0 0-8 0c0 2 0 3-2 5Zm4 3q2 2 4 0M10 2v2M2 5 1 7m17-2 1 2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bell-label">Ring my bell</span></button>
+        </div>
+      </div>
+    </section>
+    <div class="afterword"><p class="note"><svg viewBox="0 0 20 20" fill="none" stroke="#829574" stroke-width="1.3" aria-hidden="true"><path d="M10 17S1 12 2 6c1-4 6-4 8 0 2-4 7-4 8 0 1 6-8 11-8 11Z"/></svg>A small corner of the internet, made to make you smile.</p><p><em>No rush. Just ride.</em></p></div>
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+  </main>
+</div>
+<script>
+(()=>{
+  const body=document.body,card=document.querySelector('.ride-card'),pause=document.getElementById('pause'),icon=document.getElementById('pause-icon'),status=document.getElementById('status');
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=motion.matches,ringTimer,audio;
+  function setPaused(next,announce=true){paused=next;card.classList.toggle('paused',paused);pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Resume ride':'Pause ride');icon.innerHTML=paused?'<path d="m7 4 9 6-9 6Z" fill="currentColor"/>':'<path d="M7 5v10m6-10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';if(announce)status.textContent=paused?'Miso is taking a little break.':'Off we go! Miso’s ride has resumed.';}
+  setPaused(paused,false);
+  pause.addEventListener('click',()=>setPaused(!paused));
+  motion.addEventListener('change',event=>setPaused(event.matches,false));
+  document.querySelectorAll('[data-theme]').forEach(button=>button.addEventListener('click',()=>{const mood=button.dataset.theme;body.dataset.mood=mood;document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.getElementById('scene-location').textContent=mood==='spring'?'Somewhere in spring':'Chasing the golden light';document.getElementById('weather').textContent=mood==='spring'?'A very gentle breeze':'A little evening magic';status.textContent=mood==='spring'?'Fresh blooms and a soft spring breeze.':'A warm golden glow for the ride home.';}));
+  document.getElementById('bell').addEventListener('click',()=>{clearTimeout(ringTimer);card.classList.remove('ringing');void card.offsetWidth;card.classList.add('ringing');status.textContent='Ding, ding! Miso says hello.';ringTimer=setTimeout(()=>card.classList.remove('ringing'),2300);try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio||=new Audio();audio.resume().then(()=>{const now=audio.currentTime;[0,.19].forEach(delay=>{[1568,2093,3136].forEach((frequency,i)=>{const oscillator=audio.createOscillator(),gain=audio.createGain();oscillator.type='sine';oscillator.frequency.value=frequency;gain.gain.setValueAtTime(0,now+delay);gain.gain.linearRampToValueAtTime(.035/(i+1),now+delay+.005);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.8);oscillator.connect(gain);gain.connect(audio.destination);oscillator.start(now+delay);oscillator.stop(now+delay+.85);});});}).catch(()=>{});}catch{}});
+})();
+</script>
+</body>
+</html>

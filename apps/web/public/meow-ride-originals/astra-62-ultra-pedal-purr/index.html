@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ff">
+  <meta name="description" content="Take the scenic route with Miko. A whimsical SVG catgirl, a mint bicycle, and a meadow full of little joys.">
+  <title>Pedal &amp; Purr — A little ride. A lot of joy.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23e4d7fa'/%3E%3Cpath d='M15 31 16 13 29 24Q33 22 37 24L49 13 50 33Q52 51 32 52 12 51 15 31' fill='%2375639b'/%3E%3Ccircle cx='25' cy='35' r='2.5' fill='white'/%3E%3Ccircle cx='40' cy='35' r='2.5' fill='white'/%3E%3C/svg%3E">
+  <style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Serif+Display:ital@0;1&display=swap');
+:root{color-scheme:light;--paper:#fbf9ff;--ink:#463852;--muted:#84778d;--purple:#8060a5;--line:#e9e1ef;--lilac:#ede5f8;--ride-duration:3.2s;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;transition:background .8s,color .8s}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #8661b3;outline-offset:5px}.icon-library{position:absolute;width:0;height:0;overflow:hidden}.page-shell{max-width:1392px;padding:0 56px;margin:auto}.site-header{height:104px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{display:flex;gap:7px;align-items:center;font-size:25px;font-weight:700;letter-spacing:-1px;color:var(--ink);text-decoration:none}.brand-icon{height:34px;width:34px;margin-right:5px;color:var(--purple)}.brand-icon svg{width:100%;height:100%}.amp{font-family:Georgia,serif;font-style:italic;color:#a091b2;font-weight:400}.brand-period{margin-left:-7px;color:var(--purple)}.header-note{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px}.flower-icon{width:24px;height:24px;color:#c5aedc}.intro{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:44px 0 32px}.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2.1px;font-weight:650;margin:0 0 15px;color:#8b719f}.tiny-line{height:1px;width:26px;background:#a589ba}h1{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(44px,5vw,68px);font-weight:400;line-height:1.04;letter-spacing:-1.6px;margin:0}h1 br{display:none}h1 em{color:var(--purple);font-weight:400}.title-flower{display:inline-block;width:38px;height:38px;margin-left:17px;vertical-align:middle;transform:rotate(15deg);color:#e4b7ce}.intro-note{padding:21px 3px 0 15px;flex-shrink:0}.handwritten{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:23px;color:#947aa7}.intro-note p{font-size:15px;line-height:1.8;color:var(--muted);margin:7px 0 0}.ride-card{border:1px solid #dfd5e8;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 6px 24px #57406b05}.scene-wrap{position:relative;background:#f0eafa;isolation:isolate;overflow:hidden}.scene-caption{position:absolute;z-index:2;left:28px;top:24px;border:1px solid #fff9;border-radius:24px;background:#fff9;padding:8px 14px;display:flex;gap:7px;align-items:center;font-size:13px;font-weight:500;color:#776388;backdrop-filter:blur(8px)}.caption-spark{font-size:20px;line-height:1;color:#9479ac}.weather-tag{position:absolute;right:28px;top:33px;display:flex;align-items:center;gap:8px;color:#8d789f;z-index:2;font-size:13px}.line-icon{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#illustration{aspect-ratio:1200/590;overflow:hidden;display:flex;align-items:center}#illustration>svg{display:block;width:100%;height:auto;flex-shrink:0}.scene-signature{position:absolute;bottom:22px;right:28px;color:#71687a;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:16px;z-index:2}.ride-controls{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 26px;background:#ffffffc9}.control-buttons{display:flex;align-items:center;gap:12px}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:13px;border:1px solid var(--line);padding:11px 16px;font-size:14px;font-weight:550;cursor:pointer;transition:transform .2s,box-shadow .2s,background .3s;color:#71617e;background:#fff;white-space:nowrap}.button:hover{transform:translateY(-2px);box-shadow:0 4px 12px #63467c14}.button:active{transform:translateY(1px)}.bell-button{background:#8060a5;color:#fff;border-color:#8060a5;box-shadow:0 4px 10px #8060a520}.bell-button:hover{background:#725195}.button-spark{font-size:12px;opacity:.65;margin-left:3px}.sunset-button{border-color:transparent;background:transparent}.sunset-button:hover,.sunset-button[aria-pressed=true]{background:#faf0f0}.ride-motto{display:flex;align-items:center;gap:12px}.ride-motto .flower-icon{width:28px;height:28px;transform:rotate(10deg);color:#d7c6e7}.ride-motto span{font-size:12px;color:#9a8da4;line-height:1.6}.ride-motto strong{display:block;color:#73627e;font-weight:500;font-size:14px}.below-scene{display:flex;justify-content:space-between;align-items:center;padding:20px 4px 24px;color:#9e90a9}.below-scene>span:first-child{font-size:10px;letter-spacing:1.7px;font-weight:600}.little-message{font-size:13px;font-style:italic}footer{border-top:1px solid var(--line);padding:24px 0 28px;display:flex;justify-content:space-between;color:#a598af;font-size:12px}footer>span:last-child{display:flex;gap:7px;align-items:center}footer svg{width:12px;height:12px;color:#b29dc4}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.ding-label{position:absolute;top:40%;left:66%;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:26px;color:#8060a5;opacity:0;pointer-events:none;transform:rotate(-12deg);z-index:3}.ringing .ding-label{animation:ding 1.3s ease-out both}.wheel-spokes{animation:wheel-turn var(--ride-duration) linear infinite}.rider{animation:bicycle-bob 2s ease-in-out infinite;transform-origin:center}.cloud{animation:cloud-drift 9s ease-in-out infinite alternate}.petal{animation:petal-drift 5s ease-in-out infinite}.petal:nth-child(2n){animation-delay:-2.3s}.petal:nth-child(3n){animation-delay:-3.8s}.star{opacity:0;transition:opacity 1s}.sky-fill,.sun-disc{transition:fill 1.2s}.scene-paused .wheel-spokes,.scene-paused .rider,.scene-paused .cloud,.scene-paused .petal{animation-play-state:paused}.sunset{--paper:#fdf4f3;--line:#eadde5;background:var(--paper)}.sunset .scene-wrap{background:#f8d4da}.sunset .sky-fill{fill:#f4cadc}.sunset .sun-disc{fill:#ffb880}.sunset .star{opacity:.8}.sunset .weather-tag{color:#946778}.sunset .scene-caption{background:#fff8}.sunset .scene-signature{color:#796174}@keyframes wheel-turn{to{transform:rotate(360deg)}}@keyframes bicycle-bob{50%{transform:translateY(-3px)}}@keyframes cloud-drift{to{transform:translateX(16px)}}@keyframes petal-drift{50%{transform:translate(8px,7px) rotate(3deg)}}@keyframes ding{0%{opacity:0;transform:translateY(8px) rotate(-12deg)}20%,65%{opacity:1}100%{opacity:0;transform:translateY(-28px) rotate(-4deg)}}
+@media(min-width:1450px){.intro{padding-top:52px;padding-bottom:38px}#illustration{aspect-ratio:1200/600}}
+@media(max-width:1150px){.page-shell{padding:0 36px}.intro{align-items:flex-end}h1 br{display:block}h1{font-size:62px}.intro-note{padding-bottom:8px}.ride-controls{padding:20px}.ride-motto{display:none}#illustration{aspect-ratio:1200/660}.control-buttons{width:100%;justify-content:center}}
+@media(max-width:700px){.page-shell{padding:0 20px}.site-header{height:79px}.wordmark{font-size:23px}.header-note{font-size:12px;gap:6px}.header-note .flower-icon{width:19px;height:19px}.intro{display:block;padding:28px 0 24px}.eyebrow{font-size:10px;margin-bottom:12px}h1{font-size:48px;line-height:1.06}h1 br{display:none}h1 .title-flower{height:28px;width:28px;margin-left:10px}.intro-note{padding:16px 0 0}.handwritten{font-size:20px}.intro-note p{font-size:14px;margin-top:3px}.desktop-break{display:none}.ride-card{border-radius:20px}.scene-caption{font-size:11px;left:14px;top:15px;padding:6px 10px}.weather-tag{display:none}#illustration{aspect-ratio:1/1.05;justify-content:center}#illustration>svg{width:168%;max-width:none}.scene-signature{font-size:13px;right:14px;bottom:16px}.ride-controls{padding:15px 12px}.control-buttons{flex-wrap:wrap;gap:8px}.button{font-size:12px;padding:10px 12px;gap:7px;min-height:43px}.sunset-button{width:100%;min-height:36px;padding:6px}.button-spark{display:none}.below-scene{gap:15px;align-items:flex-start;padding:17px 2px 22px}.below-scene>span:first-child{font-size:9px;max-width:135px;line-height:1.7}.little-message{font-size:11px;max-width:145px;text-align:right;line-height:1.6}footer{padding:20px 0;gap:15px;font-size:10px}footer>span:last-child{text-align:right;justify-content:flex-end;max-width:175px}.ding-label{font-size:22px;left:68%;top:40%}}
+@media(max-width:380px){.page-shell{padding:0 14px}.header-note{display:none}h1{font-size:43px}.button{padding:10px;font-size:12px}.title-flower{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.wheel-spokes,.rider,.cloud,.petal{animation-play-state:paused}.ringing .ding-label{animation:none;opacity:1}}
+
+/* Comfortable reading and touch targets at every screen size. */
+.intro-note p{font-size:16px}
+@media(max-width:700px){.button{font-size:14px;min-height:44px;padding:10px 11px}.sunset-button{min-height:44px}.intro-note p{font-size:16px}}
+</style>
+  
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-cat" viewBox="0 0 32 32"><path d="M5 15 6 4l8 6h4l8-6 1 11c3 13-25 16-22 0Z" fill="currentColor"/><path d="M11 17h.1M21 17h.1" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="m14 22 2 1 2-1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 8C5-2 0 10 8 12c-10 7 2 12 4 4 7 10 12-2 4-4C26 5 14 0 12 8Z" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="#ffdf91"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-3v-4a5 5 0 0 0-10 0v4l-2 3Z"/><path d="M10 20c1 1 3 1 4 0M12 3V2M3 7l1-2m16 0 1 2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S2 14 2 8a5 5 0 0 1 10-1A5 5 0 0 1 22 8c0 6-10 12-10 12Z" fill="currentColor" stroke="none"/></symbol>
+  </defs></svg>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Pedal and Purr home"><span class="brand-icon"><svg><use href="#i-cat"/></svg></span>pedal <span class="amp">&amp;</span> purr<span class="brand-period">.</span></a>
+      <span class="header-note">a tiny happy place <svg class="flower-icon"><use href="#i-flower"/></svg></span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span class="tiny-line"></span> THE SLOW LANE CLUB</p>
+          <h1 id="page-title">A little ride.<br> A lot of <em>joy.</em><svg class="title-flower" aria-hidden="true"><use href="#i-flower"/></svg></h1>
+        </div>
+        <div class="intro-note"><span class="handwritten">take the scenic route</span><p>Meet Miko. Two wheels, a basket of blooms,<br class="desktop-break"> and absolutely nowhere to rush.</p></div>
+      </section>
+      <section class="ride-card" aria-label="Miko's meadow bicycle ride">
+        <div class="scene-wrap" id="scene-wrap">
+          <div class="scene-caption"><span class="caption-spark">✧</span> <span id="scene-caption">Somewhere lovely, 3:42 pm</span></div>
+          <div class="weather-tag"><svg class="line-icon"><use href="#i-sun"/></svg><span id="weather-label">a perfect little afternoon</span></div>
+          <div id="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="scene-title scene-desc">
+  <title id="scene-title">A little ride with Miko</title>
+  <desc id="scene-desc">A smiling lavender-haired catgirl in a cream cardigan, pink skirt, and dark leggings rides a mint bicycle with a basket of flowers through a pastel meadow.</desc>
+  <defs>
+    <linearGradient id="sky-gradient" x2="0" y2="1"><stop stop-color="#eee7ff"/><stop offset="1" stop-color="#fff1ed"/></linearGradient>
+    <linearGradient id="hair-gradient" x2=".8" y2="1"><stop stop-color="#b79bda"/><stop offset="1" stop-color="#8d74b6"/></linearGradient>
+    <linearGradient id="face-gradient" x2="0" y2="1"><stop stop-color="#ffebd9"/><stop offset="1" stop-color="#f9d5c6"/></linearGradient>
+    <linearGradient id="cardigan-gradient" x2=".7" y2="1"><stop stop-color="#fff7de"/><stop offset="1" stop-color="#f1dcb7"/></linearGradient>
+    <linearGradient id="skirt-gradient" x2="0" y2="1"><stop stop-color="#f2a4bb"/><stop offset="1" stop-color="#dc829f"/></linearGradient>
+    <pattern id="basket-weave" width="13" height="12" patternUnits="userSpaceOnUse"><rect width="13" height="12" fill="#dbad79"/><path d="M0 5H13M6 0V12" fill="none" stroke="#bd8c63" stroke-width="2" opacity=".55"/></pattern>
+    <g id="daisy"><path d="M0 0V29M0 15Q-12 5-10 15Q-6 22 0 21M0 19Q9 9 10 16Q8 23 0 25" fill="#8bb7a0" stroke="#719e8a" stroke-width="2"/><g fill="#fff9e9"><ellipse rx="4" ry="8" cy="-7"/><ellipse rx="4" ry="8" cy="7"/><ellipse rx="8" ry="4" cx="-7"/><ellipse rx="8" ry="4" cx="7"/><ellipse rx="4" ry="8" cy="-7" transform="rotate(45)"/><ellipse rx="4" ry="8" cy="-7" transform="rotate(-45)"/><ellipse rx="4" ry="8" cy="7" transform="rotate(45)"/><ellipse rx="4" ry="8" cy="7" transform="rotate(-45)"/></g><circle r="4.7" fill="#e9b957"/></g>
+    <g id="pink-flower"><path d="M0 0V37M0 22Q-14 8-11 20Q-5 25 0 27M0 29Q15 16 11 28Q6 33 0 33" fill="#83ad95" stroke="#729c84" stroke-width="2"/><g fill="#e996b2"><circle cx="-6" cy="-5" r="7"/><circle cx="6" cy="-5" r="7"/><circle cx="-7" cy="6" r="7"/><circle cx="7" cy="6" r="7"/><circle cy="-10" r="7"/></g><circle r="4" fill="#fbe3a0"/></g>
+    <g id="sparkle" fill="currentColor"><path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z"/></g>
+    <g id="grass" fill="none" stroke="#86aa91" stroke-width="3" stroke-linecap="round"><path d="M0 0Q-2-13-8-17M0 0Q2-19 8-25M0 0Q7-10 14-10"/></g>
+  </defs>
+
+  <!-- A wide open, soft-edged little world. -->
+  <path class="sky-fill" fill="url(#sky-gradient)" d="M0 0H1200V700H0Z"/>
+  <g opacity=".8" fill="#fff9ed"><circle class="sun-disc" cx="945" cy="138" r="52"/><circle cx="945" cy="138" r="68" fill="none" stroke="#fff9ed" stroke-width="2" opacity=".55"/></g>
+  <g class="star" fill="#fff6d8"><use href="#sparkle" x="245" y="125"/><use href="#sparkle" x="770" y="93"/><use href="#sparkle" x="1045" y="245"/><circle cx="360" cy="80" r="3"/><circle cx="846" cy="182" r="3"/><circle cx="160" cy="240" r="3"/></g>
+  <g class="cloud" fill="#fff" opacity=".72"><path d="M150 186C125 186 122 155 144 149C141 121 179 110 192 137C214 128 231 145 226 161C253 159 260 186 239 186Z"/><path d="M951 277C931 277 926 257 944 250C945 232 969 226 980 243C996 235 1010 246 1008 258C1028 256 1033 277 1016 277Z"/></g>
+  <g class="cloud" fill="#fff" opacity=".65"><path d="M786 117C765 117 760 95 779 88C775 66 805 54 818 77C835 69 854 81 851 94C873 93 877 117 856 117Z"/><path d="M317 284C295 284 297 259 315 258C313 241 338 231 350 249C364 239 382 250 380 265C402 260 407 284 388 284Z"/></g>
+  <path d="M0 427Q154 329 325 398T662 396T989 380T1200 403V700H0Z" fill="#d5d4e4"/>
+  <path d="M0 467Q175 391 381 451T755 419T1200 457V700H0Z" fill="#bdd5c7"/>
+  <path d="M0 510Q184 453 416 492T852 481T1200 502V700H0Z" fill="#d7e5cd"/>
+  <path d="M0 594Q330 537 628 562T1200 558V700H0Z" fill="#f3e5d7"/>
+  <path d="M0 657Q264 582 568 607T1200 609V700H0Z" fill="#d4dfbc"/>
+  <path d="M0 601Q323 545 618 569T1200 564" fill="none" stroke="#fff8e9" stroke-width="4" opacity=".65"/>
+
+  <!-- Meadow details. -->
+  <g opacity=".64"><use href="#daisy" transform="translate(144 457) scale(.8)"/><use href="#pink-flower" transform="translate(199 472) scale(.65)"/><use href="#daisy" transform="translate(1033 444) scale(.7)"/><use href="#pink-flower" transform="translate(1091 492) scale(.8)"/><use href="#grass" transform="translate(260 516)"/><use href="#grass" transform="translate(929 491) scale(.8)"/><use href="#grass" transform="translate(88 503) scale(.7)"/></g>
+  <g><use href="#daisy" x="134" y="594"/><use href="#daisy" transform="translate(168 612) scale(.65)"/><use href="#pink-flower" transform="translate(1029 596) scale(.9)"/><use href="#pink-flower" transform="translate(1063 615) scale(.65)"/><use href="#grass" transform="translate(211 641) scale(1.2)"/><use href="#grass" transform="translate(976 655) scale(1.1)"/><use href="#grass" transform="translate(68 677) scale(.8)"/><use href="#daisy" transform="translate(888 665) scale(.7)"/></g>
+  <g fill="#b7c59f" opacity=".8"><ellipse cx="330" cy="651" rx="8" ry="3"/><ellipse cx="858" cy="635" rx="6" ry="2.5"/><ellipse cx="1130" cy="669" rx="9" ry="3"/></g>
+  <ellipse cx="612" cy="617" rx="288" ry="16" fill="#c9b8b2" opacity=".24"/>
+
+  <!-- Bicycle: cream tires, spoke hubs, and the curved mint frame. -->
+  <g stroke="#655469" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#fcf3dd" stroke-width="7"><circle cx="426" cy="514" r="101"/><circle cx="794" cy="514" r="101"/></g>
+    <g fill="#e2e8de" stroke="#a8b7b0" stroke-width="3"><circle cx="426" cy="514" r="85"/><circle cx="794" cy="514" r="85"/></g>
+    <g class="wheel-spokes" style="transform-box:fill-box;transform-origin:center" stroke="#a0afa8" stroke-width="2"><path d="M426 429V599M341 514H511M366 454L486 574M366 574L486 454M393 435L459 593M347 481L505 547M347 547L505 481M393 593L459 435"/></g>
+    <g class="wheel-spokes" style="transform-box:fill-box;transform-origin:center" stroke="#a0afa8" stroke-width="2"><path d="M794 429V599M709 514H879M734 454L854 574M734 574L854 454M761 435L827 593M715 481L873 547M715 547L873 481M761 593L827 435"/></g>
+    <path d="M325 504A102 102 0 0 1 524 489M694 486A104 104 0 0 1 896 505" fill="none" stroke="#77b4a9" stroke-width="12"/>
+    <path d="M325 501A102 102 0 0 1 524 486M694 483A104 104 0 0 1 896 502" fill="none" stroke="#b6ddd0" stroke-width="5"/>
+    <path d="M427 513L551 401L603 514L427 513M551 405H745L603 514M745 405L794 514" fill="none" stroke-width="15"/>
+    <path d="M427 513L551 401L603 514L427 513M551 405H745L603 514M745 405L794 514" fill="none" stroke="#8ac9b9" stroke-width="9"/>
+    <path d="M551 401L540 374M745 405L725 354Q719 339 738 337H765" fill="none" stroke-width="9"/>
+    <path d="M747 405L727 354Q721 341 738 340H765" fill="none" stroke="#bfd0c5" stroke-width="4"/>
+    <path d="M757 337H778" stroke-width="12"/>
+    <path d="M521 373Q538 364 568 371Q582 377 571 383H524Q513 382 521 373Z" fill="#9a7190" stroke-width="4"/>
+    <path d="M602 494L427 503Q414 506 415 516Q415 528 430 528L602 534Q627 532 625 512Q626 496 602 494Z" fill="#a9d7c7" stroke="#6e9d91" stroke-width="3"/>
+    <path d="M432 515H603" stroke="#cce8d9" stroke-width="4"/>
+    <circle cx="603" cy="514" r="21" fill="#e5e9d7" stroke-width="4"/>
+    <circle cx="426" cy="514" r="7" fill="#74677a" stroke-width="2"/><circle cx="794" cy="514" r="7" fill="#74677a" stroke-width="2"/>
+    <path d="M603 514L625 483" stroke-width="5"/><path d="M613 481H639" stroke-width="7"/>
+    <path d="M752 348Q785 369 767 407" fill="none" stroke-width="2"/>
+    <circle cx="746" cy="332" r="8" fill="#efc478" stroke-width="3"/>
+  </g>
+
+  <!-- A basket full of small joys. -->
+  <g stroke="#806a64" stroke-width="3" stroke-linejoin="round">
+    <path d="M796 372Q787 316 824 316Q859 316 858 372" fill="none" stroke="#bb946f" stroke-width="5"/>
+    <g stroke="none"><use href="#pink-flower" transform="translate(807 327) rotate(-23)"/><use href="#daisy" transform="translate(836 314) rotate(9) scale(1.15)"/><use href="#pink-flower" transform="translate(860 336) rotate(26) scale(.83)"/><use href="#daisy" transform="translate(822 341) rotate(-7) scale(.8)"/></g>
+    <path d="M783 359H875L865 411Q824 423 793 408Z" fill="url(#basket-weave)"/>
+    <path d="M783 360H875" fill="none" stroke="#efc594" stroke-width="9"/>
+    <path d="M783 360H875" fill="none" stroke="#9b765b" stroke-width="2"/>
+    <path d="M827 375Q813 362 811 375Q813 385 825 381Q838 362 842 375Q841 384 829 381L836 395M824 381L818 393" fill="#e8a7b5" stroke="#b78396" stroke-width="2"/>
+  </g>
+
+  <!-- Miko, with a windblown tail and a comfortable riding pose. -->
+  <g class="rider" stroke="#655469" stroke-linecap="round" stroke-linejoin="round">
+    <g class="tail"><path d="M555 385C512 395 484 391 479 361C475 336 449 330 443 350C437 369 453 374 458 360" fill="none" stroke-width="23"/><path d="M555 385C512 395 484 391 479 361C475 336 449 330 443 350C437 369 453 374 458 360" fill="none" stroke="#a68bcb" stroke-width="16"/><path d="M448 342Q438 350 447 362" fill="none" stroke="#d7c6ec" stroke-width="13"/></g>
+    <!-- Far leg and shoe. -->
+    <path d="M591 390Q619 397 645 421Q653 428 649 440L632 481L617 478L622 437L578 417Z" fill="#756881" stroke-width="4"/>
+    <path d="M617 471L638 479L634 491Q640 494 648 496Q655 506 641 509L608 497Q601 493 609 484Z" fill="#fff3dd" stroke-width="4"/>
+    <path d="M610 489L642 502M619 480L630 485" fill="none" stroke="#c8b8b4" stroke-width="3"/>
+    <!-- Back hair falls behind the cardigan. -->
+    <path d="M546 205C526 237 550 273 529 306Q517 329 532 349Q563 339 570 311L626 310Q655 297 648 269L648 216Z" fill="url(#hair-gradient)" stroke-width="4"/>
+    <path d="M544 273Q549 305 533 328M637 266Q652 299 634 304" fill="none" stroke="#c2abdf" stroke-width="5"/>
+    <!-- Far sleeve and reaching arm. -->
+    <path d="M596 307Q610 300 620 313L664 352L718 340L724 357L665 375Q655 378 646 370L596 337Z" fill="#e9d7b6" stroke-width="4"/>
+    <path d="M716 340L735 334Q745 332 751 338Q757 345 748 350L723 357Z" fill="url(#face-gradient)" stroke-width="3"/>
+    <!-- Near leg. -->
+    <path d="M566 401L603 410L574 450Q571 453 576 460L602 489L589 501Q568 484 550 467Q540 455 546 441Z" fill="#5f5871" stroke-width="4"/>
+    <path d="M555 445L565 448M574 473L585 485" fill="none" stroke="#8a7c98" stroke-width="3"/>
+    <path d="M589 486L606 487L608 501Q619 504 626 512Q628 520 618 520L585 515Q579 513 582 504Z" fill="#fff3dd" stroke-width="4"/>
+    <path d="M583 509L622 516M596 497L605 501M592 502L601 506" fill="none" stroke="#c1aaa9" stroke-width="2.5"/>
+    <!-- Cardigan and pleated skirt. -->
+    <path d="M570 299Q584 286 610 295Q630 303 630 321L604 377L546 383Q542 365 552 338Z" fill="url(#cardigan-gradient)" stroke-width="4"/>
+    <path d="M553 370Q581 376 606 368L624 408Q598 428 546 410Z" fill="url(#skirt-gradient)" stroke-width="4"/>
+    <path d="M560 381L556 406M579 383L580 415M598 381L605 410" fill="none" stroke="#bf748e" stroke-width="3"/>
+    <path d="M553 371Q579 378 606 370" fill="none" stroke="#fff4de" stroke-width="9"/>
+    <path d="M578 300L588 314L601 297M590 317L569 366" fill="none" stroke="#c7af91" stroke-width="2.5"/>
+    <circle cx="584" cy="329" r="2" fill="#a68a7b" stroke="none"/><circle cx="579" cy="343" r="2" fill="#a68a7b" stroke="none"/>
+    <path d="M598 277L594 296Q591 307 581 302L575 295L580 273Z" fill="url(#face-gradient)" stroke-width="3"/>
+    <!-- The near sleeve, cuff and small hand on the handlebar. -->
+    <path d="M609 305Q620 304 626 315L655 354Q660 362 668 360L717 346L723 364L669 381Q655 385 645 374L603 333Q593 319 609 305Z" fill="url(#cardigan-gradient)" stroke-width="4"/>
+    <path d="M707 349L714 366M712 348L719 365" stroke="#d2bc9c" stroke-width="2"/>
+    <path d="M719 349L735 343Q747 339 753 345Q756 351 748 354L738 357Q734 366 723 364Z" fill="url(#face-gradient)" stroke-width="3"/>
+    <path d="M738 348L746 347" fill="none" stroke="#c09186" stroke-width="2"/>
+    <!-- Cat ears and round face. -->
+    <path d="M550 206Q538 183 546 143Q575 150 586 178L624 174Q641 142 666 142Q670 174 655 204Z" fill="#aa8cc9" stroke-width="4"/>
+    <path d="M552 185L552 155Q572 163 578 180ZM635 181Q646 159 657 155L653 188Z" fill="#e7afc5" stroke="#b583a6" stroke-width="2"/>
+    <path d="M550 210Q552 178 592 177Q634 174 652 205L651 245Q646 281 613 291Q577 293 560 266Q549 251 550 210Z" fill="url(#face-gradient)" stroke-width="4"/>
+    <path d="M552 235Q540 223 537 239Q537 253 553 255M648 235Q660 228 662 240Q662 252 648 254" fill="#f9d9c9" stroke-width="3"/>
+    <!-- Lavender bangs; small strokes keep the silhouette soft. -->
+    <path d="M548 229Q535 199 550 180Q564 160 593 166Q630 157 649 181Q667 198 651 232L637 211L627 195Q623 216 611 225L602 201Q593 225 579 228L579 207Q570 228 554 239Z" fill="url(#hair-gradient)" stroke-width="4"/>
+    <path d="M551 197Q562 177 582 177M600 176Q627 171 642 191" fill="none" stroke="#cfb8e9" stroke-width="5"/>
+    <path d="M549 218Q544 249 558 270L566 262Q558 242 562 224M647 218Q658 250 644 270L636 260Q646 243 639 224" fill="#aa8cc9" stroke-width="3"/>
+    <!-- Shiny violet eyes, tiny mouth, and rosy cheeks. -->
+    <g stroke-width="3.5"><path d="M574 241Q582 232 591 240M614 239Q624 231 632 239" fill="none"/><ellipse cx="583" cy="245" rx="6" ry="9" fill="#695579" stroke="none"/><ellipse cx="624" cy="243" rx="6" ry="9" fill="#695579" stroke="none"/></g>
+    <g fill="#fff8ef"><circle cx="585" cy="241" r="2.3"/><circle cx="626" cy="239" r="2.3"/><circle cx="581" cy="249" r="1.3"/><circle cx="622" cy="247" r="1.3"/></g>
+    <g fill="#eaa6b2" opacity=".7"><ellipse cx="572" cy="259" rx="10" ry="5"/><ellipse cx="637" cy="257" rx="10" ry="5"/></g>
+    <path d="M602 254L605 254M595 265Q603 274 613 263" fill="none" stroke="#a56976" stroke-width="2.5"/>
+    <path d="M563 257L566 261M569 255L572 260M637 253L639 257M642 253L644 256" stroke="#ce879d" stroke-width="1.5"/>
+    <!-- A tiny bow tucked beside her ear. -->
+    <path d="M550 213Q531 193 530 210Q533 222 548 219Q556 198 563 209Q565 220 551 219Z" fill="#efb6c8" stroke-width="2.5"/><circle cx="550" cy="216" r="4" fill="#f8d3dd" stroke-width="2"/>
+  </g>
+  <path d="M603 514L587 524H612" fill="none" stroke="#655469" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Petals on the breeze, with a few storybook glints. -->
+  <g class="petal" fill="#eeb7cc"><path d="M294 314Q316 303 321 318Q308 330 294 314Z"/><path d="M889 231Q906 221 911 235Q901 247 889 231Z"/><path d="M984 364Q1004 356 1006 370Q990 378 984 364Z"/><path d="M370 381Q379 361 390 371Q389 387 370 381Z"/></g>
+  <g class="petal" fill="#f6cfdb"><path d="M736 197Q753 184 761 196Q753 209 736 197Z"/><path d="M253 412Q266 399 275 410Q270 422 253 412Z"/></g>
+  <g style="color:#fff7dc"><use href="#sparkle" transform="translate(380 242) scale(.7)"/><use href="#sparkle" x="848" y="284"/><use href="#sparkle" transform="translate(959 445) scale(.65)"/></g>
+  <g fill="none" stroke="#b6a3c4" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M296 345H343M309 357H332M288 367H315M910 537H943M922 548H959"/></g>
+</svg>
+</div>
+          <div class="ding-label" aria-hidden="true">ring ring!</div>
+          <div class="scene-signature">a little less hurry, a little more happy.</div>
+        </div>
+        <div class="ride-controls">
+          <div class="control-buttons">
+            <button type="button" class="button pause-button" id="pause-button" aria-pressed="false" aria-label="Pause the ride"><svg class="line-icon"><use id="motion-icon" href="#i-pause"/></svg><span id="motion-label">Take a breather</span></button>
+            <button type="button" class="button bell-button" id="bell-button"><svg class="line-icon"><use href="#i-bell"/></svg>Ring the bell<span class="button-spark" aria-hidden="true">✦</span></button>
+            <button type="button" class="button sunset-button" id="sunset-button" aria-pressed="false"><svg class="line-icon"><use href="#i-sun"/></svg><span id="sunset-label">Stay for sunset</span></button>
+          </div>
+          <div class="ride-motto"><svg class="flower-icon"><use href="#i-flower"/></svg><span>Today's plan<strong>Follow the flowers.</strong></span></div>
+        </div>
+      </section>
+      <div class="below-scene"><span>GOOD THINGS TAKE THE SLOW ROAD.</span><span class="little-message">You’re doing lovely. Keep going.</span></div>
+      <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+    </main>
+    <footer><span>A small escape, just for you.</span><span>Made of little happy moments <svg aria-hidden="true"><use href="#i-heart"/></svg></span></footer>
+  </div>
+<script>(() => {
+  const scene = document.getElementById('scene-wrap');
+  const pauseButton = document.getElementById('pause-button');
+  const themeButton = document.getElementById('sunset-button');
+  const bellButton = document.getElementById('bell-button');
+  const announcement = document.getElementById('announcement');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reducedMotion.matches;
+  let sunset = false;
+  let audioContext;
+  let ringTimeout;
+  function setPaused(next) {
+    paused = next;
+    scene.classList.toggle('scene-paused', paused);
+    pauseButton.setAttribute('aria-pressed', String(paused));
+    pauseButton.setAttribute('aria-label', paused ? 'Resume the ride' : 'Pause the ride');
+    document.getElementById('motion-label').textContent = paused ? 'Keep pedaling' : 'Take a breather';
+    document.getElementById('motion-icon').setAttribute('href', paused ? '#i-play' : '#i-pause');
+    // An explicit choice to ride overrides the initial reduced-motion preference.
+    for (const element of scene.querySelectorAll('.wheel-spokes, .rider, .cloud, .petal')) {
+      element.style.animationPlayState = paused ? 'paused' : 'running';
+    }
+  }
+  setPaused(paused);
+  pauseButton.addEventListener('click', () => {
+    setPaused(!paused);
+    announcement.textContent = paused ? 'A little rest. The ride is paused.' : 'Off we go! The ride has resumed.';
+  });
+  reducedMotion.addEventListener('change', event => setPaused(event.matches));
+  themeButton.addEventListener('click', () => {
+    sunset = !sunset;
+    document.body.classList.toggle('sunset', sunset);
+    themeButton.setAttribute('aria-pressed', String(sunset));
+    document.getElementById('sunset-label').textContent = sunset ? 'Back to afternoon' : 'Stay for sunset';
+    document.getElementById('scene-caption').textContent = sunset ? 'Somewhere lovely, 6:18 pm' : 'Somewhere lovely, 3:42 pm';
+    document.getElementById('weather-label').textContent = sunset ? 'one more golden moment' : 'a perfect little afternoon';
+    announcement.textContent = sunset ? 'A peachy sunset settles over the meadow.' : 'Back to a lovely lilac afternoon.';
+  });
+  async function ringBell() {
+    scene.classList.remove('ringing');
+    void scene.offsetWidth;
+    scene.classList.add('ringing');
+    window.clearTimeout(ringTimeout);
+    ringTimeout = window.setTimeout(() => scene.classList.remove('ringing'), 1350);
+    announcement.textContent = 'Ring ring! A little hello to the world.';
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      audioContext ||= new AudioContext();
+      await audioContext.resume();
+      for (const delay of [0, 0.18]) {
+        const start = audioContext.currentTime + delay;
+        for (const [frequency, volume] of [[1568, 0.07], [3136, 0.025], [4186, 0.008]]) {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(0, start);
+          gain.gain.linearRampToValueAtTime(volume, start + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.8);
+          oscillator.connect(gain).connect(audioContext.destination);
+          oscillator.start(start);
+          oscillator.stop(start + 0.82);
+          oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+        }
+      }
+    } catch { /* The visual bell remains available if audio is unavailable. */ }
+  }
+  bellButton.addEventListener('click', ringBell);
+})();
+</script></body>
+</html>

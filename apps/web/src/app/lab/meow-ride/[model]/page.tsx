@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { meowRide, meowRidePath, publicSections } from "@/content/site";
 import { breadcrumb, pageMetadata } from "@/lib/seo";
 import {
+  MeowRideAnnouncement,
   MeowRideBack,
   MeowRideBackLink,
   MeowRideModelPicker,
@@ -47,6 +48,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function ModelPage({ params }: Props) {
   const model = await getModel(params);
   const sourceUrl = `/${model.asset}.html`;
+  const downloadUrl =
+    "sourceArchive" in model ? `/${model.sourceArchive}` : sourceUrl;
   return (
     <article>
       <StructuredData
@@ -67,6 +70,7 @@ export default async function ModelPage({ params }: Props) {
           <h1 className="mt-3 text-4xl font-medium tracking-tight">
             {model.name}
           </h1>
+          <MeowRideAnnouncement announcement={model.announcement} />
           <MeowRideOriginalPrompt />
           <p className="mt-3 max-w-3xl text-ink-muted">
             <Localized text={model.highlights} />
@@ -89,7 +93,7 @@ export default async function ModelPage({ params }: Props) {
         title={`Meow Ride by ${model.name}`}
       />
       <p className="mt-4">
-        <a className="text-sm text-brand text-link" href={sourceUrl} download>
+        <a className="text-sm text-brand text-link" href={downloadUrl} download>
           <Localized text="Download the SVG and JavaScript source" />
         </a>
       </p>

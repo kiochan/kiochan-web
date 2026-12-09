@@ -1,3 +1,54 @@
+const meowRideAnnouncements = {
+  gpt62: {
+    date: "2026-11-17",
+    url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+  },
+  gpt61Terra: {
+    date: "2026-10-26",
+    url: "https://help.openai.com/en/articles/9624314-model-release-notes#:~:text=October%2026%2C%202026",
+  },
+  gpt61Sol: {
+    date: "2026-09-29",
+    url: "https://deploymentsafety.openai.com/gpt-6-1-sol",
+  },
+  gpt6Astra: {
+    date: "2026-09-03",
+    url: "https://openai.com/index/gpt-6-astra/",
+  },
+  gpt6SolLuna: {
+    date: "2026-09-22",
+    url: "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+  },
+  gpt56: {
+    date: "2026-07-09",
+    url: "https://openai.com/index/gpt-5-6/",
+  },
+  gemini4Neon: {
+    date: "2026-11-18",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+  },
+  gemini4Hydrogen: {
+    date: "2026-11-12",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+  },
+  gemini4Carbon: {
+    date: "2026-10-28",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+  },
+  claude55Haiku: {
+    date: "2026-10-07",
+    url: "https://www.anthropic.com/claude-haiku-5-5",
+  },
+  claude55Sonnet: {
+    date: "2026-09-28",
+    url: "https://www.anthropic.com/claude-sonnet-5-5",
+  },
+  claude55Opus: {
+    date: "2026-09-22",
+    url: "https://www.anthropic.com/claude-opus-5-5",
+  },
+} as const;
+
 export const meowRide = {
   path: "/lab/meow-ride",
   title: "Meow Ride · Compare AI-Generated SVG Scenes",
@@ -15,8 +66,68 @@ export const meowRide = {
   ],
   models: [
     {
+      slug: "sol-6-ultra",
+      name: "GPT-6 Sol Ultra",
+      announcement: meowRideAnnouncements.gpt6SolLuna,
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/sol-6-ultra/index",
+      sourceArchive: "meow-ride-originals/sol-6-ultra/little-wheely-day.zip",
+      description:
+        "Little Wheely Day shows a yellow-clad rider on a mint bicycle in a sunny pastel scene.",
+      imageAlt:
+        "Catgirl in a yellow blouse and lavender skirt on a mint bicycle",
+      highlights:
+        "Ring the illustrated bell to reveal a greeting and a burst of hearts and flowers.",
+      interactions: [],
+    },
+    {
+      slug: "sol-61-ultra",
+      name: "GPT-6.1 Sol Ultra",
+      announcement: meowRideAnnouncements.gpt61Sol,
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/sol-61-ultra/index",
+      description:
+        "Petal & Pedal follows a chestnut-haired rider on a coral bicycle through a flower meadow.",
+      imageAlt:
+        "Chestnut-haired catgirl in a pink scarf on a coral bicycle among wildflowers",
+      highlights:
+        "Switch between spring sunshine and golden hour, pause the ride, or ring the bell.",
+      interactions: ["Pause", "Sound", "Scene themes"],
+    },
+    {
+      slug: "terra-61-ultra",
+      name: "GPT-6.1 Terra Ultra",
+      announcement: meowRideAnnouncements.gpt61Terra,
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/terra-61-ultra/index",
+      description:
+        "A Little Joyride shows a smiling catgirl riding a mint bicycle with a basket of flowers.",
+      imageAlt:
+        "Smiling catgirl on a mint bicycle with a flower basket in a sunny landscape",
+      highlights: "Pause or resume the animated scene with the breeze button.",
+      interactions: ["Pause"],
+    },
+    {
+      slug: "astra-62-ultra-pedal-purr",
+      name: "GPT-6.2 Astra Ultra · Pedal & Purr",
+      announcement: meowRideAnnouncements.gpt62,
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/astra-62-ultra-pedal-purr/index",
+      description:
+        "Pedal & Purr features lavender-haired Miko cycling through a pastel meadow with a flower basket.",
+      imageAlt: "Lavender-haired catgirl on a mint bicycle in a pastel meadow",
+      highlights:
+        "Pause the animation, ring the bell, or switch the meadow to sunset.",
+      interactions: ["Pause", "Sound", "Scene themes"],
+    },
+    {
       slug: "astra-ultra",
       name: "GPT-6.2 Astra Ultra",
+      announcement: meowRideAnnouncements.gpt62,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride",
@@ -31,6 +142,7 @@ export const meowRide = {
     {
       slug: "carbon",
       name: "Gemini 4 Carbon Medium",
+      announcement: meowRideAnnouncements.gemini4Carbon,
       provider: "Google",
       tool: "Google Antigravity",
       asset: "meow-ride-carbon",
@@ -45,6 +157,7 @@ export const meowRide = {
     {
       slug: "opus",
       name: "Claude Opus 5.5 Medium",
+      announcement: meowRideAnnouncements.claude55Opus,
       provider: "Anthropic",
       tool: "Anthropic Claude Code",
       asset: "kitty-cycle",
@@ -58,6 +171,7 @@ export const meowRide = {
     {
       slug: "sonnet",
       name: "Claude Sonnet 5.5 Medium",
+      announcement: meowRideAnnouncements.claude55Sonnet,
       provider: "Anthropic",
       tool: "Anthropic Claude Code",
       asset: "meow-ride-sonnet",
@@ -72,6 +186,7 @@ export const meowRide = {
     {
       slug: "haiku",
       name: "Claude Haiku 5.5 Medium",
+      announcement: meowRideAnnouncements.claude55Haiku,
       provider: "Anthropic",
       tool: "Claude Code",
       asset: "meow-ride-haiku",
@@ -86,6 +201,7 @@ export const meowRide = {
     {
       slug: "sol-ultra",
       name: "GPT-6.2 Sol Ultra",
+      announcement: meowRideAnnouncements.gpt62,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride-originals/sol-ultra/index",
@@ -99,6 +215,7 @@ export const meowRide = {
     {
       slug: "terra",
       name: "GPT-6.1 Terra Medium",
+      announcement: meowRideAnnouncements.gpt61Terra,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride-originals/terra/index",
@@ -112,6 +229,7 @@ export const meowRide = {
     {
       slug: "sol-6-1",
       name: "GPT-6.1 Sol Medium",
+      announcement: meowRideAnnouncements.gpt61Sol,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride-originals/sol-6-1/index",
@@ -125,6 +243,7 @@ export const meowRide = {
     {
       slug: "gpt6-astra",
       name: "GPT-6 Astra Medium",
+      announcement: meowRideAnnouncements.gpt6Astra,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride-originals/gpt6-astra/index",
@@ -139,6 +258,7 @@ export const meowRide = {
     {
       slug: "sol-6-medium",
       name: "GPT-6 Sol Medium",
+      announcement: meowRideAnnouncements.gpt6SolLuna,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride-originals/sol-6-medium/index",
@@ -151,6 +271,7 @@ export const meowRide = {
     {
       slug: "luna-6-medium",
       name: "GPT-6 Luna Medium",
+      announcement: meowRideAnnouncements.gpt6SolLuna,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride-originals/luna-6-medium/index",
@@ -165,6 +286,7 @@ export const meowRide = {
     {
       slug: "terra-5-6",
       name: "GPT-5.6 Terra Medium",
+      announcement: meowRideAnnouncements.gpt56,
       provider: "OpenAI",
       tool: "OpenAI",
       asset: "meow-ride-originals/terra-5-6/index",
@@ -179,6 +301,7 @@ export const meowRide = {
     {
       slug: "sol-5-6",
       name: "GPT-5.6 Sol Medium",
+      announcement: meowRideAnnouncements.gpt56,
       provider: "OpenAI",
       tool: "OpenAI",
       asset: "meow-ride-originals/sol-5-6/index",
@@ -193,6 +316,7 @@ export const meowRide = {
     {
       slug: "gpt5",
       name: "GPT-5.6 Luna Medium",
+      announcement: meowRideAnnouncements.gpt56,
       provider: "OpenAI",
       tool: "OpenAI Codex",
       asset: "meow-ride-originals/gpt5/index",
@@ -207,6 +331,7 @@ export const meowRide = {
     {
       slug: "gemini4-hydrogen",
       name: "Gemini 4 Hydrogen Medium",
+      announcement: meowRideAnnouncements.gemini4Hydrogen,
       provider: "Google",
       tool: "Google Antigravity",
       asset: "meow-ride-originals/gemini4-hydrogen/index",
@@ -221,6 +346,7 @@ export const meowRide = {
     {
       slug: "gemini4-neon",
       name: "Gemini 4 Neon Medium",
+      announcement: meowRideAnnouncements.gemini4Neon,
       provider: "Google",
       tool: "Google Antigravity",
       asset: "meow-ride-originals/gemini4-neon/index",
@@ -234,6 +360,11 @@ export const meowRide = {
     },
   ],
 } as const;
+
+export const meowRideModelsByAnnouncement = meowRide.models.toSorted(
+  (first, second) =>
+    second.announcement.date.localeCompare(first.announcement.date),
+);
 
 export const meowRidePath = (slug: string) => `${meowRide.path}/${slug}`;
 export const profile = {
@@ -3392,6 +3523,52 @@ export const translations: Record<
     ja: "さまざまなモデルが同じ猫耳の自転車シーンを SVG で制作しました。提供元や操作で絞り込んで試せます。",
     de: "Vergleiche mehrere SVG-Szenen zur gleichen Fahrradidee. Filtere nach Anbieter oder Interaktion und öffne eine Fahrt.",
   },
+  "Little Wheely Day shows a yellow-clad rider on a mint bicycle in a sunny pastel scene.":
+    {
+      zh: "《Little Wheely Day》中，身穿黄色上衣的骑手骑着薄荷绿自行车，穿过阳光明媚的粉彩场景。",
+      ja: "『Little Wheely Day』では、黄色い服の乗り手がミント色の自転車で明るいパステルの風景を走ります。",
+      de: "In Little Wheely Day radelt eine gelb gekleidete Figur auf einem Minzrad durch eine sonnige Pastelllandschaft.",
+    },
+  "Ring the illustrated bell to reveal a greeting and a burst of hearts and flowers.":
+    {
+      zh: "点击画中的车铃，就会出现问候语，以及飞散的爱心和花朵。",
+      ja: "イラストのベルを押すと、あいさつとともにハートや花が飛び出します。",
+      de: "Tippe auf die gezeichnete Klingel, um einen Gruß und aufsprühende Herzen und Blumen zu sehen.",
+    },
+  "Petal & Pedal follows a chestnut-haired rider on a coral bicycle through a flower meadow.":
+    {
+      zh: "《Petal & Pedal》中，栗发骑手骑着珊瑚色自行车穿过花草地。",
+      ja: "『Petal & Pedal』では、栗色の髪の乗り手がコーラル色の自転車で花の咲く草原を走ります。",
+      de: "In Petal & Pedal radelt eine kastanienbraunhaarige Figur auf einem korallfarbenen Fahrrad über eine Blumenwiese.",
+    },
+  "Switch between spring sunshine and golden hour, pause the ride, or ring the bell.":
+    {
+      zh: "可以切换春日晴天与金色夕阳，暂停骑行或按响车铃。",
+      ja: "春の日差しと夕暮れを切り替えたり、走行を一時停止したり、ベルを鳴らしたりできます。",
+      de: "Wechsle zwischen Frühlingssonne und Abendlicht, pausiere die Fahrt oder klingle.",
+    },
+  "A Little Joyride shows a smiling catgirl riding a mint bicycle with a basket of flowers.":
+    {
+      zh: "《A Little Joyride》中，微笑的猫娘骑着薄荷绿自行车，车篮里装着鲜花。",
+      ja: "『A Little Joyride』では、笑顔の猫耳の女の子が花かご付きのミント色の自転車に乗っています。",
+      de: "In A Little Joyride fährt ein lächelndes Katzenmädchen auf einem Minzrad mit Blumenkorb.",
+    },
+  "Pause or resume the animated scene with the breeze button.": {
+    zh: "可用微风按钮暂停或继续播放动画。",
+    ja: "そよ風ボタンでアニメーションを一時停止・再開できます。",
+    de: "Mit der Brisen-Schaltfläche kannst du die Animation pausieren und fortsetzen.",
+  },
+  "Pedal & Purr features lavender-haired Miko cycling through a pastel meadow with a flower basket.":
+    {
+      zh: "《Pedal & Purr》中，淡紫色头发的米可骑着带花篮的自行车穿过粉彩草地。",
+      ja: "『Pedal & Purr』では、ラベンダー色の髪のミコが花かごを載せてパステル色の草原を走ります。",
+      de: "In Pedal & Purr fährt die lavendelhaarige Miko mit einem Blumenkorb über eine pastellfarbene Wiese.",
+    },
+  "Pause the animation, ring the bell, or switch the meadow to sunset.": {
+    zh: "可以暂停动画、按响车铃，或把草地切换为日落场景。",
+    ja: "アニメーションを止めたり、ベルを鳴らしたり、草原を夕暮れに切り替えたりできます。",
+    de: "Pausiere die Animation, klingle oder schalte die Wiese auf Sonnenuntergang um.",
+  },
   "All providers": {
     zh: "所有提供方",
     ja: "すべての提供元",
@@ -3406,6 +3583,11 @@ export const translations: Record<
     zh: "模型提供方",
     ja: "モデルの提供元",
     de: "Modellanbieter",
+  },
+  "Model announced": {
+    zh: "模型公布日期",
+    ja: "モデル発表日",
+    de: "Modell angekündigt am",
   },
   Interaction: { zh: "互动功能", ja: "操作", de: "Interaktion" },
   "Speed control": { zh: "调速", ja: "速度調整", de: "Geschwindigkeit" },

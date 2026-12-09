@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6cdd0">
+  <title>A Little Joyride</title>
+  <style>
+    :root{color-scheme:light;--ink:#57495c;--pink:#f6cdd0;--cream:#fff8e9;--rose:#d57589;--mint:#78bca9}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#f6cdd0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center;padding:clamp(16px,4vw,48px)}
+    .postcard{width:min(1120px,100%);background:var(--cream);border:1px solid rgba(115,79,91,.18);border-radius:24px;box-shadow:0 20px 70px #a8657440;overflow:hidden;position:relative}
+    .topline{display:flex;justify-content:space-between;align-items:center;padding:25px 35px 0;gap:20px;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b87984}
+    .topline span:last-child{text-align:right}
+    header{text-align:center;padding:17px 20px 0;position:relative;z-index:1}
+    .eyebrow{font:700 11px/1.2 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ca7888;margin:0 0 10px}
+    h1{font-size:clamp(42px,6.5vw,76px);line-height:.98;letter-spacing:-.05em;font-weight:normal;margin:0;color:#66516a}
+    h1 em{color:#d5798d;font-weight:normal}
+    .subtitle{font-size:clamp(15px,1.8vw,18px);line-height:1.5;margin:12px 0 0;color:#8e7781}
+    .scene{display:block;width:min(940px,100%);height:auto;margin:-6px auto -2px;overflow:visible}
+    .wheel{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite}
+    .cloud{animation:drift 5s ease-in-out infinite alternate}
+    .cloud.two{animation-delay:-2.5s}
+    .spark{animation:twinkle 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+    .spark.two{animation-delay:-1s}
+    .paused *{animation-play-state:paused!important}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes drift{to{transform:translateX(12px)}}
+    @keyframes twinkle{to{opacity:.35;transform:scale(.7)}}
+    footer{border-top:1px solid #eadbd2;margin:0 35px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#a98c91;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+    button{border:1px solid #dfc5c6;background:transparent;border-radius:999px;color:#a16f7b;padding:9px 14px;font:700 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    button:hover{background:#f9e7e4}button:focus-visible{outline:3px solid #8a9bca;outline-offset:3px}
+    @media(max-width:600px){body{padding:10px}.postcard{border-radius:18px}.topline{padding:20px 20px 0;font-size:9px}.topline span:last-child{display:none}header{padding-top:25px}.subtitle{margin-top:8px}.scene{width:125%;max-width:none;margin-left:-12.5%;margin-top:5px}footer{margin:0 20px;min-height:58px;font-size:9px}button{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<main class="postcard" id="postcard">
+  <div class="topline"><span>✿ &nbsp; A little postcard for you</span><span>Made for slow, sunny days &nbsp; ✿</span></div>
+  <header>
+    <p class="eyebrow">A small adventure awaits</p>
+    <h1>Let's go for a <em>ride.</em></h1>
+    <p class="subtitle">A basket of flowers, a breeze in your hair, and nowhere to be.</p>
+  </header>
+  <svg class="scene" viewBox="0 0 1000 570" role="img" aria-labelledby="scene-title scene-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="scene-title">A catgirl on a bicycle</title>
+    <desc id="scene-desc">A smiling cat-eared girl rides a mint green bicycle through a sunny landscape with flowers in her basket.</desc>
+    <defs>
+      <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#e8b6ae" opacity=".55"/></pattern>
+      <g id="flower"><path d="M0 0 C-11 -7 -12 -16 -4 -17 C1 -17 2 -12 2 -9 C5 -19 13 -17 13 -11 C13 -7 8 -4 5 -2 C15 -5 19 2 14 6 C10 9 5 5 3 3 C5 13 -3 17 -6 11 C-8 7 -4 3 -2 1 C-12 6 -16 0 -12 -4 C-9 -7 -4 -3 0 0Z" fill="#fff7f0"/><circle r="3" fill="#e9b65e"/></g>
+    </defs>
+    <!-- A softly layered landscape -->
+    <path d="M75 411C132 310 201 285 280 325C357 363 403 299 493 321C586 345 605 294 701 310C790 325 855 310 933 399L933 493H75Z" fill="#e7efd7"/>
+    <path d="M52 435C150 385 220 409 287 391C363 370 414 406 495 391C597 372 643 410 723 385C802 361 869 386 950 424L950 498H52Z" fill="#d5e8d0"/>
+    <path d="M55 484C258 469 377 493 529 482C694 470 824 468 946 484" fill="none" stroke="#b6cba9" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 9"/>
+    <ellipse cx="506" cy="519" rx="385" ry="17" fill="#d9cfb8" opacity=".45"/>
+    <circle cx="814" cy="129" r="38" fill="#f5cb70"/>
+    <circle cx="814" cy="129" r="49" fill="none" stroke="#edc978" stroke-width="2" stroke-dasharray="2 9"/>
+    <g class="cloud" fill="#fffdf5" opacity=".95"><path d="M135 159c-19 0-19-24 0-26 4-20 33-24 42-5 17-11 38 1 36 16 15 1 16 15 1 15Z"/><path d="M176 179h43" fill="none" stroke="#e9dbd2" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="cloud two" fill="#fffdf5"><path d="M694 205c-17 0-18-20 0-22 4-17 27-21 36-4 14-9 31 1 30 14 13 1 14 12 0 12Z"/></g>
+    <g fill="#d9939c"><path class="spark" d="M257 188l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><path class="spark two" d="M739 257l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></g>
+    <g fill="#f4c578"><circle cx="186" cy="247" r="3"/><circle cx="795" cy="245" r="3"/><circle cx="274" cy="283" r="2"/></g>
+    <!-- Little wildflowers -->
+    <g stroke="#8eb59b" stroke-width="3" stroke-linecap="round"><path d="M122 469v-27m0 15-9-7m9 10 8-8M866 469v-25m0 15-8-7m8 7 9-7M908 470v-17"/></g>
+    <g transform="translate(122 439) scale(.65)"><use href="#flower"/></g><g transform="translate(866 442) scale(.6)"><use href="#flower"/></g><g transform="translate(908 452) scale(.42)"><use href="#flower"/></g>
+    <!-- rear hair and tail -->
+    <path d="M411 278C373 284 344 269 330 239C324 226 313 226 309 236C299 263 330 292 358 300C378 306 394 305 413 301" fill="none" stroke="#886179" stroke-width="18" stroke-linecap="round"/>
+    <path d="M462 116C427 112 407 140 411 177C413 210 430 226 438 244L481 232L510 173Z" fill="#805c75" stroke="#684e68" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M423 173C422 203 437 213 430 238M437 179C438 208 447 215 444 229" fill="none" stroke="#9b7388" stroke-width="3" stroke-linecap="round"/>
+    <!-- Bicycle wheels -->
+    <g fill="none" stroke-linecap="round">
+      <circle cx="292" cy="402" r="105" stroke="#625a64" stroke-width="10"/><circle cx="292" cy="402" r="95" stroke="#f9f2df" stroke-width="4"/>
+      <circle cx="691" cy="402" r="105" stroke="#625a64" stroke-width="10"/><circle cx="691" cy="402" r="95" stroke="#f9f2df" stroke-width="4"/>
+      <g class="wheel" stroke="#b6aeb0" stroke-width="2"><path d="M292 307v190M197 402h190M225 335l134 134M359 335 225 469M256 314l72 176M204 366l176 72M204 438l176-72M256 490l72-176"/></g>
+      <g class="wheel" stroke="#b6aeb0" stroke-width="2"><path d="M691 307v190M596 402h190M624 335l134 134M758 335 624 469M655 314l72 176M603 366l176 72M603 438l176-72M655 490l72-176"/></g>
+    </g>
+    <!-- Bicycle frame and fittings -->
+    <g fill="none" stroke="#5d9f91" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M292 402L403 287 473 402 292 402M403 287L473 402 605 296 691 402M473 402L605 296"/>
+      <path d="M605 296l-15-38h34c11 0 15-7 13-14"/>
+    </g>
+    <path d="M385 281h40c7 0 9 8 1 10h-38c-10 0-11-7-3-10Z" fill="#745e69"/>
+    <path d="M616 244h27" stroke="#745e69" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="473" cy="402" r="20" fill="#f7edda" stroke="#688e81" stroke-width="4"/><circle cx="473" cy="402" r="5" fill="#688e81"/>
+    <path d="M473 402l29 18h19" fill="none" stroke="#688e81" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="292" cy="402" r="7" fill="#688e81"/><circle cx="691" cy="402" r="7" fill="#688e81"/>
+    <!-- Flower basket -->
+    <path d="M620 273h80l-9 53q-2 9-12 9h-41q-10 0-12-9Z" fill="#d9aa77" stroke="#a87862" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M625 290h70M628 306h64M640 278l5 52m17-52v52m19-52-5 52" stroke="#b78b6c" stroke-width="2" fill="none"/>
+    <g stroke="#7aa68d" stroke-width="3" fill="none"><path d="M647 275l-5-34m20 34 3-39m11 39 13-31"/></g>
+    <g transform="translate(641 244) scale(.75)"><use href="#flower"/></g><g transform="translate(664 237) scale(.8)"><use href="#flower"/></g><g transform="translate(687 244) scale(.7)"><use href="#flower"/></g>
+    <path d="M650 262q-13-14-19-8 5 10 19 8Zm25-5q10-16 18-11-3 10-18 11Z" fill="#7fad91"/>
+    <!-- The rider: legs, skirt, blouse and arms -->
+    <path d="M419 283q13 13 24 30l-14 40-30 30" fill="none" stroke="#f3c7b5" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M399 382l-17 3q-8 2-7 9h30l8-6" fill="#805e6b"/>
+    <path d="M450 278q21 15 28 39l-2 48 28 37" fill="none" stroke="#f5cfbe" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M502 398l14 7q8 4 7 11h-28l-8-9" fill="#805e6b"/>
+    <path d="M420 248q24-9 50 0l17 48q-35 22-83 3Z" fill="#d98fa0" stroke="#bb788b" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M421 256l-8 35m30-35v42m17-43 12 37" stroke="#e9a9b5" stroke-width="3" fill="none"/>
+    <path d="M448 191q24-10 43 2l18 57q-27 17-67 4l-10-35q-5-21 16-28Z" fill="#fff8ed" stroke="#d7b8ad" stroke-width="3"/>
+    <path d="M483 200q10-7 17 2l29 31 52 17" fill="none" stroke="#f4c9b7" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M483 200q9-9 18 2l13 14-14 13-17-12q-8-8 0-17Z" fill="#fff8ed" stroke="#d7b8ad" stroke-width="3"/>
+    <path d="M577 250q10-5 18 3l-2 7-14-2" fill="#f4c9b7" stroke="#d6a89b" stroke-width="2"/>
+    <!-- scarf fluttering in the breeze -->
+    <path d="M457 191q-35 15-65 3 4 13-12 21 41 5 78-11Z" fill="#e69ba6" stroke="#ca7f8e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M448 185q17-6 34 3l-3 17q-20 3-35-5Z" fill="#e69ba6" stroke="#ca7f8e" stroke-width="3"/>
+    <!-- Head, ears, hair, face -->
+    <path d="M428 139l-3-51q0-8 7-5l33 24M476 107l28-28q6-5 8 3l3 52" fill="#805c75" stroke="#684e68" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M435 119l-2-25 18 15M488 107l16-17 2 28" fill="#e8a7ae"/>
+    <path d="M430 137q2-36 37-39 38-1 48 31l-2 29q-4 31-36 36-34 2-45-24Z" fill="#f8d3c3" stroke="#684e68" stroke-width="4"/>
+    <path d="M430 145q-4-38 28-45 33-9 52 19l4 14q-18-2-31-16-10 20-30 25l4-13q-13 12-27 16Z" fill="#805c75"/>
+    <path d="M434 139q10-2 20-10m4-15q9-8 19-9" fill="none" stroke="#a47b90" stroke-width="3" stroke-linecap="round"/>
+    <path d="M464 155q4 5 8 0m22-3q4 5 8 0" fill="none" stroke="#684e68" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="453" cy="165" rx="7" ry="4" fill="#eda2a7" opacity=".75"/><ellipse cx="503" cy="162" rx="7" ry="4" fill="#eda2a7" opacity=".75"/>
+    <path d="M478 163l3 2 3-2m-3 2q0 7 6 5" fill="none" stroke="#aa717c" stroke-width="2" stroke-linecap="round"/>
+    <path d="M461 170l-11 1m11 3-10 4m43-9 10-2m-9 6 11 2" stroke="#b98f89" stroke-width="1.5" stroke-linecap="round"/>
+    <g transform="translate(423 123) scale(.45)"><use href="#flower"/></g>
+    <text x="500" y="553" text-anchor="middle" fill="#b49b94" font-family="Georgia,serif" font-style="italic" font-size="16">the scenic route is always the best route ♡</text>
+  </svg>
+  <footer><span>Made with a little sunshine ♡</span><button type="button" id="motion" aria-pressed="false">Pause the breeze</button></footer>
+</main>
+<script>
+  const button = document.getElementById('motion');
+  const card = document.getElementById('postcard');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { button.hidden = true; }
+  button.addEventListener('click', () => {
+    const paused = card.classList.toggle('paused');
+    button.setAttribute('aria-pressed', String(paused));
+    button.textContent = paused ? 'Let it breeze' : 'Pause the breeze';
+  });
+</script>
+</body>
+</html>

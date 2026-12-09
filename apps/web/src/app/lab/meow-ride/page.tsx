@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { LabProject } from "@/components/lab-project";
-import { meowRide } from "@/content/site";
+import { meowRide, meowRideModelsByAnnouncement } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { MeowRideCards, MeowRideFilters } from "./gallery";
 import { MeowRideOriginalPrompt } from "./original-prompt";
@@ -21,7 +21,9 @@ export default function Page() {
   return (
     <LabProject slug="meow-ride">
       <MeowRideOriginalPrompt />
-      <Suspense fallback={<MeowRideCards models={meowRide.models} />}>
+      <Suspense
+        fallback={<MeowRideCards models={meowRideModelsByAnnouncement} />}
+      >
         <MeowRideFilters />
       </Suspense>
     </LabProject>

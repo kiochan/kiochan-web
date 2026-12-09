@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 620" role="img" aria-labelledby="scene-title scene-desc">
+  <title id="scene-title">A catgirl riding a bicycle</title>
+  <desc id="scene-desc">A smiling catgirl in a yellow blouse and lavender skirt pedals a mint bicycle with a basket of flowers through a sunny, pastel world.</desc>
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6c5a79"/>
+      <stop offset="1" stop-color="#a07898"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9da"/>
+      <stop offset="1" stop-color="#ffd1c2"/>
+    </linearGradient>
+    <linearGradient id="blouse" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#fff5b4"/>
+      <stop offset="1" stop-color="#ffd684"/>
+    </linearGradient>
+    <linearGradient id="basket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3bb91"/>
+      <stop offset="1" stop-color="#d89d7b"/>
+    </linearGradient>
+    <g id="wheel-spoke" stroke="#9eb4ab" stroke-width="2.3" stroke-linecap="round">
+      <path d="M0-94V-17"/>
+    </g>
+    <g id="flower" stroke="#ffffff" stroke-width="1.5">
+      <ellipse cx="0" cy="-10" rx="5.5" ry="9" fill="#fff8ef"/>
+      <ellipse cx="9" cy="-3" rx="5.5" ry="9" fill="#fff8ef" transform="rotate(72 9 -3)"/>
+      <ellipse cx="6" cy="8" rx="5.5" ry="9" fill="#fff8ef" transform="rotate(144 6 8)"/>
+      <ellipse cx="-6" cy="8" rx="5.5" ry="9" fill="#fff8ef" transform="rotate(216 -6 8)"/>
+      <ellipse cx="-9" cy="-3" rx="5.5" ry="9" fill="#fff8ef" transform="rotate(288 -9 -3)"/>
+      <circle r="6.5" fill="#f7cb6b" stroke="none"/>
+    </g>
+    <g id="sparkle" fill="#f3b4b8">
+      <path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z"/>
+    </g>
+  </defs>
+
+  <!-- Air, sunshine, and a few small traveling companions. -->
+  <circle cx="780" cy="99" r="58" fill="#ffe8a6" opacity=".55"/>
+  <circle cx="780" cy="99" r="42" fill="#ffe9b6" opacity=".75"/>
+  <g fill="#fff" opacity=".9">
+    <path d="M132 127c0-15 12-27 27-27 9 0 17 4 22 11 4-4 10-7 17-7 12 0 22 8 24 19 10-2 20 6 20 16 0 9-7 16-17 16h-78c-9 0-15-6-15-14 0-7 4-12 10-14Z"/>
+    <path d="M734 204c1-10 9-18 20-18 7 0 13 3 17 8 4-3 8-5 13-5 10 0 18 7 19 16 9-1 16 5 16 13 0 7-6 13-13 13h-59c-8 0-13-5-13-12 0-6 4-11 10-15Z" opacity=".75"/>
+  </g>
+  <g opacity=".75">
+    <use xlink:href="#sparkle" x="303" y="91" transform="rotate(20 303 91)"/>
+    <use xlink:href="#sparkle" x="860" y="265" transform="scale(.7) translate(368 113)"/>
+    <use xlink:href="#sparkle" x="124" y="325" transform="scale(.65) translate(68 175)"/>
+    <circle cx="328" cy="116" r="3" fill="#f4c18c"/>
+    <circle cx="838" cy="205" r="4" fill="#c4b8da"/>
+    <circle cx="109" cy="232" r="3" fill="#b9d8c8"/>
+  </g>
+  <g fill="none" stroke="#d7b2c4" stroke-linecap="round" opacity=".75">
+    <path d="M75 366h74" stroke-width="5"/>
+    <path d="M105 387h52" stroke-width="4"/>
+    <path d="M805 376h57" stroke-width="4"/>
+  </g>
+
+  <!-- Soft earth and flowers. -->
+  <ellipse cx="481" cy="572" rx="378" ry="25" fill="#b5c8ae" opacity=".26"/>
+  <path d="M90 574c196 20 553 22 786 0" fill="none" stroke="#97b9a2" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 17" opacity=".55"/>
+  <g stroke="#6da588" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M112 560v-30m0 16-13-10m13 12 12-12M853 558v-33m0 18-11-9m11 10 13-9M874 558v-21"/>
+  </g>
+  <g>
+    <use xlink:href="#flower" x="112" y="523" transform="rotate(-8 112 523)"/>
+    <use xlink:href="#flower" x="852" y="521" transform="rotate(14 852 521)"/>
+    <use xlink:href="#flower" x="873" y="534" transform="translate(873 534) scale(.65) translate(-873 -534)"/>
+    <path d="M135 543c6-11 12-13 19-4-10-2-12 5-19 4ZM828 549c-7-10-14-10-19 0 9-5 13 1 19 0Z" fill="#6da588"/>
+  </g>
+
+  <!-- Wheels. Keeping each wheel centered makes the spoke pattern crisp at any size. -->
+  <g transform="translate(272 452)">
+    <circle r="112" fill="#fffaf0" fill-opacity=".36" stroke="#61566b" stroke-width="13"/>
+    <circle r="101" fill="none" stroke="#fbf7f1" stroke-width="4"/>
+    <g>
+      <use xlink:href="#wheel-spoke"/><use xlink:href="#wheel-spoke" transform="rotate(30)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(60)"/><use xlink:href="#wheel-spoke" transform="rotate(90)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(120)"/><use xlink:href="#wheel-spoke" transform="rotate(150)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(180)"/><use xlink:href="#wheel-spoke" transform="rotate(210)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(240)"/><use xlink:href="#wheel-spoke" transform="rotate(270)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(300)"/><use xlink:href="#wheel-spoke" transform="rotate(330)"/>
+    </g>
+    <circle r="11" fill="#e4a8a2" stroke="#61566b" stroke-width="4"/>
+  </g>
+  <g transform="translate(672 452)">
+    <circle r="112" fill="#fffaf0" fill-opacity=".36" stroke="#61566b" stroke-width="13"/>
+    <circle r="101" fill="none" stroke="#fbf7f1" stroke-width="4"/>
+    <g>
+      <use xlink:href="#wheel-spoke"/><use xlink:href="#wheel-spoke" transform="rotate(30)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(60)"/><use xlink:href="#wheel-spoke" transform="rotate(90)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(120)"/><use xlink:href="#wheel-spoke" transform="rotate(150)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(180)"/><use xlink:href="#wheel-spoke" transform="rotate(210)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(240)"/><use xlink:href="#wheel-spoke" transform="rotate(270)"/>
+      <use xlink:href="#wheel-spoke" transform="rotate(300)"/><use xlink:href="#wheel-spoke" transform="rotate(330)"/>
+    </g>
+    <circle r="11" fill="#e4a8a2" stroke="#61566b" stroke-width="4"/>
+  </g>
+
+  <!-- Bicycle frame and little mechanical details. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#5d9b8e" stroke-width="15">
+      <path d="M272 452 395 316 470 452 272 452"/>
+      <path d="M395 316 590 326 470 452"/>
+      <path d="M606 346 672 452"/>
+    </g>
+    <path d="M606 346 672 452" stroke="#376f6d" stroke-width="4"/>
+    <path d="M395 316 470 452" stroke="#a8d1b3" stroke-width="3" opacity=".75"/>
+    <path d="M590 326 607 350" stroke="#426f70" stroke-width="21"/>
+    <path d="M395 316 382 290" stroke="#426f70" stroke-width="10"/>
+    <path d="M591 325 579 272" stroke="#426f70" stroke-width="9"/>
+    <path d="M579 272c15-4 31-4 44 2 6 3 13 0 15-6" stroke="#426f70" stroke-width="10"/>
+    <path d="M625 265h18" stroke="#e9b2b0" stroke-width="12"/>
+    <path d="M349 293c15-8 43-9 69-2 4 1 4 6 0 8-17 7-52 7-68 1-4-1-5-5-1-7Z" fill="#6a576a" stroke="none"/>
+  </g>
+  <circle cx="470" cy="452" r="23" fill="#ffecb6" stroke="#637568" stroke-width="5"/>
+  <circle cx="470" cy="452" r="8" fill="#dfac99"/>
+  <g stroke="#5b6d67" stroke-width="7" stroke-linecap="round">
+    <path d="M470 452 509 471M470 452 433 416"/>
+    <path d="M503 471h30M419 416h30"/>
+  </g>
+  <path d="M293 470c21 18 82 25 153 7" fill="none" stroke="#e2ba92" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <path d="M284 472c33 22 104 31 163 8" fill="none" stroke="#69796b" stroke-width="2" opacity=".55"/>
+
+  <!-- Basket, flowers, and a tiny bow. -->
+  <path d="M639 274c23-4 88-4 121 0l-14 74c-29 12-71 12-94 0Z" fill="url(#basket)" stroke="#9e7165" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M641 288h117M645 305h109M650 324h100" fill="none" stroke="#fff0cb" stroke-width="5" opacity=".78"/>
+  <path d="M667 276c4 23 5 52 6 76m22-79 2 82m22-82-2 79m22-76-5 72" fill="none" stroke="#a77b6c" stroke-width="3" opacity=".65"/>
+  <path d="M639 274c29-7 92-7 121 0" fill="none" stroke="#9e7165" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="#668f74" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M681 271c-6-27-4-42 7-57m9 56c6-31 13-46 28-57m0 59c3-24 17-36 32-43m-97 42c-3-20-10-29-21-35"/>
+  </g>
+  <g fill="#80ad85">
+    <path d="M683 245c-14-15-25-10-22-1 9 8 15 7 22 1ZM700 250c13-19 24-16 22-6-7 10-13 10-22 6ZM726 246c8-16 19-17 21-8-4 10-11 11-21 8ZM657 253c-14-8-23-4-21 4 9 6 15 5 21-4Z"/>
+  </g>
+  <use xlink:href="#flower" x="686" y="222" transform="translate(686 222) scale(1.05) translate(-686 -222)"/>
+  <use xlink:href="#flower" x="725" y="211" transform="translate(725 211) scale(.9) translate(-725 -211)"/>
+  <use xlink:href="#flower" x="752" y="230" transform="translate(752 230) scale(.75) translate(-752 -230)"/>
+  <circle cx="653" cy="235" r="10" fill="#f0a8ae"/><circle cx="653" cy="235" r="3" fill="#ffdf91"/>
+  <path d="M694 274c-18-15-25-6-18 7 7 8 13 6 18-7Zm0 0c18-15 25-6 18 7-7 8-13 6-18-7Z" fill="#f5a6ad" stroke="#c77f8b" stroke-width="2"/>
+  <circle cx="694" cy="275" r="5" fill="#fff4d1"/>
+
+  <!-- Tail and trailing hair sit behind the rider. -->
+  <path d="M426 275c-54 9-66 44-39 62 12 8 28 1 24-13-4-11-20-5-14 5" fill="none" stroke="#6b5675" stroke-width="25" stroke-linecap="round"/>
+  <path d="M426 275c-54 9-66 44-39 62" fill="none" stroke="#9a7597" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+  <path d="M418 113c-26 20-21 66-43 83-16 12-28 3-42 18 24 22 62 16 86-1 26-18 42-82-1-100Z" fill="url(#hair)" stroke="#5b4a66" stroke-width="4"/>
+  <path d="M403 183c-15 12-25 16-40 12" fill="none" stroke="#bc90aa" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Shoes, socks, and pedaling legs. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M429 312 377 373 433 412" stroke="#6b596b" stroke-width="28"/>
+    <path d="M429 312 377 373 433 412" stroke="url(#face)" stroke-width="21"/>
+    <path d="M458 315 521 377 511 462" stroke="#6b596b" stroke-width="30"/>
+    <path d="M458 315 521 377 511 462" stroke="url(#face)" stroke-width="23"/>
+    <path d="M419 404 435 419" stroke="#fffdf5" stroke-width="20"/>
+    <path d="M507 447 511 464" stroke="#fffdf5" stroke-width="22"/>
+  </g>
+  <path d="M419 412c8-8 18-6 22 3l8 13c4 7 0 13-9 13h-26c-11 0-16-9-9-17Z" fill="#d8849a" stroke="#74576a" stroke-width="4"/>
+  <path d="M492 462c5-10 19-12 27-5l15 12c7 7 1 16-10 17l-26-1c-10-1-15-9-6-23Z" fill="#d8849a" stroke="#74576a" stroke-width="4"/>
+  <path d="M406 431h39m47 47h38" stroke="#fff4e8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Dress and blouse. -->
+  <path d="M442 208c-24 17-31 57-22 92l51 2c10-40 22-71 9-91-9-12-25-13-38-3Z" fill="url(#blouse)" stroke="#765c70" stroke-width="4"/>
+  <path d="M446 208 455 235 471 208" fill="#fffdf6" stroke="#d6b7ad" stroke-width="2"/>
+  <circle cx="460" cy="250" r="3" fill="#c4838d"/><circle cx="453" cy="269" r="3" fill="#c4838d"/>
+  <path d="M420 289c17 3 41 5 52 0 6 13 15 21 24 33-8 16-22 21-32 19-9 6-21 5-31 0-13 6-27 2-36-7 8-17 16-33 23-45Z" fill="#b7a5d6" stroke="#765c70" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M413 318c20 12 55 14 74 5" fill="none" stroke="#e5d8f1" stroke-width="4" stroke-linecap="round"/>
+  <path d="M438 293c-2 17-1 29 5 45m22-43c6 15 7 28 4 41" fill="none" stroke="#8d79b5" stroke-width="3" opacity=".8"/>
+  <path d="M427 289c13 4 30 5 48 0" fill="none" stroke="#776280" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Arms reaching to the handlebars. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M467 226 524 263 604 273" stroke="#765c70" stroke-width="24"/>
+    <path d="M467 226 524 263 604 273" stroke="url(#face)" stroke-width="18"/>
+    <path d="M485 220 551 244 627 264" stroke="#765c70" stroke-width="25"/>
+    <path d="M485 220 551 244 627 264" stroke="url(#face)" stroke-width="19"/>
+  </g>
+  <path d="M468 214c11-8 23-2 31 9l8 15-27 12-15-18c-6-8-4-14 3-18Z" fill="url(#blouse)" stroke="#765c70" stroke-width="4"/>
+  <path d="M448 224c10-10 22-6 29 2l12 15-23 14-16-12c-7-6-8-12-2-19Z" fill="url(#blouse)" stroke="#765c70" stroke-width="4"/>
+  <ellipse cx="605" cy="273" rx="13" ry="10" fill="#ffd9c6" stroke="#765c70" stroke-width="3"/>
+  <ellipse cx="631" cy="264" rx="13" ry="10" fill="#ffd9c6" stroke="#765c70" stroke-width="3"/>
+
+  <!-- Cat ears and head. -->
+  <path d="M416 91 405 35c-2-11 9-17 17-9l43 41Zm65-24 40-43c8-8 20-4 21 8l-5 66Z" fill="url(#hair)" stroke="#5b4a66" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m418 76-5-36 30 27Zm83-10 29-29-2 40Z" fill="#e7a5b0"/>
+  <path d="M465 70c-36-7-67 16-73 56-5 32 7 67 34 85 25 16 61 14 88-8 29-24 35-68 16-101-13-22-37-35-65-32Z" fill="url(#hair)" stroke="#5b4a66" stroke-width="5"/>
+  <path d="M461 81c-30-3-51 16-52 49-2 33 12 68 39 78 22 8 56 1 74-23 16-23 15-62-3-84-15-18-34-22-58-20Z" fill="url(#face)" stroke="#765c70" stroke-width="4"/>
+  <path d="M410 134c-4-31 16-56 49-58 20-2 44 7 60 24-14 3-25 0-34-11-14 17-43 17-61 24-1 13-5 21-14 21Z" fill="url(#hair)"/>
+  <path d="M431 80c-3 20 9 31 23 34m38-30c-6 18-20 27-34 29" fill="none" stroke="#b58daa" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+  <path d="M411 153c-6 24-10 44 5 57 7 6 18 4 21-3-15-9-17-24-14-42Z" fill="url(#hair)"/>
+  <path d="M511 121c17 25 18 59 3 79 19-4 30-22 28-43-1-16-11-30-31-36Z" fill="url(#hair)"/>
+  <g fill="#584b63">
+    <ellipse cx="461" cy="145" rx="4.7" ry="7.2"/>
+    <ellipse cx="501" cy="143" rx="4.7" ry="7.2"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="462" cy="142" r="2"/><circle cx="502" cy="140" r="2"/>
+  </g>
+  <path d="M452 128c5-4 12-5 18-2m24-1c5-3 11-3 17 0" fill="none" stroke="#806379" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="439" cy="160" rx="12" ry="7" fill="#f6a8a4" opacity=".64"/>
+  <ellipse cx="514" cy="158" rx="10" ry="6" fill="#f6a8a4" opacity=".64"/>
+  <path d="m480 158 6 4-6 3-6-3Z" fill="#b47c84"/>
+  <path d="M470 173c7 8 17 8 24-1" fill="none" stroke="#936b73" stroke-width="3" stroke-linecap="round"/>
+  <path d="M443 167c-14-3-21-3-30 2m31 6c-13 1-20 4-28 10m88-18c14-4 22-4 31 1m-30 8c13 0 22 3 29 8" fill="none" stroke="#b78c90" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Hair bow and a little heart in the breeze. -->
+  <path d="M403 188c-20-13-26-2-17 11 8 10 17 6 19-4 10-13 21-5 17 7-4 11-17 9-19-7Z" fill="#ef9fac" stroke="#865d78" stroke-width="3"/>
+  <circle cx="404" cy="195" r="5" fill="#fff3d4"/>
+  <path d="M817 327c-14-13-27 4-11 17l11 9 11-9c16-13 3-30-11-17Z" fill="#efa8ae" opacity=".8"/>
+  <circle cx="136" cy="467" r="5" fill="#f3c1a0" opacity=".9"/>
+</svg>

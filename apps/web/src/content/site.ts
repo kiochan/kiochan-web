@@ -1833,6 +1833,282 @@ export const translations: Record<
     ja: "React · ローカルファイル",
     de: "React · Lokale Dateien",
   },
+  [meowRide.description]: {
+    zh: "对比不同模型用同一提示词制作的猫娘骑自行车 SVG。按提供方或互动功能筛选，再打开任意版本体验。",
+    ja: "さまざまなモデルが同じ猫耳の自転車シーンを SVG で制作しました。提供元や操作で絞り込んで試せます。",
+    de: "Vergleiche mehrere SVG-Szenen zur gleichen Fahrradidee. Filtere nach Anbieter oder Interaktion und öffne eine Fahrt.",
+  },
+  "All providers": {
+    zh: "所有提供方",
+    ja: "すべての提供元",
+    de: "Alle Anbieter",
+  },
+  "All interactions": {
+    zh: "所有互动",
+    ja: "すべての操作",
+    de: "Alle Interaktionen",
+  },
+  "Model provider": {
+    zh: "模型提供方",
+    ja: "モデルの提供元",
+    de: "Modellanbieter",
+  },
+  Interaction: { zh: "互动功能", ja: "操作", de: "Interaktion" },
+  "Speed control": { zh: "调速", ja: "速度調整", de: "Geschwindigkeit" },
+  Sound: { zh: "声音", ja: "サウンド", de: "Ton" },
+  "A pink-haired cyclist rides past little houses and cherry trees in a pastel village.":
+    {
+      zh: "粉发猫娘骑着粉色自行车，经过粉彩小镇里的房屋和樱花树。",
+      ja: "ピンクの髪の乗り手が、桜や小さな家が並ぶパステル色の村を走ります。",
+      de: "Eine rosahaarige Fahrerin radelt an kleinen Häusern und Kirschbäumen in einem pastellfarbenen Dorf vorbei.",
+    },
+  "Switch among cherry-blossom day, peach sunset and starry night. Adjust the speed, ring the bell, pet the rider or save the current scene as SVG.":
+    {
+      zh: "可切换樱花晴日、蜜桃日落和星夜漫游，也能调速、按铃、摸摸头或保存当前场景的 SVG。",
+      ja: "桜の晴天、桃色の夕暮れ、星空を切り替えられます。速度変更、ベル、なでる操作、現在のシーンの SVG 保存もできます。",
+      de: "Wechsle zwischen Kirschblütentag, pfirsichfarbenem Sonnenuntergang und Sternennacht. Passe das Tempo an, klingle, streichle die Fahrerin oder speichere die Szene als SVG.",
+    },
+  "SVG export": { zh: "导出 SVG", ja: "SVG 書き出し", de: "SVG-Export" },
+  "A purple-haired rider on a pink bicycle with a flower-filled basket and lavender hills.":
+    {
+      zh: "紫发猫娘骑着粉色自行车，前车篮装满鲜花，背景是淡紫色山丘。",
+      ja: "紫髪の猫耳の女の子が、花かご付きのピンクの自転車で薄紫の丘を走ります。",
+      de: "Eine lilahaarige Fahrerin auf einem rosa Rad mit Blumenkorb vor violetten Hügeln.",
+    },
+  "Switch among three landscapes, start or stop the ride, ring the bell, or export the selected scene as SVG.":
+    {
+      zh: "可切换三种风景、开始或暂停骑行、按铃，并导出当前配色的 SVG。",
+      ja: "三つの風景を切り替え、走行の開始・停止、ベル、SVG の書き出しができます。",
+      de: "Wechsle die Landschaft, starte oder stoppe die Fahrt, klingle oder exportiere die Szene als SVG.",
+    },
+  "A soft beige and rose-pink scene with a sleepy rider, a blush bicycle and small floating hearts.":
+    {
+      zh: "暖米色和玫瑰粉的画面里，闭着眼的骑手经过漂浮的小爱心。",
+      ja: "ベージュとローズ色の風景を、眠そうな乗り手がピンクの自転車で走ります。",
+      de: "Eine schläfrige Fahrerin auf einem rosa Rad zwischen beigen Hügeln und kleinen Herzen.",
+    },
+  "Watch the wheels turn and the clouds drift through the pastel scene.": {
+    zh: "可以看到自行车车轮转动，云朵在背景中飘过。",
+    ja: "車輪の回転と、雲がゆっくり流れる様子を楽しめます。",
+    de: "Sieh zu, wie sich die Räder drehen und Wolken vorbeiziehen.",
+  },
+  "A softly outlined catgirl with a mint bicycle, a woven basket and a kitten peeking over the rim.":
+    {
+      zh: "柔和线条勾勒出薄荷绿自行车，编织车篮里探出一只小猫。",
+      ja: "やわらかな線で描かれた猫耳の乗り手と、子猫を乗せたミント色の自転車。",
+      de: "Eine sanft gezeichnete Radfahrerin auf einem Minzrad mit einem Kätzchen im Flechtkorb.",
+    },
+  "Change the backdrop color, ring the bell or download the standalone SVG illustration.":
+    {
+      zh: "可切换背景配色、按响车铃，或下载独立 SVG 插画。",
+      ja: "背景色を切り替え、ベルを鳴らし、イラストを SVG としてダウンロードできます。",
+      de: "Wechsle die Hintergrundfarbe, klingle oder lade die eigenständige SVG-Illustration herunter.",
+    },
+  "A mint-green picnic scene with a flower basket, a pink bow and lettering drawn into the SVG.":
+    {
+      zh: "薄荷绿的野餐场景里有花篮、粉色蝴蝶结，插画本身也包含手写字样。",
+      ja: "花かごとピンクのリボンがあるミント色のピクニック風景。文字も SVG に描かれています。",
+      de: "Eine mintgrüne Picknickszene mit Blumenkorb, rosa Schleife und Schriftzug im SVG.",
+    },
+  "Switch between daytime and evening, or download the illustration as SVG.": {
+    zh: "可切换晴天与晚霞，并下载 SVG 插画。",
+    ja: "晴天と夕暮れを切り替え、イラストを SVG でダウンロードできます。",
+    de: "Wechsle zwischen Tag und Abend oder lade die Illustration als SVG herunter.",
+  },
+  "A smiling rider on a mint bicycle in a pink picture-frame scene with drifting petals.":
+    {
+      zh: "粉色相框里，微笑的骑手骑着薄荷绿自行车，花瓣从身旁飘过。",
+      ja: "ピンクの額縁の中を、笑顔の乗り手がミント色の自転車で走ります。",
+      de: "Eine lächelnde Fahrerin auf einem Minzrad in einem rosa Rahmen mit schwebenden Blütenblättern.",
+    },
+  "Pause the animation or ring the bell to reveal a message.": {
+    zh: "可暂停动画，也可以按响车铃触发一句问候。",
+    ja: "アニメーションを一時停止したり、ベルでメッセージを表示したりできます。",
+    de: "Pausiere die Animation oder klingle, um eine Nachricht anzuzeigen.",
+  },
+  "A dark-haired rider on a red bicycle with green wheels, set in a spring cycling-club page.":
+    {
+      zh: "深发骑手戴着花饰，骑着红色车架、绿色车轮的自行车。",
+      ja: "髪に花をつけた乗り手が、緑の車輪の赤い自転車に乗った春のサイクリングクラブのページ。",
+      de: "Eine dunkelhaarige Fahrerin auf einem roten Rad mit grünen Rädern auf einer Frühlingsseite für den Fahrradclub.",
+    },
+  "Explore the illustrated route and cycling-club sections below the main scene.":
+    {
+      zh: "主画面下方还有春日路线和猫咪骑行社栏目。",
+      ja: "メインの絵の下で、春のルートやサイクリングクラブの紹介を見られます。",
+      de: "Unter der Hauptszene findest du die illustrierte Route und den Fahrradclub.",
+    },
+  "A cat mascot and a pink bicycle in a peach-colored illustration, with a matching spring route section.":
+    {
+      zh: "蜜桃色插画里有一只白色猫咪和一辆粉色自行车，下方配有春日路线。",
+      ja: "桃色の風景に白い猫のマスコットとピンクの自転車が描かれ、春のルートが添えられています。",
+      de: "Ein weißes Katzenmaskottchen und ein rosa Rad in einer pfirsichfarbenen Szene mit Frühlingsroute.",
+    },
+  "Cheer for the rider or save the route using the page’s buttons.": {
+    zh: "可点击按钮给小桃打气或收藏路线。",
+    ja: "ボタンで乗り手を応援したり、ルートをお気に入りに入れたりできます。",
+    de: "Feuere die Fahrerin an oder speichere die Route mit den Schaltflächen.",
+  },
+  "A pink-haired rider on a pink bicycle against green hills under a bright blue sky.":
+    {
+      zh: "蓝天和绿丘下，粉发猫娘骑着粉色自行车。",
+      ja: "青空と緑の丘の下で、ピンクの髪の乗り手がピンクの自転車で走ります。",
+      de: "Eine rosahaarige Fahrerin auf einem rosa Fahrrad unter blauem Himmel vor grünen Hügeln.",
+    },
+  "Switch between day, sunset and night, adjust the speed, ring the bell or pet the rider.":
+    {
+      zh: "可切换白天、黄昏与夜晚，也能调速、按铃或摸摸头。",
+      ja: "昼・夕暮れ・夜の切り替え、速度変更、ベル、なでる操作ができます。",
+      de: "Wechsle zwischen Tag, Abend und Nacht, ändere das Tempo, klingle oder streichle die Fahrerin.",
+    },
+  "Scene themes": { zh: "场景主题", ja: "シーンのテーマ", de: "Szenenthemen" },
+  "Clear filters": {
+    zh: "清除筛选",
+    ja: "絞り込みを解除",
+    de: "Filter zurücksetzen",
+  },
+  "Models shown": {
+    zh: "显示的模型",
+    ja: "表示中のモデル",
+    de: "Angezeigte Modelle",
+  },
+  "No rides match these filters.": {
+    zh: "没有符合筛选条件的版本。",
+    ja: "条件に一致する作品はありません。",
+    de: "Keine Fahrt entspricht diesen Filtern.",
+  },
+  "Open ride": { zh: "打开骑行", ja: "作品を開く", de: "Fahrt öffnen" },
+  "Back to model comparison": {
+    zh: "返回模型对比",
+    ja: "モデル比較に戻る",
+    de: "Zurück zum Modellvergleich",
+  },
+  "Switch model": {
+    zh: "切换模型",
+    ja: "モデルを切り替える",
+    de: "Modell wechseln",
+  },
+  "Open demo in a new tab": {
+    zh: "在新标签页打开演示",
+    ja: "デモを新しいタブで開く",
+    de: "Demo in einem neuen Tab öffnen",
+  },
+  "Download the SVG and JavaScript source": {
+    zh: "下载 SVG 和 JavaScript 源码",
+    ja: "SVG と JavaScript のソースをダウンロード",
+    de: "SVG- und JavaScript-Quellcode herunterladen",
+  },
+  "Original prompt": {
+    zh: "原始提示词",
+    ja: "元のプロンプト",
+    de: "Ursprünglicher Prompt",
+  },
+  "Prompt translation": {
+    zh: "提示词译文",
+    ja: "プロンプトの翻訳",
+    de: "Übersetzung des Prompts",
+  },
+  [meowRide.prompt]: {
+    zh: "帮我做一个可爱的网页，用 SVG 展示猫娘骑自行车。",
+    ja: "猫耳の女の子が自転車に乗っている様子を SVG で描いた、かわいいウェブページを作ってください。",
+    de: "Erstelle mir eine niedliche Webseite mit einer SVG-Illustration, die ein Katzenmädchen auf einem Fahrrad zeigt.",
+  },
+  "Meow Ride models": {
+    zh: "喵喵骑行模型",
+    ja: "にゃんこサイクリングのモデル",
+    de: "Modelle für die Miau-Radtour",
+  },
+  "Open ride by {model}": {
+    zh: "打开 {model} 的骑行演示",
+    ja: "{model} の作品を開く",
+    de: "Fahrt von {model} öffnen",
+  },
+  "A pink cat in a mint dress rides a pink bicycle with a yellow basket across green hills.":
+    {
+      zh: "一只穿着薄荷绿连衣裙的粉色猫咪，骑着带黄色车篮的粉色自行车穿过绿丘。",
+      ja: "ミント色のワンピースを着たピンクの猫が、黄色いかご付きのピンクの自転車で緑の丘を走ります。",
+      de: "Eine rosa Katze im mintgrünen Kleid fährt auf einem rosa Fahrrad mit gelbem Korb über grüne Hügel.",
+    },
+  "Switch between sunshine and dusk, adjust the cycling animation, or tap the meow button for a message.":
+    {
+      zh: "可以切换晴天和黄昏、调整骑行动画速度，或点击猫叫按钮查看消息。",
+      ja: "晴れと夕暮れを切り替えたり、走行アニメーションの速さを変えたり、鳴き声ボタンを押してメッセージを表示したりできます。",
+      de: "Wechsle zwischen Sonnenschein und Dämmerung, ändere das Tempo oder tippe für eine Nachricht auf den Miau-Knopf.",
+    },
+  "A short-haired catgirl on a pink bicycle with a flower basket rides through rolling green hills.":
+    {
+      zh: "短发猫娘骑着带花篮的粉色自行车，穿过起伏的绿丘。",
+      ja: "短い髪の猫耳の女の子が、花かご付きのピンクの自転車で緑の丘を走ります。",
+      de: "Ein kurzhaariges Katzenmädchen fährt auf einem rosa Fahrrad mit Blumenkorb durch sanfte grüne Hügel.",
+    },
+  "Switch between day and night, adjust the cycling speed, or ring the bell to make the stars sparkle.":
+    {
+      zh: "可以切换白天和夜晚、调整骑行速度，或按响车铃让星星闪烁。",
+      ja: "昼と夜を切り替えたり、走る速さを変えたり、ベルを鳴らして星をきらめかせたりできます。",
+      de: "Wechsle zwischen Tag und Nacht, ändere das Tempo oder bringe die Sterne mit der Klingel zum Funkeln.",
+    },
+  "A storybook countryside with layered scenery, a windmill and a kitten riding in the basket.":
+    {
+      zh: "绘本风乡间小路，带有多层景深、远处的风车和坐在车篮里的小猫。",
+      ja: "風車とカゴの子猫がいる、奥行きのある絵本風の田園風景。",
+      de: "Eine Bilderbuchlandschaft mit mehreren Ebenen, Windmühle und einem Kätzchen im Korb.",
+    },
+  "A cherry-blossom scene with a mint bicycle, four landscapes and swappable rider colors.":
+    {
+      zh: "樱花背景和薄荷色自行车，可在四种场景间切换，也可以更换骑手配色。",
+      ja: "桜とミント色の自転車。四つの風景と配色を切り替えられます。",
+      de: "Kirschblüten, ein mintfarbenes Fahrrad und vier Landschaften mit wechselbaren Farben.",
+    },
+  "A bright picture-book road with rounded green hills, a blue bicycle and a yellow scarf.":
+    {
+      zh: "明亮的绘本道路，搭配圆润的绿丘、蓝色自行车和黄色围巾。",
+      ja: "丸い緑の丘、青い自転車、黄色いマフラーの明るい絵本風景。",
+      de: "Eine helle Bilderbuchszene mit grünen Hügeln, blauem Fahrrad und gelbem Schal.",
+    },
+  "A pastel spring road with a pink bicycle and looping petals, hearts and pedaling.":
+    {
+      zh: "粉彩春景和粉色单车，花瓣、爱心和踩踏动作持续循环。",
+      ja: "ピンクの自転車に、花びらやハートが舞い続ける春の風景。",
+      de: "Eine pastellfarbene Frühlingsstraße mit rosa Fahrrad, Blütenblättern und Herzen.",
+    },
+  "A mint bicycle and dark-haired rider drawn in simple shapes against a lavender sky.":
+    {
+      zh: "用简洁色块绘制的深发骑手和薄荷色单车，背景是淡紫色天空。",
+      ja: "薄紫の空の下、黒髪の乗り手とミント色の自転車をシンプルな形で表現。",
+      de: "Eine dunkelhaarige Figur auf einem mintfarbenen Rad vor lavendelfarbenem Himmel.",
+    },
+  "Pause the ride, change its speed, play music or ring the bell.": {
+    zh: "可以暂停或调速，也可以播放音乐和按铃。",
+    ja: "一時停止や速度変更のほか、音楽やベルを鳴らせます。",
+    de: "Pausiere die Fahrt, ändere das Tempo, spiele Musik oder klingle.",
+  },
+  "Switch scenes and colors, ring the bell or use a fish boost to speed up.": {
+    zh: "可以切换场景和配色、按铃，或用小鱼干加速。",
+    ja: "風景と色を変更したり、ベルや魚のブーストを使ったりできます。",
+    de: "Wechsle Szene und Farben, klingle oder beschleunige mit einem Fisch.",
+  },
+  "Change the speed, ring the bell or play a meow.": {
+    zh: "可以调速、按铃，也可以播放一声猫叫。",
+    ja: "速度を変え、ベルや猫の鳴き声を鳴らせます。",
+    de: "Ändere das Tempo, klingle oder spiele ein Miauen ab.",
+  },
+  "Watch the continuous loop of the rider and the passing scenery.": {
+    zh: "观看骑手和沿途风景连续循环。",
+    ja: "走り続ける乗り手と流れる景色を眺められます。",
+    de: "Sieh zu, wie Fahrerin und Landschaft in einer Schleife vorbeiziehen.",
+  },
+  "Pause and resume the ride or hover over the scene for an extra animation.": {
+    zh: "可以暂停和继续骑行，将鼠标移到画面上还能看到额外动画。",
+    ja: "一時停止と再開ができ、マウスを重ねると別の動きが見られます。",
+    de: "Pausiere die Fahrt oder bewege die Maus über die Szene für eine zusätzliche Animation.",
+  },
+  "Meow Ride": {
+    zh: "喵喵骑行",
+    ja: "にゃんこサイクリング",
+    de: "Miau-Radtour",
+  },
+  Animation: { zh: "动画", ja: "アニメーション", de: "Animation" },
+  SVG: { zh: "SVG", ja: "SVG", de: "SVG" },
   "Image Palette": {
     zh: "图片配色",
     ja: "画像の配色",

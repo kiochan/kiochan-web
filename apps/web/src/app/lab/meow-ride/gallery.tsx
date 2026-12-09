@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { Localized } from "@/components/language-provider";
+import { Localized, useLanguage } from "@/components/language-provider";
 import { ArrowIcon } from "@/components/site-shell";
 import { meowRide, meowRidePath } from "@/content/site";
 
@@ -150,22 +150,28 @@ export function MeowRideCards({
   models: readonly Model[];
   suffix?: string;
 }) {
+  const { t } = useLanguage();
+
   return (
     <ul
       className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
-      aria-label="Meow Ride models"
+      aria-label={t("Meow Ride models")}
     >
       {models.map((model) => (
         <li key={model.slug} id={model.slug} className="scroll-mt-24">
           <article className="flex h-full flex-col overflow-hidden rounded-xl border border-edge bg-surface">
             <Link
               href={meowRidePath(model.slug) + suffix}
-              aria-label={`Open ride by ${model.name}`}
+              aria-label={t("Open ride by {model}").replace(
+                "{model}",
+                () => model.name,
+              )}
               className="relative block aspect-[1200/630] overflow-hidden bg-surface-muted focus-visible:outline-offset-[-4px]"
             >
               <Image
                 src={`/${model.asset}.png`}
                 alt={model.imageAlt}
+                lang="en"
                 fill
                 unoptimized
                 className="object-cover"

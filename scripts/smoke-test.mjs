@@ -315,7 +315,11 @@ async function verify() {
       );
       assert.ok(body.includes("Open demo in a new tab"), path);
       assert.ok(body.includes(`href="${galleryPath}#${slug}"`), path);
-      assert.match(body, /Original prompt \(English translation\)/, path);
+      assert.match(
+        body,
+        /<figcaption\b[^>]*>Original prompt<\/figcaption>/,
+        path,
+      );
       assert.match(
         body,
         /Make me a cute webpage using SVG that shows a catgirl riding a bicycle\./,

@@ -6,6 +6,7 @@ import { experiments } from "../apps/web/src/content/lab.ts";
 import {
   about,
   home,
+  meowRide,
   notes,
   panelTools,
   translations,
@@ -202,14 +203,12 @@ test("editorial cards and detail pages have complete translations", () => {
         ...section.paragraphs,
       ]),
     ]),
-    ...experiments
-      .filter((experiment) => experiment.slug !== "meow-ride")
-      .flatMap((experiment) => [
-        experiment.name,
-        experiment.description,
-        experiment.category,
-        ...experiment.tags,
-      ]),
+    ...experiments.flatMap((experiment) => [
+      experiment.name,
+      experiment.description,
+      experiment.category,
+      ...experiment.tags,
+    ]),
     "Lab sidebar",
     "Lab projects",
     "React · Local files",
@@ -218,5 +217,27 @@ test("editorial cards and detail pages have complete translations", () => {
   for (const phrase of phrases) {
     if (phrase === "Live2D") continue;
     assert.ok(translations[phrase], `Missing translation: ${phrase}`);
+  }
+});
+
+test("Meow Ride has translations for its prompt and all model descriptions", () => {
+  const phrases = [
+    meowRide.prompt,
+    "Original prompt",
+    "Prompt translation",
+    ...meowRide.interactions,
+    ...meowRide.models.flatMap(({ description, highlights }) => [
+      description,
+      highlights,
+    ]),
+  ];
+  for (const phrase of phrases) {
+    for (const language of translatedLanguages) {
+      assert.ok(
+        translations[phrase]?.[language]?.trim(),
+        `${language}: ${phrase}`,
+      );
+      assert.notEqual(translations[phrase][language], phrase);
+    }
   }
 });

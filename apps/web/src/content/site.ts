@@ -29,7 +29,7 @@ export const meowRide = {
     },
     {
       slug: "carbon",
-      name: "Gemini 4 Carbon",
+      name: "Gemini 4 Carbon Medium",
       provider: "Google",
       tool: "Google Antigravity",
       asset: "meow-ride-carbon",
@@ -43,7 +43,7 @@ export const meowRide = {
     },
     {
       slug: "opus",
-      name: "Claude Opus 5.5",
+      name: "Claude Opus 5.5 Medium",
       provider: "Anthropic",
       tool: "Anthropic Claude Code",
       asset: "kitty-cycle",
@@ -56,7 +56,7 @@ export const meowRide = {
     },
     {
       slug: "sonnet",
-      name: "Claude Sonnet 5.5",
+      name: "Claude Sonnet 5.5 Medium",
       provider: "Anthropic",
       tool: "Anthropic Claude Code",
       asset: "meow-ride-sonnet",
@@ -70,7 +70,7 @@ export const meowRide = {
     },
     {
       slug: "haiku",
-      name: "Claude Haiku 5.5",
+      name: "Claude Haiku 5.5 Medium",
       provider: "Anthropic",
       tool: "Claude Code",
       asset: "meow-ride-haiku",

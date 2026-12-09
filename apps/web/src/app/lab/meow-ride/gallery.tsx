@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "@bprogress/next/app";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -36,6 +37,63 @@ function readFilters(params: Pick<URLSearchParams, "get">) {
 
 function filterSuffix(filters: URLSearchParams) {
   return filters.size ? `?${filters}` : "";
+}
+
+function matchesFilters(model: Model, filters: URLSearchParams) {
+  const provider = filters.get("provider");
+  const interaction = filters.get("interaction");
+  return (
+    (!provider || provider === model.provider) &&
+    (!interaction || model.interactions.some((value) => value === interaction))
+  );
+}
+
+export function MeowRideModelSelect({
+  slug,
+  onSelect,
+}: {
+  slug: string;
+  onSelect?: (slug: string) => void;
+}) {
+  return (
+    <label className="flex min-w-0 max-w-full flex-col gap-1 text-sm font-medium">
+      <Localized text="Switch model" />
+      <select
+        name="model"
+        className="h-10 max-w-full rounded-md border border-edge bg-surface px-3 text-ink"
+        value={slug}
+        disabled={!onSelect}
+        onChange={(event) => onSelect?.(event.currentTarget.value)}
+      >
+        {meowRide.providers.map((provider) => (
+          <optgroup key={provider} label={provider}>
+            {meowRide.models
+              .filter((model) => model.provider === provider)
+              .map((model) => (
+                <option key={model.slug} value={model.slug}>
+                  {model.name}
+                </option>
+              ))}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export function MeowRideModelSwitch({ slug }: { slug: string }) {
+  const router = useRouter();
+  const filters = readFilters(useSearchParams());
+  return (
+    <MeowRideModelSelect
+      slug={slug}
+      onSelect={(nextSlug) => {
+        router.push(meowRidePath(nextSlug) + filterSuffix(filters), {
+          scroll: false,
+        });
+      }}
+    />
+  );
 }
 
 export function MeowRideCards({
@@ -99,13 +157,8 @@ export function MeowRideCards({
 
 export function MeowRideFilters() {
   const filters = readFilters(useSearchParams());
-  const provider = filters.get("provider");
-  const interaction = filters.get("interaction");
-  const models = meowRide.models.filter(
-    (model) =>
-      (!provider || provider === model.provider) &&
-      (!interaction ||
-        model.interactions.some((value) => value === interaction)),
+  const models = meowRide.models.filter((model) =>
+    matchesFilters(model, filters),
   );
 
   function updateFilters(next: URLSearchParams) {
@@ -165,9 +218,13 @@ export function MeowRideFilters() {
 }
 
 export function MeowRideBack({ slug }: { slug: string }) {
-  const params = useSearchParams();
+  const filters = readFilters(useSearchParams());
+  const model = meowRide.models.find((entry) => entry.slug === slug);
   return (
-    <MeowRideBackLink slug={slug} suffix={filterSuffix(readFilters(params))} />
+    <MeowRideBackLink
+      slug={model && matchesFilters(model, filters) ? slug : undefined}
+      suffix={filterSuffix(filters)}
+    />
   );
 }
 
@@ -175,12 +232,12 @@ export function MeowRideBackLink({
   slug,
   suffix = "",
 }: {
-  slug: string;
+  slug?: string;
   suffix?: string;
 }) {
   return (
     <Link
-      href={`${meowRide.path}${suffix}#${slug}`}
+      href={meowRide.path + suffix + (slug ? `#${slug}` : "")}
       className="inline-flex items-center gap-2 text-sm font-medium text-brand text-link"
     >
       <span className="rotate-180">

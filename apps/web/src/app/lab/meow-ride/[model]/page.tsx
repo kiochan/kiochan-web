@@ -6,7 +6,13 @@ import { StructuredData } from "@/components/structured-data";
 import { Button } from "@/components/ui/button";
 import { meowRide, meowRidePath, publicSections } from "@/content/site";
 import { breadcrumb, pageMetadata } from "@/lib/seo";
-import { MeowRideBack, MeowRideBackLink } from "../gallery";
+import {
+  MeowRideBack,
+  MeowRideBackLink,
+  MeowRideModelSelect,
+  MeowRideModelSwitch,
+} from "../gallery";
+import { MeowRideOriginalPrompt } from "../original-prompt";
 import MeowRideRuntime from "../runtime";
 
 type Props = { params: Promise<{ model: string }> };
@@ -61,16 +67,22 @@ export default async function ModelPage({ params }: Props) {
           <h1 className="mt-3 text-4xl font-medium tracking-tight">
             {model.name}
           </h1>
+          <MeowRideOriginalPrompt />
           <p className="mt-3 max-w-3xl text-ink-muted">
             <Localized text={model.highlights} />
           </p>
         </div>
-        <Button asChild size="lg" variant="outline">
-          <a href={sourceUrl} target="_blank" rel="noopener">
-            <Localized text="Open demo in a new tab" />
-            <ArrowIcon diagonal />
-          </a>
-        </Button>
+        <div className="ml-auto flex max-w-full flex-wrap items-end justify-end gap-3">
+          <Button asChild size="lg" variant="outline">
+            <a href={sourceUrl} target="_blank" rel="noopener">
+              <Localized text="Open demo in a new tab" />
+              <ArrowIcon diagonal />
+            </a>
+          </Button>
+          <Suspense fallback={<MeowRideModelSelect slug={model.slug} />}>
+            <MeowRideModelSwitch slug={model.slug} />
+          </Suspense>
+        </div>
       </header>
       <MeowRideRuntime
         asset={model.asset}
@@ -81,14 +93,6 @@ export default async function ModelPage({ params }: Props) {
           <Localized text="Download the SVG and JavaScript source" />
         </a>
       </p>
-      <figure className="mt-8 border-l-2 border-edge pl-4">
-        <figcaption className="text-sm text-ink-muted">
-          <Localized text="Original prompt" />
-        </figcaption>
-        <blockquote lang="en" className="mt-1 whitespace-pre-wrap leading-7">
-          {meowRide.prompt}
-        </blockquote>
-      </figure>
     </article>
   );
 }

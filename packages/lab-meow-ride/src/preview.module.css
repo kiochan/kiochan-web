@@ -1,0 +1,63 @@
+.sun {
+  fill: var(--kio-color-note);
+}
+
+.clouds {
+  stroke: var(--kio-color-border);
+}
+
+.basket {
+  fill: var(--kio-color-note);
+  stroke: var(--kio-color-accent);
+}
+
+.flowers {
+  stroke: var(--kio-color-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.hair {
+  stroke: var(--kio-color-accent);
+}
+
+.outline {
+  stroke: var(--kio-color-text);
+}
+
+.jersey {
+  fill: color-mix(in srgb, currentColor 25%, var(--kio-color-surface));
+  stroke: currentColor;
+}
+
+.face {
+  fill: var(--kio-color-surface);
+  stroke: var(--kio-color-text);
+}
+
+.fringe {
+  fill: var(--kio-color-accent);
+  stroke: var(--kio-color-text);
+}
+
+.spokes {
+  animation-name: roll;
+  animation-duration: 1.65s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes roll {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spokes {
+    animation: none;
+  }
+}

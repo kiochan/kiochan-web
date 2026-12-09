@@ -5,6 +5,9 @@ import {
   type ComparisonTopic,
   comparisonTopics,
   type MetroEvidenceKind,
+  type MetroReview,
+  type MetroScope,
+  type MetroVerdict,
   metroEvidenceKinds,
   type PracticeRule,
 } from "@/content/site";
@@ -18,15 +21,45 @@ import {
 type Rule = Omit<PracticeRule, "summary" | "source"> & {
   summary: string;
   href: string;
+  archivedHref?: string;
   sourceLabel: string;
 };
 export type ComparisonCity = {
   id: string;
   center: Centre;
   name: string;
+  review?: Omit<MetroReview, "source"> & {
+    source: { href: string; label: string };
+  };
   rules: Rule[];
   context: ReactNode;
   venue?: string;
+};
+
+const eastAsia: Centre = [87, 36];
+const americas: Centre = [-52, 18];
+type Ruling = Rule & { status: MetroVerdict };
+function getRuling(city: ComparisonCity, scope: MetroScope) {
+  return city.rules.find(
+    (rule): rule is Ruling =>
+      rule.authority === "operator" &&
+      rule.topics.includes("metro") &&
+      rule.metroScope === scope &&
+      rule.status !== "guide",
+  );
+}
+function currentRules(matched: Rule[], scope?: MetroScope) {
+  return scope
+    ? matched.filter(
+        (rule) => rule.authority === "event" || rule.metroScope === scope,
+      )
+    : matched;
+}
+type CityRow = {
+  city: ComparisonCity;
+  matched: Rule[];
+  category: MetroEvidenceKind | undefined;
+  ruling: Ruling | undefined;
 };
 
 function entryContext(
@@ -73,6 +106,11 @@ function Source({ rule, copy }: { rule: Rule; copy: Copy }) {
       <a className="text-link text-sm" href={rule.href}>
         {rule.sourceLabel} ↗
       </a>
+      {rule.archivedHref && (
+        <a className="text-link ms-3 text-sm" href={rule.archivedHref}>
+          {copy.sourceArchive} ↗
+        </a>
+      )}
     </div>
   );
 }
@@ -85,43 +123,59 @@ export function CityComparison({
   copy: Copy;
 }) {
   const [topic, setTopic] = useState<ComparisonTopic>("metro");
-  const [knownOnly, setKnownOnly] = useState(false);
+  const [scope, setScope] = useState<MetroScope>("ordinary");
+  const [verdict, setVerdict] = useState<MetroVerdict | "allCities">(
+    "allCities",
+  );
   const [selectedId, setSelectedId] = useState("");
   const [tableVisit, setTableVisit] = useState(0);
-  const [metroFilter, setMetroFilter] = useState<
-    MetroEvidenceKind | "allCities"
-  >("allCities");
-  const rows = cities.map((city) => ({
-    city,
-    matched: city.rules.filter((rule) => rule.topics.includes(topic)),
-    category: metroEvidenceKinds.find((kind) =>
+  const metro = topic === "metro";
+  const rows = cities.map((city) => {
+    const matched = city.rules.filter((rule) => rule.topics.includes(topic));
+    const category = metroEvidenceKinds.find((kind) =>
       city.rules.some(
         (rule) => rule.authority === "operator" && rule.metroEvidence === kind,
       ),
-    ),
-  }));
-  const covered = rows.filter((row) => row.matched.length);
-  const remaining = rows.filter((row) => !row.matched.length);
-  const visible =
-    topic === "metro"
-      ? rows.filter(
-          (row) => metroFilter === "allCities" || row.category === metroFilter,
-        )
-      : [...covered, ...(knownOnly ? [] : remaining)];
-  const points: GlobePoint[] = visible.map(({ city, category, matched }) => ({
+    );
+    const ruling = getRuling(city, scope);
+    return { city, matched, category, ruling };
+  });
+  const eligible = rows.filter((row) =>
+    metro ? row.ruling : row.matched.length,
+  );
+  const visible = eligible.filter(
+    (row) =>
+      !metro || verdict === "allCities" || row.ruling?.status === verdict,
+  );
+  const points: GlobePoint[] = visible.map(({ city, ruling }) => ({
     id: city.id,
     name: city.name,
     center: city.center,
-    kind:
-      topic === "metro" && category
-        ? category
-        : matched.length
-          ? "globeDocumented"
-          : "missing",
+    kind: metro && ruling ? ruling.status : "globeDocumented",
   }));
   const selected = visible.find(({ city }) => city.id === selectedId);
+  const selectedRules = selected
+    ? currentRules(selected.matched, metro ? scope : undefined)
+    : [];
   const selectedVenue =
-    selected && entryContext(selected.city, topic, selected.matched);
+    selected && entryContext(selected.city, topic, selectedRules);
+  const ordinaryCount = cities.filter((city) =>
+    getRuling(city, "ordinary"),
+  ).length;
+  const occasionCount = cities.filter((city) =>
+    getRuling(city, "occasion"),
+  ).length;
+  const noMetro = rows.filter((row) => row.category === "network").length;
+  const unknown = cities.filter(
+    (city) =>
+      !getRuling(city, "ordinary") &&
+      !city.rules.some((rule) => rule.metroEvidence === "network"),
+  ).length;
+  const reviews = cities.filter((city) => city.review);
+  const locate = (city: ComparisonCity) => {
+    setSelectedId(city.id);
+    setTableVisit((value) => value + 1);
+  };
   return (
     <div className="mt-6">
       <div className="rounded-2xl border border-edge bg-surface-muted p-4 sm:p-5">
@@ -132,7 +186,11 @@ export function CityComparison({
           id="practice-topic"
           className="mt-2 w-full min-w-0 rounded-lg border border-edge bg-surface px-3 py-2.5 text-base font-semibold sm:w-auto sm:max-w-full"
           value={topic}
-          onChange={(event) => setTopic(event.target.value as ComparisonTopic)}
+          onChange={(event) => {
+            setTopic(event.target.value as ComparisonTopic);
+            setSelectedId("");
+            setVerdict("allCities");
+          }}
         >
           {comparisonTopics.map((key) => (
             <option key={key} value={key}>
@@ -140,55 +198,6 @@ export function CityComparison({
             </option>
           ))}
         </select>
-        {topic === "metro" ? (
-          <fieldset className="mt-4 border-t border-edge pt-2">
-            <legend className="px-1 text-sm font-semibold">
-              {copy.metroScope}
-            </legend>
-            <div className="flex flex-wrap gap-2">
-              {(["allCities", ...metroEvidenceKinds] as const).map((kind) => (
-                <button
-                  key={kind}
-                  type="button"
-                  aria-pressed={metroFilter === kind}
-                  onClick={() => setMetroFilter(kind)}
-                  className="rounded-lg border border-edge bg-surface px-3 py-1.5 text-start text-sm aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
-                >
-                  {copy[kind]}{" "}
-                  <strong className="ms-1 tabular-nums">
-                    {kind === "allCities"
-                      ? rows.length
-                      : rows.filter((row) => row.category === kind).length}
-                  </strong>
-                </button>
-              ))}
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              {copy.metroMethod}
-            </p>
-            <p className="sr-only" aria-live="polite">
-              {copy.results} {visible.length}
-            </p>
-          </fieldset>
-        ) : (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-edge pt-3 text-sm">
-            <p aria-live="polite">
-              {copy.coverage}{" "}
-              <strong className="ms-1 tabular-nums">
-                {covered.length} / {cities.length}
-              </strong>
-            </p>
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                className="size-4 accent-[var(--kio-color-brand)]"
-                checked={knownOnly}
-                onChange={(event) => setKnownOnly(event.target.checked)}
-              />
-              {copy.known}
-            </label>
-          </div>
-        )}
       </div>
       <CityGlobe
         key={tableVisit}
@@ -196,6 +205,61 @@ export function CityComparison({
         selected={points.find((point) => point.id === selectedId)}
         onSelect={setSelectedId}
         copy={copy}
+        metro={metro}
+        recommendedCentre={
+          metro ? (scope === "ordinary" ? eastAsia : americas) : undefined
+        }
+        filters={
+          metro && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap gap-2">
+                {(["ordinary", "occasion"] as const).map((key) => (
+                  <button
+                    type="button"
+                    key={key}
+                    aria-pressed={scope === key}
+                    className="rounded-lg border border-edge px-3 py-1.5 text-sm font-semibold aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
+                    onClick={() => {
+                      setScope(key);
+                      setSelectedId("");
+                      setVerdict("allCities");
+                    }}
+                  >
+                    {copy[key]} ·{" "}
+                    {key === "ordinary" ? ordinaryCount : occasionCount}
+                  </button>
+                ))}
+              </div>
+              <p className="text-sm leading-relaxed text-ink-muted">
+                {copy.rulingMethod}
+              </p>
+              {/* biome-ignore lint/a11y/useValidAnchor: Navigate to the city archive and open its native disclosure. */}
+              <a
+                className="text-link text-sm"
+                href="#metro-city-archive"
+                onClick={() => {
+                  const review = document.querySelector<HTMLDetailsElement>(
+                    "#metro-city-archive",
+                  );
+                  if (review) review.open = true;
+                }}
+              >
+                {copy.ordinary} · {copy.unresolved} {unknown} · {copy.network}{" "}
+                {noMetro} ↓
+              </a>
+            </div>
+          )
+        }
+        verdict={verdict}
+        onVerdict={(value) => {
+          setVerdict(value);
+          setSelectedId("");
+        }}
+        allPoints={eligible.map(({ city, ruling }) => ({
+          id: city.id,
+          name: city.name,
+          kind: metro && ruling ? ruling.status : "globeDocumented",
+        }))}
       >
         {selected && (
           <div
@@ -203,7 +267,14 @@ export function CityComparison({
             className="border-t border-edge bg-surface-muted p-4 sm:px-6"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h4 className="text-xl font-semibold">{selected.city.name}</h4>
+              <h4 className="text-xl font-semibold">
+                {selected.city.name}
+                {metro && selected.ruling && (
+                  <span className="ms-2 text-sm font-medium">
+                    {copy[selected.ruling.status]} · {copy[scope]}
+                  </span>
+                )}
+              </h4>
               <a
                 className="text-link text-sm"
                 href={`#practice-city-${selected.city.id}`}
@@ -222,7 +293,7 @@ export function CityComparison({
                 const entry = authority === "event" && selectedVenue;
                 const rules = entry
                   ? [entry]
-                  : selected.matched.filter(
+                  : selectedRules.filter(
                       (rule) => rule.authority === authority,
                     );
                 return (
@@ -249,163 +320,267 @@ export function CityComparison({
           </div>
         )}
       </CityGlobe>
-      <table className="mt-5 block w-full table-fixed border-separate border-spacing-0 text-start sm:table">
-        <caption className="sr-only">{copy[topic]}</caption>
-        <thead className="sr-only sm:not-sr-only sm:table-header-group">
-          <tr className="text-start text-sm">
-            <th
-              scope="col"
-              className="w-1/5 border-b-2 border-edge px-2 py-3 text-start"
-            >
-              {copy.city}
-            </th>
-            <th
-              scope="col"
-              className="border-b-2 border-edge px-3 py-3 text-start"
-            >
-              {copy.operator}
-            </th>
-            <th
-              scope="col"
-              className="border-b-2 border-edge px-3 py-3 text-start"
-            >
-              {copy.event}
-            </th>
-          </tr>
-        </thead>
-        {visible.map(({ city, matched, category }) => {
-          const venueContext = entryContext(city, topic, matched);
-          const other = city.rules.filter(
-            (rule) => !rule.topics.includes(topic) && rule !== venueContext,
-          );
-          return (
-            <tbody
-              key={city.id}
-              id={`practice-city-${city.id}`}
-              data-city={city.id}
-              data-metro-category={category}
-              className="block scroll-mt-24 border-b border-edge py-4 sm:table-row-group"
-            >
-              <tr className="block align-top sm:table-row">
-                <th
-                  scope="row"
-                  className="block px-2 pb-2 text-start font-semibold sm:table-cell sm:pt-4"
-                >
-                  {city.name}
-                  {/* biome-ignore lint/a11y/useValidAnchor: This link navigates to the globe section and selects the corresponding city. */}
-                  <a
-                    className="text-link mt-1 block w-fit text-xs font-normal"
-                    href="#practice-globe"
-                    onClick={() => {
-                      setSelectedId(city.id);
-                      setTableVisit((value) => value + 1);
-                    }}
-                  >
-                    {copy.globeOnMap}
-                    <span className="sr-only"> · {city.name}</span>
-                  </a>
-                </th>
-                {(["operator", "event"] as const).map((authority) => {
-                  let answers = matched.filter(
-                    (rule) => rule.authority === authority,
-                  );
-                  const venueOnly = authority === "event" && venueContext;
-                  if (venueOnly) answers = [venueOnly];
-                  if (
-                    topic === "metro" &&
-                    category === "network" &&
-                    authority === "operator"
-                  )
-                    answers = answers.slice(0, 1);
-                  return (
-                    <td
-                      key={authority}
-                      data-authority={authority}
-                      className="block px-2 py-2 text-sm sm:table-cell sm:px-3 sm:pt-4"
+      <CityTable
+        rows={visible}
+        topic={topic}
+        scope={metro ? scope : undefined}
+        copy={copy}
+        locate={locate}
+      />
+      {metro && (
+        <>
+          <details
+            id="metro-review-notes"
+            className="my-3 scroll-mt-24 rounded-xl border border-edge bg-surface p-4"
+          >
+            <summary className="cursor-pointer font-semibold">
+              {copy.review25} · {reviews.length}
+            </summary>
+            <p className="my-3 text-sm text-ink-muted">{copy.reviewNotes}</p>
+            <ul className="grid gap-3 md:grid-cols-2">
+              {reviews.map(
+                ({ id, name, review, rules }) =>
+                  review && (
+                    <li
+                      key={id}
+                      className="min-w-0 border-t border-edge pt-2 text-sm"
                     >
-                      <span className="mb-1 block text-xs font-semibold text-ink-muted sm:hidden">
-                        {copy[authority]}
-                      </span>
-                      {answers.length ? (
-                        answers.map((rule) => (
-                          <div
+                      <strong>{name}</strong> ·{" "}
+                      {
+                        copy[
+                          rules.some((rule) => rule.metroScope === "occasion")
+                            ? "occasion"
+                            : "unresolved"
+                        ]
+                      }
+                      <p className="my-1 text-xs text-ink-muted">
+                        {copy.reviewTerms} ·{" "}
+                        <bdi lang={review.language} translate="no">
+                          {review.terms}
+                        </bdi>
+                      </p>
+                      {rules
+                        .filter((rule) => rule.href === review.source.href)
+                        .slice(0, 1)
+                        .map((rule) => (
+                          <blockquote
                             key={rule.quote}
-                            className={`mb-2 border-s-[3px] ps-3 last:mb-0 ${borders[rule.metroEvidence === "general" || rule.metroEvidence === "network" || rule.metroEvidence === "archive" ? rule.metroEvidence : rule.status]}`}
+                            lang={rule.language}
+                            translate="no"
+                            dir="auto"
+                            className="my-2 border-s-2 border-edge ps-3 leading-relaxed"
                           >
-                            <p className="font-semibold">
-                              {venueOnly
-                                ? copy.entryOnly
-                                : copy[rule.metroEvidence ?? rule.status]}{" "}
-                              <span className="font-normal text-ink-muted">
-                                · {rule.actor}
-                              </span>
-                            </p>
-                            <p className="mt-1 leading-relaxed">
-                              {rule.summary}
-                            </p>
-                          </div>
-                        ))
-                      ) : (
-                        <span className="text-ink-muted">{copy.missing}</span>
+                            {rule.quote}
+                          </blockquote>
+                        ))}
+                      <a className="text-link" href={review.source.href}>
+                        {review.source.label} ↗
+                      </a>
+                      {review.extra && (
+                        <p className="mt-1">
+                          {copy[review.extra[2]]} ·{" "}
+                          <a className="text-link" href={review.extra[1]}>
+                            {review.extra[0]} ↗
+                          </a>
+                        </p>
                       )}
-                    </td>
-                  );
-                })}
-              </tr>
-              <tr className="block sm:table-row">
-                <td
-                  colSpan={3}
-                  className="block px-2 sm:table-cell sm:border-b sm:border-edge sm:pb-3"
-                >
-                  <details className="group mt-1">
-                    <summary className="w-fit cursor-pointer py-1 text-sm font-semibold text-brand underline underline-offset-4">
-                      {copy.evidence}
-                      <span className="sr-only"> · {city.name}</span>
-                    </summary>
-                    <div className="mt-2 space-y-4 rounded-xl border border-edge bg-surface p-4">
-                      {matched.map((rule) => (
-                        <Source key={rule.quote} rule={rule} copy={copy} />
-                      ))}
-                      {venueContext && (
-                        <div>
-                          <h3 className="mb-2 font-semibold">
-                            {copy.entryOnly}
-                          </h3>
-                          <Source rule={venueContext} copy={copy} />
-                        </div>
-                      )}
-                      {other.length > 0 && (
-                        <div className="space-y-4">
-                          <h3 className="font-semibold">{copy.other}</h3>
-                          {other.map((rule) => (
-                            <Source key={rule.quote} rule={rule} copy={copy} />
-                          ))}
-                        </div>
-                      )}
-                      {city.venue && (
-                        <a
-                          className="text-link block text-sm"
-                          href={city.venue}
-                        >
-                          {copy.venue} ↗
-                        </a>
-                      )}
-                      {city.context && (
-                        <details className="border-t border-edge pt-2">
-                          <summary className="w-fit cursor-pointer text-sm font-medium">
-                            {copy.context}
-                          </summary>
-                          {city.context}
-                        </details>
-                      )}
-                    </div>
-                  </details>
-                </td>
-              </tr>
-            </tbody>
-          );
-        })}
-      </table>
+                    </li>
+                  ),
+              )}
+            </ul>
+          </details>
+          <details
+            id="metro-city-archive"
+            className="scroll-mt-24 rounded-xl border border-edge bg-surface p-4"
+          >
+            <summary className="cursor-pointer font-semibold">
+              {copy.archiveList} · {rows.length - visible.length}
+            </summary>
+            <CityTable
+              rows={rows.filter(
+                (row) => !points.some((point) => point.id === row.city.id),
+              )}
+              topic={topic}
+              copy={copy}
+            />
+          </details>
+        </>
+      )}
     </div>
+  );
+}
+
+function CityTable({
+  rows,
+  topic,
+  scope,
+  copy,
+  locate,
+}: {
+  rows: CityRow[];
+  topic: ComparisonTopic;
+  scope?: MetroScope;
+  copy: Copy;
+  locate?: (city: ComparisonCity) => void;
+}) {
+  return (
+    <table className="mt-5 block w-full table-fixed border-separate border-spacing-0 text-start sm:table">
+      <caption className="sr-only">{copy[topic]}</caption>
+      <thead className="sr-only sm:not-sr-only sm:table-header-group">
+        <tr className="text-start text-sm">
+          <th
+            scope="col"
+            className="w-1/5 border-b-2 border-edge px-2 py-3 text-start"
+          >
+            {copy.city}
+          </th>
+          <th
+            scope="col"
+            className="border-b-2 border-edge px-3 py-3 text-start"
+          >
+            {copy.operator}
+          </th>
+          <th
+            scope="col"
+            className="border-b-2 border-edge px-3 py-3 text-start"
+          >
+            {copy.event}
+          </th>
+        </tr>
+      </thead>
+      {rows.map(({ city, matched: allMatches, category, ruling }) => {
+        const matched = currentRules(allMatches, scope);
+        const venueContext = entryContext(city, topic, matched);
+        const other = city.rules.filter(
+          (rule) => !matched.includes(rule) && rule !== venueContext,
+        );
+        return (
+          <tbody
+            key={city.id}
+            id={`practice-city-${city.id}`}
+            data-city={city.id}
+            data-metro-category={category}
+            data-ruling={scope ? ruling?.status : undefined}
+            className="block scroll-mt-24 border-b border-edge py-4 sm:table-row-group"
+          >
+            <tr className="block align-top sm:table-row">
+              <th
+                scope="row"
+                className="block px-2 pb-2 text-start font-semibold sm:table-cell sm:pt-4"
+              >
+                {city.name}
+                {scope && ruling && (
+                  <span className="block text-xs font-medium">
+                    {copy[ruling.status]}
+                  </span>
+                )}
+                {locate && (
+                  <>
+                    {/* biome-ignore lint/a11y/useValidAnchor: Select the city while navigating to the globe. */}
+                    <a
+                      className="text-link mt-1 block w-fit text-xs font-normal"
+                      href="#practice-globe"
+                      onClick={() => locate(city)}
+                    >
+                      {copy.globeOnMap}
+                      <span className="sr-only"> · {city.name}</span>
+                    </a>
+                  </>
+                )}
+              </th>
+              {(["operator", "event"] as const).map((authority) => {
+                let answers = matched.filter(
+                  (rule) => rule.authority === authority,
+                );
+                const venueOnly = authority === "event" && venueContext;
+                if (venueOnly) answers = [venueOnly];
+                if (
+                  topic === "metro" &&
+                  category === "network" &&
+                  authority === "operator"
+                )
+                  answers = answers.slice(0, 1);
+                return (
+                  <td
+                    key={authority}
+                    data-authority={authority}
+                    className="block px-2 py-2 text-sm sm:table-cell sm:px-3 sm:pt-4"
+                  >
+                    <span className="mb-1 block text-xs font-semibold text-ink-muted sm:hidden">
+                      {copy[authority]}
+                    </span>
+                    {answers.length ? (
+                      answers.map((rule) => (
+                        <div
+                          key={rule.quote}
+                          className={`mb-2 border-s-[3px] ps-3 last:mb-0 ${borders[rule.metroEvidence === "general" || rule.metroEvidence === "network" || rule.metroEvidence === "archive" ? rule.metroEvidence : rule.status]}`}
+                        >
+                          <p className="font-semibold">
+                            {venueOnly
+                              ? copy.entryOnly
+                              : copy[rule.metroEvidence ?? rule.status]}{" "}
+                            <span className="font-normal text-ink-muted">
+                              · {rule.actor}
+                            </span>
+                          </p>
+                          <p className="mt-1 leading-relaxed">{rule.summary}</p>
+                        </div>
+                      ))
+                    ) : (
+                      <span className="text-ink-muted">{copy.missing}</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+            <tr className="block sm:table-row">
+              <td
+                colSpan={3}
+                className="block px-2 sm:table-cell sm:border-b sm:border-edge sm:pb-3"
+              >
+                <details className="group mt-1">
+                  <summary className="w-fit cursor-pointer py-1 text-sm font-semibold text-brand underline underline-offset-4">
+                    {copy.evidence}
+                    <span className="sr-only"> · {city.name}</span>
+                  </summary>
+                  <div className="mt-2 space-y-4 rounded-xl border border-edge bg-surface p-4">
+                    {matched.map((rule) => (
+                      <Source key={rule.quote} rule={rule} copy={copy} />
+                    ))}
+                    {venueContext && (
+                      <div>
+                        <h3 className="mb-2 font-semibold">{copy.entryOnly}</h3>
+                        <Source rule={venueContext} copy={copy} />
+                      </div>
+                    )}
+                    {other.length > 0 && (
+                      <div className="space-y-4">
+                        <h3 className="font-semibold">{copy.other}</h3>
+                        {other.map((rule) => (
+                          <Source key={rule.quote} rule={rule} copy={copy} />
+                        ))}
+                      </div>
+                    )}
+                    {city.venue && (
+                      <a className="text-link block text-sm" href={city.venue}>
+                        {copy.venue} ↗
+                      </a>
+                    )}
+                    {city.context && (
+                      <details className="border-t border-edge pt-2">
+                        <summary className="w-fit cursor-pointer text-sm font-medium">
+                          {copy.context}
+                        </summary>
+                        {city.context}
+                      </details>
+                    )}
+                  </div>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        );
+      })}
+    </table>
   );
 }

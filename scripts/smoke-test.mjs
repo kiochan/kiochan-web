@@ -141,8 +141,45 @@ for (const [city, { center, rules }] of Object.entries(cityPractices)) {
       )
       .map((rule) => rule.metroEvidence),
   );
-  assert.equal(categories.size, 1, city);
+  assert.ok(categories.size >= 1, city);
+  for (const scope of ["ordinary", "occasion"]) {
+    const rulings = rules.filter((rule) => rule.metroScope === scope);
+    assert.ok(new Set(rulings.map((rule) => rule.status)).size <= 1, city);
+    for (const rule of rulings) {
+      assert.equal(rule.authority, "operator", city);
+      assert.ok(
+        rule.topics.includes("metro") &&
+          ["allow", "limit", "bar"].includes(rule.status),
+        city,
+      );
+      assert.equal(
+        rule.metroEvidence,
+        scope === "ordinary" ? "costume" : "archive",
+        city,
+      );
+    }
+  }
 }
+const rechecked = Object.values(cityPractices).filter(
+  (city) => city.metroReview,
+);
+assert.equal(rechecked.length, 25);
+assert.ok(
+  rechecked.every(
+    (city) =>
+      city.metroReview.terms &&
+      city.metroReview.language &&
+      city.rules.some((rule) => rule.metroEvidence === "general") &&
+      practiceSources[city.metroReview.source],
+  ),
+);
+assert.deepEqual(
+  rechecked
+    .filter((city) => city.rules.some((rule) => rule.metroScope === "occasion"))
+    .map((city) => city.names[0])
+    .sort(),
+  ["Atlanta", "Hangzhou", "Montréal", "São Paulo"].sort(),
+);
 for (const city of ["berlin", "hamburg", "munich", "vienna"]) {
   assert.ok(
     cityPractices[city].rules.some((rule) => rule.metroEvidence === "general"),
@@ -170,7 +207,11 @@ assert.deepEqual(
     .map((rule) => rule.authority),
   ["operator", "event", "event"],
 );
-assert.equal(cityPractices.taipei.rules[0].source, "taipei");
+assert.ok(
+  cityPractices.taipei.rules.some(
+    (rule) => rule.source === "taipei" && rule.metroScope === "ordinary",
+  ),
+);
 assert.ok(
   cityPractices["san-diego"].rules.every(
     (rule) =>
@@ -538,9 +579,12 @@ async function verify() {
     const language = reportLocaleForPath(path);
     if (language) {
       const index = ["en", "zh", "ja", "de", "ko"].indexOf(language);
-      const table = body
-        .match(/<table\b[^>]*>[\s\S]*?<\/table>/g)
-        ?.find((html) => html.includes('data-city="taipei"'));
+      const tables =
+        body
+          .match(/<table\b[^>]*>[\s\S]*?<\/table>/g)
+          ?.filter((html) => html.includes('data-city="')) ?? [];
+      const table = tables.join("");
+      const listed = tables[0];
       assert.ok(table, path);
       assert.ok(
         body.includes('id="practice-globe"') &&
@@ -561,7 +605,12 @@ async function verify() {
         path,
       );
       for (const city of Object.keys(cityPractices)) {
-        assert.ok(picker.includes(`value="${city}"`), city);
+        const mapped = cityPractices[city].rules.some(
+          (rule) =>
+            rule.metroScope === "ordinary" && rule.authority === "operator",
+        );
+        assert.equal(picker.includes(`value="${city}"`), mapped, city);
+        assert.equal(listed.includes(`data-city="${city}"`), mapped, city);
         assert.ok(table.includes(`id="practice-city-${city}"`), city);
         const row = table.split(`data-city="${city}"`)[1]?.split("</tbody>")[0];
         assert.ok(row?.includes(cityPractices[city].names[index]), city);

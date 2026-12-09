@@ -791,6 +791,52 @@ export const cosplayObservation = {
 } as const;
 
 export const practiceSources = {
+  atlantaBoarding: {
+    originalTitle: true,
+    label: "MARTA · Labor Day weekend service",
+    href: "https://itsmarta.com/laborday.aspx",
+  },
+  montrealCostume: {
+    originalTitle: true,
+    label: "STM (@stminfo) · 29 octobre 2026",
+    href: "https://x.com/stminfo/status/2115821080413696407",
+    archivedHref: "https://www.teapawt.org/stminfo/status/2115821080413696407",
+  },
+  saoPauloCarnival: {
+    originalTitle: true,
+    label: "Governo de São Paulo · Carnaval 2025",
+    href: "https://www.bibliotecajuridica.sp.gov.br/vai-de-transporte-publico-veja-10-praticas-para-ter-um-carnaval-com-seguranca/",
+  },
+  hangzhouFestivalRide: {
+    originalTitle: true,
+    label: "浙江在线 · 杭州地铁五一、动漫节乘车指引",
+    href: "https://zjnews.zjol.com.cn/zjnews/hznews/201804/t20180426_7125583.shtml",
+  },
+  guangzhouCostume: {
+    originalTitle: true,
+    label: "南方都市报 · 广州地铁官微回应（中国宁波网转载）",
+    href: "https://news.cnnb.com.cn/system/2023/10/19/030533736.shtml",
+  },
+  shenzhenCostume: {
+    originalTitle: true,
+    label: "香港01 · 深圳地鐵客服回應乘客裝扮個案",
+    href: "https://www.hk01.com/article/1038551",
+  },
+  taipeiDressNotice: {
+    originalTitle: true,
+    label: "臺北捷運公司旅客進站裝扮應行注意事項",
+    href: "https://www-ws.gov.taipei/001/Upload/405/relfile/18288/7637/4b3161f8-d868-43e1-9d4a-e36b83de6777.pdf#page=1",
+  },
+  fukuokaDress: {
+    originalTitle: true,
+    label: "福岡市地下鉄 · 乗車を断られることはあるの？",
+    href: "https://subway.city.fukuoka.lg.jp/utility/qa.php?lan=ja",
+  },
+  delhiDress: {
+    originalTitle: true,
+    label: "The Indian Express · DMRC statement on clothing",
+    href: "https://indianexpress.com/article/cities/delhi/expect-users-to-follow-etiquette-but-clothing-is-personal-delhi-metro-8536294/",
+  },
   losAngelesGeneral: {
     label: "Metro · Customer Code of Conduct",
     href: "https://www.metro.net/riding/customer-code-of-conduct/",
@@ -1199,7 +1245,21 @@ export const metroEvidenceKinds = [
   "network",
 ] as const;
 export type MetroEvidenceKind = (typeof metroEvidenceKinds)[number];
+export type MetroScope = "ordinary" | "occasion";
+export const metroVerdicts = ["allow", "limit", "bar"] as const;
+export type MetroVerdict = (typeof metroVerdicts)[number];
+export type MetroReview = {
+  language: string;
+  terms: string;
+  source: keyof typeof practiceSources;
+  extra?: readonly [
+    string,
+    string,
+    "observed" | "venueEvidence" | "attire" | "general",
+  ];
+};
 export type PracticeRule = {
+  metroScope?: MetroScope;
   metroEvidence?: MetroEvidenceKind | "archive";
   source: keyof typeof practiceSources;
   actor: string;
@@ -1211,6 +1271,77 @@ export type PracticeRule = {
   summary: PracticeText;
 };
 export const comparisonLabels = {
+  ordinary: [
+    "Everyday travel",
+    "日常乘车",
+    "通常の乗車",
+    "Reguläre Fahrten",
+    "일상 탑승",
+  ],
+  occasion: [
+    "Dated festival travel advice",
+    "节庆期间的乘车指引",
+    "開催時限定の乗車案内",
+    "Fahrhinweise zu einzelnen Festen",
+    "특정 행사 기간 탑승 안내",
+  ],
+  unresolved: [
+    "No explicit answer found",
+    "未查到明确说法",
+    "明示的な回答を確認できず",
+    "Keine ausdrückliche Auskunft gefunden",
+    "명확한 답변을 찾지 못함",
+  ],
+  archiveList: [
+    "Review notes and other locations",
+    "复核记录及其他地点",
+    "調査記録とその他の地点",
+    "Recherche und weitere Orte",
+    "재확인 기록과 그 밖의 지역",
+  ],
+  review25: [
+    "Local-language follow-up · 9 December 2026",
+    "当地语言复核 · 2026 年 12 月 9 日",
+    "現地語での再調査 · 2026年12月9日",
+    "Recherche in den Ortssprachen · 9. Dezember 2026",
+    "현지어 재조사 · 2026년 12월 9일",
+  ],
+  reviewTerms: ["Search terms", "检索用语", "検索語", "Suchbegriffe", "검색어"],
+  reviewNotes: [
+    "We searched public operator statements and local reporting that identifies the operator’s reply. Expand a location to read what the source actually covers.",
+    "复核范围包括交通方公开答复，以及注明答复方的当地报道。展开城市可查阅原文及其适用范围。",
+    "交通機関の公開回答と、回答元を明記した現地報道を調べた。都市を開くと出典と適用範囲が読める。",
+    "Geprüft wurden öffentliche Auskünfte der Verkehrsbetriebe und lokale Berichte, die den antwortenden Betrieb benennen. Unter jeder Stadt stehen Wortlaut und Geltungsbereich.",
+    "교통 기관의 공개 답변과 답변 주체가 명시된 현지 보도를 확인했다. 도시를 펼치면 원문과 적용 범위를 볼 수 있다.",
+  ],
+  venueEvidence: [
+    "Event or venue only",
+    "仅涉及活动或会场",
+    "特定の催し・会場のみ",
+    "Nur Veranstaltung oder Veranstaltungsort",
+    "특정 행사 또는 행사장에 한정",
+  ],
+  observed: [
+    "Reported journey",
+    "乘车见闻",
+    "乗車の記録",
+    "Beobachtete Fahrt",
+    "탑승 사례",
+  ],
+  sourceArchive: [
+    "Archived post",
+    "帖文存档",
+    "投稿のアーカイブ",
+    "Archivierter Beitrag",
+    "게시물 아카이브",
+  ],
+  rulingMethod: [
+    "Only transport sources addressing travel in costume get a pin. Green means the operator welcomes or permits it, amber marks a stated condition, and red marks an explicit ban. The festival view covers only the named occasions.",
+    "地球仪只标出交通方明确谈及穿装乘车的地点。绿色表示允许或明确欢迎，琥珀色表示有具体条件，红色表示明文禁止。节庆指引仅适用于注明的活动期间。",
+    "交通側が仮装での乗車を明示した地点だけを表示。緑は許可・歓迎、黄は条件付き、赤は禁止。開催時の案内は記載の催しに限る。",
+    "Nur Orte mit einer Verkehrsauskunft zur Fahrt im Kostüm erhalten einen Punkt. Grün bedeutet erlaubt oder ausdrücklich willkommen, Gelb nennt Auflagen und Rot ein ausdrückliches Verbot. Festhinweise gelten für den genannten Anlass.",
+    "교통 당국이 분장 탑승을 직접 언급한 곳만 표시한다. 초록은 허용·환영, 노랑은 명시된 조건, 빨강은 명시적 금지를 뜻한다. 축제 안내는 표기된 행사에 한정된다.",
+  ],
   globeTitle: [
     "Explore cities",
     "用地球仪看各地规定",
@@ -1233,11 +1364,11 @@ export const comparisonLabels = {
     "도시 선택",
   ],
   globeNotes: [
-    "Dots mark approximate city centres. Colours show what the cited sources cover for the selected activity.",
-    "圆点标示城市的大致中心。颜色表示所选行为在当地有哪些资料。",
-    "点は都市のおおよその中心です。色は選んだ行動に関する資料の種類を示します。",
-    "Die Punkte markieren ungefähre Stadtzentren. Die Farben zeigen die Quellenlage zur gewählten Handlung.",
-    "점은 대략적인 도심 위치입니다. 색상은 선택한 행동에 어떤 자료가 있는지 나타냅니다.",
+    "Dots mark approximate city centres. Select a city to see who issued the guidance.",
+    "圆点标示城市的大致中心。点选城市可查看答复机构和原文。",
+    "点は都市のおおよその中心です。都市を選ぶと回答元と原文が読めます。",
+    "Die Punkte markieren ungefähre Stadtzentren. Wählen Sie eine Stadt, um Auskunft und Quelle zu lesen.",
+    "점은 대략적인 도심 위치입니다. 도시를 선택하면 답변 기관과 원문을 볼 수 있습니다.",
   ],
   globeEast: [
     "Rotate east",
@@ -1471,11 +1602,11 @@ export const comparisonLabels = {
   bar: ["Prohibited", "禁止", "禁止", "Untersagt", "금지"],
   guide: ["Guidance", "建议或安排", "案内", "Hinweis", "안내"],
   other: [
-    "Other activities documented here",
-    "该城市其他行为的资料",
-    "この都市のほかの行動",
-    "Belege für weitere Handlungen",
-    "이 도시의 다른 행동에 관한 자료",
+    "Other sources for this city",
+    "该城市的其他资料",
+    "この都市のその他の資料",
+    "Weitere Quellen zu dieser Stadt",
+    "이 도시의 다른 자료",
   ],
   context: [
     "Case context",
@@ -1496,6 +1627,16 @@ export const cityPractices = {
       "Los Angeles",
       "로스앤젤레스",
     ],
+    metroReview: {
+      language: "en",
+      terms: "Metro · riding in costume · cosplay on the subway · Halloween",
+      source: "losAngelesGeneral",
+      extra: [
+        "A Hollywood Halloween, car-free of course · LA Metro",
+        "https://thesourcearchives.metro.net/2009/11/03/a-hollywood-halloween/",
+        "observed",
+      ],
+    },
     rules: [
       {
         source: "losAngelesGeneral",
@@ -1536,7 +1677,31 @@ export const cityPractices = {
   atlanta: {
     center: [-84.39, 33.75],
     names: ["Atlanta", "亚特兰大", "アトランタ", "Atlanta", "애틀랜타"],
+    metroReview: {
+      language: "en",
+      terms: "MARTA · Dragon Con costumes · boarding trains",
+      source: "atlantaBoarding",
+    },
     rules: [
+      {
+        source: "atlantaBoarding",
+        actor: "MARTA · Dragon Con 2026",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "archive",
+        metroScope: "occasion",
+        status: "limit",
+        language: "en",
+        quote:
+          "Be mindful of Dragon Con costumes when boarding trains. Please do not block the train doors from closing.",
+        summary: [
+          "MARTA told Dragon Con riders to keep costumes clear of closing train doors during the 2026 Labor Day weekend.",
+          "MARTA 在 2026 年劳动节周末提醒 Dragon Con 乘客，穿角色服上车时要让车门能正常关闭。",
+          "MARTA は2026年のレイバーデーの週末、Dragon Con の参加者に衣装で列車のドアの閉まりを妨げないよう案内した。",
+          "Zum Dragon Con am Labor-Day-Wochenende 2026 bat MARTA Fahrgäste, mit ihren Kostümen die schließenden Zugtüren freizuhalten.",
+          "MARTA는 2026년 노동절 연휴 Dragon Con 관람객에게 의상이 열차 문의 닫힘을 방해하지 않도록 안내했다.",
+        ],
+      },
       {
         source: "atlantaGeneral",
         actor: "MARTA",
@@ -1575,6 +1740,16 @@ export const cityPractices = {
   toronto: {
     center: [-79.38, 43.65],
     names: ["Toronto", "多伦多", "トロント", "Toronto", "토론토"],
+    metroReview: {
+      language: "en",
+      terms: "TTC · costume on the subway · Halloween · rider rules",
+      source: "torontoGeneral",
+      extra: [
+        "TTC · Halloween Fest 2024",
+        "https://www.ttc.ca/news/2024/October/Torontos-spookiest-train-is-on-its-way-for-a-hauntingly-fun-weekend",
+        "venueEvidence",
+      ],
+    },
     rules: [
       {
         source: "torontoGeneral",
@@ -1621,6 +1796,11 @@ export const cityPractices = {
       "Mexiko-Stadt",
       "멕시코시티",
     ],
+    metroReview: {
+      language: "es",
+      terms: "Metro CDMX · viajar disfrazado · cosplay · máscaras",
+      source: "mexicoCityGeneral",
+    },
     rules: [
       {
         source: "mexicoCityGeneral",
@@ -1715,6 +1895,11 @@ export const cityPractices = {
       "부에노스아이레스",
     ],
     venue: "https://comic-con.com.ar/faq/",
+    metroReview: {
+      language: "es",
+      terms: "Emova · viajar disfrazado en el Subte · cosplay",
+      source: "buenosAiresGeneral",
+    },
     rules: [
       {
         source: "buenosAiresGeneral",
@@ -1795,6 +1980,11 @@ export const cityPractices = {
   cairo: {
     center: [31.24, 30.04],
     names: ["Cairo", "开罗", "カイロ", "Kairo", "카이로"],
+    metroReview: {
+      language: "ar",
+      terms: "مترو القاهرة · ملابس تنكرية · أزياء تنكرية · ركاب",
+      source: "cairoGeneral",
+    },
     rules: [
       {
         source: "cairoGeneral",
@@ -1818,6 +2008,16 @@ export const cityPractices = {
   dubai: {
     center: [55.27, 25.2],
     names: ["Dubai", "迪拜", "ドバイ", "Dubai", "두바이"],
+    metroReview: {
+      language: "ar",
+      terms: "مترو دبي · ملابس تنكرية · أزياء تنكرية · قواعد السلوك",
+      source: "dubaiGeneral",
+      extra: [
+        "هيئة الطرق والمواصلات · المترو اختياري",
+        "https://www.rta.ae/wpsv5/links/dubai_metro/Dubai_Metro_Brochure_Arabic.pdf#page=24",
+        "general",
+      ],
+    },
     rules: [
       {
         source: "dubaiGeneral",
@@ -1843,7 +2043,34 @@ export const cityPractices = {
     center: [77.21, 28.61],
     names: ["Delhi", "德里", "デリー", "Delhi", "델리"],
     venue: "https://shop.comicconindia.com/events/delhi-comic-con-2026",
+    metroReview: {
+      language: "hi",
+      terms: "दिल्ली मेट्रो · कॉस्प्ले · पोशाक · ड्रेस कोड · डीएमआरसी",
+      source: "delhiDress",
+      extra: [
+        "दैनिक जागरण · दिल्ली मेट्रो का बयान",
+        "https://www.jagran.com/delhi/new-delhi-city-ncr-viral-bikini-girl-travelling-in-delhi-metro-dmrc-appeal-to-wear-modest-dress-23375341.html",
+        "attire",
+      ],
+    },
     rules: [
+      {
+        source: "delhiDress",
+        actor: "DMRC · The Indian Express, 2023",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "attire",
+        status: "guide",
+        language: "en",
+        quote: "the choice of clothing while travelling is a personal issue",
+        summary: [
+          "DMRC called clothing a personal choice and asked passengers to observe decorum. The statement concerned revealing dress and did not address cosplay.",
+          "德里地铁公司就暴露穿着回应，乘客可自行选择衣着，同时呼吁保持礼仪。这份答复没有谈及角色服。",
+          "DMRC は露出の多い服装をめぐり、服装は個人の選択としつつ節度を求めた。コスプレには言及していない。",
+          "Die DMRC bezeichnete die Kleiderwahl als persönliche Entscheidung und bat um angemessenes Verhalten. Anlass war freizügige Kleidung. Cosplay wird nicht behandelt.",
+          "델리 지하철은 노출이 많은 복장에 관해 옷차림은 개인의 선택이라면서 예절을 지키도록 요청했다. 코스프레에 대한 답변은 없다.",
+        ],
+      },
       {
         source: "delhiGeneral",
         actor: "Delhi Metro",
@@ -1890,6 +2117,16 @@ export const cityPractices = {
       "Kuala Lumpur",
       "쿠알라룸푸르",
     ],
+    metroReview: {
+      language: "ms",
+      terms: "Rapid KL · pakai kostum cosplay · naik MRT · peraturan",
+      source: "kualaLumpurGeneral",
+      extra: [
+        "THE MAGIC RAIN · Cosplay Commuter 2018",
+        "https://themagicrain.com/2018/09/dress-up-and-join-us-at-cosplay-commuter-2018/",
+        "venueEvidence",
+      ],
+    },
     rules: [
       {
         source: "kualaLumpurGeneral",
@@ -1930,6 +2167,16 @@ export const cityPractices = {
   madrid: {
     center: [-3.7, 40.42],
     names: ["Madrid", "马德里", "マドリード", "Madrid", "마드리드"],
+    metroReview: {
+      language: "es",
+      terms: "Metro de Madrid · viajar disfrazado · cosplay · máscaras",
+      source: "madridGeneral",
+      extra: [
+        "Comunidad de Madrid · Halloween en Metro",
+        "https://www.comunidad.madrid/noticias/2025/10/30/comunidad-madrid-transforma-metro-teatro-celebrar-halloween-tributo-musical-fantasma-opera",
+        "venueEvidence",
+      ],
+    },
     rules: [
       {
         source: "madridGeneral",
@@ -1970,6 +2217,16 @@ export const cityPractices = {
   berlin: {
     center: [13.41, 52.52],
     names: ["Berlin", "柏林", "ベルリン", "Berlin", "베를린"],
+    metroReview: {
+      language: "de",
+      terms: "BVG · im Kostüm U-Bahn fahren · Cosplay · Verkleidung",
+      source: "berlinGeneral",
+      extra: [
+        "BVG · Nutzungsordnung",
+        "https://www.bvg.de/de/service-und-kontakt/nutzungsordnung",
+        "general",
+      ],
+    },
     rules: [
       {
         source: "berlinGeneral",
@@ -2010,6 +2267,11 @@ export const cityPractices = {
   hamburg: {
     center: [9.99, 53.55],
     names: ["Hamburg", "汉堡", "ハンブルク", "Hamburg", "함부르크"],
+    metroReview: {
+      language: "de",
+      terms: "hvv · Hochbahn · verkleidet U-Bahn fahren · Fursuit",
+      source: "hamburgGeneral",
+    },
     rules: [
       {
         source: "hamburgGeneral",
@@ -2050,6 +2312,16 @@ export const cityPractices = {
   munich: {
     center: [11.58, 48.14],
     names: ["Munich", "慕尼黑", "ミュンヘン", "München", "뮌헨"],
+    metroReview: {
+      language: "de",
+      terms: "MVG · Kostümierung in der U-Bahn · Cosplay · Fasching",
+      source: "munichGeneral",
+      extra: [
+        "MVG · Stellungnahme zur Holi-Veranstaltung, S. 18",
+        "https://ru.muenchen.de/pdf/2014/ru-2014-09-19.pdf#page=18",
+        "attire",
+      ],
+    },
     rules: [
       {
         source: "munichGeneral",
@@ -2091,6 +2363,11 @@ export const cityPractices = {
   vienna: {
     center: [16.37, 48.21],
     names: ["Vienna", "维也纳", "ウィーン", "Wien", "빈"],
+    metroReview: {
+      language: "de",
+      terms: "Wiener Linien · im Kostüm in den Öffis · Verkleidung · Fasching",
+      source: "viennaGeneral",
+    },
     rules: [
       {
         source: "viennaGeneral",
@@ -2138,6 +2415,16 @@ export const cityPractices = {
       "Kopenhagen",
       "코펜하겐",
     ],
+    metroReview: {
+      language: "da",
+      terms: "Københavns Metro · udklædt i metroen · kostumer · fastelavn",
+      source: "copenhagenGeneral",
+      extra: [
+        "Metroselskabet · Halloween på Kongens Nytorv",
+        "https://metroselskabet.dk/da/kontakt-og-presse/presse/pressemeddelelser/uhyggelige-monstre-inviterer-til-halloween-i-metroen/",
+        "venueEvidence",
+      ],
+    },
     rules: [
       {
         source: "copenhagenGeneral",
@@ -2182,6 +2469,7 @@ export const cityPractices = {
       {
         source: "sh",
         metroEvidence: "costume",
+        metroScope: "ordinary",
         actor: "上海地铁",
         authority: "operator",
         topics: ["metro"],
@@ -2204,8 +2492,27 @@ export const cityPractices = {
     names: ["Taipei", "台北", "台北", "Taipeh", "타이베이"],
     rules: [
       {
+        source: "taipeiDressNotice",
+        actor: "臺北捷運公司 · 2025-12-24",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "costume",
+        metroScope: "ordinary",
+        status: "limit",
+        language: "zh-Hant",
+        quote: "惟旅客裝扮應以不影響公共安全、不造成他人驚嚇或不適為前提。",
+        summary: [
+          "Cosplay is accepted under the usual passenger rules. Staff may refuse carriage if an identified security concern, such as an alarming disguise obscuring the face, is not resolved after a warning.",
+          "北捷明确接受一般乘客穿角色服。若遮面等装扮造成规定所列的安全疑虑，劝导后仍未改善，可以拒绝运送。",
+          "台北メトロは一般の乗車規則の下でコスプレを認める。顔を隠して不安を招くなど規定に該当する安全上の懸念があり、注意後も改善されなければ乗車を断れる。",
+          "Cosplay ist nach den üblichen Fahrgastregeln zulässig. Bleiben konkrete Sicherheitsbedenken nach einer Aufforderung bestehen, etwa bei einer beunruhigenden Gesichtsverhüllung, darf die Beförderung abgelehnt werden.",
+          "타이베이 메트로는 일반 승객 규정에 따라 코스프레를 허용한다. 얼굴을 가려 불안을 일으키는 등 규정상 안전 우려가 있고 안내 후에도 개선되지 않으면 탑승을 거절할 수 있다.",
+        ],
+      },
+      {
         source: "taipei",
         metroEvidence: "costume",
+        metroScope: "ordinary",
         actor: "臺北捷運",
         authority: "operator",
         topics: ["metro"],
@@ -2225,6 +2532,11 @@ export const cityPractices = {
   "new-york": {
     center: [-74.01, 40.71],
     names: ["New York City", "纽约", "ニューヨーク", "New York City", "뉴욕"],
+    metroReview: {
+      language: "en",
+      terms: "MTA · subway riders in costume · Halloween · Comic Con",
+      source: "newYorkGeneral",
+    },
     rules: [
       {
         source: "newYorkGeneral",
@@ -2270,10 +2582,11 @@ export const cityPractices = {
       {
         source: "chengdu",
         metroEvidence: "costume",
+        metroScope: "ordinary",
         actor: "成都地铁",
         authority: "operator",
         topics: ["metro"],
-        status: "guide",
+        status: "allow",
         language: "zh",
         quote: "您反馈的着动漫服饰的情况并未在禁止行为中",
         summary: [
@@ -2293,6 +2606,7 @@ export const cityPractices = {
       {
         source: "xian",
         metroEvidence: "costume",
+        metroScope: "ordinary",
         actor: "西安地铁",
         authority: "operator",
         topics: ["metro"],
@@ -2313,6 +2627,25 @@ export const cityPractices = {
     center: [113.26, 23.13],
     names: ["Guangzhou", "广州", "広州", "Guangzhou", "광저우"],
     rules: [
+      {
+        source: "guangzhouCostume",
+        actor: "广州地铁 · 南方都市报，2023",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "costume",
+        metroScope: "ordinary",
+        status: "limit",
+        language: "zh",
+        quote:
+          "像Cosplay、Lolita等美化类二次元服装以及JK制服等也是可以进站乘车的。",
+        summary: [
+          "Guangzhou Metro said decorative cosplay outfits could board. It distinguished them from looks likely to alarm other riders, citing its passenger code in a 2023 Halloween clarification.",
+          "广州地铁在 2023 年万圣节前解释乘客守则时，明确表示美化类 Cosplay 服装可以进站乘车，并区分了容易引起其他乘客恐慌的装扮。",
+          "広州地下鉄は2023年のハロウィーン前に乗車規則を説明し、装飾的なコスプレ衣装での乗車を認めた。他の乗客を怖がらせる装いは別に扱う。",
+          "Die Metro Guangzhou erklärte 2023 vor Halloween ihre Fahrgastregeln. Dekorative Cosplay-Kleidung ist zulässig. Erscheinungsbilder, die andere in Angst versetzen können, werden gesondert behandelt.",
+          "광저우 지하철은 2023년 핼러윈을 앞두고 승객 규정을 설명하며 꾸미기 위한 코스프레 복장의 탑승을 허용했다. 다른 승객에게 공포를 일으킬 차림은 구분했다.",
+        ],
+      },
       {
         source: "guangzhou",
         metroEvidence: "attire",
@@ -2336,6 +2669,25 @@ export const cityPractices = {
     center: [114.06, 22.54],
     names: ["Shenzhen", "深圳", "深圳", "Shenzhen", "선전"],
     rules: [
+      {
+        source: "shenzhenCostume",
+        actor: "深圳地鐵客服 · 香港01 引瀟湘晨報，2024",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "costume",
+        metroScope: "ordinary",
+        status: "limit",
+        language: "zh-Hant",
+        quote:
+          "cosplay的乘客倡導卸妝出行，相關物品可以放入背包安檢後進站乘車。",
+        summary: [
+          "In a 2024 case, customer service said staff could refuse what it called unusual attire. It encouraged cosplayers to remove makeup and put accessories in a bag for screening. The account is a reported reply.",
+          "据 2024 年个案报道，客服表示被认定为「奇装异服」的乘客不能进站，并倡导 Coser 卸妆、将物品收进背包安检后乘车。「倡导」是客服对卸妆的措辞。",
+          "2024年の個別事例を伝えた報道によると、窓口は「奇抜な服装」と判断されると入場できないと回答し、メイクを落とし小物をかばんに入れて検査を受けるよう勧めた。",
+          "Laut einem Bericht von 2024 erklärte der Kundendienst zu einem Einzelfall, auffällige Kleidung könne zur Zurückweisung führen. Er empfahl, Schminke abzunehmen und Zubehör für die Kontrolle einzupacken.",
+          "2024년 사례 보도에서 고객센터는 특이한 복장으로 판단하면 입장이 거부될 수 있다고 답했다. 분장을 지우고 소품을 가방에 넣어 보안 검색을 받도록 권했다.",
+        ],
+      },
       {
         source: "shenzhenAttire",
         actor: "深圳地铁 · 极目新闻采访，2023",
@@ -2375,7 +2727,30 @@ export const cityPractices = {
   hangzhou: {
     center: [120.16, 30.27],
     names: ["Hangzhou", "杭州", "杭州", "Hangzhou", "항저우"],
+    metroReview: {
+      language: "zh",
+      terms: "杭州地铁 · 穿 cosplay 服装 · 乘坐地铁 · 动漫节",
+      source: "hangzhouFestivalRide",
+    },
     rules: [
+      {
+        source: "hangzhouFestivalRide",
+        actor: "杭州地铁集团 · 浙江在线，2018",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "archive",
+        metroScope: "occasion",
+        status: "limit",
+        language: "zh",
+        quote: "身穿cosplay服装是可以乘坐地铁的，但是不能在地铁内进行商业拍摄",
+        summary: [
+          "For the 2018 animation festival, Zhejiang Online’s report on Hangzhou Metro expressly allowed costumed travel. It excluded certain sharp props and props whose three dimensions totalled over 1.8 m.",
+          "据浙江在线对杭州地铁集团的报道，2018 年动漫节期间可穿角色服乘车；符合管制刀具标准的锐器和长宽高合计超过 1.8 米的道具不能带上车。",
+          "2018年の動漫節では衣装での地下鉄利用が認められたと浙江在線が報じた。規制対象の刃物や三辺の合計が1.8 mを超える小道具は持ち込めなかった。",
+          "Für das Animationsfestival 2018 berichtete Zhejiang Online über die Auskunft der Metro, dass Kostüme im Zug zulässig waren. Bestimmte scharfe sowie in der Summe der drei Maße über 1,8 m große Requisiten waren ausgeschlossen.",
+          "저장온라인은 2018년 애니메이션 축제 때 코스프레 차림으로 지하철을 탈 수 있었다고 보도했다. 규제 대상 흉기나 세 변의 합이 1.8m를 넘는 소품은 반입할 수 없었다.",
+        ],
+      },
       {
         source: "hangzhouGeneral",
         actor: "杭州市交通运输局",
@@ -2472,6 +2847,16 @@ export const cityPractices = {
   "hong-kong": {
     center: [114.17, 22.32],
     names: ["Hong Kong", "香港", "香港", "Hongkong", "홍콩"],
+    metroReview: {
+      language: "zh-Hant",
+      terms: "港鐵 · 穿角色服 · 乘搭港鐵 · 裝扮 · 動漫節",
+      source: "hongKongGeneral",
+      extra: [
+        "港鐵 · 香港鐵路附例",
+        "https://www.mtr.com.hk/ch/customer/main/mtr_by_laws.html",
+        "general",
+      ],
+    },
     rules: [
       {
         source: "hongKongGeneral",
@@ -2512,6 +2897,16 @@ export const cityPractices = {
   tokyo: {
     center: [139.69, 35.69],
     names: ["Tokyo", "东京", "東京", "Tokio", "도쿄"],
+    metroReview: {
+      language: "ja",
+      terms: "東京メトロ・都営地下鉄 · コスプレのまま乗車 · 仮装 · 回答",
+      source: "tokyoGeneral",
+      extra: [
+        "東京メトロからのお願い",
+        "https://www.tokyometro.jp/safety/attention/index.html",
+        "general",
+      ],
+    },
     rules: [
       {
         source: "tokyoGeneral",
@@ -2588,6 +2983,7 @@ export const cityPractices = {
       {
         source: "city",
         metroEvidence: "costume",
+        metroScope: "ordinary",
         actor: "名古屋市",
         authority: "operator",
         topics: ["metro", "transit"],
@@ -2789,7 +3185,29 @@ export const cityPractices = {
   fukuoka: {
     center: [130.4, 33.59],
     names: ["Fukuoka", "福冈", "福岡", "Fukuoka", "후쿠오카"],
+    metroReview: {
+      language: "ja",
+      terms: "福岡市地下鉄 · コスプレ衣装で乗車 · 仮装 · 乗車を断られる",
+      source: "fukuokaDress",
+    },
     rules: [
+      {
+        source: "fukuokaDress",
+        actor: "福岡市地下鉄",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "attire",
+        status: "guide",
+        language: "ja",
+        quote: "著しく奇異又は不潔な服装をしている方",
+        summary: [
+          "The municipal subway FAQ lists markedly unusual or unclean dress among circumstances where staff may refuse carriage if other passengers are inconvenienced. It gives no cosplay example.",
+          "福冈市地下铁的问答列举了「显著奇异或不洁的服装」，说明妨碍其他乘客时可拒载。该答复未说明角色服是否属于此类。",
+          "市地下鉄のFAQは、他の乗客の迷惑となる場合に乗車を断る例として著しく奇異または不潔な服装を挙げる。コスプレの扱いは明示していない。",
+          "Die FAQ nennt auffällig ungewöhnliche oder schmutzige Kleidung als Beispiel für eine mögliche Zurückweisung, wenn andere Fahrgäste beeinträchtigt werden. Cosplay wird nicht eingeordnet.",
+          "시 지하철 FAQ는 다른 승객에게 폐를 끼치면 탑승을 거절할 수 있는 예로 현저히 기이하거나 불결한 복장을 든다. 코스프레 복장에 대한 판단은 제시하지 않는다.",
+        ],
+      },
       {
         source: "fukuokaGeneral",
         actor: "福岡市地下鉄",
@@ -2956,8 +3374,9 @@ export const cityPractices = {
         actor: "Transport for London · Community Team",
         authority: "operator",
         topics: ["metro"],
-        status: "guide",
+        status: "allow",
         metroEvidence: "costume",
+        metroScope: "ordinary",
         language: "en",
         quote:
           "Avengers assemble on our network with your creative fancy dress costumes!",
@@ -3067,6 +3486,11 @@ export const cityPractices = {
     center: [126.83, 37.66],
     names: ["Goyang", "高阳", "高陽", "Goyang", "고양"],
     venue: "https://comicw.net/c/337",
+    metroReview: {
+      language: "ko",
+      terms: "코레일 · 일산선 · 코스프레 복장 · 지하철 탑승",
+      source: "goyangGeneral",
+    },
     rules: [
       {
         source: "goyangGeneral",
@@ -3107,6 +3531,11 @@ export const cityPractices = {
   singapore: {
     center: [103.82, 1.35],
     names: ["Singapore", "新加坡", "シンガポール", "Singapur", "싱가포르"],
+    metroReview: {
+      language: "en",
+      terms: "SMRT · LTA · wearing cosplay on the MRT · costume props",
+      source: "singaporeGeneral",
+    },
     rules: [
       {
         source: "singaporeGeneral",
@@ -3164,7 +3593,31 @@ export const cityPractices = {
   montreal: {
     center: [-73.57, 45.5],
     names: ["Montréal", "蒙特利尔", "モントリオール", "Montréal", "몬트리올"],
+    metroReview: {
+      language: "fr",
+      terms: "STM · déguisement dans le métro · costume · arme factice",
+      source: "montrealCostume",
+    },
     rules: [
+      {
+        source: "montrealCostume",
+        actor: "STM · Halloween 2026",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "archive",
+        metroScope: "occasion",
+        status: "limit",
+        language: "fr",
+        quote:
+          "Si vous transportez une arme factice, elle doit être complètement recouverte.",
+        summary: [
+          "For Halloween 2026, STM welcomed riders in costume on its network and required imitation weapons to be completely covered.",
+          "2026 年万圣节，STM 欢迎乘客穿装搭乘公共交通，并要求将仿制武器完全遮盖。",
+          "2026年のハロウィーンに STM は仮装での利用を歓迎し、模造武器は完全に覆うよう求めた。",
+          "Zu Halloween 2026 begrüßte die STM kostümierte Fahrgäste und verlangte, Waffenattrappen vollständig zu verhüllen.",
+          "STM은 2026년 핼러윈에 분장한 승객을 환영하며 모형 무기를 완전히 가리도록 안내했다.",
+        ],
+      },
       {
         source: "montrealGeneral",
         actor: "Société de transport de Montréal (STM)",
@@ -3206,6 +3659,11 @@ export const cityPractices = {
     center: [151.21, -33.87],
     names: ["Sydney", "悉尼", "シドニー", "Sydney", "시드니"],
     venue: "https://www.supanova.com.au/events/sydney-2026/ticket-info/",
+    metroReview: {
+      language: "en",
+      terms: "Sydney Metro · travelling in costume · cosplay · Mardi Gras",
+      source: "sydneyGeneral",
+    },
     rules: [
       {
         source: "sydneyGeneral",
@@ -3247,7 +3705,31 @@ export const cityPractices = {
   "sao-paulo": {
     center: [-46.63, -23.55],
     names: ["São Paulo", "圣保罗", "サンパウロ", "São Paulo", "상파울루"],
+    metroReview: {
+      language: "pt",
+      terms: "Metrô de São Paulo · viajar fantasiado · fantasias · Carnaval",
+      source: "saoPauloCarnival",
+    },
     rules: [
+      {
+        source: "saoPauloCarnival",
+        actor: "Secretaria dos Transportes Metropolitanos · Carnaval 2025",
+        authority: "operator",
+        topics: ["metro"],
+        metroEvidence: "archive",
+        metroScope: "occasion",
+        status: "limit",
+        language: "pt",
+        quote:
+          "É importante também que o tamanho das fantasias não comprometa a circulação dos demais passageiros.",
+        summary: [
+          "The state transport authority’s 2025 Carnival guidance for Metrô and other services asks riders to choose costumes that leave room for others to move.",
+          "圣保罗州交通主管部门在 2025 年狂欢节的地铁等公共交通指引中提醒，服装大小不能妨碍其他乘客通行。",
+          "州の交通当局は2025年のカーニバルに際し、地下鉄などの乗客に、ほかの乗客の通行を妨げる大きさの衣装を避けるよう求めた。",
+          "Zum Karneval 2025 bat die Verkehrsbehörde des Bundesstaats die Fahrgäste der Metrô und weiterer Verkehrsmittel, mit der Größe ihrer Kostüme andere nicht zu behindern.",
+          "주 교통 당국은 2025년 카니발 지하철 등 대중교통 안내에서 의상의 크기가 다른 승객의 통행을 방해하지 않도록 당부했다.",
+        ],
+      },
       {
         source: "saoPauloGeneral",
         actor: "Companhia do Metropolitano de São Paulo",
@@ -3290,6 +3772,7 @@ export const cityPractices = {
     center: readonly [number, number];
     names: PracticeText;
     venue?: string;
+    metroReview?: MetroReview;
     rules: readonly PracticeRule[];
   }
 >;
@@ -3565,7 +4048,7 @@ export const cosplayPractices = [
   {
     id: "international-practice",
     title: "Cosplay rules by city",
-    intro: `Select an activity to compare passenger rules with instructions for event attendees. The metro comparison covers ${Object.keys(cityPractices).length} locations. Each excerpt applies to the operator, venue or edition named. Sources checked on 9 December 2026.`,
+    intro: `Select an activity to compare passenger rules with instructions for event attendees. The metro comparison covers ${Object.keys(cityPractices).length} locations. On 9 December 2026 we rechecked the 25 places previously represented by general passenger rules. Four yielded costume guidance for named festivals. The globe separates those journeys from everyday travel.`,
     items: [
       {
         scope: "Arrival · Denmark",

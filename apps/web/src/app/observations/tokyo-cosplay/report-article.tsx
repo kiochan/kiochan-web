@@ -134,22 +134,46 @@ function PracticeComparison({
       editions[language],
     ]),
   ) as Record<keyof typeof comparisonLabels, string>;
+  const sourceDetails = (source: {
+    href: string;
+    label: string;
+    originalTitle?: boolean;
+    archivedHref?: string;
+  }) => ({
+    href: source.href,
+    archivedHref: source.archivedHref,
+    sourceLabel: source.originalTitle ? source.label : t(source.label),
+  });
   const cities: ComparisonCity[] = Object.entries(cityPractices).map(
     ([id, city]) => {
       const item = items.find((entry) => entry.city === id);
+      const reviewSource =
+        "metroReview" in city
+          ? practiceSources[city.metroReview.source]
+          : undefined;
       return {
         id,
         center: city.center,
         name: city.names[language],
+        review:
+          "metroReview" in city && reviewSource
+            ? {
+                ...city.metroReview,
+                source: {
+                  href: reviewSource.href,
+                  label: sourceDetails(reviewSource).sourceLabel,
+                },
+                extra:
+                  "extra" in city.metroReview
+                    ? city.metroReview.extra
+                    : undefined,
+              }
+            : undefined,
         venue: "venue" in city ? city.venue : undefined,
         rules: city.rules.map(({ source, summary, ...rule }) => ({
           ...rule,
           summary: summary[language],
-          href: practiceSources[source].href,
-          sourceLabel:
-            "originalTitle" in practiceSources[source]
-              ? practiceSources[source].label
-              : t(practiceSources[source].label),
+          ...sourceDetails(practiceSources[source]),
         })),
         context: item ? (
           <PracticeEntries items={[item]} t={t} heading="h4" />

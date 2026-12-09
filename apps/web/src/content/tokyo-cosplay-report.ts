@@ -1026,10 +1026,10 @@ const editions = new Map<string, readonly [string, string, string, string]>([
   [
     practices[1].intro,
     [
-      "选择一种行为，并排查看交通方对乘客的规定，以及主办方或场馆对参加者的要求。地铁对照已核对 42 个地点。每条原文只适用于所列运营方、场馆或届次。资料核对日期为 2026 年 12 月 9 日。",
-      "行動を選ぶと、乗客向けの規則と、主催者・会場から参加者への案内を見比べられます。地下鉄の比較は42地点が対象です。原文の適用範囲は記載の事業者・会場・開催回です。資料確認日：2026年12月9日。",
-      "Wählen Sie eine Handlung, um Fahrgastregeln mit Vorgaben für Veranstaltungsgäste zu vergleichen. Der U-Bahn-Vergleich umfasst 42 Orte. Jeder Auszug gilt für den genannten Betrieb, Veranstaltungsort oder Termin. Quellenstand: 9. Dezember 2026.",
-      "행동을 선택하면 승객에게 적용되는 교통 규정과 행사 참가자에게 적용되는 주최 측·행사장 지침을 나란히 볼 수 있습니다. 지하철 비교는 총 42개 지역을 대상으로 합니다. 각 발췌문은 명시된 운영사·장소·회차에 적용됩니다. 자료 확인일은 2026년 12월 9일입니다.",
+      "选择一种行为，并排查看交通方对乘客的规定，以及主办方或场馆对参加者的要求。地铁对照已核对 42 个地点。2026 年 12 月 9 日，我们用当地语言复核了此前只有一般乘客守则的 25 个地点，在其中 4 个找到针对特定节庆的穿装乘车指引。地球仪可分别查看日常乘车和这些节庆的答复。",
+      "行動を選ぶと、乗客向けの規則と、主催者・会場から参加者への案内を見比べられます。地下鉄の比較は42地点が対象です。2026年12月9日、これまで一般の乗車規則のみだった25地点を現地語で再調査し、うち4地点で特定の催しに合わせた仮装乗車の案内を確認しました。地球儀では通常の乗車と開催時限定の案内を切り替えられます。",
+      "Wählen Sie eine Handlung, um Fahrgastregeln mit Vorgaben für Veranstaltungsgäste zu vergleichen. Der U-Bahn-Vergleich umfasst 42 Orte. Am 9. Dezember 2026 haben wir für die 25 Orte mit bisher allgemeinen Fahrgastregeln erneut in den Ortssprachen recherchiert. Für vier fanden wir Hinweise zur Fahrt im Kostüm bei bestimmten Festen. Der Globus zeigt diese und Auskünfte zu regulären Fahrten getrennt.",
+      "행동을 선택하면 승객에게 적용되는 교통 규정과 행사 참가자에게 적용되는 주최 측·행사장 지침을 나란히 볼 수 있습니다. 지하철 비교는 총 42개 지역을 대상으로 합니다. 2026년 12월 9일, 일반 승객 규정만 있었던 25곳을 현지어로 재조사해 4곳에서 특정 축제 기간 분장 탑승 안내를 확인했습니다. 지구본에서 일상 탑승과 축제 기간 안내를 따로 볼 수 있습니다.",
     ],
   ],
   [

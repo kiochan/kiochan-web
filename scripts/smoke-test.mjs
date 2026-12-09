@@ -300,6 +300,16 @@ async function verify() {
         /<iframe\b[^>]*sandbox="allow-scripts allow-downloads"/,
       );
       assert.ok(body.includes(`src="/${asset}.html"`), path);
+      assert.ok(
+        [...body.matchAll(/<a\b[^>]*>/g)].some(
+          ([link]) =>
+            link.includes(`href="/${asset}.html"`) &&
+            link.includes('target="_blank"') &&
+            link.includes('rel="noopener"'),
+        ),
+        `Missing standalone demo link for ${path}`,
+      );
+      assert.ok(body.includes("Open demo in a new tab"), path);
       assert.ok(body.includes(`href="${galleryPath}#${slug}"`), path);
       assert.ok(body.includes("Original prompt"), path);
       const source = await fetch(new URL(`/${asset}.html`, baseUrl));

@@ -11,7 +11,8 @@ export function MeowRideGenerator({
       src={`/${asset}.html`}
       sandbox="allow-scripts allow-downloads"
       allowFullScreen
-      className="block h-[clamp(420px,66svh,850px)] w-full rounded-xl border border-edge"
+      className="block w-full rounded-xl border border-edge"
+      style={{ height: "clamp(480px, 88svh, 1200px)" }}
     />
   );
 }

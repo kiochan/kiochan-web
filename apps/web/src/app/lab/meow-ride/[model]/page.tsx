@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Localized } from "@/components/language-provider";
+import { ArrowIcon } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
+import { Button } from "@/components/ui/button";
 import { meowRide, meowRidePath, publicSections } from "@/content/site";
 import { breadcrumb, pageMetadata } from "@/lib/seo";
 import { MeowRideBack, MeowRideBackLink } from "../gallery";
@@ -38,6 +40,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ModelPage({ params }: Props) {
   const model = await getModel(params);
+  const sourceUrl = `/${model.asset}.html`;
   return (
     <article>
       <StructuredData
@@ -52,25 +55,29 @@ export default async function ModelPage({ params }: Props) {
       <Suspense fallback={<MeowRideBackLink slug={model.slug} />}>
         <MeowRideBack slug={model.slug} />
       </Suspense>
-      <header className="my-6">
-        <p className="eyebrow">{model.tool}</p>
-        <h1 className="mt-3 text-4xl font-medium tracking-tight">
-          {model.name}
-        </h1>
-        <p className="mt-3 text-ink-muted">
-          <Localized text={model.highlights} />
-        </p>
+      <header className="my-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <p className="eyebrow">{model.tool}</p>
+          <h1 className="mt-3 text-4xl font-medium tracking-tight">
+            {model.name}
+          </h1>
+          <p className="mt-3 max-w-3xl text-ink-muted">
+            <Localized text={model.highlights} />
+          </p>
+        </div>
+        <Button asChild size="lg" variant="outline">
+          <a href={sourceUrl} target="_blank" rel="noopener">
+            <Localized text="Open demo in a new tab" />
+            <ArrowIcon diagonal />
+          </a>
+        </Button>
       </header>
       <MeowRideRuntime
         asset={model.asset}
         title={`Meow Ride by ${model.name}`}
       />
       <p className="mt-4">
-        <a
-          className="text-sm text-brand text-link"
-          href={`/${model.asset}.html`}
-          download
-        >
+        <a className="text-sm text-brand text-link" href={sourceUrl} download>
           <Localized text="Download the SVG and JavaScript source" />
         </a>
       </p>

@@ -10,8 +10,10 @@ import {
   MeowRideAnnouncement,
   MeowRideBack,
   MeowRideBackLink,
+  MeowRideEffort,
   MeowRideModelPicker,
   MeowRideModelSwitch,
+  MeowRideTier,
 } from "../gallery";
 import { MeowRideOriginalPrompt } from "../original-prompt";
 import MeowRideRuntime from "../runtime";
@@ -70,6 +72,10 @@ export default async function ModelPage({ params }: Props) {
           <h1 className="mt-3 text-4xl font-medium tracking-tight">
             {model.name}
           </h1>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <MeowRideTier tier={model.tier} />
+            <MeowRideEffort effort={model.effort} />
+          </div>
           <MeowRideAnnouncement announcement={model.announcement} />
           <MeowRideOriginalPrompt />
           <p className="mt-3 max-w-3xl text-ink-muted">

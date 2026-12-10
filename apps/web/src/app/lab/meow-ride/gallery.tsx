@@ -9,6 +9,7 @@ import { ArrowIcon } from "@/components/site-shell";
 import {
   meowRide,
   meowRideModelsByAnnouncement,
+  meowRideModelsByTier,
   meowRidePath,
 } from "@/content/site";
 
@@ -28,7 +29,53 @@ const filterGroups = [
     all: "All interactions",
     options: meowRide.interactions,
   },
+  {
+    key: "tier",
+    label: "Model tier",
+    all: "All tiers",
+    options: meowRide.tiers,
+  },
+  {
+    key: "effort",
+    label: "Reasoning effort",
+    all: "All effort levels",
+    options: meowRide.efforts,
+  },
 ] as const;
+
+const tierColors = {
+  Flagship: "text-brand",
+  Balanced: "text-[var(--kio-color-link)]",
+  Lightweight: "text-[var(--kio-color-positive)]",
+} as const;
+
+export function MeowRideTier({ tier }: { tier: Model["tier"] }) {
+  return (
+    <span
+      data-tier={tier}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-current/25 bg-[color-mix(in_srgb,currentColor_10%,transparent)] px-2 py-0.5 text-xs font-semibold ${tierColors[tier]}`}
+    >
+      <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
+      <Localized text={tier} />
+    </span>
+  );
+}
+
+export function MeowRideEffort({ effort }: { effort: Model["effort"] }) {
+  const tone =
+    effort === "Ultra" ? "bg-brand text-on-brand" : "bg-surface text-ink";
+  return (
+    <span
+      data-effort={effort}
+      className={`inline-block px-2.5 py-1 pr-4 text-xs leading-4 font-semibold [clip-path:polygon(0_0,100%_0,calc(100%_-_0.375rem)_50%,100%_100%,0_100%)] ${tone}`}
+    >
+      <span className="sr-only">
+        <Localized text="Reasoning effort" />{" "}
+      </span>
+      {effort}
+    </span>
+  );
+}
 
 function readFilters(params: Pick<URLSearchParams, "get">) {
   const validated = new URLSearchParams();
@@ -37,6 +84,7 @@ function readFilters(params: Pick<URLSearchParams, "get">) {
     if (value && options.some((option) => option === value))
       validated.set(key, value);
   }
+  if (params.get("sort") === "tier") validated.set("sort", "tier");
   return validated;
 }
 
@@ -47,8 +95,12 @@ function filterSuffix(filters: URLSearchParams) {
 function matchesFilters(model: Model, filters: URLSearchParams) {
   const provider = filters.get("provider");
   const interaction = filters.get("interaction");
+  const tier = filters.get("tier");
+  const effort = filters.get("effort");
   return (
     (!provider || provider === model.provider) &&
+    (!tier || tier === model.tier) &&
+    (!effort || effort === model.effort) &&
     (!interaction || model.interactions.some((value) => value === interaction))
   );
 }
@@ -56,9 +108,11 @@ function matchesFilters(model: Model, filters: URLSearchParams) {
 export function MeowRideModelPicker({
   model,
   suffix = "",
+  sortByTier = false,
 }: {
   model: ModelChoice;
   suffix?: string;
+  sortByTier?: boolean;
 }) {
   const disclosure = useRef<HTMLDetailsElement>(null);
 
@@ -113,36 +167,46 @@ export function MeowRideModelPicker({
         />
       </summary>
       <ul className="absolute top-full right-0 z-30 mt-2 grid max-h-64 w-88 max-w-[calc(100vw_-_2rem)] grid-cols-2 gap-2 overflow-y-auto overscroll-contain rounded-xl border border-edge bg-surface p-3 shadow-lg sm:max-h-[min(60svh,32rem)]">
-        {meowRideModelsByAnnouncement.map((option) => (
-          <li key={option.slug} className="min-w-0">
-            <Link
-              href={meowRidePath(option.slug) + suffix}
-              aria-current={option.slug === model.slug ? "page" : undefined}
-              prefetch={false}
-              scroll={false}
-              onClick={closePicker}
-              className="block h-full rounded-lg border border-edge p-1.5 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus aria-current:border-brand aria-current:bg-surface-muted"
-            >
-              <Image
-                src={`/${option.asset}.png`}
-                alt=""
-                width={160}
-                height={90}
-                unoptimized
-                className="aspect-video h-auto w-full rounded-sm object-cover"
-              />
-              <span className="block px-1 py-1.5 text-xs leading-4 font-medium">
-                {option.name}
-                <time
-                  dateTime={option.announcement.date}
-                  className="block text-ink-muted"
-                >
-                  {option.announcement.date}
-                </time>
-              </span>
-            </Link>
-          </li>
-        ))}
+        {(sortByTier ? meowRideModelsByTier : meowRideModelsByAnnouncement).map(
+          (option) => (
+            <li key={option.slug} className="min-w-0">
+              <Link
+                href={meowRidePath(option.slug) + suffix}
+                aria-current={option.slug === model.slug ? "page" : undefined}
+                prefetch={false}
+                scroll={false}
+                onClick={closePicker}
+                className="block h-full rounded-lg border border-edge p-1.5 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus aria-current:border-brand aria-current:bg-surface-muted"
+              >
+                <span className="relative block">
+                  <Image
+                    src={`/${option.asset}.png`}
+                    alt=""
+                    width={160}
+                    height={90}
+                    unoptimized
+                    className="aspect-video h-auto w-full rounded-sm object-cover"
+                  />
+                  <span className="absolute top-1 left-0">
+                    <MeowRideEffort effort={option.effort} />
+                  </span>
+                </span>
+                <span className="block px-1 py-1.5 text-xs leading-4 font-medium">
+                  {option.name}
+                  <time
+                    dateTime={option.announcement.date}
+                    className="block text-ink-muted"
+                  >
+                    {option.announcement.date}
+                  </time>
+                </span>
+                <span className="block px-1 pb-1">
+                  <MeowRideTier tier={option.tier} />
+                </span>
+              </Link>
+            </li>
+          ),
+        )}
       </ul>
     </details>
   );
@@ -150,7 +214,13 @@ export function MeowRideModelPicker({
 
 export function MeowRideModelSwitch({ model }: { model: ModelChoice }) {
   const filters = readFilters(useSearchParams());
-  return <MeowRideModelPicker model={model} suffix={filterSuffix(filters)} />;
+  return (
+    <MeowRideModelPicker
+      model={model}
+      suffix={filterSuffix(filters)}
+      sortByTier={filters.get("sort") === "tier"}
+    />
+  );
 }
 
 export function MeowRideCards({
@@ -189,6 +259,9 @@ export function MeowRideCards({
                 unoptimized
                 className="object-cover"
               />
+              <span className="absolute top-3 left-0">
+                <MeowRideEffort effort={model.effort} />
+              </span>
             </Link>
             <div className="flex flex-1 flex-col items-start gap-3 p-5">
               <div>
@@ -198,6 +271,9 @@ export function MeowRideCards({
                 <h2 className="mt-1 text-xl font-semibold tracking-tight">
                   {model.name}
                 </h2>
+                <div className="my-1.5">
+                  <MeowRideTier tier={model.tier} />
+                </div>
                 <MeowRideAnnouncement announcement={model.announcement} />
               </div>
               <p className="text-sm leading-6 text-ink-muted">
@@ -244,9 +320,10 @@ export function MeowRideAnnouncement({
 
 export function MeowRideFilters() {
   const filters = readFilters(useSearchParams());
-  const models = meowRideModelsByAnnouncement.filter((model) =>
-    matchesFilters(model, filters),
-  );
+  const sortByTier = filters.get("sort") === "tier";
+  const models = (
+    sortByTier ? meowRideModelsByTier : meowRideModelsByAnnouncement
+  ).filter((model) => matchesFilters(model, filters));
 
   function updateFilters(next: URLSearchParams) {
     window.history.replaceState(null, "", meowRide.path + filterSuffix(next));
@@ -255,6 +332,27 @@ export function MeowRideFilters() {
   return (
     <>
       <div className="mb-5 flex flex-wrap items-end gap-3">
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          <Localized text="Sort models" />
+          <select
+            className="min-h-10 rounded-md border border-edge bg-surface px-3 text-ink"
+            value={sortByTier ? "tier" : ""}
+            onChange={(event) => {
+              const next = new URLSearchParams(filters);
+              if (event.currentTarget.value === "tier")
+                next.set("sort", "tier");
+              else next.delete("sort");
+              updateFilters(next);
+            }}
+          >
+            <option value="">
+              <Localized text="Newest announcement" />
+            </option>
+            <option value="tier">
+              <Localized text="Highest tier first" />
+            </option>
+          </select>
+        </label>
         {filterGroups.map(({ key, label, all, options }) => (
           <label key={key} className="flex flex-col gap-1 text-sm font-medium">
             <Localized text={label} />
@@ -274,7 +372,7 @@ export function MeowRideFilters() {
               </option>
               {options.map((option) => (
                 <option key={option} value={option}>
-                  <Localized text={option} />
+                  {key === "effort" ? option : <Localized text={option} />}
                 </option>
               ))}
             </select>
@@ -283,12 +381,19 @@ export function MeowRideFilters() {
         <button
           type="button"
           className="min-h-10 px-2 text-sm text-brand text-link disabled:opacity-50"
-          disabled={!filters.size}
-          onClick={() => updateFilters(new URLSearchParams())}
+          disabled={!filterGroups.some(({ key }) => filters.has(key))}
+          onClick={() => {
+            const next = new URLSearchParams(filters);
+            for (const { key } of filterGroups) next.delete(key);
+            updateFilters(next);
+          }}
         >
           <Localized text="Clear filters" />
         </button>
       </div>
+      <p className="mb-1 text-sm text-ink-muted">
+        <Localized text="Tiers reflect each provider’s positioning at announcement." />
+      </p>
       <p className="mb-4 text-sm text-ink-muted" aria-live="polite">
         <Localized text="Models shown" /> {models.length} /{" "}
         {meowRide.models.length}

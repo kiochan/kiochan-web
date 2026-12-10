@@ -19,3 +19,20 @@ export function discussionChartData(): (Omit<ChartRow, "stance"> & Reading)[] {
       tone,
     }));
 }
+
+export type DiscussionDay = {
+  date: string;
+  archived: number;
+  readable: number;
+};
+
+export function discussionDays(): DiscussionDay[] {
+  const days = new Map<string, DiscussionDay>();
+  for (const { date, text } of captures) {
+    const day = days.get(date) ?? { date, archived: 0, readable: 0 };
+    day.archived++;
+    if (text.trim()) day.readable++;
+    days.set(date, day);
+  }
+  return Array.from(days.values()).sort((a, b) => a.date.localeCompare(b.date));
+}

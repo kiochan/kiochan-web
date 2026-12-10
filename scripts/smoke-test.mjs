@@ -16,6 +16,7 @@ import {
   meowRide,
   meowRideLegacyRedirects,
   metroEvidenceKinds,
+  metroSourceForms,
   observationViews,
   practiceNavigation,
   practiceSources,
@@ -153,6 +154,12 @@ for (const [city, { center, rules }] of Object.entries(cityPractices)) {
     const rulings = rules.filter((rule) => rule.metroScope === scope);
     assert.ok(new Set(rulings.map((rule) => rule.status)).size <= 1, city);
     for (const rule of rulings) {
+      const provenance = practiceSources[rule.source].provenance;
+      assert.ok(
+        provenance?.issuer && Number.isInteger(provenance.year),
+        rule.source,
+      );
+      assert.equal(metroSourceForms[provenance.form]?.length, 5, rule.source);
       assert.equal(rule.authority, "operator", city);
       assert.ok(
         rule.topics.includes("metro") &&
@@ -647,6 +654,16 @@ async function verify() {
               row.includes('translate="no"'),
             city,
           );
+          if (rule.metroScope === "ordinary") {
+            const { issuer, form, year } =
+              practiceSources[rule.source].provenance;
+            assert.ok(
+              row.includes(
+                [issuer, metroSourceForms[form][index], year].join(" · "),
+              ),
+              rule.source,
+            );
+          }
           if (rule.metroEvidence) {
             assert.ok(
               row.includes(
@@ -776,6 +793,26 @@ async function verify() {
       );
     }
     if (path === cosplayObservation.dashboard.path) {
+      assert.ok(body.includes(cosplayDashboardCopy.title[0]));
+      assert.ok(
+        body.includes(
+          "665 third-party posts in the archive · 643 with readable text",
+        ),
+      );
+      assert.ok(body.includes('id="discussion-timeline"'));
+      for (const date of new Set(sources.map((post) => post.date))) {
+        const daily = sources.filter((post) => post.date === date);
+        const count = daily.filter((post) => post.text.trim()).length;
+        assert.ok(
+          body.includes(
+            daily.length +
+              " third-party posts in the archive · " +
+              count +
+              " with readable text",
+          ),
+          date,
+        );
+      }
       assert.ok(body.includes('id="overview-question"'));
       assert.ok(body.includes("151 posts discuss this topic"));
       assert.ok(body.includes("Compare languages"));
@@ -833,7 +870,7 @@ async function verify() {
         "Copyright and licensing",
         "Treatment of the work and its creators",
         "Wearing cosplay in public",
-        "No clear position on this question",
+        positionNames.unrated[0],
         "Group posts by",
         "Compare within groups",
         "Swap grouping and comparison",

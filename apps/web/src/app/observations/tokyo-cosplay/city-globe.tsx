@@ -17,6 +17,7 @@ export type GlobePoint = {
   name: string;
   center: Centre;
   kind: Evidence;
+  sourceNote?: string;
 };
 
 const initialCentre: Centre = [32, 24];
@@ -53,7 +54,7 @@ export function CityGlobe({
   children,
 }: {
   points: GlobePoint[];
-  allPoints: Pick<GlobePoint, "id" | "name" | "kind">[];
+  allPoints: Pick<GlobePoint, "id" | "name" | "kind" | "sourceNote">[];
   filters: ReactNode;
   metro: boolean;
   verdict: MetroVerdict | "allCities";
@@ -384,19 +385,24 @@ export function CityGlobe({
                       </strong>
                     </button>
                     {(verdict === "allCities" || verdict === kind) && (
-                      <div className="mt-1 flex flex-wrap gap-1 ps-2">
+                      <div className="mt-1 grid grid-cols-1 gap-1 ps-2 sm:grid-cols-2">
                         {located.map((point) => (
                           <button
                             type="button"
                             key={point.id}
                             aria-pressed={selected?.id === point.id}
-                            className="cursor-pointer rounded-md px-2 py-1 text-sm text-ink-muted hover:bg-surface-muted hover:text-ink aria-pressed:bg-surface-muted aria-pressed:font-semibold aria-pressed:text-ink"
+                            className="cursor-pointer rounded-md px-2 py-1.5 text-start text-sm text-ink hover:bg-surface-muted hover:text-ink aria-pressed:bg-surface-muted aria-pressed:font-semibold aria-pressed:text-ink"
                             onClick={() => {
                               setPan(undefined);
                               onSelect(point.id);
                             }}
                           >
-                            {point.name}
+                            <span className="block font-medium">
+                              {point.name}
+                            </span>
+                            <small className="block text-xs font-normal leading-snug text-ink-muted">
+                              {point.sourceNote}
+                            </small>
                           </button>
                         ))}
                       </div>

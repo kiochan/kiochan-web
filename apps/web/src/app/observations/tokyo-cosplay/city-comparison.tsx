@@ -23,6 +23,7 @@ type Rule = Omit<PracticeRule, "summary" | "source"> & {
   href: string;
   archivedHref?: string;
   sourceLabel: string;
+  sourceNote?: string;
 };
 export type ComparisonCity = {
   id: string;
@@ -89,10 +90,12 @@ function Source({ rule, copy }: { rule: Rule; copy: Copy }) {
     <div className="min-w-0">
       <p className="text-xs font-semibold text-ink-muted">
         {rule.metroEvidence === "network" ? copy.network : copy[rule.authority]}{" "}
-        · {rule.actor}
-        {rule.metroEvidence && rule.metroEvidence !== "network" && (
-          <> · {copy[rule.metroEvidence]}</>
-        )}
+        · {rule.sourceNote ?? rule.actor}
+        {!rule.sourceNote &&
+          rule.metroEvidence &&
+          rule.metroEvidence !== "network" && (
+            <> · {copy[rule.metroEvidence]}</>
+          )}
       </p>
       <p className="mt-1 text-sm">{rule.summary}</p>
       <blockquote
@@ -277,6 +280,7 @@ export function CityComparison({
         allPoints={eligible.map(({ city, ruling }) => ({
           id: city.id,
           name: city.name,
+          sourceNote: metro ? ruling?.sourceNote : undefined,
           kind: metro && ruling ? ruling.status : "globeDocumented",
         }))}
       >
@@ -291,6 +295,9 @@ export function CityComparison({
                 {metro && selected.ruling && (
                   <span className="ms-2 text-sm font-medium">
                     {copy[selected.ruling.status]} · {copy[scope]}
+                    <small className="mt-1 block text-xs font-normal text-ink-muted">
+                      {selected.ruling.sourceNote}
+                    </small>
                   </span>
                 )}
               </h4>
@@ -506,6 +513,9 @@ function CityTable({
                 {scope && ruling && (
                   <span className="mt-1 block text-xs font-medium text-ink-muted">
                     {copy[ruling.status]}
+                    <small className="mt-1 block text-xs font-normal">
+                      {ruling.sourceNote}
+                    </small>
                   </span>
                 )}
               </th>

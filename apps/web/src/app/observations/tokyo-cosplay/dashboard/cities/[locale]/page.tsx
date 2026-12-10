@@ -5,6 +5,7 @@ import {
   comparisonLabels,
   cosplayObservation,
   cosplayPractices,
+  metroSourceForms,
   observationViews,
   practiceSources,
   publicSections,
@@ -118,9 +119,21 @@ function PracticeComparison({
     href: string;
     label: string;
     originalTitle?: boolean;
+    provenance?: {
+      issuer: string;
+      year: number;
+      form: keyof typeof metroSourceForms;
+    };
     archivedHref?: string;
   }) => ({
     href: source.href,
+    sourceNote:
+      source.provenance &&
+      [
+        source.provenance.issuer,
+        metroSourceForms[source.provenance.form][language],
+        source.provenance.year,
+      ].join(" · "),
     archivedHref: source.archivedHref,
     sourceLabel: source.originalTitle ? source.label : t(source.label),
   });

@@ -26,10 +26,10 @@ export const toneColors = [
 ] as const;
 export function stanceColor(key: string) {
   if (key === "unrated") return "var(--kio-tone-unclear)";
-  if (key.endsWith("_limited")) return "var(--kio-tone-concern)";
+  if (key.endsWith("_limited")) return "var(--kio-stance-qualified)";
   return key.endsWith("_favor")
-    ? "var(--kio-tone-warmth)"
-    : "var(--kio-tone-hostility)";
+    ? "var(--kio-stance-favor)"
+    : "var(--kio-stance-against)";
 }
 const toggler =
   "min-h-9 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm";

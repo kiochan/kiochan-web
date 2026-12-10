@@ -7,6 +7,7 @@ import {
   cosplayObservation,
   readingDeskCopy as desk,
   observationViews,
+  discussionTimelineCopy as timeline,
 } from "@/content/site";
 import { argumentCopy } from "@/content/tokyo-cosplay-arguments";
 import { type AuditLabels, auditCopy } from "@/content/tokyo-cosplay-audit";
@@ -43,6 +44,8 @@ import {
 import { DiscussionArguments, type Evidence } from "./discussion-arguments";
 import { DiscussionAudit, reviewedTextLanguage } from "./discussion-audit";
 import { DiscussionCulture } from "./discussion-culture";
+import type { DiscussionDay } from "./discussion-data";
+import { DiscussionTimeline } from "./discussion-timeline";
 import { QuestionOverview, stanceColor, toneColors } from "./question-overview";
 import { SampleOverview, type SampleSlice } from "./sample-overview";
 
@@ -105,7 +108,9 @@ const choice =
   "rounded-lg border border-edge px-3 py-2 text-sm aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand hover:border-brand";
 export function DiscussionDashboard({
   data,
+  days,
 }: {
+  days: DiscussionDay[];
   data: (Omit<ChartRow, "stance"> & Reading)[];
 }) {
   const { language, localize } = useStudyLanguage();
@@ -119,6 +124,7 @@ export function DiscussionDashboard({
   const [selection, setSelection] = useState<
     | { overview: OverviewSlice; count: number; total: number }
     | { group: string; category: number }
+    | { day: string }
     | { sample: SampleSlice }
     | {
         evidence: Evidence;
@@ -226,7 +232,11 @@ export function DiscussionDashboard({
     if (/^\d$/.test(group)) return localize(copy.toneLabels[Number(group)]);
     return day.format(new Date(group));
   };
-  const assessed = data.length;
+  function coverage(archived: number, readable: number) {
+    return localize(timeline.coverage)
+      .replace("{archived}", integer.format(archived))
+      .replace("{readable}", integer.format(readable));
+  }
 
   function comparisonLabel(rows: Dimension, categories: Metric) {
     return `${localize(copy.dimensions[rows])} × ${localize(copy.dimensions[categories])}`;
@@ -298,88 +308,99 @@ export function DiscussionDashboard({
     selection && "evidence" in selection ? selection.origin : null;
   const chartSelection = selection && "group" in selection ? selection : null;
   const sample = selection && "sample" in selection ? selection.sample : null;
+  const selectedDay =
+    selection && "day" in selection
+      ? days.find((day) => day.date === selection.day)
+      : undefined;
   const matches =
-    sources && sample
-      ? sources.filter(
-          (post) =>
-            post.text.trim() && String(post[sample.field]) === sample.key,
-        )
-      : sources && overviewSelection
+    sources && selectedDay
+      ? sources.filter((post) => post.date === selectedDay.date)
+      : sources && sample
         ? sources.filter(
             (post) =>
-              post.text.trim() &&
-              matchesSlice(
-                {
-                  ...readingFor(post.id),
-                  language: post.language,
-                  tone: post.tone,
-                },
-                overviewSelection.overview,
-              ),
+              post.text.trim() && String(post[sample.field]) === sample.key,
           )
-        : sources && evidence
-          ? sources.filter((post) => evidence.posts.includes(post.id))
-          : chartSelection && sources
-            ? sources.filter((post) => {
-                if (!post.text.trim()) return false;
-                const reading = readingFor(post.id);
-                const row = {
-                  ...post,
-                  topic: reading.topic,
-                  stance: positionFor(reading, filters.subject),
-                };
-                return (
-                  matchesGroup(
-                    row,
-                    metric,
-                    series[chartSelection.category].key,
-                  ) &&
-                  matchesGroup(row, dimension, chartSelection.group) &&
-                  inScope(row, filters, dimension)
-                );
-              })
-            : [];
-  const selectionDescription = sample
-    ? [
-        localize(
-          sample.field === "stance"
-            ? observationViews.overall
-            : copy.dimensions[sample.field],
-        ),
-        groupName(sample.key),
-      ].join(" · ")
-    : overviewSelection
-      ? [
-          localize(desk.issue[overviewSelection.overview.subject]),
-          overviewSelection.overview.language
-            ? groupName(overviewSelection.overview.language)
-            : localize(desk.whole),
-          localize(
-            overviewSelection.overview.metric === "tone"
-              ? copy.toneLabels[Number(overviewSelection.overview.key)]
-              : positionNames[overviewSelection.overview.key],
-          ),
-          localize(copy.countOf)
-            .replace("{count}", integer.format(overviewSelection.count))
-            .replace("{total}", integer.format(overviewSelection.total)),
-        ].join(" · ")
-      : evidence
-        ? [
-            localize(evidence.label),
-            evidence.context && localize(evidence.context),
-            evidence.target &&
-              `${localize(argumentCopy.hostileTarget)} · ${localize(evidence.target)}`,
-          ]
-            .filter(Boolean)
-            .join(" · ")
-        : chartSelection
-          ? categoryDescription(
-              chartSelection.group,
-              chartSelection.category,
-              groups[chartSelection.group][chartSelection.category],
-              sum(groups[chartSelection.group]),
+        : sources && overviewSelection
+          ? sources.filter(
+              (post) =>
+                post.text.trim() &&
+                matchesSlice(
+                  {
+                    ...readingFor(post.id),
+                    language: post.language,
+                    tone: post.tone,
+                  },
+                  overviewSelection.overview,
+                ),
             )
-          : "";
+          : sources && evidence
+            ? sources.filter((post) => evidence.posts.includes(post.id))
+            : chartSelection && sources
+              ? sources.filter((post) => {
+                  if (!post.text.trim()) return false;
+                  const reading = readingFor(post.id);
+                  const row = {
+                    ...post,
+                    topic: reading.topic,
+                    stance: positionFor(reading, filters.subject),
+                  };
+                  return (
+                    matchesGroup(
+                      row,
+                      metric,
+                      series[chartSelection.category].key,
+                    ) &&
+                    matchesGroup(row, dimension, chartSelection.group) &&
+                    inScope(row, filters, dimension)
+                  );
+                })
+              : [];
+  const selectionDescription = selectedDay
+    ? [
+        day.format(new Date(selectedDay.date)),
+        coverage(selectedDay.archived, selectedDay.readable),
+      ].join(" · ")
+    : sample
+      ? [
+          localize(
+            sample.field === "stance"
+              ? observationViews.overall
+              : copy.dimensions[sample.field],
+          ),
+          groupName(sample.key),
+        ].join(" · ")
+      : overviewSelection
+        ? [
+            localize(desk.issue[overviewSelection.overview.subject]),
+            overviewSelection.overview.language
+              ? groupName(overviewSelection.overview.language)
+              : localize(desk.whole),
+            localize(
+              overviewSelection.overview.metric === "tone"
+                ? copy.toneLabels[Number(overviewSelection.overview.key)]
+                : positionNames[overviewSelection.overview.key],
+            ),
+            localize(copy.countOf)
+              .replace("{count}", integer.format(overviewSelection.count))
+              .replace("{total}", integer.format(overviewSelection.total)),
+          ].join(" · ")
+        : evidence
+          ? [
+              localize(evidence.label),
+              evidence.context && localize(evidence.context),
+              evidence.target &&
+                `${localize(argumentCopy.hostileTarget)} · ${localize(evidence.target)}`,
+            ]
+              .filter(Boolean)
+              .join(" · ")
+          : chartSelection
+            ? categoryDescription(
+                chartSelection.group,
+                chartSelection.category,
+                groups[chartSelection.group][chartSelection.category],
+                sum(groups[chartSelection.group]),
+              )
+            : "";
 
   const directRows = series
     .map((item, category) => ({
@@ -511,21 +532,29 @@ export function DiscussionDashboard({
     >
       <StudyNavigation />
       <DataNavigation />
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <header>
         <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">
           {localize(copy.title)}
         </h1>
-        <p className="text-xs leading-relaxed tabular-nums text-ink-muted">
-          {localize(copy.assessed)} · {integer.format(assessed)}
-          <span className="mx-2" aria-hidden="true">
-            /
-          </span>
+        <p className="mt-2 text-base font-medium tabular-nums">
+          {coverage(
+            days.reduce((n, d) => n + d.archived, 0),
+            data.length,
+          )}
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-ink-muted">
           {localize(copy.cutoff)} ·{" "}
           <time dateTime={cosplayObservation.cutoff}>
-            {cutoff.format(new Date(cosplayObservation.cutoff))}
+            {cutoff.format(new Date(cosplayObservation.cutoff))} JST
           </time>
         </p>
       </header>
+      <DiscussionTimeline
+        days={days}
+        selected={selectedDay?.date}
+        open={(day, trigger) => showSources({ day }, trigger)}
+      />
+      {selectedDay && sourcePanel}
       <QuestionOverview
         rows={data}
         t={localize}

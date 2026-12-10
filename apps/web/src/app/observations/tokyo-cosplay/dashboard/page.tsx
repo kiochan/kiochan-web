@@ -2,7 +2,7 @@ import { StructuredData } from "@/components/structured-data";
 import { cosplayObservation, publicSections } from "@/content/site";
 import { breadcrumb, pageMetadata, publicUrl } from "@/lib/seo";
 import { DiscussionDashboard } from "./discussion-dashboard";
-import { discussionChartData } from "./discussion-data";
+import { discussionChartData, discussionDays } from "./discussion-data";
 
 const dashboard = cosplayObservation.dashboard;
 
@@ -27,7 +27,10 @@ export default function TokyoCosplayDashboardPage() {
           ),
         ]}
       />
-      <DiscussionDashboard data={discussionChartData()} />
+      <DiscussionDashboard
+        data={discussionChartData()}
+        days={discussionDays()}
+      />
     </>
   );
 }

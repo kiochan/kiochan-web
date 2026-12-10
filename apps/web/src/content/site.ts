@@ -839,39 +839,123 @@ export const cosplayObservation = {
   },
 } as const;
 
+export const metroSourceForms = {
+  notice: [
+    "Operator notice",
+    "运营方公告",
+    "事業者の公告",
+    "Betreiberbekanntmachung",
+    "운영사 공지",
+  ],
+  release: [
+    "Operator press release",
+    "运营方新闻稿",
+    "事業者の報道発表",
+    "Pressemitteilung des Betreibers",
+    "운영사 보도자료",
+  ],
+  reportedReply: [
+    "Operator reply reported by the press",
+    "媒体引述运营方答复",
+    "報道が伝えた事業者の回答",
+    "Betreiberauskunft laut Pressebericht",
+    "언론이 인용한 운영사 답변",
+  ],
+  caseReply: [
+    "Customer service reply on one case, reported by the press",
+    "媒体转述客服对个案的答复",
+    "個別事例への窓口回答を報道が紹介",
+    "Einzelfallauskunft des Kundendienstes laut Pressebericht",
+    "언론이 전한 개별 사례에 대한 고객센터 답변",
+  ],
+  reportedPost: [
+    "Official social post quoted by the press",
+    "媒体引述运营方官方社交账号",
+    "公式SNS投稿を報道が引用",
+    "Offizieller Social-Media-Beitrag laut Pressebericht",
+    "언론이 인용한 공식 SNS 게시물",
+  ],
+  publicGuide: [
+    "Public authority guidance",
+    "主管部门出行指引",
+    "行政機関の利用案内",
+    "Behördlicher Fahrgasthinweis",
+    "교통 당국 이용 안내",
+  ],
+  travelGuide: [
+    "Operator travel guide",
+    "运营方乘车指引",
+    "事業者の利用案内",
+    "Fahrgasthinweis des Betreibers",
+    "운영사 이용 안내",
+  ],
+  blog: [
+    "Operator blog",
+    "运营方博客文章",
+    "事業者のブログ記事",
+    "Blogbeitrag des Betreibers",
+    "운영사 블로그 글",
+  ],
+  social: [
+    "Operator social post",
+    "运营方社交账号原帖",
+    "事業者の公式SNS投稿",
+    "Offizieller Social-Media-Beitrag",
+    "운영사 공식 SNS 게시물",
+  ],
+  reportedGuide: [
+    "Operator guidance reported by the press",
+    "媒体转述运营方乘车指引",
+    "事業者の利用案内を報道が紹介",
+    "Fahrgasthinweis laut Pressebericht",
+    "언론이 전한 운영사 이용 안내",
+  ],
+} as const;
+
 export const practiceSources = {
   atlantaBoarding: {
+    provenance: { issuer: "MARTA", year: 2026, form: "travelGuide" },
     originalTitle: true,
     label: "MARTA · Labor Day weekend service",
     href: "https://itsmarta.com/laborday.aspx",
   },
   montrealCostume: {
+    provenance: { issuer: "STM", year: 2026, form: "social" },
     originalTitle: true,
     label: "STM (@stminfo) · 29 octobre 2026",
     href: "https://x.com/stminfo/status/2115821080413696407",
     archivedHref: "https://www.teapawt.org/stminfo/status/2115821080413696407",
   },
   saoPauloCarnival: {
+    provenance: {
+      issuer: "Secretaria dos Transportes Metropolitanos",
+      year: 2025,
+      form: "publicGuide",
+    },
     originalTitle: true,
     label: "Governo de São Paulo · Carnaval 2025",
     href: "https://www.bibliotecajuridica.sp.gov.br/vai-de-transporte-publico-veja-10-praticas-para-ter-um-carnaval-com-seguranca/",
   },
   hangzhouFestivalRide: {
+    provenance: { issuer: "杭州地铁集团", year: 2018, form: "reportedGuide" },
     originalTitle: true,
     label: "浙江在线 · 杭州地铁五一、动漫节乘车指引",
     href: "https://zjnews.zjol.com.cn/zjnews/hznews/201804/t20180426_7125583.shtml",
   },
   guangzhouCostume: {
+    provenance: { issuer: "广州地铁", year: 2023, form: "reportedPost" },
     originalTitle: true,
     label: "南方都市报 · 广州地铁官微回应（中国宁波网转载）",
     href: "https://news.cnnb.com.cn/system/2023/10/19/030533736.shtml",
   },
   shenzhenCostume: {
+    provenance: { issuer: "深圳地鐵", year: 2024, form: "caseReply" },
     originalTitle: true,
     label: "香港01 · 深圳地鐵客服回應乘客裝扮個案",
     href: "https://www.hk01.com/article/1038551",
   },
   taipeiDressNotice: {
+    provenance: { issuer: "臺北捷運", year: 2025, form: "notice" },
     originalTitle: true,
     label: "臺北捷運公司旅客進站裝扮應行注意事項",
     href: "https://www-ws.gov.taipei/001/Upload/405/relfile/18288/7637/4b3161f8-d868-43e1-9d4a-e36b83de6777.pdf#page=1",
@@ -1063,6 +1147,7 @@ export const practiceSources = {
     originalTitle: true,
   },
   londonCostume: {
+    provenance: { issuer: "Transport for London", year: 2022, form: "blog" },
     label: "Fancy dress in London, set the trend and be the trend",
     href: "https://londonblog.tfl.gov.uk/2022/11/25/fancy-dress/",
     originalTitle: true,
@@ -1148,10 +1233,12 @@ export const practiceSources = {
     originalTitle: true,
   },
   chengdu: {
+    provenance: { issuer: "成都地铁", year: 2024, form: "reportedReply" },
     label: "Shangyou News via The Paper (2024)",
     href: "https://www.thepaper.cn/newsDetail_forward_28555856",
   },
   xian: {
+    provenance: { issuer: "西安地铁", year: 2024, form: "reportedReply" },
     label: "Huashang Daily interview (2024)",
     href: "https://news.cqnews.net/1/detail/1194948646028201984/web/content_1194948646028201984.html",
   },
@@ -1236,6 +1323,7 @@ export const practiceSources = {
     href: "https://ikebukurocosplay.jp/en/rule/?id=faq",
   },
   city: {
+    provenance: { issuer: "名古屋市", year: 2025, form: "publicGuide" },
     label: "City of Nagoya · Public transport (JA)",
     href: "https://cosplay-hosttown.nagoya/news/271/",
   },
@@ -1260,10 +1348,12 @@ export const practiceSources = {
     href: "https://www.comiccondenmark.com/faq/",
   },
   sh: {
+    provenance: { issuer: "上海地铁", year: 2024, form: "reportedReply" },
     label: "Knews · Shanghai Metro response, 12 Jan 2024 (ZH)",
     href: "https://m.kankanews.com/detail/ebyjZ7Oqpy3",
   },
   taipei: {
+    provenance: { issuer: "臺北捷運", year: 2025, form: "release" },
     label: "Taipei Metro · Passenger dress guidance (ZH)",
     href: "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=8DB65AD38053C356",
   },
@@ -4622,13 +4712,45 @@ export const readingDeskCopy = {
   },
 } as const;
 
+export const discussionTimelineCopy = {
+  coverage: [
+    "{archived} third-party posts in the archive · {readable} with readable text",
+    "归档第三方帖子 {archived} 条，其中 {readable} 条有可读原文",
+    "収録した第三者の投稿 {archived} 件のうち、本文を読めるのは {readable} 件",
+    "{archived} archivierte Beiträge Dritter, davon {readable} mit lesbarem Text",
+    "수집한 제3자 게시물 {archived}건 중 원문을 읽을 수 있는 게시물 {readable}건",
+  ],
+  title: [
+    "When were these posts published?",
+    "这些帖子集中在哪几天？",
+    "投稿が集中したのはいつ？",
+    "Wann wurden diese Beiträge veröffentlicht?",
+    "게시물이 집중된 날은 언제인가요?",
+  ],
+  note: [
+    "Dates use Tokyo time. The first and last days cover only part of the day. Select a day to read the archived posts.",
+    "按东京时间统计，首尾两天只计观察时段内的帖子。选择日期可查看当天归档的原帖。",
+    "日付は東京時間です。初日と最終日は観測時間内のみを集計しています。日付を選ぶとその日の投稿を読めます。",
+    "Die Daten beziehen sich auf die Ortszeit in Tokio. Der erste und der letzte Tag sind nur teilweise erfasst. Ein Datum öffnet die archivierten Beiträge dieses Tages.",
+    "도쿄 시간 기준이며 첫날과 마지막 날은 관찰 시간대만 포함합니다. 날짜를 선택하면 그날 수집한 게시물을 볼 수 있습니다.",
+  ],
+  archived: ["Archived", "归档", "収録", "Archiviert", "수집"],
+  readable: [
+    "Readable text",
+    "可读原文",
+    "本文あり",
+    "Text lesbar",
+    "원문 있음",
+  ],
+} as const;
+
 export const cosplayDashboardCopy = {
   title: [
-    "Cosplay on a Tokyo train",
-    "东京列车 Cosplay 争议",
-    "東京の列車でのコスプレをめぐる議論",
-    "Cosplay in einem Zug in Tokio",
-    "도쿄 열차 코스프레 논쟁",
+    "What were people debating on X?",
+    "X 上的人在争论什么？",
+    "Xでは何が議論されたのか？",
+    "Worüber wurde auf X diskutiert?",
+    "X에서는 무엇을 두고 논쟁했나요?",
   ],
   section: [
     "Social Observations",

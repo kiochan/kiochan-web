@@ -155,6 +155,8 @@ Deploy the already built website image with:
 
 The script locks concurrent deployments, backs up the shared cluster, applies checked-in migrations when a migration image is selected, and then replaces the website. It checks both health endpoints and restores the previous website image on failure when one exists. Only a healthy release is saved in `env/prod.env`. Migrations are not rolled back automatically; changes must remain compatible with the previous image. The script never deletes database storage. The Nginx reference configuration is `infrastructure/web/nginx.conf`; validate with `nginx -t` before reloading.
 
+For `www.kiochan.one`, use a proxied DNS record and a Cloudflare [Single Redirect](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/) scoped to `http.host eq "www.kiochan.one"`. Set the dynamic target to `concat("https://kiochan.one", http.request.uri.path)`, use status `301`, and enable query string preservation. Verify that both HTTP and HTTPS on `www.kiochan.one` redirect to the HTTPS apex with the same path and query string.
+
 Run `/opt/kiochan-postgres/backup.sh` for a private full-cluster logical backup. A successful dump is not a restore test or an off-server backup. Scheduled off-server backups are not enabled by this repository.
 
 ## GitHub Actions production releases

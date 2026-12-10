@@ -465,7 +465,10 @@ function verifyMetadata(html, path, imagePath = socialImagePath) {
   const graphUrl = head.match(/property="og:url" content="([^"]+)"/)?.[1];
   assert.ok(graphUrl, path);
   assert.equal(new URL(graphUrl).href, canonical, path);
-  assert.match(head, /property="og:title" content="[^"]+"/, path);
+  const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert.ok(title, `Missing document title for ${path}`);
+  assert.ok(head.includes(`property="og:title" content="${title}"`), path);
+  assert.ok(head.includes(`name="twitter:title" content="${title}"`), path);
   const description = head.match(/name="description" content="([^"]+)"/)?.[1];
   assert.ok(description, path);
   assert.ok(
@@ -494,6 +497,19 @@ function verifyMetadata(html, path, imagePath = socialImagePath) {
   assert.doesNotMatch(head, /noindex/, path);
 }
 
+function readableMain(html, path) {
+  const main = html
+    .match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]
+    ?.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  assert.ok(main, `Missing main content for ${path}`);
+  assert.match(
+    main,
+    /<h1\b[^>]*>[\s\S]+?<\/h1>/,
+    `Missing main heading for ${path}`,
+  );
+  return main;
+}
+
 function structuredData(body) {
   return [
     ...body.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
@@ -508,6 +524,9 @@ async function verify() {
   assert.ok(!html.includes("emerald-monolith"));
   assert.ok(html.includes('aria-label="Terminal command"'));
   verifyMetadata(html, "/");
+  const homeMain = readableMain(html, "/");
+  assert.match(homeMain, /Code, tools &amp; little experiments/);
+  assert.ok(homeMain.includes('href="/projects/panel-tools"'));
   const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
   assert.ok(head?.includes(`rel="icon" href="${faviconPath}"`));
   assert.ok(
@@ -517,7 +536,6 @@ async function verify() {
     ),
   );
   assert.ok(html.indexOf("Panel Tools") < html.indexOf('id="home-about"'));
-  assert.ok(html.includes('href="/projects/panel-tools"'));
   assert.match(html, /href="\/projects"/);
   assert.match(html, /Skip to content/);
   const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
@@ -908,6 +926,21 @@ async function verify() {
             "/projects/micopi": "/social/micopi-workbench.jpg",
           }[path];
       verifyMetadata(body, path, imagePath);
+      const main = readableMain(body, path);
+      if (path === "/projects") {
+        assert.ok(main.includes('href="/projects/micopi"'));
+      }
+      if (path === "/projects/micopi") {
+        assert.ok(main.includes(content));
+        assert.ok(main.includes('id="releases"'));
+      }
+      if (path === cosplayObservation.path) {
+        assert.ok(main.includes(content));
+        assert.ok(main.includes('href="/observations/tokyo-cosplay/zh"'));
+      }
+      if (path === galleryPath) {
+        assert.ok(main.includes(`href="${modelPath(modelRoutes[0].slug)}`));
+      }
     }
     if (path === "/robots.txt") {
       const groups = body.split(/\r?\n\r?\n/);
@@ -1205,7 +1238,9 @@ async function verify() {
       signal: AbortSignal.timeout(10_000),
     });
     assert.equal(response.status, 200, agent);
-    verifyMetadata(await response.text(), path);
+    const body = await response.text();
+    verifyMetadata(body, path);
+    assert.ok(readableMain(body, path).includes("Panel Tools"), agent);
   }
   for (const path of [
     "/missing-page",
@@ -1224,12 +1259,8 @@ async function verify() {
       signal: AbortSignal.timeout(10_000),
     });
     const body = await response.text();
-    if (path.startsWith("/projects/")) {
-      assert.ok([200, 404].includes(response.status), path);
-      assert.match(body, /<meta[^>]+name="robots"[^>]+content="noindex"[^>]*>/);
-    } else {
-      assert.equal(response.status, 404, path);
-    }
+    assert.equal(response.status, 404, path);
+    assert.match(body, /<meta[^>]+name="robots"[^>]+content="noindex"[^>]*>/);
     assert.match(body, /Back home/);
   }
   for (const [legacy, canonical] of [
@@ -1254,10 +1285,8 @@ async function verify() {
       source,
     );
   }
-  // Next.js may already have streamed the shell for runtime notFound().
-  // Require its not-found UI and noindex marker, not a normal content success.
   const missingRelease = await fetch(new URL("/releases/missing", baseUrl));
-  assert.ok([200, 404].includes(missingRelease.status));
+  assert.equal(missingRelease.status, 404);
   const missingReleaseHtml = await missingRelease.text();
   assert.match(missingReleaseHtml, /Back home/);
   assert.match(

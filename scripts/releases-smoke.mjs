@@ -39,8 +39,9 @@ for (const channel of ["dev", "prod"]) {
 const page = await get("/projects/panel-tools");
 assert.equal(page.status, 200);
 const html = await page.text();
-assert.ok(html.includes('href="#releases"'));
-assert.ok(html.includes('href="/downloads/panel-tools/dev/windows-x64"'));
+const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+assert.ok(main?.includes('href="#releases"'));
+assert.ok(main.includes('href="/downloads/panel-tools/dev/windows-x64"'));
 assert.ok(html.includes('href="https://kiochan.one/projects/panel-tools"'));
 for (const [legacy, canonical] of [
   ["/releases", "/projects"],

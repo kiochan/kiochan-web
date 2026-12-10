@@ -29,7 +29,7 @@ export function pageMetadata({
   const url = publicUrl(path);
   const socialTitle = title ? `${title} — ${profile.name}` : homeTitle;
   return {
-    title,
+    title: { absolute: socialTitle },
     description,
     alternates: { canonical: url },
     openGraph: {

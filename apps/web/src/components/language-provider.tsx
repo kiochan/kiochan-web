@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { publicSections, translations } from "@/content/site";
+import { updatePageQuery, useLinkLanguage } from "@/lib/page-query";
 
 import {
   cityLocaleForPath,
@@ -51,7 +52,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const languages = observations ? observationLanguages : siteLanguages;
   const [siteLanguage, setLanguage] = useState<SiteLanguage>("en");
   const [korean, setKorean] = useState(false);
-  const language = edition ?? (observations && korean ? "ko" : siteLanguage);
+  const linkLanguage = useLinkLanguage();
+  const shared = languages.find((item) => item.code === linkLanguage)?.code;
+  const language =
+    edition ?? shared ?? (observations && korean ? "ko" : siteLanguage);
   useEffect(() => {
     try {
       setKorean(localStorage.getItem(koreanKey) === "true");
@@ -88,6 +92,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (edition) remember(edition);
   }, [edition, remember]);
   function selectLanguage(value: Language) {
+    if (linkLanguage) updatePageQuery({ lang: null });
     remember(value);
     if (edition && edition !== value)
       router.replace(

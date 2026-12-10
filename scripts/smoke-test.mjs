@@ -601,6 +601,13 @@ async function verify() {
     assert.equal(response.status, 200, path);
     const body = await response.text();
     assert.ok(body.includes(content), path);
+    if (/^\/(?:observations|lab)(?:\/|$)/.test(path)) {
+      assert.ok(
+        body.includes('aria-haspopup="dialog"') &&
+          body.includes('id="share-page-url"'),
+        path,
+      );
+    }
     const language = reportLocaleForPath(path);
     const cityLocale = cityLocaleForPath(path);
     if (path.startsWith("/observations")) {

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   cosplayDashboardCopy as copy,
   cosplayObservation,
@@ -15,14 +15,17 @@ import { cultureCopy } from "@/content/tokyo-cosplay-culture";
 import {
   matchesSlice,
   type OverviewSlice,
+  overviewGroups,
   positionFor,
   positionNames,
   positionsFor,
   type Reading,
   readingFor,
   subjectNames,
+  subjects,
   topicNames,
 } from "@/content/tokyo-cosplay-positions";
+import { updatePageQuery, usePageQuery } from "@/lib/page-query";
 import { type SourcePost, SourceRecord } from "../source-post";
 import {
   DataNavigation,
@@ -34,11 +37,11 @@ import { ComparisonGrid, languageColor } from "./comparison-grid";
 import {
   type ChartRow,
   type Dimension,
-  emptyFilters,
   type Filters,
   histogram,
   inScope,
   type Metric,
+  metrics,
   sum,
 } from "./comparison-model";
 import { DiscussionArguments, type Evidence } from "./discussion-arguments";
@@ -50,17 +53,31 @@ import { QuestionOverview, stanceColor, toneColors } from "./question-overview";
 import { SampleOverview, type SampleSlice } from "./sample-overview";
 
 function MoreCharts({
+  anchor,
   title,
   hint,
   children,
 }: {
   title: string;
   hint?: string;
+  anchor: string;
   children: ReactNode;
 }) {
   return (
     <details
       name="study-charts"
+      id={`panel-${anchor}`}
+      onToggle={(event) => {
+        const hash = `#panel-${anchor}`;
+        if (event.currentTarget.open) {
+          if (
+            !event.currentTarget.contains(
+              document.getElementById(window.location.hash.slice(1)),
+            )
+          )
+            updatePageQuery({}, hash);
+        } else if (window.location.hash === hash) updatePageQuery({}, "");
+      }}
       className="group rounded-xl border border-edge bg-surface [&>section]:mt-0 [&>section]:border-0"
     >
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 p-4 hover:text-brand [&::-webkit-details-marker]:hidden">
@@ -114,14 +131,34 @@ export function DiscussionDashboard({
   data: (Omit<ChartRow, "stance"> & Reading)[];
 }) {
   const { language, localize } = useStudyLanguage();
-  const [metric, setMetric] = useState<Metric>("stance");
-  const [dimension, setDimension] = useState<Dimension>("language");
-  const [filters, setFilters] = useState<Filters>(emptyFilters);
-  const [view, setView] = useState<"direct" | "composition" | "heatmap">(
-    "direct",
-  );
-  const [offset, setOffset] = useState(0);
-  const [selection, setSelection] = useState<
+  const query = usePageQuery();
+  const metric = metrics.find((key) => key === query.get("metric")) ?? "stance";
+  const dimension =
+    (Object.keys(copy.dimensions) as Dimension[]).find(
+      (key) => key === query.get("dimension") && key !== metric,
+    ) ?? (metric === "language" ? "stance" : "language");
+  const subject =
+    subjects.find((key) => key === query.get("subject")) ?? "wear";
+  const topic = query.get("topic") ?? "";
+  const tone = query.get("tone") ?? "";
+  const stance = query.get("stance") ?? "";
+  const filters: Filters = {
+    subject,
+    languages: (query.get("languages") ?? "")
+      .split(",")
+      .filter((key) => data.some((row) => row.language === key)),
+    topic: Object.hasOwn(topicNames, topic) ? topic : "",
+    tone: /^[0-6]$/.test(tone) ? tone : "",
+    stance:
+      stance === "stated" || positionsFor(subject).includes(stance)
+        ? stance
+        : "",
+  };
+  const view =
+    (["direct", "composition", "heatmap"] as const).find(
+      (key) => key === query.get("view"),
+    ) ?? "direct";
+  const [localSelection, setLocalSelection] = useState<
     | { overview: OverviewSlice; count: number; total: number }
     | { group: string; category: number }
     | { day: string }
@@ -132,6 +169,38 @@ export function DiscussionDashboard({
       }
     | null
   >(null);
+  const linkedSelection = useMemo(() => {
+    const day = query.get("day");
+    if (day && days.some((entry) => entry.date === day)) return { day };
+    const key = query.get("answer");
+    const subject = subjects.find((item) => item === query.get("question"));
+    if (!subject || !key) return null;
+    const metric = query.get("measure") === "tone" ? "tone" : "stance";
+    const language = query.get("answerLanguage") ?? "";
+    const groups = overviewGroups(data, subject, metric);
+    const group = language
+      ? groups.languages.find((item) => item.language === language)
+      : groups.all;
+    const count = group?.counts.get(key);
+    return group && count
+      ? {
+          overview: { subject, metric, language, key } satisfies OverviewSlice,
+          count,
+          total: group.total,
+        }
+      : null;
+  }, [query, days, data]);
+
+  const clearSelection = useCallback(() => {
+    setLocalSelection(null);
+    updatePageQuery({
+      day: null,
+      answer: null,
+      answerLanguage: null,
+      group: null,
+      category: null,
+    });
+  }, []);
   const dashboardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const header = document.querySelector("header.site-header");
@@ -144,7 +213,7 @@ export function DiscussionDashboard({
       );
     update();
     const revealLinkedChart = () => {
-      if (window.location.hash.startsWith("#question-")) setSelection(null);
+      if (window.location.hash.startsWith("#question-")) clearSelection();
       const target = document.getElementById(window.location.hash.slice(1));
       if (!target || !page.contains(target)) return;
       const panel = target.closest("details");
@@ -161,7 +230,7 @@ export function DiscussionDashboard({
       observer.disconnect();
       window.removeEventListener("hashchange", revealLinkedChart);
     };
-  }, []);
+  }, [clearSelection]);
   const sourceHeading = useRef<HTMLHeadingElement>(null);
   const sourceTrigger = useRef<HTMLButtonElement>(null);
   const [sources, setSources] = useState<SourcePost[] | null>(null);
@@ -226,6 +295,26 @@ export function DiscussionDashboard({
     filters.topic,
   );
   const groupEntries = Object.entries(groups);
+  const requestedOffset = Number(query.get("offset"));
+  const offset =
+    Number.isSafeInteger(requestedOffset) &&
+    requestedOffset >= 0 &&
+    requestedOffset < groupEntries.length
+      ? requestedOffset
+      : 0;
+  const linkedGroup = query.get("group") ?? "";
+  const linkedCategory = series.findIndex(
+    (item) => item.key === query.get("category"),
+  );
+  const linkedCount = Object.hasOwn(groups, linkedGroup)
+    ? groups[linkedGroup][linkedCategory]
+    : 0;
+  const chartSelection = useMemo(
+    () =>
+      linkedCount > 0 ? { group: linkedGroup, category: linkedCategory } : null,
+    [linkedCount, linkedGroup, linkedCategory],
+  );
+  const selection = linkedSelection ?? localSelection ?? chartSelection;
   const visibleGroups = groupEntries.slice(offset, offset + 3);
   const groupName = (group: string) => {
     if (groupCopy[group]) return localize(groupCopy[group]);
@@ -243,10 +332,11 @@ export function DiscussionDashboard({
   }
 
   function changeComparison(rows: Dimension, categories: Metric) {
-    setOffset(0);
-    setDimension(rows);
-    setMetric(categories);
-    setSelection(null);
+    updatePageQuery(
+      { offset: null, dimension: rows, metric: categories },
+      "#custom-comparison",
+    );
+    clearSelection();
   }
 
   function categoryDescription(
@@ -261,7 +351,7 @@ export function DiscussionDashboard({
     return `${groupName(group)} · ${localize(series[category].label)} · ${countLabel} · ${percentage.format(count / total)}`;
   }
 
-  async function loadSources() {
+  const loadSources = useCallback(async () => {
     setSourceError(false);
     try {
       const { default: posts } = await import(
@@ -276,8 +366,11 @@ export function DiscussionDashboard({
     } catch {
       setSourceError(true);
     }
-  }
+  }, []);
 
+  useEffect(() => {
+    if (selection && !sources && !sourceError) void loadSources();
+  }, [selection, sources, sourceError, loadSources]);
   useEffect(() => {
     if (selection) sourceHeading.current?.focus();
   }, [selection]);
@@ -287,9 +380,50 @@ export function DiscussionDashboard({
     trigger: HTMLButtonElement,
   ) {
     sourceTrigger.current = trigger;
-    setSelection(next);
     setSourceLimit(pageSize);
-    if (!sources) void loadSources();
+    if ("day" in next) {
+      setLocalSelection(null);
+      updatePageQuery(
+        {
+          day: next.day,
+          answer: null,
+          answerLanguage: null,
+          group: null,
+          category: null,
+        },
+        "#discussion-timeline",
+      );
+    } else if ("overview" in next) {
+      const { subject, metric, language, key } = next.overview;
+      setLocalSelection(null);
+      updatePageQuery(
+        {
+          day: null,
+          group: null,
+          category: null,
+          question: subject,
+          measure: metric === "tone" ? metric : null,
+          answer: key,
+          answerLanguage: language,
+        },
+        "#reaction-comparison",
+      );
+    } else if ("group" in next) {
+      setLocalSelection(null);
+      updatePageQuery(
+        {
+          day: null,
+          answer: null,
+          answerLanguage: null,
+          group: next.group,
+          category: series[next.category].key,
+        },
+        "#custom-comparison",
+      );
+    } else {
+      clearSelection();
+      setLocalSelection(next);
+    }
   }
 
   function openSources(
@@ -306,7 +440,6 @@ export function DiscussionDashboard({
     selection && "evidence" in selection ? selection.evidence : null;
   const evidenceOrigin =
     selection && "evidence" in selection ? selection.origin : null;
-  const chartSelection = selection && "group" in selection ? selection : null;
   const sample = selection && "sample" in selection ? selection.sample : null;
   const selectedDay =
     selection && "day" in selection
@@ -448,7 +581,7 @@ export function DiscussionDashboard({
           type="button"
           className={choice}
           onClick={() => {
-            setSelection(null);
+            clearSelection();
             sourceTrigger.current?.focus();
           }}
         >
@@ -561,7 +694,7 @@ export function DiscussionDashboard({
         integer={integer}
         percentage={percentage}
         active={overviewSelection?.overview ?? null}
-        clear={() => setSelection(null)}
+        clear={clearSelection}
         open={(overview, count, total, trigger) =>
           showSources({ overview, count, total }, trigger)
         }
@@ -572,6 +705,7 @@ export function DiscussionDashboard({
       </h2>
       <div className="grid gap-2">
         <MoreCharts
+          anchor="comparison"
           title={localize(desk.advanced)}
           hint={localize(desk.advancedHint)}
         >
@@ -608,8 +742,8 @@ export function DiscussionDashboard({
                       className="rounded-lg px-3 py-2 text-sm text-ink-muted hover:text-ink aria-pressed:bg-surface aria-pressed:font-semibold aria-pressed:text-ink"
                       aria-pressed={option === view}
                       onClick={() => {
-                        setView(option);
-                        setSelection(null);
+                        updatePageQuery({ view: option }, "#custom-comparison");
+                        clearSelection();
                       }}
                     >
                       {localize(copy[option])}
@@ -630,9 +764,15 @@ export function DiscussionDashboard({
               localize={localize}
               onAxes={changeComparison}
               onFilter={(next) => {
-                setFilters(next);
-                setOffset(0);
-                setSelection(null);
+                updatePageQuery(
+                  {
+                    ...next,
+                    languages: next.languages.join(","),
+                    offset: null,
+                  },
+                  "#custom-comparison",
+                );
+                clearSelection();
               }}
             />
 
@@ -666,8 +806,11 @@ export function DiscussionDashboard({
                       }
                       className="size-9 rounded-full border border-edge text-lg text-ink enabled:hover:border-brand disabled:opacity-30"
                       onClick={() => {
-                        setOffset(offset + delta);
-                        setSelection(null);
+                        updatePageQuery(
+                          { offset: String(offset + delta) },
+                          "#custom-comparison",
+                        );
+                        clearSelection();
                       }}
                     >
                       {delta < 0 ? "←" : "→"}
@@ -913,14 +1056,14 @@ export function DiscussionDashboard({
           </section>
           {chartSelection && sourcePanel}
         </MoreCharts>
-        <MoreCharts title={localize(auditCopy.questionTargets)}>
+        <MoreCharts anchor="audit" title={localize(auditCopy.questionTargets)}>
           <DiscussionAudit
             localize={localize}
             integer={integer}
             percentage={percentage}
             active={evidenceOrigin === "audit" ? evidence : null}
             clear={() => {
-              if (evidenceOrigin === "audit") setSelection(null);
+              if (evidenceOrigin === "audit") clearSelection();
             }}
             open={(next, trigger) =>
               showSources({ evidence: next, origin: "audit" }, trigger)
@@ -928,14 +1071,14 @@ export function DiscussionDashboard({
           />
           {evidenceOrigin === "audit" && sourcePanel}
         </MoreCharts>
-        <MoreCharts title={localize(cultureCopy.title)}>
+        <MoreCharts anchor="culture" title={localize(cultureCopy.title)}>
           <DiscussionCulture
             localize={localize}
             integer={integer}
             percentage={percentage}
             active={evidenceOrigin === "culture" ? evidence : null}
             clear={() => {
-              if (evidenceOrigin === "culture") setSelection(null);
+              if (evidenceOrigin === "culture") clearSelection();
             }}
             open={(next, trigger) =>
               showSources({ evidence: next, origin: "culture" }, trigger)
@@ -943,7 +1086,7 @@ export function DiscussionDashboard({
           />
           {evidenceOrigin === "culture" && sourcePanel}
         </MoreCharts>
-        <MoreCharts title={localize(argumentCopy.title)}>
+        <MoreCharts anchor="arguments" title={localize(argumentCopy.title)}>
           <DiscussionArguments
             localize={localize}
             integer={integer}
@@ -954,7 +1097,7 @@ export function DiscussionDashboard({
           />
           {evidenceOrigin === "arguments" && sourcePanel}
         </MoreCharts>
-        <MoreCharts title={localize(observationViews.sample)}>
+        <MoreCharts anchor="sample" title={localize(observationViews.sample)}>
           <SampleOverview
             rows={data}
             selected={sample}

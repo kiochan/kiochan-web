@@ -20,13 +20,13 @@ import {
   positionNames,
   positionsFor,
   readingFor,
-  type Subject,
   subjectByTopic,
   subjectNames,
   subjects,
   topicNames,
 } from "@/content/tokyo-cosplay-positions";
 import captures from "@/content/tokyo-cosplay-sources.json";
+import { updatePageQuery, usePageQuery } from "@/lib/page-query";
 import { languageColor } from "../dashboard/comparison-grid";
 import { SourceRecord } from "../source-post";
 import { StudyNavigation, useStudyLanguage } from "../study-navigation";
@@ -90,14 +90,42 @@ type Filters = Partial<
 const pageSize = 12;
 export function PostArchive() {
   const { language, localize: t } = useStudyLanguage();
-  const [values, setValues] = useState<Filters>({});
+  const query = usePageQuery();
+  const subject =
+    subjects.find((key) => key === query.get("subject")) ?? "wear";
+  const values: Filters = { subject };
+  for (const { key, options } of archiveFilters) {
+    const value = query.get(key);
+    if (value && options.some(([id]) => id === value)) values[key] = value;
+  }
+  values.stance = positionsFor(subject).find(
+    (key) => key === query.get("stance"),
+  );
+  values.language = languages.find(
+    (item) => item.key === query.get("language"),
+  )?.key;
+  values.check = checks.find((item) => item.key === query.get("check"))?.key;
+  values.search = query.get("search") ?? "";
+
   const [limit, setLimit] = useState(pageSize);
   const number = new Intl.NumberFormat(language);
   function update(next: Filters) {
-    setValues(next);
+    const params: Record<string, string | null> = {};
+    for (const key of [
+      ...archiveFilters.map((filter) => filter.key),
+      "stance",
+      "subject",
+      "language",
+      "search",
+      "check",
+    ] as const) {
+      params[key] =
+        key === "subject" && next[key] === "wear" ? null : (next[key] ?? null);
+    }
+    updatePageQuery(params);
     setLimit(pageSize);
   }
-  const subject = (values.subject ?? "wear") as Subject;
+
   const filters = [
     archiveFilters[0],
     {

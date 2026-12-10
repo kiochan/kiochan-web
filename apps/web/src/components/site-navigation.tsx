@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Localized } from "@/components/language-provider";
 import { publicSections } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { PageShare } from "./page-share";
 
 const links = [
   { href: "/projects", label: "Projects" },
@@ -41,6 +42,9 @@ export function SiteNavigation() {
           </Link>
         );
       })}
+      {["/lab", publicSections.observations.path].some(
+        (root) => pathname === root || pathname.startsWith(`${root}/`),
+      ) && <PageShare key={pathname} />}
     </nav>
   );
 }

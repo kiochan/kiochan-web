@@ -1,7 +1,8 @@
 "use client";
 
-import { Fragment, type ReactNode, useState } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Localized, useLanguage } from "@/components/language-provider";
+import { updatePageQuery, usePageQuery } from "@/lib/page-query";
 
 export function LabFilters({
   entries,
@@ -9,8 +10,9 @@ export function LabFilters({
   entries: { slug: string; tags: string[]; card: ReactNode }[];
 }) {
   const { t } = useLanguage();
-  const [selected, setSelected] = useState<string | null>(null);
+  const query = usePageQuery();
   const tags = [...new Set(entries.flatMap((entry) => entry.tags))].sort();
+  const selected = tags.find((tag) => tag === query.get("tag")) ?? null;
   const visible = entries.filter(
     (entry) => selected === null || entry.tags.includes(selected),
   );
@@ -27,7 +29,7 @@ export function LabFilters({
               key={tag ?? ""}
               type="button"
               aria-pressed={tag === selected}
-              onClick={() => setSelected(tag)}
+              onClick={() => updatePageQuery({ tag })}
               className="min-h-11 cursor-pointer rounded-full border border-edge bg-surface px-4 text-sm font-medium text-ink not-aria-pressed:hover:bg-surface-muted aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
             >
               <Localized text={tag ?? "All experiments"} />

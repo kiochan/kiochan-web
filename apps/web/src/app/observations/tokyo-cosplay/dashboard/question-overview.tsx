@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {
   cosplayDashboardCopy as copy,
   readingDeskCopy as desk,
@@ -14,6 +14,7 @@ import {
   type Subject,
   subjects,
 } from "@/content/tokyo-cosplay-positions";
+import { updatePageQuery, usePageQuery } from "@/lib/page-query";
 
 export const toneColors = [
   "hostility",
@@ -56,20 +57,32 @@ export function QuestionOverview({
     trigger: HTMLButtonElement,
   ) => void;
 }) {
-  const [subject, setSubject] = useState<Subject>("wear");
-  const [metric, setMetric] = useState<OverviewMetric>("stance");
-  const [split, setSplit] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  const query = usePageQuery();
+  const subject =
+    subjects.find((key) => key === query.get("question")) ?? "wear";
+  const metric: OverviewMetric =
+    query.get("measure") === "tone" ? "tone" : "stance";
+  const split = query.get("by") === "language";
+  const expanded = query.get("more") === "1";
   useEffect(() => {
     function openReportQuestion() {
       const linked = subjects.find(
         (key) => window.location.hash === `#question-${key}`,
       );
       if (!linked) return;
-      setSubject(linked);
-      setMetric("stance");
-      setSplit(false);
-      setExpanded(false);
+      if (
+        new URLSearchParams(window.location.search).get("question") !== linked
+      ) {
+        updatePageQuery({
+          question: linked,
+          measure: null,
+          by: null,
+          more: null,
+          day: null,
+          answer: null,
+          answerLanguage: null,
+        });
+      }
       document.getElementById("reaction-comparison")?.scrollIntoView();
     }
     openReportQuestion();
@@ -98,15 +111,7 @@ export function QuestionOverview({
       (all.counts.get(b.key) ?? 0) - (all.counts.get(a.key) ?? 0),
   );
   const choose = (next: Subject) => {
-    setSubject(next);
-    if (window.location.hash.startsWith("#question-")) {
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `#question-${next}`,
-      );
-    }
-    setExpanded(false);
+    updatePageQuery({ question: next, more: null }, "#reaction-comparison");
     clear();
   };
   const nPosts = (n: number) =>
@@ -185,7 +190,10 @@ export function QuestionOverview({
                 className={toggler}
                 aria-pressed={key === metric}
                 onClick={() => {
-                  setMetric(key);
+                  updatePageQuery(
+                    { measure: key === "tone" ? key : null },
+                    "#reaction-comparison",
+                  );
                   clear();
                 }}
               >
@@ -199,8 +207,10 @@ export function QuestionOverview({
               className="size-4 accent-brand"
               checked={split}
               onChange={(event) => {
-                setSplit(event.target.checked);
-                setExpanded(false);
+                updatePageQuery(
+                  { by: event.target.checked ? "language" : null, more: null },
+                  "#reaction-comparison",
+                );
                 clear();
               }}
             />
@@ -312,7 +322,10 @@ export function QuestionOverview({
             type="button"
             aria-expanded={expanded}
             onClick={() => {
-              setExpanded(!expanded);
+              updatePageQuery(
+                { more: expanded ? null : "1" },
+                "#reaction-comparison",
+              );
               clear();
             }}
           >

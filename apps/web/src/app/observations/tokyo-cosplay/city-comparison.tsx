@@ -9,8 +9,10 @@ import {
   type MetroScope,
   type MetroVerdict,
   metroEvidenceKinds,
+  metroVerdicts,
   type PracticeRule,
 } from "@/content/site";
+import { updatePageQuery, usePageQuery } from "@/lib/page-query";
 import {
   type Centre,
   CityGlobe,
@@ -125,12 +127,14 @@ export function CityComparison({
   cities: ComparisonCity[];
   copy: Copy;
 }) {
-  const [topic, setTopic] = useState<ComparisonTopic>("metro");
-  const [scope, setScope] = useState<MetroScope>("ordinary");
-  const [verdict, setVerdict] = useState<MetroVerdict | "allCities">(
-    "allCities",
-  );
-  const [selectedId, setSelectedId] = useState("");
+  const query = usePageQuery();
+  const topic =
+    comparisonTopics.find((key) => key === query.get("topic")) ?? "metro";
+  const scope = query.get("scope") === "occasion" ? "occasion" : "ordinary";
+  const verdict =
+    metroVerdicts.find((key) => key === query.get("verdict")) ?? "allCities";
+  const selectedId = query.get("city") ?? "";
+  const setSelectedId = (city: string) => updatePageQuery({ city });
   const [tableVisit, setTableVisit] = useState(0);
   useEffect(() => {
     function revealSource() {
@@ -209,9 +213,11 @@ export function CityComparison({
           className="mt-2 w-full min-w-0 rounded-lg border border-edge bg-surface px-3 py-2.5 text-base font-semibold sm:w-auto sm:max-w-full"
           value={topic}
           onChange={(event) => {
-            setTopic(event.target.value as ComparisonTopic);
-            setSelectedId("");
-            setVerdict("allCities");
+            updatePageQuery({
+              topic: event.target.value === "metro" ? null : event.target.value,
+              city: null,
+              verdict: null,
+            });
           }}
         >
           {comparisonTopics.map((key) => (
@@ -242,9 +248,11 @@ export function CityComparison({
                     aria-pressed={scope === key}
                     className="rounded-lg border border-edge px-3 py-1.5 text-sm font-semibold aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
                     onClick={() => {
-                      setScope(key);
-                      setSelectedId("");
-                      setVerdict("allCities");
+                      updatePageQuery({
+                        scope: key === "ordinary" ? null : key,
+                        city: null,
+                        verdict: null,
+                      });
                     }}
                   >
                     {copy[key]} ·{" "}
@@ -274,8 +282,10 @@ export function CityComparison({
         }
         verdict={verdict}
         onVerdict={(value) => {
-          setVerdict(value);
-          setSelectedId("");
+          updatePageQuery({
+            verdict: value === "allCities" ? null : value,
+            city: null,
+          });
         }}
         allPoints={eligible.map(({ city, ruling }) => ({
           id: city.id,

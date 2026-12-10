@@ -5587,6 +5587,50 @@ export const translations: Record<
   string,
   { zh: string; ja: string; de: string; ko?: string }
 > = {
+  Share: { zh: "分享", ja: "共有", de: "Teilen", ko: "공유" },
+  "Share this page": {
+    zh: "分享此页面",
+    ja: "このページを共有",
+    de: "Diese Seite teilen",
+    ko: "이 페이지 공유",
+  },
+  "Page link": {
+    zh: "页面链接",
+    ja: "ページのリンク",
+    de: "Seitenlink",
+    ko: "페이지 링크",
+  },
+  "Copy link": {
+    zh: "复制链接",
+    ja: "リンクをコピー",
+    de: "Link kopieren",
+    ko: "링크 복사",
+  },
+  "More sharing options": {
+    zh: "更多分享方式",
+    ja: "その他の共有方法",
+    de: "Weitere Optionen",
+    ko: "다른 방법으로 공유",
+  },
+  "Share on X": {
+    zh: "分享到 X",
+    ja: "X で共有",
+    de: "Auf X teilen",
+    ko: "X에 공유",
+  },
+  "Link copied": {
+    zh: "链接已复制",
+    ja: "リンクをコピーしました",
+    de: "Link kopiert",
+    ko: "링크를 복사했습니다",
+  },
+  "Select and copy the link": {
+    zh: "请选中并复制链接",
+    ja: "リンクを選択してコピーしてください",
+    de: "Link auswählen und kopieren",
+    ko: "링크를 선택해 복사하세요",
+  },
+  Close: { zh: "关闭", ja: "閉じる", de: "Schließen", ko: "닫기" },
   "Case studies of online public discourse with documented sources, sentiment analysis, and explicit observation windows.":
     {
       zh: "通过有明确截止时间的案例研究，结合原帖与情绪分析，观察网上的公共讨论。",

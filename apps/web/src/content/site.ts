@@ -62,7 +62,7 @@ export const meowRide = {
     "Make me a cute webpage using SVG that shows a catgirl riding a bicycle.",
   providers: ["OpenAI", "Google", "Anthropic"],
   tiers: ["Flagship", "Balanced", "Lightweight"],
-  efforts: ["Medium", "Ultra"],
+  efforts: ["Medium", "Max", "Ultra"],
   interactions: [
     "Pause",
     "Speed control",
@@ -270,6 +270,24 @@ export const meowRide = {
       highlights:
         "Switch among three landscapes, start or stop the ride, ring the bell, or export the selected scene as SVG.",
       interactions: ["Pause", "Sound", "Scene themes", "SVG export"],
+    },
+    {
+      slug: "gpt-6-2-sol-max",
+      legacySlug: "sol-max",
+      name: "GPT-6.2 Sol Max",
+      tier: "Balanced",
+      effort: "Max",
+      announcement: meowRideAnnouncements.gpt62,
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/sol-max/index",
+      description:
+        "Petal & Pedal follows Poppy on a pink bicycle with a basket of daisies in a pastel meadow.",
+      imageAlt:
+        "Russet-haired catgirl on a pink bicycle with a basket of daisies beside a blossoming tree",
+      highlights:
+        "Start or pause Poppy’s pedaling, or ring the bell for a chime.",
+      interactions: ["Pause", "Sound"],
     },
     {
       slug: "gpt-6-1-terra-medium",
@@ -7287,6 +7305,17 @@ export const translations: Record<
       ja: "昼と夜を切り替えたり、走る速さを変えたり、ベルを鳴らして星をきらめかせたりできます。",
       de: "Wechsle zwischen Tag und Nacht, ändere das Tempo oder bringe die Sterne mit der Klingel zum Funkeln.",
     },
+  "Petal & Pedal follows Poppy on a pink bicycle with a basket of daisies in a pastel meadow.":
+    {
+      zh: "《Petal & Pedal》里，波比骑着粉色自行车穿过粉彩草地，车篮里装着雏菊。",
+      ja: "「Petal & Pedal」では、ポピーがかごにデイジーを入れ、ピンクの自転車でパステル色の野原を走ります。",
+      de: "In Petal & Pedal fährt Poppy mit einem rosa Fahrrad und einem Korb voller Gänseblümchen über eine pastellfarbene Wiese.",
+    },
+  "Start or pause Poppy’s pedaling, or ring the bell for a chime.": {
+    zh: "让波比开始骑行或停下来，也可以按响车铃。",
+    ja: "ポピーのペダルこぎを始めたり止めたり、ベルを鳴らしたりできます。",
+    de: "Lass Poppy in die Pedale treten, pausiere die Fahrt oder läute die Klingel.",
+  },
   "Mimi’s Ride follows a scarf-wearing catgirl on a pink bicycle with a kitten in the basket.":
     {
       zh: "戴围巾的猫娘咪咪骑着粉色自行车，车篮里坐着一只小猫。",

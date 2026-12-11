@@ -967,6 +967,11 @@ async function verify() {
       }
     }
     if (path === "/llms.txt") {
+      for (const { slug } of modelRoutes)
+        assert.ok(
+          body.includes(`(https://kiochan.one${modelPath(slug)})`),
+          slug,
+        );
       for (const locale of reportLocales)
         assert.ok(
           body.includes(`https://kiochan.one${cityPath(locale)}`),

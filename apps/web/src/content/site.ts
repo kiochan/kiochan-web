@@ -1,4 +1,8 @@
 const meowRideAnnouncements = {
+  gpt63Astra: {
+    date: "2026-12-11",
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/",
+  },
   gpt62: {
     date: "2026-11-17",
     url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
@@ -67,6 +71,24 @@ export const meowRide = {
     "SVG export",
   ],
   models: [
+    {
+      slug: "gpt-6-3-astra-medium",
+      legacySlug: "astra-63-medium",
+      name: "GPT-6.3 Astra Medium",
+      tier: "Flagship",
+      effort: "Medium",
+      announcement: meowRideAnnouncements.gpt63Astra,
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/astra-63-medium/index",
+      description:
+        "Mimi’s Ride follows a scarf-wearing catgirl on a pink bicycle with a kitten in the basket.",
+      imageAlt:
+        "Catgirl on a pink bicycle with a kitten in the basket, riding through a flower meadow",
+      highlights:
+        "Pause the ride, play music or switch between day, sunset and night.",
+      interactions: ["Pause", "Sound", "Scene themes"],
+    },
     {
       slug: "gpt-6-sol-ultra",
       legacySlug: "sol-6-ultra",
@@ -7265,6 +7287,17 @@ export const translations: Record<
       ja: "昼と夜を切り替えたり、走る速さを変えたり、ベルを鳴らして星をきらめかせたりできます。",
       de: "Wechsle zwischen Tag und Nacht, ändere das Tempo oder bringe die Sterne mit der Klingel zum Funkeln.",
     },
+  "Mimi’s Ride follows a scarf-wearing catgirl on a pink bicycle with a kitten in the basket.":
+    {
+      zh: "戴围巾的猫娘咪咪骑着粉色自行车，车篮里坐着一只小猫。",
+      ja: "マフラーを巻いた猫耳のミミが、かごに子猫を乗せてピンクの自転車で走ります。",
+      de: "Mimi trägt einen Schal und fährt auf einem rosa Fahrrad mit einem Kätzchen im Korb.",
+    },
+  "Pause the ride, play music or switch between day, sunset and night.": {
+    zh: "可以暂停骑行、播放音乐，或在白天、日落和夜晚之间切换。",
+    ja: "走行を一時停止したり、音楽を流したり、昼・夕暮れ・夜を切り替えたりできます。",
+    de: "Pausiere die Fahrt, spiele Musik ab oder wechsle zwischen Tag, Sonnenuntergang und Nacht.",
+  },
   "A storybook countryside with layered scenery, a windmill and a kitten riding in the basket.":
     {
       zh: "绘本风乡间小路，带有多层景深、远处的风车和坐在车篮里的小猫。",

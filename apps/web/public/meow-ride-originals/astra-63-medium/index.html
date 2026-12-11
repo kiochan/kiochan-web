@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimi’s Ride</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:var(--sky);color:#513745;font:700 17px 'Segoe UI',sans-serif;--sky:#a5e3fc;--low:#fff9dd;--cloud:#fffef5;--hill:#9fd7b3;--grass:#bfe780;--leaf:#76bc78;--road:#ffe4ad;--shade:#e7ad70}
+body[data-time="1"]{--sky:#ff9caa;--low:#ffebae;--cloud:#ffe5cb;--hill:#caa1a1;--grass:#e7b379;--leaf:#c98469;--road:#ffd296;--shade:#ce836b}
+body[data-time="2"]{--sky:#353768;--low:#a297d4;--cloud:#7774ad;--hill:#5e689d;--grass:#64899a;--leaf:#415e83;--road:#ac9fc1;--shade:#625782}
+main{position:absolute;inset:0;background:linear-gradient(var(--sky) 5%,var(--low) 74%)}
+#world{width:100%;height:100%;display:block}
+header,nav,button,h1,aside{display:flex;align-items:center}header{position:absolute;top:clamp(16px,4vh,44px);left:4%;right:4%;justify-content:space-between}h1{margin:0;font:1000 clamp(24px,3vw,44px)/1 'Arial Rounded MT Bold','Segoe UI',sans-serif;letter-spacing:-.055em;gap:.24em;-webkit-text-stroke:.22em #fffdf6;paint-order:stroke fill;filter:drop-shadow(0 3px 0 #63435422)}
+h1 svg{width:1.28em;transform:rotate(-15deg)}
+button,nav{background:#fffdf6;border:none;border-radius:60px;color:inherit;box-shadow:0 4px 0 #68434026,0 6px 14px #713d2320}
+button{width:52px;height:52px;justify-content:center;cursor:pointer;transition:transform .16s}button:hover{transform:translateY(-2px);background:#fff0df}button:active{transform:scale(.92)}button svg,nav svg{width:24px;height:24px}aside{gap:14px}
+nav{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:3px;gap:4px}nav button{background:none;box-shadow:none;width:46px;height:46px}span{width:106px;display:flex;align-items:center;justify-content:center;gap:9px}
+@media(max-width:600px),(max-height:520px){aside{gap:8px}button{width:42px;height:42px}nav{bottom:3%;scale:.88;transform-origin:left bottom}h1{font-size:25px}}
+</style>
+<main><svg id="world" xmlns="http://www.w3.org/2000/svg" aria-label="Mimi, a smiling catgirl, pedals a pink bicycle through a flowery meadow with a kitten in the basket." role="img">
+<defs>
+<path id="cloud" fill="var(--cloud)" d="M0 0Q-10-25 34-28C31-62 72-83 102-62C124-155 243-132 239-56C273-73 305-55 305-28Q359-30 354 0Q183 8 0 0"/>
+<g id="flower"><path fill="currentColor" d="M0-4C-12-19 12-19 4-5C18-14 20 7 6 3C18 15-3 20 0 6C-6 21-20 6-7 2C-24 2-14-17 0-4"/><circle r="4" fill="#ffb342"/></g>
+<path id="star" d="M0-18Q2-2 13 0Q2 2 0 18Q-2 2-13 0Q-2-2 0-18" fill="#fffdf3"/>
+<g id="wheel">
+<circle r="130" fill="none" stroke="#48323e" stroke-width="19"/><circle r="128" fill="none" stroke="#fff4da" stroke-width="9"/>
+<g stroke="#966b65" stroke-width="2.6" opacity=".8" id="spokes"></g><circle r="122" fill="none" stroke-width="4"/>
+<circle r="114" stroke="#fff" stroke-width="3" stroke-dasharray="48 668" fill="none"/>
+</g>
+<path id="frame" d="M190 650L300 502L390 640Z M390 640Q505 624 570 514M610 650Q594 646 555 460L541 432H508"/>
+<path id="fender" d="M44 621A149 149 0 0 1 276 529"/>
+<g id="shoe"><path fill="#fff8e4" d="M-25-47H13V-9H-25Z"/><path fill="#ff7777" d="M-27-22Q-16-13 3-23L12-28L36-17Q53-12 49 4H-31Z"/><path fill="#fff9e7" d="M-32-3H50V7Q10 11-32 6Z"/><path stroke="#fff9e7" stroke-width="5" d="M17-22L12-14M27-18L23-11"/></g>
+</defs>
+<g id="back"></g>
+<g id="rider" fill="none" stroke="#49303a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="400" cy="788" rx="320" ry="17" stroke="none" fill="var(--shade)" opacity=".66"/>
+<g id="rear"></g><g id="front"></g>
+<g id="farleg"></g>
+<use href="#frame" stroke-width="23"/><use href="#frame" stroke="#ff737f" stroke-width="12"/>
+<path d="M314 532L390 636Q505 620 570 510" stroke="#ffb4a1" stroke-width="3"/>
+<use href="#fender" stroke-width="19"/><use href="#fender" stroke-width="9" stroke="#ff8991"/>
+<path fill="#ff9297" d="M186 632L388 601A39 39 0 1 1 389 679L186 668A18 18 0 0 1 186 632Z"/>
+<path d="M232 641L343 628" stroke="#ffdbbb"/>
+<circle cx="390" cy="640" r="28" fill="#fff3d4"/><circle cx="610" cy="650" r="10" fill="#ffbd56"/>
+<path d="M240 485Q242 468 270 469L350 479Q368 493 350 501L277 506Q238 510 240 485" fill="#965349"/>
+<g id="nearleg"></g>
+<!-- passenger -->
+<path d="M591 446Q580 430 591 386L616 399Q633 394 650 399L678 382L681 426Q684 457 635 459Z" fill="#fffbeb"/>
+<path d="M596 396L600 408L607 404M671 394L660 404L673 408" stroke="#ffaca7" fill="#ffaca7" stroke-width="3"/>
+<path d="M617 420v4M655 420v4"/><path d="M629 427q3 6 7 0q4 6 7 0M591 426l-13-3M679 426l13-4" stroke-width="3.5"/>
+<path d="M569 451L589 515Q638 525 687 515L704 451Z" fill="#f3ab53"/>
+<path stroke="#c17543" stroke-width="4" d="M593 470H682M596 486H678M601 502H675M610 456L617 512M636 456V513M663 456L656 512"/>
+<rect x="562" y="440" width="147" height="19" rx="9" fill="#ffcf72"/>
+<path fill="#fffbeb" stroke-width="4" d="M603 446q0-20 19-9q7 17-11 15q-8 0-8-6M650 446q0-20 19-9q7 17-11 15q-8 0-8-6"/>
+<path d="M512 429h30" stroke-width="23"/>
+<g id="upper">
+<!-- tail -->
+<g id="tail"><g stroke-width="40"><path id="curl" d="M275 451C182 489 105 486 105 412C105 358 38 379 64 417" /></g><use href="#curl" stroke="#744548" stroke-width="27"/><path d="M57 397Q54 404 64 417" stroke="#ffe0bd" stroke-width="26"/></g>
+<path fill="#ff7c89" d="M333 347Q255 308 187 347Q128 375 74 317L118 323L104 291Q165 332 210 310Q257 285 333 347"/>
+<path d="M139 322Q167 343 215 322" stroke="#ffd1b4"/>
+<path fill="#ffdfbc" d="M354 362Q439 379 506 409Q531 399 530 424Q528 444 506 438L349 408Z"/>
+<path fill="#439e9b" d="M273 407Q255 431 207 452Q236 492 308 484L358 490L367 447L334 411Z"/>
+<path d="M273 449L252 466M302 451L292 472" stroke="#267679"/>
+<path fill="#ffc352" d="M310 323Q267 350 248 414Q227 433 253 441Q306 465 363 445Q382 441 369 421L401 353Z"/>
+<path d="M254 422Q285 436 337 432" stroke="#e69240"/>
+<path fill="#ffe1bf" d="M393 393Q444 418 493 413Q513 405 520 422Q525 449 495 447Q420 450 376 429Z"/>
+<path fill="#ffcd55" d="M332 365Q305 391 338 420Q388 458 406 438L421 400Q421 386 376 362"/>
+<path fill="#ffeb98" d="M386 438L405 392Q411 386 424 396L405 446Q392 447 386 438Z"/>
+<path fill="#ff7584" d="M285 321Q278 354 310 363Q373 389 408 349L408 325Z"/>
+<!-- hair and ears -->
+<path fill="#704246" d="M253 198C195 225 238 278 151 270Q161 291 186 293Q164 310 131 293C149 346 239 327 256 304Q246 325 229 333Q301 335 303 288Z"/>
+<path fill="#573340" stroke="none" d="M166 312Q211 323 230 281L246 298Q220 331 166 312"/>
+<path fill="#75464a" d="M240 217Q198 126 222 62Q233 39 322 113Q376 91 431 110Q507 39 519 67Q536 123 512 198C560 306 490 349 456 341L463 321Q382 369 291 334L293 350Q196 330 240 217Z"/>
+<path fill="#ffaba8" stroke-width="5" d="M251 178Q226 130 237 86Q273 103 291 136M464 126Q483 97 504 88L499 171"/>
+<path fill="#ffe1c1" d="M300 205C247 211 251 294 306 321Q340 353 425 344Q517 335 509 258Q503 182 417 171Z"/>
+<path fill="#ffbe9f" stroke="none" d="M303 247Q372 258 414 211Q435 245 504 255L494 199L416 166L319 195Z"/>
+<path fill="#75464a" d="M229 233Q217 177 277 134Q362 71 457 119Q535 160 528 252Q455 242 423 190Q410 228 371 237L379 213Q351 242 313 242Q330 298 296 332Q291 303 270 284Q229 294 229 233" stroke="none"/>
+<path d="M229 233Q217 177 277 134Q362 71 457 119Q535 160 528 252Q455 242 423 190Q410 228 371 237L379 213Q351 242 313 242Q330 298 296 332Q291 303 270 284"/>
+<path stroke="#a4635a" stroke-width="14" d="M303 167Q324 147 351 144M371 141h6M465 157l9 9"/>
+<path fill="#ffe1c1" d="M299 262C263 225 244 290 295 296"/>
+<path stroke="#e59078" stroke-width="4" d="M277 269q10-8 15 7"/>
+<ellipse cx="350" cy="292" rx="23" ry="12" fill="#ff9a94" stroke="none"/><ellipse cx="484" cy="288" rx="17" ry="11" fill="#ff9a94" stroke="none"/>
+<path stroke="#fff0cc" stroke-width="3" d="M342 289l-3 6M353 289l-3 6M481 285l-3 6M490 285l-3 6"/>
+<path stroke-width="10" d="M349 272Q363 244 381 269M452 266Q464 241 478 265"/>
+<path fill="#ff7982" stroke-width="4.5" d="M402 287Q413 292 420 284Q427 290 437 285C435 319 405 322 402 287Z"/>
+<path fill="#ff7584" d="M253 191Q197 210 206 168Q215 127 252 163Q266 115 289 147Q322 183 267 187Z"/>
+<circle cx="257" cy="176" r="14" fill="#ffb597"/>
+<path d="M280 210l14-17M293 218l14-17" stroke="#ffd476" stroke-width="8"/>
+</g></g><g id="fore"></g></svg>
+<header><h1><svg viewBox="-5 -5 60 60" fill="#ff7885" stroke="#fffdf6" stroke-width="7" paint-order="stroke"><path d="M8 39Q8 32 19 24Q25 19 32 24Q51 41 38 46Q34 48 25 45Q8 51 8 39"/><ellipse cx="6" cy="23" rx="5" ry="7"/><ellipse cx="18" cy="10" rx="5" ry="8"/><ellipse cx="34" cy="10" rx="5" ry="8"/><ellipse cx="46" cy="23" rx="5" ry="7"/></svg>Mimi’s Ride</h1>
+<aside><button id="sound" aria-label="Enable music"></button><button id="pause" aria-label="Pause ride"></button></aside></header>
+<nav aria-label="Time of day"><button aria-label="Previous time" onclick="change(-1)"></button><span id="timeLabel" aria-live="polite"></span><button aria-label="Next time" onclick="change(1)"></button></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id), repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''), icon=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'
+document.querySelectorAll('nav button').forEach((b,i)=>b.innerHTML=icon('<path d="'+(i?'M9 6l6 6-6 6':'M15 6l-6 6 6 6')+'"/>'))
+let mode=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,k,w,h
+function change(d){
+mode=(mode+d+3)%3;document.body.dataset.time=mode
+$('timeLabel').innerHTML=icon(['<g stroke="#ffac29"><circle cx="12" cy="12" r="4.5" fill="#ffd454"/>'+repeat(8,i=>'<path transform="rotate('+45*i+' 12 12)" d="M12 2v2"/>')+'</g>','<path stroke="#fa8054" d="M3 16h18M7 20h10M6 13a6 6 0 0112 0M12 2v1M3 6l1 1M21 6l-1 1"/>','<path fill="#bba9ff" stroke="#75629c" d="M10 3A9 9 0 1021 15Q9 17 10 3Z"/>'][mode])+['Day','Sunset','Night'][mode];layout()}
+$('spokes').innerHTML=repeat(10,i=>'<path transform="rotate('+i*18+')" d="M0-122V122"/>')
+function layout(){
+w=innerWidth;h=innerHeight;k=Math.min(w/810,h/1030);let y=h*.48+388*k,W=w/k
+$('rider').setAttribute('transform',`translate(${w/2-400*k} ${y-788*k}) scale(${k})`)
+let seed=5,r=()=> (seed=seed*16807%2147483647)/2147483647
+const flowers=(n,base,range,s)=>repeat(n,()=>{let x=r()*W,a=base+r()*range,b=s*(.45+r()*.7);return `<g transform="translate(${x} ${a}) scale(${b})"><path fill="var(--leaf)" d="M0 0Q-25-3-23-18Q-5-17 0 0Q4-18 17-14Q16-2 0 0"/>${r()<.63?'<use href="#flower" y="-19" color="'+['#fffdf3','#ff9493','#fffdf3','#ffca43'][Math.floor(r()*4)]+'"/>':''}</g>`})
+const wrap=(id,s)=>`<g id="${id}">${s}<g transform="translate(${W})">${s}</g></g>`
+$('back').innerHTML=(mode===2?repeat(52,()=>`<use href="#star" transform="translate(${r()*w} ${r()*h*.58}) scale(${r()*.55})"/>`):'')+
+`<g transform="translate(0 ${y}) scale(${k})">
+${wrap('clouds',repeat(Math.max(2,Math.round(W/480)),i=>`<use href="#cloud" transform="translate(${i*W/Math.max(2,Math.round(W/480))+20} ${-h/k*(.52+i%3*.09)}) scale(${.65+r()*.55})"/>`))}
+<path fill="var(--hill)" d="M0-260 Q${W*.18}-385 ${W*.48}-218 T${W}-295V0H0Z"/>
+<path fill="var(--grass)" d="M0-225 Q${W*.32}-128 ${W*.64}-220 T${W}-209V0H0Z"/>
+${wrap('field',flowers(85,-140,97,.77))}
+<path fill="var(--road)" d="M0-39H${W}V${h/k}H0Z"/>
+${wrap('dust',repeat(50,()=>`<ellipse cx="${r()*W}" cy="${r()*96-32}" rx="${3+r()*15}" ry="3" fill="${r()<.5?'#fff7db':'var(--shade)'}" opacity=".66"/>`))}
+</g>`+[[.18,.32,1],[.22,.36,.55],[.78,.23,.74],[.85,.44,1],[.12,.52,.62]].map(([x,a,s])=>`<use href="#star" transform="translate(${x*w} ${a*h}) scale(${s*k})"/>`).join('')
+$('fore').innerHTML=`<g transform="translate(0 ${y}) scale(${k})"><path fill="var(--grass)" d="M0 56Q${W/2} 100 ${W} 56V${h/k}H0Z"/>${wrap('close',flowers(55,98,Math.max(78,(h-y)/k-90),1.45))}</g>`
+draw()}
+function move(id,v){$(id).setAttribute('transform',v)}
+function draw(){
+let a=t*3.4
+for(let [id,v] of [['clouds',10],['field',89],['dust',240],['close',305]])move(id,'translate('+(-(t*v)%(w/k))+')')
+for(let [id,x] of [['rear',190],['front',610]]){
+if(!$(id).firstChild)$(id).innerHTML='<use href="#wheel"/>'
+move(id,'translate('+x+' 650) rotate('+t*106+')')}
+move('upper','translate(0 '+4*Math.sin(a*2)+')');move('tail','rotate('+Math.sin(t*4)*6+' 275 451)')
+for(let id of ['farleg','nearleg']){
+a+=Math.PI
+let x=390+69*Math.cos(a),y=640+69*Math.sin(a),dx=x-311,dy=y-496,d=Math.hypot(dx,dy),b=Math.sqrt(Math.max(0,132**2-d*d/4))/d
+let path=`M311 468L${311+dx/2+dy*b} ${468+dy/2-dx*b}L${x} ${y-28}`
+$(id).innerHTML=`<path d="M390 640L${x} ${y}" stroke-width="14"/><path d="M${x-26} ${y+14}h54" stroke-width="12"/><path d="${path}" stroke-width="54"/><path d="${path}" stroke="${id==='nearleg'?'#ffdebc':'#edac91'}" stroke-width="43"/><use href="#shoe" x="${x}" y="${y}"/>`
+}}
+let last=0
+function loop(now){if(playing){t+=Math.min(.04,(now-last)/1000);draw()}last=now;requestAnimationFrame(loop)}
+function pauseUI(){$('pause').innerHTML=icon(playing?'<path stroke-width="5" d="M8 5v14M16 5v14"/>':'<path fill="currentColor" d="M6 4v16l13-8Z"/>');$('pause').ariaLabel=playing?'Pause ride':'Play ride'}
+$('pause').onclick=()=>{playing=!playing;pauseUI()}
+let ac,timer,i=0
+function note(){if(!playing)return
+let n=[0,4,7,12,9,7,4,7,2,5,9,14,12,9,7,4,0,4,7,12,16,14,12,7,5,9,7,4,2,4,0,-12][i++%32],o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime
+o.frequency.value=261.63*2**(n/12);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.065,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.8);o.connect(g).connect(ac.destination);o.start();o.stop(s+.81)}
+function soundUI(){$('sound').innerHTML=icon('<path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="'+(timer?'M16 8q4 4 0 8M19 5q6 7 0 14':'M16 10l5 5m0-5-5 5')+'"/>');$('sound').ariaLabel=timer?'Mute music':'Enable music'}
+$('sound').onclick=()=>{if(timer){clearInterval(timer);timer=null;ac.suspend()}else{ac??=new AudioContext();ac.resume();note();timer=setInterval(note,300)}soundUI()}
+change(0);soundUI();pauseUI();window.onresize=layout;requestAnimationFrame(loop)
+</script></html>
+

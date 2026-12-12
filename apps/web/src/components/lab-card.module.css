@@ -1,12 +1,10 @@
 .card {
-  border: 1px solid var(--kio-color-border);
-  border-radius: 1rem;
   overflow: hidden;
-  min-width: 0;
-  background-color: var(--kio-color-surface);
 }
 .link {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border-radius: 1rem;
 }
 .link:focus-visible {
@@ -19,13 +17,17 @@
   border-bottom: 1px solid var(--kio-color-border);
 }
 .copy {
-  padding: 1.5rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem;
 }
 .open {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--kio-color-brand);
@@ -36,10 +38,5 @@
 @media (hover: none), (max-width: 639px) {
   .card.card:hover {
     transform: none;
-  }
-}
-@media (min-width: 640px) {
-  .copy {
-    padding: 1.75rem;
   }
 }

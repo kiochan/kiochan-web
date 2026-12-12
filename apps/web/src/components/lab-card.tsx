@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Localized } from "@/components/language-provider";
+import { PageLink } from "@/components/navigation-progress";
 import { ArrowIcon } from "@/components/site-shell";
 import type { experiments } from "@/content/lab";
 import styles from "./lab-card.module.css";
@@ -57,7 +57,7 @@ export function LabCard({
       data-preview-playing={playing}
       data-reveal
       aria-labelledby={title}
-      className={`lab-card ${styles.card}`}
+      className={`lab-card surface-panel ${styles.card}`}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") setHovered(true);
       }}
@@ -65,7 +65,7 @@ export function LabCard({
         if (event.pointerType === "mouse") setHovered(false);
       }}
     >
-      <Link
+      <PageLink
         href={`/lab/${experiment.slug}`}
         className={styles.link}
         aria-labelledby={title}
@@ -80,17 +80,17 @@ export function LabCard({
             <Localized text={experiment.category} /> /{" "}
             <Localized text={experiment.stack} />
           </p>
-          <h2 id={title} className="mt-4 text-2xl font-medium tracking-tight">
+          <h2 id={title} className="mt-3 text-xl font-semibold tracking-tight">
             <Localized text={experiment.name} />
           </h2>
-          <p className="mt-3 text-sm leading-7 text-ink-muted">
+          <p className="mt-2 text-sm leading-6 text-ink-muted">
             <Localized text={experiment.description} />
           </p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {experiment.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-surface-muted px-2.5 py-1 text-xs text-ink-muted"
+                className="rounded-md bg-surface-muted px-2.5 py-1 text-xs text-ink-muted"
               >
                 <Localized text={tag} />
               </li>
@@ -100,7 +100,7 @@ export function LabCard({
             <Localized text="Open experiment" /> <ArrowIcon diagonal />
           </span>
         </div>
-      </Link>
+      </PageLink>
     </article>
   );
 }

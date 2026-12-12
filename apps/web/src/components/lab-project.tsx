@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { LabBreadcrumbs } from "@/components/lab-navigation";
 import { Localized } from "@/components/language-provider";
+import { PageLink } from "@/components/navigation-progress";
 import { StructuredData } from "@/components/structured-data";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { experiments } from "@/content/lab";
 import { profile, publicSections } from "@/content/site";
-import { breadcrumb, labPath, pageMetadata, publicUrl } from "@/lib/seo";
+import { labPath, pageMetadata, pageNode, publicUrl } from "@/lib/seo";
 export function labMetadata(slug: string): Metadata {
   const project = experiments.find((item) => item.slug === slug);
   if (!project) throw new Error("Unknown lab project");
@@ -21,21 +22,30 @@ export function LabProject({
   children,
   source,
   compact = false,
+  workspace,
 }: {
   slug: string;
   children: ReactNode;
   source?: string;
   compact?: boolean;
+  workspace?: { name: string; path: string; description: string };
 }) {
   const project = experiments.find((item) => item.slug === slug);
   if (!project) throw new Error("Unknown lab project");
   const path = labPath(slug);
+  const page = { name: project.name, path };
   const url = publicUrl(path);
   const packageSource = `${profile.source}/tree/prod/packages/${project.packageName}`;
   return (
     <article>
       <StructuredData
         nodes={[
+          {
+            ...pageNode(
+              workspace ?? { ...page, description: project.description },
+            ),
+            mainEntity: { "@id": `${url}#software` },
+          },
           {
             "@type": "WebApplication",
             "@id": `${url}#software`,
@@ -45,34 +55,42 @@ export function LabProject({
             applicationCategory: project.category,
             sameAs: packageSource,
           },
-          breadcrumb(publicSections.lab, { name: project.name, path }),
         ]}
       />
-      <p className={compact ? "sr-only" : "eyebrow"}>
-        <Localized text={project.category} /> / Kiochan Lab
-      </p>
-      <h1
-        className={
-          compact
-            ? "mb-4 text-xl font-medium tracking-tight"
-            : "mt-4 text-4xl font-medium tracking-tight sm:text-5xl"
-        }
-      >
-        <Localized text={project.name} />
-        <span className="text-brand">.</span>
-      </h1>
-      <p
-        className={
-          compact
-            ? "sr-only"
-            : "mt-5 mb-9 max-w-2xl text-base leading-8 text-ink-muted"
-        }
-      >
-        <Localized text={project.description} />
-      </p>
+      <header className="lab-intro">
+        <LabBreadcrumbs
+          parents={
+            workspace ? [publicSections.lab, page] : [publicSections.lab]
+          }
+          current={workspace ?? page}
+          compact={compact}
+        />
+        <p className={compact ? "sr-only" : "eyebrow"}>
+          <Localized text={project.category} />
+        </p>
+        <h1
+          className={
+            compact
+              ? "mb-4 text-xl font-semibold tracking-tight"
+              : "detail-title mt-3"
+          }
+        >
+          <Localized text={project.name} />
+          {workspace && (
+            <>
+              {" "}
+              · <Localized text={workspace.name} />
+            </>
+          )}
+          <span className="text-brand">.</span>
+        </h1>
+        <p className={compact ? "sr-only" : "page-summary mb-8"}>
+          <Localized text={project.description} />
+        </p>
+      </header>
       {children}
       {source && (
-        <details className="mt-8 rounded-xl border border-edge p-5">
+        <details className="surface-panel mt-8 p-5">
           <summary className="cursor-pointer text-sm font-medium">
             <Localized text="Read the game engine source · TypeScript" />{" "}
           </summary>
@@ -105,9 +123,9 @@ export function LabProject({
               className="inline-block size-4 align-[-0.15em]"
             />{" "}
           </a>
-          <Link className="text-link" href="/lab">
+          <PageLink className="text-link" href="/lab">
             <Localized text="All experiments" />{" "}
-          </Link>
+          </PageLink>
         </div>
       </footer>
     </article>

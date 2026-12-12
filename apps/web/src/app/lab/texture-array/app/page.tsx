@@ -6,7 +6,15 @@ import TextureArray from "../runtime";
 export const metadata = pageMetadata(textureWorkspace);
 export default function Page() {
   return (
-    <LabProject slug="texture-array" compact>
+    <LabProject
+      slug="texture-array"
+      compact
+      workspace={{
+        name: "Workspace",
+        path: textureWorkspace.path,
+        description: textureWorkspace.description,
+      }}
+    >
       <TextureArray workspace />
     </LabProject>
   );

@@ -124,7 +124,7 @@ export const meowRide = {
     {
       slug: "gpt-6-astra-ultra",
       legacySlug: "astra-62-ultra-pedal-purr",
-      name: "GPT-6 Astra Ultra · Pedal & Purr",
+      name: "GPT-6 Astra Ultra",
       tier: "Flagship",
       effort: "Ultra",
       announcement: meowRideAnnouncements.gpt6Astra,

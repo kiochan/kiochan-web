@@ -163,7 +163,7 @@ Run `/opt/kiochan-postgres/backup.sh` for a private full-cluster logical backup.
 
 Run checks on `dev` first. Promote only the verified commit to `prod`. A push to `prod` or a manual run on that branch starts the serialized production job. Both CI and production run `infrastructure/web/verify-release.sh`. Production uses the `production` environment and checks the current branch tip before sending anything.
 
-The runner tests the website and migration images against an isolated PostgreSQL instance. It streams the same `kiochan-web:sha-<commit>` and `kiochan-web:migrate-<commit>` pair over SSH. Both ends compare Docker image IDs. No CI artifact, registry, package permission or registry credential is required. The server keeps its dedicated database, backup, rollback and health checks. The job also checks public pages and database availability over HTTPS.
+The runner tests the website and migration images against an isolated PostgreSQL instance. It verifies both local image IDs and streams the same `kiochan-web:sha-<commit>` and `kiochan-web:migrate-<commit>` pair over SSH. Both ends compare SHA-256 fingerprints of the ordered filesystem layers and runtime configuration. No CI artifact, registry, package permission or registry credential is required. The server keeps its dedicated database, backup, rollback and health checks. The job also checks public pages and database availability over HTTPS.
 
 Keep the dedicated deployment key in the `PROD_SSH_KEY` Actions secret. Configure `PROD_HOST` to match the verified entry in `infrastructure/web/known_hosts`. Verify host key changes independently. The deploy account must already have the required permissions and deployment directories.
 

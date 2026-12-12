@@ -1495,6 +1495,7 @@ async function verify() {
       }
       if (path === "/projects/micopi") {
         assert.ok(main.includes(content));
+        assert.ok(main.includes('href="https://esora.one/tools/micopi"'));
         assert.ok(main.includes('id="releases"'));
       }
       if (path === cosplayObservation.path) {

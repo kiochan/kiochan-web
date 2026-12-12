@@ -45,6 +45,11 @@ export function MiCoPiShowcase({ releases }: { releases: PublishedRelease[] }) {
               </Button>
             )}
             <Button asChild variant="outline">
+              <a href={micopi.website}>
+                <Localized text="MiCoPi on Esora" />
+              </a>
+            </Button>
+            <Button asChild variant="outline">
               <a href={micopi.repository}>
                 <Localized text="Source on GitHub" />
               </a>

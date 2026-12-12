@@ -195,6 +195,7 @@ for (const channel of ["dev", "prod"]) {
 }
 const micopiPage = await (await get("/projects/micopi")).text();
 assert.ok(micopiPage.includes(micopiRevision));
+assert.ok(micopiPage.includes('href="https://esora.one/tools/micopi"'));
 assert.match(
   micopiPage,
   /href="\/downloads\/micopi\/prod\/windows-x64"[^>]*>Download for Windows/,

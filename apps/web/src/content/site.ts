@@ -5752,6 +5752,7 @@ export const micopi = {
   summary:
     "A native Rust painting app with pressure-sensitive brushes, a flexible workspace, and tools for illustration and replay.",
   repository: "https://github.com/kiochan/MiCoPi",
+  website: "https://esora.one/tools/micopi",
   guide: "https://github.com/kiochan/MiCoPi/blob/main/docs/user-guide.md",
   stack: ["Rust", "egui", "Windows x64"],
   status: "Early development",
@@ -6255,6 +6256,11 @@ export const translations: Record<
     zh: "早期开发",
     ja: "開発初期",
     de: "Frühe Entwicklung",
+  },
+  "MiCoPi on Esora": {
+    zh: "MiCoPi 官网",
+    ja: "MiCoPi 公式サイト",
+    de: "MiCoPi bei Esora",
   },
   [micopi.summary]: {
     zh: "基于 Rust 的原生绘画软件，提供压感画笔、可灵活布局的工作区，以及插画和绘画回放工具。",

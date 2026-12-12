@@ -80,11 +80,11 @@ The website uses the reviewed warm workbench screenshot from
 in its project introduction. Release bundles carry the tested portable Windows
 x64 ZIP and public installation and verification notes.
 
-- A verified `main` build updates `/downloads/micopi/dev/windows-x64`.
-- A verified stable `vMAJOR.MINOR.PATCH` tag matching `Cargo.toml` updates `/downloads/micopi/prod/windows-x64`.
+- The [Esora product page](https://esora.one/tools/micopi) reads the same public Dev and Prod metadata as this project profile. Both sites retain links to the project when no direct download is available.
+- Use the MiCoPi repository's `scripts/package-website.py` with the ZIP, sidecar and full commit from the same verified `main` run. It prepares the Dev bundle offline. The receiver expects the repository identity `kiochan/micopi` and an immutable revision of the form `<commit>-<run-id>-<attempt>`.
+- Publish only to Dev with the dedicated receiver. Verify `/api/releases/micopi/dev` and compare the SHA-256 of `/downloads/micopi/dev/windows-x64` against the original Actions checksum. Do not send a development bundle to Prod.
 - After the receiver update reaches production, provision a dedicated MiCoPi Ed25519 public key as the `deploy` account with `python3 /opt/kiochan-web/releases/setup.py --key <public-key-file> --repository kiochan/micopi`.
-- Store the matching private key in the MiCoPi repository's `RELEASE_SSH_KEY` Actions Secret, then set the `MICOPI_WEBSITE_PUBLISH_ENABLED` Actions variable to `true`. The workflow pins the same SSH host as the website deployment.
-- Run CI on `main` to seed Dev. Push a matching version tag to seed Prod. Check the job summary and `/api/releases/micopi/<channel>` for the published commit.
+- If automated transport is enabled later, use a dedicated `RELEASE_SSH_KEY` Actions secret, the `MICOPI_WEBSITE_PUBLISH_ENABLED` opt-in and the verified website SSH host key. The current offline step does not publish on its own. Reserve Prod for an explicitly reviewed stable release matching the version in `Cargo.toml`.
 
 Bailey website pages and both channel packages have been withdrawn at the owner's request. Its old publication key is revoked and its repository/product are no longer accepted by the receiver; it distributes through private GitHub tag Releases instead. A missing runtime catalogue entry produces a 404 rather than a placeholder download page.
 

@@ -1,60 +1,75 @@
-import { experiments, textureWorkspace } from "@/content/lab";
-import {
-  cosplayObservation,
-  meowRide,
-  meowRidePath,
-  publicSections,
-} from "@/content/site";
+import { publicSections } from "@/content/site";
 import { listProjects } from "@/lib/projects";
-import { cityPath, reportLocales, reportPath } from "@/lib/report-locale";
-import { labPath, projectPath, publicUrl } from "@/lib/seo";
+import { fixedPublicPaths, publicEditionGroups } from "@/lib/public-paths";
+import type { PublishedRelease } from "@/lib/releases/server";
+import {
+  type EditionPath,
+  languageAlternates,
+  projectPath,
+  publicUrl,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-function sitemapEntry(path: string, lastModified?: Date) {
-  const location = publicUrl(path)
+function escapeXml(url: string) {
+  return url
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+function sitemapEntry(path: string, lastModified?: Date, alternates = "") {
+  const location = escapeXml(publicUrl(path));
   const lastmod = lastModified
     ? `<lastmod>${lastModified.toISOString()}</lastmod>`
     : "";
-  return `<url><loc>${location}</loc>${lastmod}</url>`;
+  return `<url><loc>${location}</loc>${lastmod}${alternates}</url>`;
+}
+
+function alternateLinks(pathFor: EditionPath) {
+  return Object.entries(languageAlternates(pathFor))
+    .map(
+      ([language, url]) =>
+        `<xhtml:link rel="alternate" hreflang="${language}" href="${escapeXml(url)}"/>`,
+    )
+    .join("");
+}
+
+function latestPublication(releases: PublishedRelease[]) {
+  if (releases.length === 0) return;
+  return new Date(
+    Math.max(
+      ...releases.map(({ metadata }) => Date.parse(metadata.publishedAt)),
+    ),
+  );
 }
 
 export async function GET() {
   const projects = await listProjects();
+  const catalogueDate = latestPublication(
+    projects.flatMap(({ releases }) => releases),
+  );
   const entries = [
-    ...[
-      "/",
-      ...Object.values(publicSections).map(({ path }) => path),
-      ...reportLocales.map(reportPath),
-      ...reportLocales.map(cityPath),
-      cosplayObservation.dashboard.path,
-      cosplayObservation.data.path,
-      ...experiments.map(({ slug }) => labPath(slug)),
-      textureWorkspace.path,
-      ...meowRide.models.map(({ slug }) => meowRidePath(slug)),
-    ].map((path) => sitemapEntry(path)),
-    ...projects.map(({ slug, releases }) => {
-      const lastModified = releases.length
-        ? new Date(
-            Math.max(
-              ...releases.map(({ metadata }) =>
-                Date.parse(metadata.publishedAt),
-              ),
-            ),
-          )
-        : undefined;
-      return sitemapEntry(projectPath(slug), lastModified);
+    ...fixedPublicPaths.map((path) =>
+      sitemapEntry(
+        path,
+        path === publicSections.projects.path ? catalogueDate : undefined,
+      ),
+    ),
+    ...publicEditionGroups.flatMap(({ pathFor, paths }) => {
+      const links = alternateLinks(pathFor);
+      return paths.map((path) => sitemapEntry(path, undefined, links));
     }),
+    ...projects.map(({ slug, releases }) =>
+      sitemapEntry(projectPath(slug), latestPublication(releases)),
+    ),
   ];
 
   return new Response(
     [
       '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
       ...entries,
       "</urlset>",
     ].join("\n"),

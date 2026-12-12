@@ -11,9 +11,11 @@ import { TextureArrayPreview } from "@kiochan/lab-texture-array/preview";
 import { LabCard } from "@/components/lab-card";
 import { LabFilters } from "@/components/lab-filters";
 import { Localized } from "@/components/language-provider";
+import { SectionIntro } from "@/components/section-intro";
+import { StructuredData } from "@/components/structured-data";
 import { experiments } from "@/content/lab";
 import { publicSections } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { collectionNode, labPath, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicSections.lab);
 const previews = {
@@ -33,23 +35,38 @@ const renderPreviewLabel = (label: string) => <Localized text={label} />;
 
 export default function LabPage() {
   return (
-    <section className="py-2">
-      <p className="eyebrow">
-        <Localized text="The lab" />
-      </p>
-      <h1 className="mt-5 text-5xl font-medium tracking-tight sm:text-6xl">
-        <Localized text="Small ideas. Open tabs" />
-        <span className="text-brand">.</span>
-      </h1>
-      <p className="mt-6 max-w-xl leading-8 text-ink-muted">
-        <Localized text="A home for the useful, the curious, and the just-for-fun. These are little projects to open and play with, all in one place." />{" "}
-      </p>
+    <section className="pb-2">
+      <StructuredData
+        nodes={[
+          collectionNode(
+            publicSections.lab,
+            experiments.map(({ name, slug }) => ({
+              name,
+              path: labPath(slug),
+            })),
+          ),
+        ]}
+      />
+      <SectionIntro
+        section="lab"
+        title={
+          <>
+            <Localized text="Small ideas. Open tabs" />
+            <span className="text-brand">.</span>
+          </>
+        }
+      >
+        <p className="page-summary">
+          <Localized text="A home for the useful, the curious, and the just-for-fun. These are little projects to open and play with, all in one place." />{" "}
+        </p>
+      </SectionIntro>
       <LabFilters
         entries={experiments.map((experiment) => {
           const Preview = previews[experiment.slug];
           return {
             slug: experiment.slug,
-            tags: [experiment.category, ...experiment.tags],
+            category: experiment.category,
+            tags: [...experiment.tags],
             card: (
               <LabCard experiment={experiment}>
                 <Preview renderLabel={renderPreviewLabel} />

@@ -3,12 +3,10 @@ import { StructuredData } from "@/components/structured-data";
 import {
   cityPractices,
   comparisonLabels,
-  cosplayObservation,
   cosplayPractices,
   metroSourceForms,
   observationViews,
   practiceSources,
-  publicSections,
 } from "@/content/site";
 import { reportTranslator } from "@/content/tokyo-cosplay-report";
 import {
@@ -16,10 +14,10 @@ import {
   type ReportLocale,
   reportLocales,
 } from "@/lib/report-locale";
-import { breadcrumb, pageMetadata, publicUrl } from "@/lib/seo";
+import { pageMetadata, pageNode } from "@/lib/seo";
 import { CityComparison, type ComparisonCity } from "../../../city-comparison";
 import { PracticeEntries } from "../../../practice-entries";
-import { DataNavigation, StudyNavigation } from "../../../study-navigation";
+import { StudyNavigation } from "../../../study-navigation";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -34,33 +32,12 @@ export async function generateMetadata(props: Props) {
   const locale = await getLocale(props);
   const index = reportLocales.indexOf(locale);
   const path = cityPath(locale);
-  const meta = pageMetadata({
+  return pageMetadata({
     path,
     title: observationViews.cityTitle[index],
     description: observationViews.cityDescription[index],
+    edition: { locale, pathFor: cityPath },
   });
-  return {
-    ...meta,
-    openGraph: {
-      ...meta.openGraph,
-      locale: {
-        en: "en_US",
-        zh: "zh_CN",
-        ja: "ja_JP",
-        de: "de_DE",
-        ko: "ko_KR",
-      }[locale],
-    },
-    alternates: {
-      canonical: publicUrl(path),
-      languages: {
-        ...Object.fromEntries(
-          reportLocales.map((code) => [code, publicUrl(cityPath(code))]),
-        ),
-        "x-default": publicUrl(cityPath("en")),
-      },
-    },
-  };
 }
 export default async function CityPage(props: Props) {
   const locale = await getLocale(props);
@@ -71,26 +48,21 @@ export default async function CityPage(props: Props) {
   );
   if (!section) notFound();
   return (
-    <div lang={locale} className="site-container section-space">
+    <div lang={locale} className="site-container page-space">
       <StructuredData
         nodes={[
-          breadcrumb(
-            publicSections.observations,
-            cosplayObservation,
-            cosplayObservation.dashboard,
-            { path: cityPath(locale), name: observationViews.cityTitle[i] },
-          ),
+          pageNode({
+            name: observationViews.cityTitle[i],
+            path: cityPath(locale),
+            description: observationViews.cityDescription[i],
+            inLanguage: locale,
+          }),
         ]}
       />
-      <StudyNavigation />
-      <DataNavigation />
+      <StudyNavigation view="cities" />
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">
-          {observationViews.cityTitle[i]}
-        </h1>
-        <p className="mt-3 max-w-3xl leading-relaxed text-ink-muted">
-          {t(section.intro)}
-        </p>
+        <h1 className="detail-title">{observationViews.cityTitle[i]}</h1>
+        <p className="page-summary max-w-3xl">{t(section.intro)}</p>
       </header>
       <PracticeComparison items={section.items} t={t} locale={locale} />
     </div>

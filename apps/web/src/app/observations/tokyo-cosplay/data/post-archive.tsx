@@ -164,10 +164,10 @@ export function PostArchive() {
       ),
   );
   return (
-    <div className="site-container section-space" lang={language}>
-      <StudyNavigation />
+    <div className="site-container page-space" lang={language}>
+      <StudyNavigation view="archive" />
       <header>
-        <h1 className="max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="detail-title">
           {t(copy.browseLanguages)} · {number.format(posts.length)}
         </h1>
         <p className="mt-3 max-w-4xl text-sm leading-relaxed text-ink-muted">
@@ -193,7 +193,7 @@ export function PostArchive() {
           update({ ...values, check: values.check === key ? undefined : key })
         }
       />
-      <div className="mt-6 rounded-2xl border border-edge bg-surface p-4 sm:p-6">
+      <div className="mt-6 surface-panel p-4 sm:p-6">
         <fieldset className="min-w-0">
           <legend className="sr-only">{t(copy.dimensions.language)}</legend>
           <div className="flex flex-wrap gap-2">

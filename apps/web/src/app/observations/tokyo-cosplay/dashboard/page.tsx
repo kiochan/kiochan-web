@@ -1,6 +1,7 @@
 import { StructuredData } from "@/components/structured-data";
-import { cosplayObservation, publicSections } from "@/content/site";
-import { breadcrumb, pageMetadata, publicUrl } from "@/lib/seo";
+import { cosplayObservation } from "@/content/site";
+import { reportLocales } from "@/lib/report-locale";
+import { pageMetadata, pageNode } from "@/lib/seo";
 import { DiscussionDashboard } from "./discussion-dashboard";
 import { discussionChartData, discussionDays } from "./discussion-data";
 
@@ -12,20 +13,7 @@ export default function TokyoCosplayDashboardPage() {
   return (
     <>
       <StructuredData
-        nodes={[
-          {
-            "@type": "WebPage",
-            name: dashboard.name,
-            description: dashboard.description,
-            url: publicUrl(dashboard.path),
-            inLanguage: ["en", "zh", "ja", "de", "ko"],
-          },
-          breadcrumb(
-            publicSections.observations,
-            cosplayObservation,
-            dashboard,
-          ),
-        ]}
+        nodes={[pageNode({ ...dashboard, inLanguage: reportLocales })]}
       />
       <DiscussionDashboard
         data={discussionChartData()}

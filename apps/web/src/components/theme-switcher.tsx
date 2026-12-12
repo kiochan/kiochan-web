@@ -8,7 +8,7 @@ import { useLanguage } from "./language-provider";
 const modes = [
   { value: "light", symbol: "light_mode", label: "Light" },
   { value: "dark", symbol: "dark_mode", label: "Dark" },
-  { value: "system", symbol: "A", label: "Auto" },
+  { value: "system", symbol: "monitor", label: "Auto" },
 ] as const;
 export function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
@@ -29,10 +29,21 @@ export function ThemeSwitcher() {
           title={t(label)}
           aria-pressed={mounted && theme === value}
           onClick={() => setTheme(value)}
-          className={`flex size-9 items-center justify-center rounded-[var(--kio-radius-control)] text-sm transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kio-color-focus)] disabled:opacity-50 ${mounted && theme === value ? "bg-surface-muted font-medium text-brand" : "text-ink-muted"}`}
+          className={`flex size-8 cursor-pointer items-center justify-center rounded-[var(--kio-radius-control)] text-sm transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kio-color-focus)] disabled:opacity-50 sm:size-9 ${mounted && theme === value ? "bg-surface-muted font-medium text-brand" : "text-ink-muted"}`}
         >
-          {symbol === "A" ? (
-            <span aria-hidden="true">A</span>
+          {symbol === "monitor" ? (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-[18px]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            >
+              <rect x="3" y="4" width="18" height="13" rx="2" />
+              <path d="M12 17v3m-4 0h8" />
+            </svg>
           ) : (
             <MaterialIcon name={symbol} className="size-[18px]" />
           )}

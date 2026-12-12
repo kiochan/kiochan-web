@@ -27,8 +27,10 @@ export function ScrollReveal() {
       },
       { threshold: 0.08 },
     );
-    for (const element of document.querySelectorAll("[data-reveal]"))
-      observer.observe(element);
+    for (const element of document.querySelectorAll("[data-reveal]")) {
+      if (element.getBoundingClientRect().top >= window.innerHeight)
+        observer.observe(element);
+    }
     const stop = () => {
       observer.disconnect();
       for (const animation of animations) animation.cancel();

@@ -120,7 +120,7 @@ export function QuestionOverview({
     <section
       id="reaction-comparison"
       aria-labelledby="overview-question"
-      className="mt-5 scroll-mt-[calc(var(--chart-top)+1rem)] overflow-hidden rounded-2xl border border-edge bg-surface lg:grid lg:grid-cols-[minmax(12rem,0.7fr)_minmax(0,2.4fr)]"
+      className="mt-5 overflow-hidden rounded-2xl border border-edge bg-surface lg:grid lg:grid-cols-[minmax(12rem,0.7fr)_minmax(0,2.4fr)]"
     >
       <div className="border-b border-edge bg-surface-muted p-4 lg:border-e lg:border-b-0 lg:p-5">
         <label

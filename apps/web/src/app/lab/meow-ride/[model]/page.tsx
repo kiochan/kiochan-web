@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { LabBreadcrumbs } from "@/components/lab-navigation";
 import { Localized } from "@/components/language-provider";
 import { ArrowIcon } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
 import { Button } from "@/components/ui/button";
 import { meowRide, meowRidePath, publicSections } from "@/content/site";
-import { breadcrumb, pageMetadata } from "@/lib/seo";
+import { pageMetadata, pageNode, publicUrl } from "@/lib/seo";
 import {
   MeowRideAnnouncement,
   MeowRideBack,
@@ -56,44 +57,55 @@ export default async function ModelPage({ params }: Props) {
     <article>
       <StructuredData
         nodes={[
-          breadcrumb(
-            publicSections.lab,
-            { name: "Meow Ride", path: meowRide.path },
-            { name: model.name, path: meowRidePath(model.slug) },
-          ),
+          {
+            ...pageNode({
+              name: model.name,
+              path: meowRidePath(model.slug),
+              description: model.description,
+            }),
+            image: publicUrl(`/social/meow-ride-${model.legacySlug}.jpg`),
+            isPartOf: { "@id": publicUrl(`${meowRide.path}#software`) },
+          },
         ]}
       />
-      <Suspense fallback={<MeowRideBackLink slug={model.slug} />}>
-        <MeowRideBack slug={model.slug} />
-      </Suspense>
-      <header className="my-6 flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <p className="eyebrow">{model.provider}</p>
-          <h1 className="mt-3 text-4xl font-medium tracking-tight">
-            {model.name}
-          </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <MeowRideTier tier={model.tier} />
-            <MeowRideEffort effort={model.effort} />
+      <div className="lab-intro">
+        <LabBreadcrumbs
+          parents={[
+            publicSections.lab,
+            { name: "Meow Ride", path: meowRide.path },
+          ]}
+          current={{ name: model.name, path: meowRidePath(model.slug) }}
+        />
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="min-w-0">
+            <p className="eyebrow">{model.provider}</p>
+            <h1 className="detail-title mt-3">{model.name}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <MeowRideTier tier={model.tier} />
+              <MeowRideEffort effort={model.effort} />
+            </div>
+            <MeowRideAnnouncement announcement={model.announcement} />
+            <MeowRideOriginalPrompt />
+            <p className="page-summary max-w-3xl">
+              <Localized text={model.highlights} />
+            </p>
           </div>
-          <MeowRideAnnouncement announcement={model.announcement} />
-          <MeowRideOriginalPrompt />
-          <p className="mt-3 max-w-3xl text-ink-muted">
-            <Localized text={model.highlights} />
-          </p>
-        </div>
-        <div className="ml-auto flex max-w-full flex-wrap items-end justify-end gap-3">
-          <Button asChild size="lg" variant="outline">
-            <a href={sourceUrl} target="_blank" rel="noopener">
-              <Localized text="Open demo in a new tab" />
-              <ArrowIcon diagonal />
-            </a>
-          </Button>
-          <Suspense fallback={<MeowRideModelPicker model={model} />}>
-            <MeowRideModelSwitch model={model} />
-          </Suspense>
-        </div>
-      </header>
+          <div className="flex max-w-full flex-wrap items-center gap-3">
+            <Suspense fallback={<MeowRideBackLink slug={model.slug} />}>
+              <MeowRideBack slug={model.slug} />
+            </Suspense>
+            <Button asChild size="lg" variant="outline">
+              <a href={sourceUrl} target="_blank" rel="noopener">
+                <Localized text="Open demo in a new tab" />
+                <ArrowIcon diagonal />
+              </a>
+            </Button>
+            <Suspense fallback={<MeowRideModelPicker model={model} />}>
+              <MeowRideModelSwitch model={model} />
+            </Suspense>
+          </div>
+        </header>
+      </div>
       <MeowRideRuntime
         asset={model.asset}
         title={`Meow Ride by ${model.name}`}

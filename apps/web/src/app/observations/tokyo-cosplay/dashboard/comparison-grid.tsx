@@ -69,7 +69,7 @@ export function ComparisonGrid({
   };
   return (
     <div className="mt-4">
-      <div className="sticky top-(--chart-top) z-10 grid items-end gap-x-4 border-b border-edge bg-surface py-3 md:grid-cols-[26%_1fr]">
+      <div className="sticky top-(--site-header-height) z-10 grid items-end gap-x-4 border-b border-edge bg-surface py-3 md:grid-cols-[26%_1fr]">
         <span className="hidden pb-1 text-xs font-medium text-ink-muted md:block">
           {heading}
         </span>
@@ -130,7 +130,7 @@ export function ComparisonGrid({
                     aria-controls="matching-posts"
                     disabled={!count}
                     onClick={(event) => open(event.currentTarget)}
-                    className="group min-w-0 scroll-mt-[calc(var(--chart-top)+9rem)] rounded-lg px-1 py-2 text-start tabular-nums enabled:cursor-pointer enabled:hover:bg-surface-muted disabled:text-ink-muted aria-pressed:ring-2 aria-pressed:ring-brand sm:px-2"
+                    className="group min-w-0 scroll-mt-36 rounded-lg px-1 py-2 text-start tabular-nums enabled:cursor-pointer enabled:hover:bg-surface-muted disabled:text-ink-muted aria-pressed:ring-2 aria-pressed:ring-brand sm:px-2"
                     style={
                       highest
                         ? {

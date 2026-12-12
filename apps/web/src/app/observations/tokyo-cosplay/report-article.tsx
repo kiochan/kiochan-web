@@ -9,7 +9,6 @@ import {
   observationViews,
   practiceNavigation,
   practiceSources,
-  publicSections,
 } from "@/content/site";
 import { reportTranslator } from "@/content/tokyo-cosplay-report";
 import {
@@ -19,45 +18,22 @@ import {
   reportLocales,
   reportPath,
 } from "@/lib/report-locale";
-import { breadcrumb, pageMetadata, publicUrl } from "@/lib/seo";
+import { articleNodes, pageMetadata } from "@/lib/seo";
 import { MovedStudyAnchors } from "./moved-study-anchors";
 import { PracticeEntries } from "./practice-entries";
 import { StudyNavigation } from "./study-navigation";
 
 const study = cosplayObservation;
-const section = publicSections.observations;
-const ogLocales = {
-  en: "en_US",
-  zh: "zh_CN",
-  ja: "ja_JP",
-  de: "de_DE",
-  ko: "ko_KR",
-};
 export function reportMetadata(locale: ReportLocale): Metadata {
   const t = reportTranslator(locale);
   const path = reportPath(locale);
-  const base = pageMetadata({
+  return pageMetadata({
     path,
     title: locale === "en" ? study.title : t(study.name),
     description: t(study.description),
+    type: "article",
+    edition: { locale, pathFor: reportPath },
   });
-  return {
-    ...base,
-    alternates: {
-      canonical: publicUrl(path),
-      languages: {
-        ...Object.fromEntries(
-          reportLocales.map((lang) => [lang, publicUrl(reportPath(lang))]),
-        ),
-        "x-default": publicUrl(study.path),
-      },
-    },
-    openGraph: {
-      ...base.openGraph,
-      type: "article",
-      locale: ogLocales[locale],
-    },
-  };
 }
 
 function PracticeSection({
@@ -75,7 +51,7 @@ function PracticeSection({
       : undefined;
   const index = reportLocales.indexOf(locale);
   return (
-    <section id={section.id} className="scroll-mt-36">
+    <section id={section.id}>
       <h2 className="text-3xl font-medium tracking-tight">
         {t(section.title)}
       </h2>
@@ -139,51 +115,25 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
           timeZone: "Asia/Tokyo",
         }).format(new Date(study.cutoff))} JST`;
   return (
-    <article className="site-container section-space" lang={locale}>
+    <article className="site-container page-space" lang={locale}>
       <StructuredData
-        nodes={[
-          {
-            "@type": "Article",
-            headline: t(study.name),
-            description: t(study.description),
-            inLanguage: locale,
-            mainEntityOfPage: publicUrl(reportPath(locale)),
-          },
-          breadcrumb(section, {
-            name: t(study.name),
-            path: reportPath(locale),
-          }),
-        ]}
+        nodes={articleNodes({
+          name: t(study.name),
+          description: t(study.description),
+          locale,
+          pathFor: reportPath,
+          image: study.cover.src,
+        })}
       />
-      <StudyNavigation />
+      <StudyNavigation view="article" />
       <MovedStudyAnchors locale={locale} />
-      <header className="relative overflow-hidden rounded-3xl border border-edge bg-surface px-5 py-7 sm:px-9 sm:py-10">
-        <nav
-          aria-label={t("Report language")}
-          className="mb-7 flex flex-wrap gap-1"
-        >
-          {reportLocales.map((code) => (
-            <Link
-              key={code}
-              href={reportPath(code)}
-              data-link-control
-              hrefLang={code}
-              lang={code}
-              aria-current={code === locale ? "page" : undefined}
-              className="rounded-full border border-transparent px-3 py-1.5 text-sm text-ink-muted hover:border-edge hover:text-ink aria-[current=page]:border-edge aria-[current=page]:bg-canvas aria-[current=page]:font-semibold aria-[current=page]:text-ink"
-            >
-              {languageNames[code]}
-            </Link>
-          ))}
-        </nav>
+      <header className="surface-panel relative overflow-hidden px-5 py-7 sm:px-9 sm:py-10">
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(16rem,.7fr)] lg:gap-14">
           <div>
             <p className="mb-3 text-xs font-semibold tracking-wider text-brand">
               {t("Post cutoff")} · <time dateTime={study.cutoff}>{cutoff}</time>
             </p>
-            <h1 className="max-w-3xl text-balance font-serif text-4xl leading-tight tracking-tight sm:text-6xl">
-              {t(study.name)}
-            </h1>
+            <h1 className="page-title max-w-3xl">{t(study.name)}</h1>
             <p className="mt-4 max-w-2xl leading-relaxed text-ink">
               {t(study.purpose)}
             </p>
@@ -209,11 +159,29 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
             </figcaption>
           </figure>
         </div>
+        <nav
+          aria-label={t("Report language")}
+          className="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t border-edge pt-4 text-sm"
+        >
+          {reportLocales.map((code) => (
+            <Link
+              key={code}
+              href={reportPath(code)}
+              data-link-control
+              hrefLang={code}
+              lang={code}
+              aria-current={code === locale ? "page" : undefined}
+              className="py-1 text-ink-muted hover:text-ink hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+            >
+              {languageNames[code]}
+            </Link>
+          ))}
+        </nav>
       </header>
       <div className="mt-9 grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
         <nav
           aria-label={t("In this study")}
-          className="flex flex-wrap gap-x-5 gap-y-2 border-y border-edge py-4 text-sm text-brand lg:sticky lg:top-24 lg:grid lg:gap-y-3 lg:border-y-0 lg:border-s-2 lg:py-0 lg:ps-4"
+          className="flex flex-wrap gap-x-5 gap-y-2 border-y border-edge py-4 text-sm text-brand lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:grid lg:max-h-[calc(100dvh-var(--site-header-height)-3rem)] lg:gap-y-3 lg:overflow-y-auto lg:border-y-0 lg:border-s-2 lg:py-0 lg:ps-4"
         >
           <strong className="w-full text-ink">{t("In this study")}</strong>
           {cosplayPractices.map(({ id }) => (
@@ -252,7 +220,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               locale={locale}
             />
           ))}
-          <section id="culture" className="scroll-mt-24">
+          <section id="culture">
             <h2 className="text-3xl font-medium tracking-tight">
               {t(study.cultureReview.title)}
             </h2>
@@ -278,7 +246,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               ))}
             </ul>
           </section>
-          <section id="arguments" className="scroll-mt-24">
+          <section id="arguments">
             <h2 className="text-3xl font-medium tracking-tight">
               {t("What people argued and whom they targeted")}
             </h2>
@@ -310,7 +278,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               ))}
             </div>
           </section>
-          <section id="sentiment" className="scroll-mt-24">
+          <section id="sentiment">
             <h2 className="text-3xl font-medium tracking-tight">
               {t("What positions did writers take on each question?")}
             </h2>
@@ -332,7 +300,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               <p>{t(study.engagement)}</p>
             </div>
           </section>
-          <section id="evidence" className="scroll-mt-24">
+          <section id="evidence">
             <h2 className="text-3xl font-medium tracking-tight">
               {t("What the evidence supports")}
             </h2>
@@ -358,7 +326,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               ))}
             </div>
           </section>
-          <section id="hypotheses" className="scroll-mt-24">
+          <section id="hypotheses">
             <h2 className="text-3xl font-medium tracking-tight">
               {t("Research hypotheses")}
             </h2>
@@ -376,7 +344,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               ))}
             </dl>
           </section>
-          <section id="sample" className="scroll-mt-24">
+          <section id="sample">
             <h2 className="text-3xl font-medium tracking-tight">
               {t("What was captured")}
             </h2>
@@ -428,7 +396,7 @@ export function ReportArticle({ locale }: { locale: ReportLocale }) {
               ))}
             </ul>
           </section>
-          <section id="methods" className="scroll-mt-24">
+          <section id="methods">
             <h2 className="text-3xl font-medium tracking-tight">
               {t("Methods and limits")}
             </h2>

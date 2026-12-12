@@ -6,13 +6,20 @@ import {
   inScope,
   sum,
 } from "../apps/web/src/app/observations/tokyo-cosplay/dashboard/comparison-model.ts";
+import { experiments } from "../apps/web/src/content/lab.ts";
+import { massieMessages } from "../apps/web/src/content/massie-ai-messages.ts";
+import massieReplies from "../apps/web/src/content/massie-ai-replies.json" with {
+  type: "json",
+};
 import {
   cityPractices,
   comparisonLabels,
   comparisonTopics,
+  cosplayArchiveCopy,
   cosplayDashboardCopy,
   cosplayObservation,
   cosplayPractices,
+  massieObservation,
   meowRide,
   meowRideLegacyRedirects,
   metroEvidenceKinds,
@@ -50,6 +57,11 @@ import sources from "../apps/web/src/content/tokyo-cosplay-sources.json" with {
   type: "json",
 };
 import {
+  internationalLocales,
+  massieEditionForPath,
+  massiePath,
+} from "../apps/web/src/lib/massie-locale.ts";
+import {
   cityLocaleForPath,
   cityPath,
   reportLocaleForPath,
@@ -60,7 +72,7 @@ import {
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
 const faviconPath = "/favicon-k-dot.png";
-const socialImagePath = "/social/kiochan-share.jpg";
+const socialImagePath = "/social/kiochan.png";
 const modelRoutes = meowRide.models;
 const galleryPath = meowRide.path;
 const modelPath = (slug) => `${galleryPath}/${slug}`;
@@ -451,6 +463,118 @@ assert.equal(
 assert.equal(audit.filter((post) => post.truncated).length, 15);
 assert.equal(audit.filter((post) => post.claim === "U").length, 22);
 
+const massieReplyIds = new Set(massieReplies.map(({ id }) => id));
+assert.equal(massieReplyIds.size, massieReplies.length);
+for (const reply of massieReplies) {
+  assert.match(reply.id, /^\d{19}$/);
+  assert.match(reply.handle, /^[A-Za-z0-9_]{1,15}$/);
+  assert.ok(Date.parse(reply.date) > Date.parse("2026-12-02T23:05:00Z"));
+  assert.ok(["relevant", "recent"].includes(reply.capture));
+  if (reply.status === "unavailable") {
+    assert.ok(!reply.stance && !reply.tone && !reply.topics, reply.id);
+  } else {
+    assert.ok(["readable", "partial"].includes(reply.status), reply.id);
+    assert.ok(
+      Object.hasOwn(massieObservation.filters.stance.labels, reply.stance),
+    );
+    assert.ok(Object.hasOwn(massieObservation.filters.tone.labels, reply.tone));
+    assert.ok(
+      reply.topics.length && new Set(reply.topics).size === reply.topics.length,
+    );
+    assert.ok(
+      reply.topics.every((topic) =>
+        Object.hasOwn(massieObservation.filters.topic.labels, topic),
+      ),
+    );
+  }
+}
+for (const { links } of massieObservation.overview) {
+  for (const { id } of links) assert.ok(massieReplyIds.has(id), id);
+}
+const massiePaths = reportLocales.flatMap((locale) => [
+  massiePath("article", locale),
+  massiePath("dashboard", locale),
+]);
+for (const locale of reportLocales) {
+  const copy = massieMessages[locale];
+  for (const { topic, links, paragraphs } of massieObservation.overview) {
+    assert.equal(
+      copy.overview[topic].sourceLabels.length,
+      links.length,
+      locale,
+    );
+    assert.equal(
+      copy.overview[topic].paragraphs.length,
+      paragraphs.length,
+      locale,
+    );
+  }
+  if (locale !== "en") {
+    assert.deepEqual(
+      Object.keys(copy.summaries).sort(),
+      massieReplies
+        .filter(({ summary }) => summary)
+        .map(({ id }) => id)
+        .sort(),
+      locale,
+    );
+  }
+}
+
+function editionGroup(path) {
+  const massie = massieEditionForPath(path);
+  if (massie)
+    return {
+      locale: massie.locale,
+      pathFor: (code) => massiePath(massie.view, code),
+      article: massie.view === "article",
+    };
+  const report = reportLocaleForPath(path);
+  if (report) return { locale: report, pathFor: reportPath, article: true };
+  const city = cityLocaleForPath(path);
+  if (city) return { locale: city, pathFor: cityPath, article: false };
+}
+
+function verifyEditions(source, path, sitemap = false) {
+  const group = editionGroup(path);
+  if (!group) return;
+  const { locale, pathFor, article } = group;
+  const links = [
+    ...source.matchAll(/<(?:xhtml:)?link\b[^>]*rel="alternate"[^>]*>/gi),
+  ].map(([tag]) => tag);
+  assert.equal(links.length, reportLocales.length + 1, path);
+  for (const code of [...reportLocales, "x-default"]) {
+    const href = `https://kiochan.one${pathFor(code === "x-default" ? "en" : code)}`;
+    const link = links.find((tag) =>
+      tag.toLowerCase().includes(`hreflang="${code}"`),
+    );
+    assert.ok(link?.includes(`href="${href}"`), `${path} · ${code}`);
+  }
+  if (sitemap) return;
+  const graphLocale = (code) =>
+    code === "en" ? "en_US" : internationalLocales[code].replace("-", "_");
+  assert.ok(
+    source.includes(`property="og:locale" content="${graphLocale(locale)}"`),
+    path,
+  );
+  assert.ok(
+    source.includes(
+      `property="og:type" content="${article ? "article" : "website"}"`,
+    ),
+    path,
+  );
+  assert.deepEqual(
+    [...source.matchAll(/property="og:locale:alternate" content="([^"]+)"/g)]
+      .map(([, value]) => value)
+      .sort(),
+    reportLocales
+      .filter((code) => code !== locale)
+      .map(graphLocale)
+      .sort(),
+    path,
+  );
+}
+
 function verifyMetadata(html, path, imagePath = socialImagePath) {
   const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
   assert.ok(head, path);
@@ -495,6 +619,15 @@ function verifyMetadata(html, path, imagePath = socialImagePath) {
   assert.match(head, /property="og:image:width" content="1200"/, path);
   assert.match(head, /property="og:image:height" content="630"/, path);
   assert.doesNotMatch(head, /noindex/, path);
+  assert.equal((head.match(/<title>/g) ?? []).length, 1, path);
+  assert.equal((head.match(/name="description"/g) ?? []).length, 1, path);
+  const imageAlt = head.match(/property="og:image:alt" content="([^"]+)"/)?.[1];
+  assert.ok(
+    imageAlt && head.includes(`name="twitter:image:alt" content="${imageAlt}"`),
+    path,
+  );
+  verifyEditions(head, path);
+  return { title, description };
 }
 
 function readableMain(html, path) {
@@ -507,13 +640,263 @@ function readableMain(html, path) {
     /<h1\b[^>]*>[\s\S]+?<\/h1>/,
     `Missing main heading for ${path}`,
   );
+  assert.equal(
+    (main.match(/<h1\b/g) ?? []).length,
+    1,
+    `One main heading for ${path}`,
+  );
   return main;
 }
 
 function structuredData(body) {
   return [
     ...body.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
-  ].flatMap(([, json]) => JSON.parse(json)["@graph"]);
+  ].flatMap(([, json]) => {
+    const data = JSON.parse(json);
+    assert.equal(data["@context"], "https://schema.org");
+    return data["@graph"];
+  });
+}
+
+function internalLinks(html) {
+  const markup = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  const links = new Set();
+  for (const [, href] of markup.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi)) {
+    if (href.startsWith("/") || href.startsWith("https://kiochan.one/")) {
+      const url = new URL(href, "https://kiochan.one");
+      if (url.origin === "https://kiochan.one") links.add(url.pathname);
+    }
+  }
+  return links;
+}
+
+function verifyReachable(indexed, urls) {
+  // Follow only links present before hydration, including language switches.
+  const reached = new Set(["/"]);
+  for (const path of reached) {
+    for (const href of indexed.get(path)?.links ?? []) reached.add(href);
+  }
+  for (const url of urls) {
+    const path = new URL(url).pathname;
+    assert.ok(reached.has(path), `No link path from home to ${path}`);
+  }
+}
+
+function verifyPageNavigation(body, path) {
+  assert.match(body, /<a\b[^>]*href="#main-content"[^>]*>/, path);
+  assert.match(body, /<main\b[^>]*id="main-content"[^>]*>/, path);
+  const header = body.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header, path);
+  const nav = header.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(nav, path);
+  const routes = ["/projects", "/lab", "/observations", "/about", "/contact"];
+  const footer = body
+    .split("</main>")[1]
+    ?.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(footer, path);
+  const footerLinks = internalLinks(footer);
+  for (const href of ["/", ...routes]) {
+    assert.ok(
+      footerLinks.has(href),
+      `Missing footer link to ${href} on ${path}`,
+    );
+  }
+  const links = [...nav.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+  assert.deepEqual(
+    links.map((tag) => tag.match(/href="([^"]+)"/)?.[1]),
+    routes,
+    path,
+  );
+  for (const [index, href] of routes.entries()) {
+    const expected =
+      href === path
+        ? "page"
+        : path.startsWith(`${href}/`)
+          ? "location"
+          : undefined;
+    assert.equal(
+      links[index].match(/aria-current="([^"]+)"/)?.[1],
+      expected,
+      path,
+    );
+  }
+  const brand = header.match(/<a\b[^>]*href="\/"[^>]*>/)?.[0];
+  assert.ok(brand, path);
+  assert.equal(brand.includes('aria-current="page"'), path === "/", path);
+
+  const main = readableMain(body, path);
+  if (path === "/") {
+    assert.doesNotMatch(main, /aria-label="Breadcrumb navigation"/);
+    return;
+  }
+  const trail = main.match(/<nav\b[^>]*>\s*<ol\b/);
+  assert.ok(trail && trail.index < main.indexOf("<h1"), path);
+  if (path === "/lab" || path.startsWith("/lab/")) {
+    const menus = [
+      ...main.matchAll(
+        /<nav\b[^>]*aria-label="Lab projects"[^>]*>([\s\S]*?)<\/nav>/g,
+      ),
+    ];
+    assert.equal(menus.length, path === "/lab" ? 1 : 2, path);
+    const routes = ["/lab", ...experiments.map(({ slug }) => `/lab/${slug}`)];
+    const selected = path.split("/").slice(0, 3).join("/");
+    for (const [, menu] of menus) {
+      const links = [...menu.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+      assert.deepEqual(
+        links.map((tag) => tag.match(/href="([^"]+)"/)?.[1]),
+        routes,
+        path,
+      );
+      const active = links.filter((tag) => tag.includes("aria-current="));
+      assert.equal(active.length, 1, path);
+      assert.ok(active[0].includes(`href="${selected}"`), path);
+      assert.ok(
+        active[0].includes(
+          `aria-current="${selected === path ? "page" : "location"}"`,
+        ),
+        path,
+      );
+    }
+  }
+  if (!path.startsWith("/observations")) return;
+
+  const massie = massieEditionForPath(path);
+  const locale =
+    massie?.locale ??
+    cityLocaleForPath(path) ??
+    reportLocaleForPath(path) ??
+    "en";
+  const studies = [
+    [massiePath("article", locale), massiePath("dashboard", locale)],
+    [
+      reportPath(locale),
+      cosplayObservation.dashboard.path,
+      cityPath(locale),
+      cosplayObservation.data.path,
+    ],
+  ];
+  const index = path === "/observations";
+  const expected = index
+    ? studies
+    : studies.filter((pages) => pages.includes(path));
+  const menus = [
+    ...main.matchAll(
+      /<nav\b[^>]*data-study-navigation="(index|sections)"[^>]*>[\s\S]*?<\/nav>/g,
+    ),
+  ];
+  assert.equal(menus.length, index ? 2 : 1, path);
+  for (const [i, menu] of menus.entries()) {
+    assert.equal(menu[1], index ? "index" : "sections", path);
+    if (!index)
+      assert.ok(
+        menu.index > trail.index && menu.index < main.indexOf("<h1"),
+        path,
+      );
+    const items = [...menu[0].matchAll(/<a\b[^>]*>/g)].map(([tag]) => ({
+      href: tag.match(/href="([^"]+)"/)?.[1],
+      active: tag.includes('aria-current="page"'),
+    }));
+    assert.deepEqual(
+      items,
+      expected[i].map((href) => ({ href, active: href === path })),
+      path,
+    );
+  }
+}
+
+function verifyBreadcrumbs(body, path, parents, { locale = "en", name } = {}) {
+  const label = {
+    en: "Breadcrumb navigation",
+    zh: "面包屑导航",
+    ja: "パンくずリスト",
+    de: "Navigationspfad",
+    ko: "탐색 경로",
+  }[locale];
+  const trails = [
+    ...readableMain(body, path).matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g),
+  ].filter(([nav]) => nav.includes(`aria-label="${label}"`));
+  assert.equal(trails.length, 1, path);
+  const [[trail]] = trails;
+  assert.match(trail, /<ol\b/, path);
+  assert.deepEqual(
+    [...trail.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href),
+    parents,
+    path,
+  );
+  const current = [
+    ...trail.matchAll(/<li\b[^>]*aria-current="page"[^>]*>([\s\S]*?)<\/li>/g),
+  ];
+  assert.equal(current.length, 1, path);
+  assert.doesNotMatch(current[0][1], /<a\b/, path);
+  const schema = structuredData(body).filter(
+    (node) => node["@type"] === "BreadcrumbList",
+  );
+  const indexed = name !== "Page not found";
+  assert.equal(schema.length, Number(indexed), path);
+  if (indexed) {
+    assert.deepEqual(
+      schema[0].itemListElement.map(({ item, position }) => [item, position]),
+      [...parents, path].map((route, index) => [
+        `https://kiochan.one${route}`,
+        index + 1,
+      ]),
+      path,
+    );
+    if (name) assert.equal(schema[0].itemListElement.at(-1).name, name, path);
+  }
+  const currentName = name ?? schema[0]?.itemListElement.at(-1).name;
+  assert.ok(currentName, path);
+  assert.ok(
+    current[0][1].includes(
+      `>${currentName
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#x27;")}</span>`,
+    ),
+    path,
+  );
+}
+
+function verifyRouteBreadcrumbs(body, path) {
+  const parents = ["/"];
+  const massie = massieEditionForPath(path);
+  const city = cityLocaleForPath(path);
+  const report = reportLocaleForPath(path);
+  const locale = massie?.locale ?? city ?? report ?? "en";
+  const index = reportLocales.indexOf(locale);
+  let name;
+
+  if (massie) {
+    parents.push("/observations");
+    const copy = massieMessages[locale];
+    name = copy.name;
+    if (massie.view === "dashboard") {
+      parents.push(massiePath("article", locale));
+      name = copy.dashboard.name;
+    }
+  } else if (path.startsWith(`${cosplayObservation.path}/`) || report) {
+    parents.push("/observations");
+    name = observationViews.study[index];
+    if (!report) parents.push(reportPath(locale));
+    if (city) {
+      parents.push(cosplayObservation.dashboard.path);
+      name = observationViews.cities[index];
+    } else if (path === cosplayObservation.data.path) {
+      name = cosplayArchiveCopy.data[index];
+    } else if (path === cosplayObservation.dashboard.path) {
+      name = cosplayArchiveCopy.charts[index];
+    }
+  } else if (path.startsWith("/lab/")) {
+    parents.push("/lab");
+    if (path.startsWith(`${galleryPath}/`)) parents.push(galleryPath);
+    if (path === "/lab/texture-array/app") parents.push("/lab/texture-array");
+  } else if (path.startsWith("/projects/")) {
+    parents.push("/projects");
+  }
+
+  verifyBreadcrumbs(body, path, parents, { locale, name });
 }
 
 async function verify() {
@@ -523,10 +906,96 @@ async function verify() {
   assert.match(html, /Code, tools &amp; little experiments/);
   assert.ok(!html.includes("emerald-monolith"));
   assert.ok(html.includes('aria-label="Terminal command"'));
-  verifyMetadata(html, "/");
+  const indexed = new Map();
+  const sitemap = new Set();
+  function recordPage(document, path, imagePath) {
+    const meta = verifyMetadata(document, path, imagePath);
+    for (const [previous, other] of indexed) {
+      assert.notEqual(
+        meta.title,
+        other.title,
+        `Duplicate title for ${path} and ${previous}`,
+      );
+      assert.notEqual(
+        meta.description,
+        other.description,
+        `Duplicate description for ${path} and ${previous}`,
+      );
+    }
+    const nodes = structuredData(document);
+    const canonical = `https://kiochan.one${path}`;
+    const pages = nodes.filter((node) => node["@id"] === canonical);
+    assert.equal(pages.length, 1, `Expected a single page entity for ${path}`);
+    const [page] = pages;
+    assert.equal(page.url, canonical, path);
+    assert.match(page["@type"], /^(Web|Profile|Collection|Contact)Page$/, path);
+    if (page.mainEntity?.["@id"]) {
+      assert.ok(
+        nodes.some((node) => node["@id"] === page.mainEntity["@id"]),
+        `Missing main entity for ${path}`,
+      );
+    }
+    const trail = nodes.find((node) => node["@type"] === "BreadcrumbList");
+    if (path === "/") {
+      assert.equal(trail, undefined);
+      assert.equal(page.breadcrumb, undefined);
+    } else {
+      assert.equal(trail?.["@id"], `${canonical}#breadcrumb`, path);
+      assert.equal(page.breadcrumb?.["@id"], trail["@id"], path);
+    }
+    const main = readableMain(document, path);
+    if (["/lab", "/projects", "/observations"].includes(path)) {
+      assert.equal(page["@type"], "CollectionPage", path);
+      const list = page.mainEntity;
+      assert.ok(list?.itemListElement.length > 0, path);
+      assert.equal(list.numberOfItems, list.itemListElement.length, path);
+      for (const [index, { url, position }] of list.itemListElement.entries()) {
+        assert.equal(position, index + 1, path);
+        assert.equal(new URL(url).origin, "https://kiochan.one", path);
+        assert.ok(main.includes(`href="${new URL(url).pathname}"`), url);
+      }
+    }
+    const group = editionGroup(path);
+    if (group) {
+      assert.equal(page.inLanguage, group.locale, path);
+      if (group.article) {
+        const article = nodes.find((node) => node["@type"] === "Article");
+        assert.equal(article?.inLanguage, group.locale, path);
+        assert.equal(article.mainEntityOfPage?.["@id"], canonical, path);
+        assert.equal(article["@id"], page.mainEntity["@id"], path);
+        assert.equal(
+          article.translationOfWork?.["@id"],
+          group.locale === "en"
+            ? undefined
+            : `https://kiochan.one${group.pathFor("en")}#article`,
+          path,
+        );
+      }
+      assert.ok(main.includes(`lang="${group.locale}"`), path);
+      const anchors = [
+        ...document.matchAll(/<a\b[^>]*hreflang="[^"]+"[^>]*>/gi),
+      ].map(([tag]) => tag);
+      for (const locale of reportLocales) {
+        assert.ok(
+          anchors.some(
+            (tag) =>
+              tag.toLowerCase().includes(`hreflang="${locale}"`) &&
+              tag.includes(`href="${group.pathFor(locale)}"`),
+          ),
+          path,
+        );
+      }
+    }
+    indexed.set(path, { ...meta, links: internalLinks(document) });
+  }
+  recordPage(html, "/");
+  verifyPageNavigation(html, "/");
   const homeMain = readableMain(html, "/");
   assert.match(homeMain, /Code, tools &amp; little experiments/);
   assert.ok(homeMain.includes('href="/projects/panel-tools"'));
+  for (const study of [massieObservation, cosplayObservation]) {
+    assert.ok(homeMain.includes(`href="${study.path}"`), study.path);
+  }
   const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
   assert.ok(head?.includes(`rel="icon" href="${faviconPath}"`));
   assert.ok(
@@ -538,15 +1007,6 @@ async function verify() {
   assert.ok(html.indexOf("Panel Tools") < html.indexOf('id="home-about"'));
   assert.match(html, /href="\/projects"/);
   assert.match(html, /Skip to content/);
-  const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
-  assert.ok(header);
-  const mainNavigation = header.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-  assert.ok(mainNavigation);
-  assert.deepEqual(
-    [...mainNavigation.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-    ["/projects", "/lab", "/observations", "/about", "/contact"],
-  );
-  assert.ok(!header.includes('href="/notes"'));
   assert.ok(!html.includes('href="/notes'));
   const routes = [
     ["/lab", "Small ideas. Open tabs"],
@@ -573,6 +1033,13 @@ async function verify() {
     ["/projects/run-actions", "Run Actions CEP"],
     ["/about", "Kiochan"],
     ["/observations", "Social Observations"],
+    ...reportLocales.flatMap((locale) => [
+      [
+        massiePath("article", locale),
+        massieMessages[locale].overview.media.title,
+      ],
+      [massiePath("dashboard", locale), massieMessages[locale].ui.byArgument],
+    ]),
     [cosplayObservation.path, cosplayObservation.cutoffLabel],
     ...Object.entries({
       zh: "东京列车上的 Cosplay",
@@ -608,15 +1075,27 @@ async function verify() {
         path,
       );
     }
+    if (response.headers.get("content-type")?.startsWith("text/html")) {
+      const canonical = new URL(response.url).pathname;
+      verifyPageNavigation(body, canonical);
+      verifyRouteBreadcrumbs(body, canonical);
+    }
     const language = reportLocaleForPath(path);
     const cityLocale = cityLocaleForPath(path);
-    if (path.startsWith("/observations")) {
-      for (const part of [
-        { path: reportPath(cityLocale ?? language ?? "en") },
-        cosplayObservation.dashboard,
-        cosplayObservation.data,
+    if (
+      path.startsWith("/observations") &&
+      !path.startsWith(massieObservation.path)
+    ) {
+      const locale = cityLocale ?? language ?? "en";
+      for (const destination of [
+        reportPath(locale),
+        cosplayObservation.dashboard.path,
+        cityPath(locale),
+        cosplayObservation.data.path,
       ]) {
-        assert.ok(body.includes(`href="${part.path}"`), part.path);
+        if (destination !== path) {
+          assert.ok(body.includes(`href="${destination}"`), destination);
+        }
       }
     }
     if (cityLocale) {
@@ -932,8 +1411,82 @@ async function verify() {
             [galleryPath]: galleryCard,
             "/projects/micopi": "/social/micopi-workbench.jpg",
           }[path];
-      verifyMetadata(body, path, imagePath);
+      recordPage(body, path, imagePath);
       const main = readableMain(body, path);
+      const massieEdition = massieEditionForPath(path);
+      if (path === "/observations") {
+        assert.ok(main.includes(`href="${massieObservation.path}"`), path);
+        assert.ok(
+          main.includes(`href="${massieObservation.dashboard.path}"`),
+          path,
+        );
+      }
+      if (massieEdition?.view === "article") {
+        const dashboardPath = massiePath("dashboard", massieEdition.locale);
+        assert.ok(main.includes(`href="${massieObservation.source}"`), path);
+        assert.ok(main.includes(`href="${dashboardPath}"`), path);
+        assert.ok(main.includes('id="method"'), path);
+        assert.ok(
+          main.includes(`${dashboardPath}?topic=accountability#arguments`),
+          path,
+        );
+        assert.ok(
+          main.includes(
+            'href="https://x.com/jungle788/status/2130625636561822144"',
+          ),
+          path,
+        );
+      }
+      if (massieEdition?.view === "dashboard") {
+        const { locale } = massieEdition;
+        const copy = massieMessages[locale];
+        assert.ok(
+          main.includes(`href="${massiePath("article", locale)}"`),
+          path,
+        );
+        assert.ok(main.includes('id="discussion-timeline"'), path);
+        assert.ok(
+          main.includes(copy.filters.topic.labels.accountability),
+          path,
+        );
+        assert.ok(main.includes(copy.filters.stance.title), path);
+        const distribution = main.match(
+          /<section\b[^>]*aria-labelledby="massie-stance-title"[^>]*>([\s\S]*?)<\/section>/,
+        )?.[1];
+        assert.ok(distribution, path);
+        const coded = massieReplies.filter(
+          (reply) => reply.status !== "unavailable",
+        );
+        const percent = new Intl.NumberFormat(internationalLocales[locale], {
+          style: "percent",
+          maximumFractionDigits: 0,
+        });
+        const controls = [
+          ...distribution.matchAll(
+            /<button\b[^>]*aria-controls="massie-results"[^>]*>([\s\S]*?)<\/button>/g,
+          ),
+        ].map(([, body]) => body.replace(/<[^>]+>/g, "").replace(/\s+/g, ""));
+        for (const [stance, label] of Object.entries(
+          copy.filters.stance.labels,
+        )) {
+          const count = coded.filter((reply) => reply.stance === stance).length;
+          const value = `${label}${count}${percent.format(count / coded.length)}`;
+          assert.ok(
+            controls.includes(value.replace(/\s+/g, "")),
+            `${path} · ${value}`,
+          );
+        }
+        assert.ok(main.includes(copy.ui.matching), path);
+        assert.ok(main.includes('aria-controls="massie-results"'), path);
+        assert.ok(main.includes(String(massieReplies.length)), path);
+        for (const { id, handle } of massieReplies.slice(0, 12)) {
+          assert.ok(
+            main.includes(`href="https://x.com/${handle}/status/${id}"`),
+          );
+        }
+        assert.match(main, /<blockquote lang="en"[^>]*>/, path);
+        assert.ok(main.includes("This is the most based take on AI"), path);
+      }
       if (path === "/projects") {
         assert.ok(main.includes('href="/projects/micopi"'));
       }
@@ -986,6 +1539,11 @@ async function verify() {
           `https://kiochan.one${cosplayObservation.dashboard.path}`,
         ),
       );
+      const directory = [...body.matchAll(/^- \[.*?\]\(([^)]+)\)/gm)].map(
+        ([, href]) => href,
+      );
+      assert.equal(directory.length, sitemap.size, path);
+      assert.deepEqual(new Set(directory), sitemap, path);
       assert.match(response.headers.get("content-type"), /^text\/plain/);
       assert.match(response.headers.get("cache-control"), /no-store/);
       assert.match(
@@ -1088,6 +1646,7 @@ async function verify() {
     if (path === "/sitemap.xml") {
       for (const observationPath of [
         "/observations",
+        ...massiePaths,
         cosplayObservation.path,
         cosplayObservation.dashboard.path,
         cosplayObservation.data.path,
@@ -1103,7 +1662,19 @@ async function verify() {
         (match) => match[1],
       );
       assert.ok(urls.includes("https://kiochan.one/"));
-      assert.equal(new Set(urls).size, urls.length);
+      for (const url of urls) sitemap.add(url);
+      assert.equal(sitemap.size, urls.length);
+      verifyReachable(indexed, urls);
+      for (const path of indexed.keys())
+        assert.ok(urls.includes(`https://kiochan.one${path}`), path);
+      for (const [, url, annotations] of body.matchAll(
+        /<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g,
+      )) {
+        const location = new URL(url);
+        assert.equal(location.origin, "https://kiochan.one");
+        assert.ok(!location.search && !location.hash, url);
+        verifyEditions(annotations, location.pathname, true);
+      }
       assert.ok(body.includes("/lab/image-palette"));
       assert.ok(urls.includes("https://kiochan.one/projects/micopi"));
       for (const { slug } of modelRoutes)
@@ -1174,8 +1745,7 @@ async function verify() {
       );
       const source = await fetch(new URL(`/${asset}.html`, baseUrl));
       assert.equal(source.status, 200);
-      if (asset.startsWith("meow-ride-originals/"))
-        assert.equal(source.headers.get("x-robots-tag"), "noindex");
+      assert.equal(source.headers.get("x-robots-tag"), "noindex", asset);
       const demo = await source.text();
       assert.match(demo, /<svg\b/);
       assert.ok(!/\p{Script=Han}/u.test(demo), `Untranslated demo for ${path}`);
@@ -1192,6 +1762,7 @@ async function verify() {
       }
     }
     if (path === "/lab") {
+      assert.doesNotMatch(readableMain(body, path), /Switch experiment/);
       const cards = [
         ...body.matchAll(
           /<article\b[^>]*data-lab-card="([^"]+)"[^>]*>[\s\S]*?<\/article>/g,
@@ -1206,6 +1777,13 @@ async function verify() {
     }
     if (path.startsWith("/lab/")) {
       assert.ok(body.includes('aria-label="Lab sidebar"'), path);
+      const main = readableMain(body, path);
+      const switcher = main.indexOf("Switch experiment");
+      assert.ok(
+        switcher > main.indexOf('aria-label="Breadcrumb navigation"'),
+        path,
+      );
+      assert.ok(switcher < main.indexOf("<h1"), path);
       assert.ok(body.includes(`href="https://kiochan.one${path}"`), path);
       const nodes = structuredData(body);
       if (!model)
@@ -1223,7 +1801,7 @@ async function verify() {
   }
   for (const [path, contentType] of [
     [faviconPath, "image/png"],
-    [socialImagePath, "image/jpeg"],
+    [socialImagePath, "image/png"],
     ["/social/micopi-workbench.jpg", "image/jpeg"],
     [galleryCard, "image/jpeg"],
     ...modelRoutes.map(({ legacySlug }) => [
@@ -1236,10 +1814,34 @@ async function verify() {
     });
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get("content-type"), contentType, path);
-    await response.arrayBuffer();
+    const data = Buffer.from(await response.arrayBuffer());
+    if (contentType === "image/png") {
+      assert.equal(data.toString("ascii", 12, 16), "IHDR", path);
+      const size = path === faviconPath ? [96, 96] : [1200, 630];
+      assert.deepEqual(
+        [data.readUInt32BE(16), data.readUInt32BE(20)],
+        size,
+        path,
+      );
+    } else {
+      assert.equal(data.readUInt16BE(0), 0xffd8, path);
+      // Skip JPEG segments up to the baseline or progressive frame header.
+      let offset = 2;
+      while (
+        offset + 9 <= data.length &&
+        ![0xffc0, 0xffc1, 0xffc2].includes(data.readUInt16BE(offset))
+      ) {
+        offset += 2 + data.readUInt16BE(offset + 2);
+      }
+      assert.ok(offset + 9 <= data.length, path);
+      assert.equal(data.readUInt16BE(offset + 5), 630, path);
+      assert.equal(data.readUInt16BE(offset + 7), 1200, path);
+    }
   }
   for (const agent of [
     "Googlebot",
+    "Twitterbot",
+    "facebookexternalhit",
     "OAI-SearchBot",
     "Claude-SearchBot",
     "PerplexityBot",
@@ -1272,6 +1874,13 @@ async function verify() {
     });
     const body = await response.text();
     assert.equal(response.status, 404, path);
+    // Missing dynamic projects can render the 404 shell after hydration.
+    if (
+      !path.startsWith("/projects/") ||
+      body.includes('<main id="main-content"')
+    ) {
+      verifyBreadcrumbs(body, path, ["/"], { name: "Page not found" });
+    }
     assert.match(body, /<meta[^>]+name="robots"[^>]+content="noindex"[^>]*>/);
     assert.match(body, /Back home/);
   }
@@ -1349,6 +1958,8 @@ async function verify() {
     for (const invalid of [
       "/?query=ignored",
       "/projects/missing",
+      "/observations/unknown",
+      `${cosplayObservation.path}/unknown`,
       "/api/health",
     ]) {
       assert.equal(
@@ -1356,7 +1967,13 @@ async function verify() {
         400,
       );
     }
-    for (const page of ["/", "/lab/texture-array/app"]) {
+    for (const page of [
+      "/",
+      "/lab/texture-array/app",
+      "/observations",
+      massiePath("article", "zh"),
+      cityPath("ko"),
+    ]) {
       const recorded = await postView("https://kiochan.one", page);
       assert.equal(
         recorded.status,
@@ -1373,7 +1990,7 @@ for (let attempt = 1; ; attempt++) {
     console.log(`Smoke checks passed. Database: ${expectedDatabase}.`);
     break;
   } catch (error) {
-    if (attempt === 30) throw error;
+    if (error.code === "ERR_ASSERTION" || attempt === 30) throw error;
     await setTimeout(1_000);
   }
 }

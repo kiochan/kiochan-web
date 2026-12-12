@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Localized, useLanguage } from "@/components/language-provider";
+import { PageLink } from "@/components/navigation-progress";
 import { ArrowIcon } from "@/components/site-shell";
 import {
   meowRide,
@@ -170,11 +171,10 @@ export function MeowRideModelPicker({
         {(sortByTier ? meowRideModelsByTier : meowRideModelsByAnnouncement).map(
           (option) => (
             <li key={option.slug} className="min-w-0">
-              <Link
+              <PageLink
                 href={meowRidePath(option.slug) + suffix}
                 aria-current={option.slug === model.slug ? "page" : undefined}
                 prefetch={false}
-                scroll={false}
                 onClick={closePicker}
                 className="block h-full rounded-lg border border-edge p-1.5 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus aria-current:border-brand aria-current:bg-surface-muted"
               >
@@ -203,7 +203,7 @@ export function MeowRideModelPicker({
                 <span className="block px-1 pb-1">
                   <MeowRideTier tier={option.tier} />
                 </span>
-              </Link>
+              </PageLink>
             </li>
           ),
         )}
@@ -238,12 +238,12 @@ export function MeowRideCards({
       aria-label={t("Meow Ride models")}
     >
       {models.map((model) => (
-        <li key={model.slug} id={model.slug} className="scroll-mt-24">
+        <li key={model.slug} id={model.slug}>
           <article
             id={model.legacySlug}
-            className="flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl border border-edge bg-surface"
+            className="flex h-full flex-col overflow-hidden rounded-xl border border-edge bg-surface"
           >
-            <Link
+            <PageLink
               href={meowRidePath(model.slug) + suffix}
               aria-label={t("Open ride by {model}").replace(
                 "{model}",
@@ -262,7 +262,7 @@ export function MeowRideCards({
               <span className="absolute top-3 left-0">
                 <MeowRideEffort effort={model.effort} />
               </span>
-            </Link>
+            </PageLink>
             <div className="flex flex-1 flex-col items-start gap-3 p-5">
               <div>
                 <p className="text-xs font-medium text-ink-muted">
@@ -282,14 +282,14 @@ export function MeowRideCards({
               <p className="text-sm leading-6">
                 <Localized text={model.highlights} />
               </p>
-              <Link
+              <PageLink
                 href={meowRidePath(model.slug) + suffix}
                 className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-brand text-link"
               >
                 <Localized text="Open ride" />
                 <span className="sr-only"> · {model.name}</span>
                 <ArrowIcon />
-              </Link>
+              </PageLink>
             </div>
           </article>
         </li>

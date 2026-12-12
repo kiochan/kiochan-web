@@ -147,7 +147,7 @@ export function DiscussionAudit({
           </p>
           <h2
             id="discussion-audit"
-            className="scroll-mt-[calc(var(--chart-top)+3rem)] text-2xl font-semibold tracking-tight sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight sm:text-3xl"
           >
             {localize(
               forClaims ? auditCopy.questionClaims : auditCopy.questionTargets,

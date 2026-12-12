@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Localized } from "@/components/language-provider";
 import { MiCoPiShowcase } from "@/components/micopi-showcase";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ProjectReleases } from "@/components/project-releases";
 import { ArrowIcon } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
 import { Button } from "@/components/ui/button";
-import { MaterialIcon } from "@/components/ui/material-icon";
 import { micopi, publicSections } from "@/content/site";
 import { readProject } from "@/lib/projects";
 import { downloadUrl } from "@/lib/releases/server";
-import { breadcrumb, pageMetadata, projectPath, publicUrl } from "@/lib/seo";
+import { pageMetadata, pageNode, projectPath, publicUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -44,9 +43,17 @@ export default async function ProjectPage({ params }: Props) {
   const url = publicUrl(path);
   const production = releases.find(({ channel }) => channel === "prod");
   return (
-    <div className="site-container section-space">
+    <div className="site-container page-space">
       <StructuredData
         nodes={[
+          {
+            ...pageNode({
+              name: project.name,
+              description: project.summary,
+              path,
+            }),
+            mainEntity: { "@id": `${url}#software` },
+          },
           {
             "@type": "SoftwareApplication",
             "@id": `${url}#software`,
@@ -58,6 +65,18 @@ export default async function ProjectPage({ params }: Props) {
               screenshot: publicUrl(micopi.screenshot.url),
               operatingSystem: "Windows 10 and 11 (x64)",
             }),
+            ...(releases.length > 0 && {
+              workExample: releases.map((release) => ({
+                "@type": "SoftwareApplication",
+                url: `${url}#${release.channel}`,
+                name: `${project.name} · ${release.channel === "prod" ? "Prod" : "Dev"}`,
+                softwareVersion: release.metadata.version,
+                datePublished: release.metadata.publishedAt,
+                downloadUrl: release.metadata.downloads.map((file) =>
+                  publicUrl(downloadUrl(release, file)),
+                ),
+              })),
+            }),
             ...(production && {
               softwareVersion: production.metadata.version,
               downloadUrl: production.metadata.downloads.map((file) =>
@@ -65,33 +84,25 @@ export default async function ProjectPage({ params }: Props) {
               ),
             }),
           },
-          breadcrumb(publicSections.projects, { name: project.name, path }),
         ]}
       />
-      <Link
-        href="/projects"
-        prefetch={false}
-        className="text-sm text-ink-muted text-link"
-      >
-        <MaterialIcon
-          name="arrow_back"
-          className="inline-block size-4 align-[-0.15em]"
-        />{" "}
-        <Localized text="All projects" />
-      </Link>
+      <PageBreadcrumbs
+        parents={[publicSections.projects]}
+        current={{ name: project.name, path }}
+      />
       {slug === micopi.slug ? (
         <MiCoPiShowcase releases={releases} />
       ) : (
         <article>
-          <header className="mt-10 max-w-3xl">
+          <header className="max-w-3xl">
             <p className="eyebrow">
               <Localized text={editorial?.category ?? "Software release"} />
             </p>
-            <h1 className="mt-5 text-5xl font-medium tracking-tight sm:text-6xl">
+            <h1 className="detail-title mt-3">
               {project.name}
               <span className="text-brand">.</span>
             </h1>
-            <p className="mt-7 text-lg leading-8 text-ink-muted">
+            <p className="page-summary">
               {editorial ? (
                 <Localized text={project.summary} />
               ) : (
@@ -120,7 +131,7 @@ export default async function ProjectPage({ params }: Props) {
           </header>
           {editorial && (
             <>
-              <aside className="mt-10 rounded-xl border border-edge bg-surface-muted p-6">
+              <aside className="surface-panel mt-8 p-5 sm:p-6">
                 <p className="text-sm font-medium">
                   <Localized text={editorial.status} />
                 </p>
@@ -128,13 +139,13 @@ export default async function ProjectPage({ params }: Props) {
                   <Localized text={editorial.compatibility} />
                 </p>
               </aside>
-              <div className="mt-12 grid gap-8 md:grid-cols-3">
+              <div className="mt-5 grid gap-5 md:grid-cols-3">
                 {editorial.features.map((feature) => (
                   <section
                     key={feature.title}
-                    className="border-t border-edge pt-6"
+                    className="surface-panel p-5 sm:p-6"
                   >
-                    <h2 className="text-xl font-medium">
+                    <h2 className="text-xl font-semibold">
                       <Localized text={feature.title} />
                     </h2>
                     <p className="mt-4 text-sm leading-7 text-ink-muted">

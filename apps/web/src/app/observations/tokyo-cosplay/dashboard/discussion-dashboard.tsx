@@ -27,11 +27,7 @@ import {
 } from "@/content/tokyo-cosplay-positions";
 import { updatePageQuery, usePageQuery } from "@/lib/page-query";
 import { type SourcePost, SourceRecord } from "../source-post";
-import {
-  DataNavigation,
-  StudyNavigation,
-  useStudyLanguage,
-} from "../study-navigation";
+import { StudyNavigation, useStudyLanguage } from "../study-navigation";
 import { ComparisonControls } from "./comparison-controls";
 import { ComparisonGrid, languageColor } from "./comparison-grid";
 import {
@@ -203,15 +199,8 @@ export function DiscussionDashboard({
   }, []);
   const dashboardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const header = document.querySelector("header.site-header");
     const page = dashboardRef.current;
-    if (!header || !page) return;
-    const update = () =>
-      page.style.setProperty(
-        "--chart-top",
-        `${header.getBoundingClientRect().height}px`,
-      );
-    update();
+    if (!page) return;
     const revealLinkedChart = () => {
       if (window.location.hash.startsWith("#question-")) clearSelection();
       const target = document.getElementById(window.location.hash.slice(1));
@@ -224,10 +213,7 @@ export function DiscussionDashboard({
     };
     revealLinkedChart();
     window.addEventListener("hashchange", revealLinkedChart);
-    const observer = new ResizeObserver(update);
-    observer.observe(header);
     return () => {
-      observer.disconnect();
       window.removeEventListener("hashchange", revealLinkedChart);
     };
   }, [clearSelection]);
@@ -561,7 +547,7 @@ export function DiscussionDashboard({
       id="matching-posts"
       hidden={!selection}
       aria-labelledby="matching-posts-title"
-      className="mt-6 rounded-2xl border border-edge bg-surface text-ink"
+      className="mt-6 surface-panel text-ink"
     >
       <div className="flex items-start justify-between gap-4 border-b border-edge p-4 sm:px-6">
         <div className="min-w-0">
@@ -569,7 +555,7 @@ export function DiscussionDashboard({
             id="matching-posts-title"
             ref={sourceHeading}
             tabIndex={-1}
-            className="scroll-mt-[calc(var(--chart-top)+1rem)] text-xl font-medium tracking-tight"
+            className="text-xl font-medium tracking-tight"
           >
             {localize(copy.sourcePosts)}
           </h2>
@@ -660,15 +646,12 @@ export function DiscussionDashboard({
   return (
     <div
       ref={dashboardRef}
-      className="site-container section-space [--chart-top:8rem] lg:[--chart-top:5rem]"
+      className="site-container page-space"
       lang={language}
     >
-      <StudyNavigation />
-      <DataNavigation />
+      <StudyNavigation view="dashboard" />
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">
-          {localize(copy.title)}
-        </h1>
+        <h1 className="detail-title">{localize(copy.title)}</h1>
         <p className="mt-2 text-base font-medium tabular-nums">
           {coverage(
             days.reduce((n, d) => n + d.archived, 0),
@@ -710,7 +693,7 @@ export function DiscussionDashboard({
           hint={localize(desk.advancedHint)}
         >
           <section
-            className="mt-8 rounded-2xl border border-edge bg-surface p-4 sm:p-7"
+            className="mt-8 surface-panel p-4 sm:p-7"
             aria-labelledby="custom-comparison"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -720,7 +703,7 @@ export function DiscussionDashboard({
                 </p>
                 <h2
                   id="custom-comparison"
-                  className="scroll-mt-[calc(var(--chart-top)+3rem)] text-2xl font-semibold tracking-tight sm:text-3xl"
+                  className="text-2xl font-semibold tracking-tight sm:text-3xl"
                 >
                   {comparisonLabel(dimension, metric)}
                 </h2>

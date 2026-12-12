@@ -1,6 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
-import { meowRideLegacyRedirects } from "./src/content/site.ts";
+import { meowRide, meowRideLegacyRedirects } from "./src/content/site.ts";
 
 const workspaceRoot = path.resolve(import.meta.dirname, "../..");
 
@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async headers() {
     return [
+      {
+        source: "/downloads/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      ...meowRide.models
+        .filter(({ asset }) => !asset.includes("/"))
+        .map(({ asset }) => ({
+          source: `/${asset}.html`,
+          headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+        })),
       {
         source: "/meow-ride-originals/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],

@@ -10,8 +10,8 @@ import {
   useState,
 } from "react";
 import { publicSections, translations } from "@/content/site";
+import { massieEditionForPath, massiePath } from "@/lib/massie-locale";
 import { updatePageQuery, useLinkLanguage } from "@/lib/page-query";
-
 import {
   cityLocaleForPath,
   cityPath,
@@ -37,6 +37,7 @@ const LanguageContext = createContext({
   language: "en" as Language,
   languages: siteLanguages as readonly (typeof observationLanguages)[number][],
   setLanguage: (_language: Language) => {},
+  editionPath: (_language: Language): string | undefined => undefined,
 });
 function isLanguage(value: string | null): value is SiteLanguage {
   return siteLanguages.some(({ code }) => code === value);
@@ -45,7 +46,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const cityEdition = cityLocaleForPath(pathname);
-  const edition = cityEdition ?? reportLocaleForPath(pathname);
+  const massieEdition = massieEditionForPath(pathname);
+  const edition =
+    massieEdition?.locale ?? cityEdition ?? reportLocaleForPath(pathname);
   const section = publicSections.observations.path;
   const observations =
     pathname === section || pathname.startsWith(`${section}/`);
@@ -91,20 +94,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (edition) remember(edition);
   }, [edition, remember]);
+  function editionPath(value: Language) {
+    if (!edition) return;
+    if (massieEdition) return massiePath(massieEdition.view, value);
+    return cityEdition ? cityPath(value) : reportPath(value);
+  }
   function selectLanguage(value: Language) {
     if (linkLanguage) updatePageQuery({ lang: null });
     remember(value);
-    if (edition && edition !== value)
-      router.replace(
-        (cityEdition ? cityPath(value) : reportPath(value)) +
-          window.location.search +
-          window.location.hash,
-        { scroll: false },
-      );
+    const path = editionPath(value);
+    if (path && edition !== value) {
+      router.replace(path + window.location.search + window.location.hash, {
+        scroll: false,
+      });
+    }
   }
   return (
     <LanguageContext.Provider
-      value={{ language, languages, setLanguage: selectLanguage }}
+      value={{ language, languages, editionPath, setLanguage: selectLanguage }}
     >
       {children}
     </LanguageContext.Provider>

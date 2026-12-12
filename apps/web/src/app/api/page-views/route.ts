@@ -1,22 +1,15 @@
 import "server-only";
 import { getDatabase } from "@kiochan/database";
-import { experiments, textureWorkspace } from "@/content/lab";
-import { meowRide, meowRidePath } from "@/content/site";
 import { readProject } from "@/lib/projects";
+import { fixedPublicPaths, publicEditionGroups } from "@/lib/public-paths";
 import { isSlug } from "@/lib/releases/server";
-import { labPath, siteOrigin } from "@/lib/seo";
+import { siteOrigin } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
 const publicPaths = new Set([
-  "/",
-  "/about",
-  "/contact",
-  "/lab",
-  "/projects",
-  textureWorkspace.path,
-  ...meowRide.models.map(({ slug }) => meowRidePath(slug)),
-  ...experiments.map(({ slug }) => labPath(slug)),
+  ...fixedPublicPaths,
+  ...publicEditionGroups.flatMap(({ paths }) => paths),
 ]);
 const projectPrefix = "/projects/";
 

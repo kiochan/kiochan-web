@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { meowRide } from "@/content/site";
+import { cn } from "@/lib/utils";
 import { LabNavigation } from "./lab-navigation";
 
 export function LabLayoutFrame({ children }: { children: ReactNode }) {
@@ -13,13 +14,18 @@ export function LabLayoutFrame({ children }: { children: ReactNode }) {
   return (
     <div
       className={
-        wide
-          ? "mx-auto grid w-full max-w-[1800px] gap-4 px-4 py-5 lg:grid-cols-[160px_minmax(0,1fr)] lg:gap-6"
-          : "mx-auto grid w-full max-w-7xl gap-8 px-6 py-8 sm:px-10 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-10 lg:py-12"
+        wide ? "lab-wide @container mx-auto max-w-[1800px]" : undefined
       }
     >
-      <LabNavigation />
-      <div className="min-w-0">{children}</div>
+      <div
+        className={cn(
+          "site-container page-space grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-10",
+          wide && "max-w-none lg:grid-cols-[minmax(0,1fr)_11rem] lg:gap-6",
+        )}
+      >
+        <div className="min-w-0">{children}</div>
+        <LabNavigation />
+      </div>
     </div>
   );
 }

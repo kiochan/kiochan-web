@@ -1,10 +1,21 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { publicSections } from "@/content/site";
+import { massieEditionForPath } from "@/lib/massie-locale";
 import { cityLocaleForPath, reportLocaleForPath } from "@/lib/report-locale";
 import { useLanguage } from "./language-provider";
 
 export function PageShare() {
+  const pathname = usePathname();
+  const enabled = [publicSections.lab, publicSections.observations].some(
+    ({ path }) => pathname === path || pathname.startsWith(`${path}/`),
+  );
+  return enabled ? <ShareDialog key={pathname} /> : null;
+}
+
+function ShareDialog() {
   const { t, language } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -20,9 +31,12 @@ export function PageShare() {
     target.search = current.search;
     target.hash = current.hash;
     if (
-      !cityLocaleForPath(current.pathname) &&
-      !reportLocaleForPath(current.pathname)
+      cityLocaleForPath(current.pathname) ||
+      reportLocaleForPath(current.pathname) ||
+      massieEditionForPath(current.pathname)
     ) {
+      target.searchParams.delete("lang");
+    } else {
       target.searchParams.set("lang", language);
     }
     setFeedback("");
@@ -62,7 +76,8 @@ export function PageShare() {
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-edge px-3 text-sm font-medium text-ink hover:border-brand hover:bg-surface-muted"
+        title={t("Share this page")}
+        className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-ink hover:bg-surface-muted min-[76rem]:border min-[76rem]:border-edge min-[76rem]:px-3"
       >
         <svg
           viewBox="0 0 24 24"
@@ -72,11 +87,11 @@ export function PageShare() {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="size-4"
+          className="size-5"
         >
           <path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2" />
         </svg>
-        {t("Share")}
+        <span className="max-[76rem]:sr-only">{t("Share")}</span>
       </button>
       <dialog
         ref={dialog}

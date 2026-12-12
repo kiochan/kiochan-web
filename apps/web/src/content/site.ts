@@ -72,6 +72,25 @@ export const meowRide = {
   ],
   models: [
     {
+      slug: "gpt-6-3-astra-ultra",
+      legacySlug: "astra-63-ultra",
+      name: "GPT-6.3 Astra Ultra",
+      tier: "Flagship",
+      effort: "Ultra",
+      announcement: meowRideAnnouncements.gpt63Astra,
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/astra-63-ultra/index",
+      sourceArchive: "meow-ride-originals/astra-63-ultra/mimis-ride.zip",
+      description:
+        "Mimi rides a coral bicycle through flower fields, her red scarf flying behind her and daisies filling the basket.",
+      imageAlt:
+        "Smiling catgirl in a yellow jacket and red scarf riding a coral bicycle with a basket of daisies",
+      highlights:
+        "Pause the ride, change speed, ring the bell, play music or switch between day, sunset and night.",
+      interactions: ["Pause", "Speed control", "Sound", "Scene themes"],
+    },
+    {
       slug: "gpt-6-3-astra-max",
       legacySlug: "astra-63-max",
       name: "GPT-6.3 Astra Max",
@@ -7335,6 +7354,18 @@ export const translations: Record<
     ja: "ポピーのペダルこぎを始めたり止めたり、ベルを鳴らしたりできます。",
     de: "Lass Poppy in die Pedale treten, pausiere die Fahrt oder läute die Klingel.",
   },
+  "Mimi rides a coral bicycle through flower fields, her red scarf flying behind her and daisies filling the basket.":
+    {
+      zh: "咪咪骑着珊瑚红的自行车穿过花田，红围巾随风飘扬，车篮里装满了雏菊。",
+      ja: "ミミが赤いマフラーをなびかせ、かごいっぱいのデイジーを乗せたコーラル色の自転車で花畑を走ります。",
+      de: "Mimi radelt auf einem korallroten Fahrrad durch Blumenfelder. Ihr roter Schal weht im Wind und der Korb ist voller Gänseblümchen.",
+    },
+  "Pause the ride, change speed, ring the bell, play music or switch between day, sunset and night.":
+    {
+      zh: "可以暂停骑行、调节速度、按响车铃、播放音乐，还能在白天、日落和夜晚之间切换。",
+      ja: "走行の一時停止や速度変更のほか、ベルを鳴らしたり、音楽を流したり、昼・夕暮れ・夜を切り替えたりできます。",
+      de: "Pausiere die Fahrt, ändere das Tempo, klingle, spiele Musik ab oder wechsle zwischen Tag, Sonnenuntergang und Nacht.",
+    },
   "Mimi cycles past a windmill and sunny flower fields with a kitten in her bicycle basket.":
     {
       zh: "咪咪骑车经过风车和阳光下的花田，车篮里坐着一只小猫。",

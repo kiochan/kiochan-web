@@ -456,7 +456,7 @@ export const profile = {
   source: "https://github.com/kiochan/kiochan-web",
   linkedin: "https://www.linkedin.com/in/xingchen-sun-275b6211b/",
   description:
-    "Web projects, interactive experiments, and practical tools by Kiochan.",
+    "Browse Kiochan’s software projects and downloads, try browser tools for images and textures, and explore studies of online discussions with interactive charts.",
 };
 
 export const home = {

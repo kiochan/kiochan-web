@@ -60,7 +60,7 @@ import {
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const expectedDatabase = process.env.EXPECT_DATABASE ?? "disconnected";
 const faviconPath = "/favicon-k-dot.png";
-const socialImagePath = "/social/kiochan-share.jpg";
+const socialImagePath = "/social/kiochan.png";
 const modelRoutes = meowRide.models;
 const galleryPath = meowRide.path;
 const modelPath = (slug) => `${galleryPath}/${slug}`;
@@ -1211,7 +1211,7 @@ async function verify() {
   }
   for (const [path, contentType] of [
     [faviconPath, "image/png"],
-    [socialImagePath, "image/jpeg"],
+    [socialImagePath, "image/png"],
     ["/social/micopi-workbench.jpg", "image/jpeg"],
     [galleryCard, "image/jpeg"],
     ...modelRoutes.map(({ legacySlug }) => [

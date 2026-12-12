@@ -1,29 +1,36 @@
-import Link from "next/link";
 import { Localized } from "@/components/language-provider";
+import { PageLink } from "@/components/navigation-progress";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { Button } from "@/components/ui/button";
+
+export const metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
-    <section className="site-container py-24 sm:py-36">
+    <section className="site-container page-space">
+      <PageBreadcrumbs current="Page not found" />
       <p className="eyebrow">
         <Localized text="404 / A wrong turn" />
       </p>
-      <h1 className="mt-6 text-4xl font-medium tracking-tight sm:text-6xl">
+      <h1 className="page-title mt-4">
         <Localized text="Nothing here. Plenty to explore." />{" "}
       </h1>
-      <p className="mt-6 max-w-lg text-ink-muted leading-8">
+      <p className="page-summary">
         <Localized text="This page may have moved, or the address may be incomplete. Find your way back to the projects and experiments." />{" "}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button asChild>
-          <Link href="/">
+          <PageLink href="/">
             <Localized text="Back home" />
-          </Link>
+          </PageLink>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/projects">
+          <PageLink href="/projects">
             <Localized text="Explore projects" />
-          </Link>
+          </PageLink>
         </Button>
       </div>
     </section>

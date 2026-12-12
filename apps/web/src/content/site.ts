@@ -5587,6 +5587,95 @@ export const translations: Record<
   string,
   { zh: string; ja: string; de: string; ko?: string }
 > = {
+  Home: { zh: "首页", ja: "ホーム", de: "Startseite", ko: "홈" },
+  "Kiochan home": {
+    zh: "Kiochan 首页",
+    ja: "Kiochan ホーム",
+    de: "Kiochan Startseite",
+    ko: "Kiochan 홈",
+  },
+  Observations: {
+    zh: "社会观察",
+    ja: "社会観察",
+    de: "Studien",
+    ko: "사회 관찰",
+  },
+  "Footer navigation": {
+    zh: "页脚导航",
+    ja: "フッターナビゲーション",
+    de: "Fußnavigation",
+    ko: "하단 탐색",
+  },
+  "Release channels": {
+    zh: "发布通道",
+    ja: "リリースチャンネル",
+    de: "Release-Kanäle",
+  },
+  "Breadcrumb navigation": {
+    zh: "面包屑导航",
+    ja: "パンくずリスト",
+    de: "Navigationspfad",
+    ko: "탐색 경로",
+  },
+  "Main navigation": {
+    zh: "主导航",
+    ja: "メインナビゲーション",
+    de: "Hauptnavigation",
+    ko: "기본 탐색",
+  },
+  "Open menu": {
+    zh: "打开菜单",
+    ja: "メニューを開く",
+    de: "Menü öffnen",
+    ko: "메뉴 열기",
+  },
+  "Close menu": {
+    zh: "关闭菜单",
+    ja: "メニューを閉じる",
+    de: "Menü schließen",
+    ko: "메뉴 닫기",
+  },
+  "Jump to a page": {
+    zh: "快速跳转",
+    ja: "ページに移動",
+    de: "Seite aufrufen",
+    ko: "페이지로 이동",
+  },
+  "Find a project, experiment or study": {
+    zh: "查找项目、实验或研究",
+    ja: "プロジェクト、実験、調査を検索",
+    de: "Projekte, Experimente oder Studien suchen",
+    ko: "프로젝트, 실험 또는 연구 찾기",
+  },
+  "Close search": {
+    zh: "关闭搜索",
+    ja: "検索を閉じる",
+    de: "Suche schließen",
+    ko: "검색 닫기",
+  },
+  "No matching pages": {
+    zh: "没有匹配的页面",
+    ja: "一致するページがありません",
+    de: "Keine passenden Seiten",
+    ko: "일치하는 페이지가 없습니다",
+  },
+  "Matching pages": {
+    zh: "匹配的页面",
+    ja: "一致するページ",
+    de: "Passende Seiten",
+    ko: "일치하는 페이지",
+  },
+  "Page not found": {
+    zh: "页面不存在",
+    ja: "ページが見つかりません",
+    de: "Seite nicht gefunden",
+    ko: "페이지를 찾을 수 없음",
+  },
+  Workspace: {
+    zh: "工作区",
+    ja: "ワークスペース",
+    de: "Arbeitsbereich",
+  },
   "Case studies of online public discourse with documented sources, sentiment analysis, and explicit observation windows.":
     {
       zh: "通过有明确截止时间的案例研究，结合原帖与情绪分析，观察网上的公共讨论。",

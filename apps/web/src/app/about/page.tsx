@@ -1,15 +1,10 @@
 import { Localized } from "@/components/language-provider";
+import { SectionIntro } from "@/components/section-intro";
 import { ArrowIcon, ContactInvitation } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { about, profile, publicSections } from "@/content/site";
-import {
-  breadcrumb,
-  pageMetadata,
-  personId,
-  publicUrl,
-  websiteId,
-} from "@/lib/seo";
+import { pageMetadata, pageNode, personId, publicUrl } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicSections.about);
 export default function AboutPage() {
@@ -18,9 +13,7 @@ export default function AboutPage() {
       <StructuredData
         nodes={[
           {
-            "@type": "ProfilePage",
-            url: publicUrl(publicSections.about.path),
-            isPartOf: { "@id": websiteId },
+            ...pageNode(publicSections.about, "ProfilePage"),
             mainEntity: { "@id": personId },
           },
           {
@@ -31,19 +24,19 @@ export default function AboutPage() {
             description: about.introduction,
             sameAs: [profile.github, profile.linkedin],
           },
-          breadcrumb(publicSections.about),
         ]}
       />
-      <section className="site-container section-space">
-        <header id="kiochan" className="max-w-3xl">
-          <p className="eyebrow">
-            <Localized text="Skills in practice" />
-          </p>
-          <h1 className="mt-5 text-5xl font-medium tracking-tight sm:text-6xl">
-            <Localized text="Hello, I’m Kiochan" />
-            <span className="text-brand">.</span>
-          </h1>
-          <div className="article-copy mt-8">
+      <section id="kiochan" className="site-container page-space">
+        <SectionIntro
+          section="about"
+          title={
+            <>
+              <Localized text="Hello, I’m Kiochan" />
+              <span className="text-brand">.</span>
+            </>
+          }
+        >
+          <div className="article-copy mt-4 max-w-3xl">
             <p>
               <Localized text={about.introduction} />
             </p>
@@ -67,17 +60,17 @@ export default function AboutPage() {
               />
             </a>
           </div>
-        </header>
-        <h2 className="mt-16 text-2xl font-medium tracking-tight">
+        </SectionIntro>
+        <h2 className="mt-12 text-2xl font-semibold tracking-tight">
           <Localized text="Grounded in public code" />
         </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
           {about.skills.map((skill) => (
             <section
               key={skill.title}
-              className="flex flex-col rounded-2xl border border-edge bg-surface p-7 sm:p-8"
+              className="surface-panel panel-link flex flex-col p-5 sm:p-7"
             >
-              <h3 className="text-xl font-medium">
+              <h3 className="text-xl font-semibold">
                 <Localized text={skill.title} />
               </h3>
               <p className="mt-4 flex-1 text-sm leading-7 text-ink-muted">
@@ -87,7 +80,7 @@ export default function AboutPage() {
                 {skill.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-full bg-surface-muted px-3 py-1.5 text-xs text-ink-muted"
+                    className="rounded-md bg-surface-muted px-2.5 py-1 text-xs text-ink-muted"
                   >
                     {tag}
                   </li>

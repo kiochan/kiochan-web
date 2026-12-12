@@ -72,6 +72,25 @@ export const meowRide = {
   ],
   models: [
     {
+      slug: "gpt-6-3-astra-max",
+      legacySlug: "astra-63-max",
+      name: "GPT-6.3 Astra Max",
+      tier: "Flagship",
+      effort: "Max",
+      announcement: meowRideAnnouncements.gpt63Astra,
+      provider: "OpenAI",
+      tool: "OpenAI Codex",
+      asset: "meow-ride-originals/astra-63-max/index",
+      sourceArchive: "meow-ride-originals/astra-63-max/mimis-ride.zip",
+      description:
+        "Mimi cycles past a windmill and sunny flower fields with a kitten in her bicycle basket.",
+      imageAlt:
+        "Catgirl in a mint dress and red scarf on a pink bicycle with a kitten in the basket",
+      highlights:
+        "Pause the ride, play music or ring the bell to see the kitten smile.",
+      interactions: ["Pause", "Sound"],
+    },
+    {
       slug: "gpt-6-3-astra-medium",
       legacySlug: "astra-63-medium",
       name: "GPT-6.3 Astra Medium",
@@ -7315,6 +7334,17 @@ export const translations: Record<
     zh: "让波比开始骑行或停下来，也可以按响车铃。",
     ja: "ポピーのペダルこぎを始めたり止めたり、ベルを鳴らしたりできます。",
     de: "Lass Poppy in die Pedale treten, pausiere die Fahrt oder läute die Klingel.",
+  },
+  "Mimi cycles past a windmill and sunny flower fields with a kitten in her bicycle basket.":
+    {
+      zh: "咪咪骑车经过风车和阳光下的花田，车篮里坐着一只小猫。",
+      ja: "ミミがかごに子猫を乗せて、風車や日差しの降り注ぐ花畑のそばを走ります。",
+      de: "Mimi fährt mit einem Kätzchen im Fahrradkorb an einer Windmühle und sonnigen Blumenfeldern vorbei.",
+    },
+  "Pause the ride, play music or ring the bell to see the kitten smile.": {
+    zh: "可以暂停骑行、播放音乐，也可以按响车铃，看小猫露出笑脸。",
+    ja: "走行を止めたり、音楽を流したりできます。ベルを鳴らすと子猫が笑顔になります。",
+    de: "Pausiere die Fahrt, spiele Musik ab oder klingle, damit das Kätzchen lächelt.",
   },
   "Mimi’s Ride follows a scarf-wearing catgirl on a pink bicycle with a kitten in the basket.":
     {

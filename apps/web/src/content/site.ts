@@ -476,6 +476,11 @@ export const home = {
 export const terminalCommands = [
   { command: "projects", href: "/projects", label: "Projects" },
   { command: "lab", href: "/lab", label: "Lab" },
+  {
+    command: "observations",
+    href: "/observations",
+    label: "Observations",
+  },
   { command: "about", href: "/about", label: "About" },
   { command: "contact", href: "/contact", label: "Contact" },
 ] as const;

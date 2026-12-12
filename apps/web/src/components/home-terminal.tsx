@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "@bprogress/next/app";
-import Link from "next/link";
 import { type FormEvent, useState } from "react";
+import { PageLink } from "@/components/navigation-progress";
 import { terminalCommands } from "@/content/site";
 import { resolveTerminalCommand } from "@/lib/terminal";
 import { useLanguage } from "./language-provider";
@@ -52,7 +52,7 @@ export function HomeTerminal() {
           aria-label={t("Available commands")}
         >
           {terminalCommands.map((item) => (
-            <Link
+            <PageLink
               key={item.command}
               href={item.href}
               prefetch={item.href === "/projects" ? false : undefined}
@@ -62,7 +62,7 @@ export function HomeTerminal() {
                 {t(item.label)}
                 <MaterialIcon name="north_east" className="size-3" />
               </span>
-            </Link>
+            </PageLink>
           ))}
         </nav>
         <div

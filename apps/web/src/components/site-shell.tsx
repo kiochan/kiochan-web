@@ -3,7 +3,9 @@ import { Localized } from "@/components/language-provider";
 import { PageLink } from "@/components/navigation-progress";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { profile, publicSections } from "@/content/site";
+import { quickLinks } from "@/lib/quick-links";
 import { LanguageSwitcher } from "./language-switcher";
+import { QuickNavigation } from "./quick-navigation";
 import {
   LocalizedNav,
   NavigationLabel,
@@ -32,6 +34,7 @@ export function SiteHeader() {
         <SiteNavigation />
         <div className="header-tools">
           <LanguageSwitcher />
+          <QuickNavigation pages={quickLinks} />
         </div>
       </div>
     </header>

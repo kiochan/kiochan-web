@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PageLink } from "@/components/navigation-progress";
 import { panelTools } from "@/content/site";
 import { Localized } from "./language-provider";
 import { ArrowIcon } from "./site-shell";
@@ -26,10 +26,10 @@ export function FeaturedProject({ heading = "h2" }: { heading?: "h2" | "h3" }) {
               <Localized text={panelTools.category} />
             </p>
             <Heading>
-              <Link href="/projects/panel-tools" prefetch={false}>
+              <PageLink href="/projects/panel-tools" prefetch={false}>
                 {panelTools.name}
                 <ArrowIcon diagonal />
-              </Link>
+              </PageLink>
             </Heading>
           </div>
         </div>
@@ -62,14 +62,14 @@ export function FeaturedProject({ heading = "h2" }: { heading?: "h2" | "h3" }) {
           <Localized text={panelTools.compatibility} />
         </p>
         <div className="desktop-actions">
-          <Link
+          <PageLink
             href="/projects/panel-tools"
             prefetch={false}
             className="desk-button desk-button-primary"
           >
             <Localized text="View project" />
             <ArrowIcon />
-          </Link>
+          </PageLink>
           <a href={panelTools.repository} className="desk-text-link">
             <Localized text="Source on GitHub" />
             <ArrowIcon diagonal />

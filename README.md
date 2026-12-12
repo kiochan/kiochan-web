@@ -1,6 +1,6 @@
 # Kiochan
 
-A personal website built with Next.js, React, TypeScript, Prisma, PostgreSQL, and Biome in a pnpm monorepo. It includes public projects, engineering notes, an about page, and working GitHub contact paths.
+A personal website built with Next.js, React, TypeScript, Prisma, PostgreSQL, and Biome in a pnpm monorepo. It includes public projects, browser experiments, social observations, an about page, and GitHub contact paths.
 
 ## Website content
 
@@ -8,11 +8,13 @@ A personal website built with Next.js, React, TypeScript, Prisma, PostgreSQL, an
 
 The collection now also includes Liquid, Lattice, Breakout, Quick Snake, and a resource-free Cubism Workbench. All lab routes share the website navbar and responsive project sidebar. Each experiment has an independent package and README. Liquid uses a new lightweight particle approximation; Lattice supports SVG/PNG export with upstream attribution. The games expose their running engine source in static HTML. Cubism provides local manifest inspection and an injectable basic viewer adapter; rendering needs separately authorized SDK/model assets and is not enabled by default. Run `node --test scripts/lab-engines.test.mjs` for deterministic engine and file-format checks.
 
-The home page introduces Kiochan and leads to `/projects`, `/notes`, `/about`, and `/contact`. The projects page features Panel Tools at `/projects/panel-tools`, with its public repository, release notes, and downloads on one page. Notes are currently paused: drafts remain in the content file, while navigation, home-page cards, public routes, and sitemap entries are removed. About summarizes skills demonstrated by linked public source files; forks are attributed. Edit typed content in `apps/web/src/content/site.ts`; route generation and the sitemap use the same content. Only verified public repositories are featured. Project artwork is illustrative, not a claim about a hosted demo.
+The home page introduces Kiochan and links to `/projects`, `/lab`, `/observations`, `/about`, and `/contact`. The project catalogue combines verified public profiles with the latest published downloads and release notes. The homepage features Panel Tools and links directly to the studies. Engineering notes remain unpublished. Edit editorial content in `apps/web/src/content/site.ts`.
 
 Public pages work without a database, account, or third-party API request. Contact links lead to GitHub profiles or the relevant repository issue tracker. The release includes responsive navigation, persistent theme selection, keyboard focus styles, a skip link, metadata, a sitemap, and a recovery page for unknown URLs. See [SITE_PLAN.md](SITE_PLAN.md) for scope and editorial boundaries.
 
-The language selector shows EN, 中, あ, or DE and opens English, 中文, 日本語, and Deutsch choices. Site interface and editorial translations live in `apps/web/src/content/site.ts`. English is the static HTML and metadata default; the client restores the browser-local `kiochan-language` choice after hydration, updates the document language, and preserves selection during navigation. Project names, code, experiment-owned controls, and publisher-supplied release content retain their original language. No cookies, database access, or additional routes are needed.
+The language selector supports English, Chinese, Japanese, and German. Social observations also support Korean. English is the default for general pages. The client restores the browser-local `kiochan-language` choice after hydration. Study pages with translated routes use the URL to select the edition and publish reciprocal language links in the document head and sitemap.
+
+The shared navigation works with regular links. On smaller screens the menu includes the theme controls. Open quick navigation with the search button or Ctrl+K (Command+K on macOS), type a few words, and use the arrow keys and Enter to follow a result. Escape closes the dialog. The index in `apps/web/src/lib/quick-links.ts` covers editorial projects, lab tools, model pages, and studies. The live catalogue remains the entry point for projects supplied only by runtime releases.
 
 ## Requirements
 
@@ -45,7 +47,7 @@ Each package declares its own dependencies. Framework versions do not need to ma
 
 ## Theme and UI
 
-The interface uses a soft lavender palette from packages/theme, desktop-style content windows, a small original pixel companion, and a working terminal navigation shortcut. The terminal accepts only a fixed set of local route commands (`projects`, `lab`, `about`, `contact`, `help`, and `clear`); it never executes shell commands. `cd` and `open` aliases are supported. All page content and regular links remain available without using the terminal. System reduced-motion preference disables decorative motion. The top BProgress bar follows App Router navigation without adding an artificial wait. Next.js loading boundaries and dynamically imported experiment runtimes provide real loading placeholders; headings, descriptions, canonical URLs, and source disclosures remain server-rendered.
+The terminal uses silver gray in light mode and graphite gray in dark mode. The terminal accepts the local commands `projects`, `lab`, `observations`, `about`, `contact`, `help`, and `clear`. It also supports `cd` and `open` aliases. It never executes shell commands. The system reduced-motion preference disables decorative motion. BProgress follows App Router navigation without an artificial wait. Experiment runtimes load separately while headings, descriptions, canonical URLs, and source disclosures remain server-rendered.
 
 The website uses Tailwind CSS and local shadcn/ui components. `packages/theme` is the source of truth for color and control-radius tokens. It ships only plain CSS and has no framework or UI-library dependencies.
 

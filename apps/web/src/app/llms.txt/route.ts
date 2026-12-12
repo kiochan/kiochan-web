@@ -1,19 +1,18 @@
 import { experiments, textureWorkspace } from "@/content/lab";
+import { massieMessages } from "@/content/massie-ai-messages";
 import {
   cosplayObservation,
+  home,
   meowRide,
   meowRidePath,
   observationViews,
   profile,
   publicSections,
 } from "@/content/site";
+import { reportTranslator } from "@/content/tokyo-cosplay-report";
+import { massiePath } from "@/lib/massie-locale";
 import { listProjects } from "@/lib/projects";
-import {
-  cityPath,
-  languageNames,
-  reportLocales,
-  reportPath,
-} from "@/lib/report-locale";
+import { cityPath, reportLocales, reportPath } from "@/lib/report-locale";
 import { labPath, projectPath, publicUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -40,26 +39,32 @@ export async function GET() {
     "",
     "## Main pages",
     "",
+    entry("Home", "/", home.introduction),
     ...Object.values(publicSections).map(({ name, path, description }) =>
       entry(name, path, description),
     ),
     "",
     "## Social observations",
     "",
-    entry(
-      cosplayObservation.name,
-      cosplayObservation.path,
-      cosplayObservation.description,
-    ),
-    ...reportLocales
-      .filter((locale) => locale !== "en")
-      .map((locale) =>
+    ...reportLocales.flatMap((locale) => {
+      const { name, description, dashboard } = massieMessages[locale];
+      return [
+        entry(name, massiePath("article", locale), description),
         entry(
-          languageNames[locale],
-          reportPath(locale),
-          cosplayObservation.name,
+          dashboard.title,
+          massiePath("dashboard", locale),
+          dashboard.description,
         ),
-      ),
+      ];
+    }),
+    ...reportLocales.map((locale) => {
+      const t = reportTranslator(locale);
+      return entry(
+        t(cosplayObservation.name),
+        reportPath(locale),
+        t(cosplayObservation.description),
+      );
+    }),
     entry(
       cosplayObservation.dashboard.name,
       cosplayObservation.dashboard.path,

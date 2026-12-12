@@ -41,6 +41,33 @@ assert.equal(page.status, 200);
 const html = await page.text();
 const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
 assert.ok(main?.includes('href="#releases"'));
+assert.equal(main.match(/<h1\b/g)?.length, 1);
+function verifyVersions(document, prod, dev) {
+  const apps = [
+    ...document.matchAll(
+      /<script type="application\/ld\+json">([^<]+)<\/script>/g,
+    ),
+  ].flatMap(([, json]) => JSON.parse(json)["@graph"]);
+  const published = apps.find(
+    (node) => node["@type"] === "SoftwareApplication",
+  );
+  assert.equal(published?.softwareVersion, prod.version);
+  assert.equal(published.workExample.length, 2);
+  for (const [channel, expected] of Object.entries({ prod, dev })) {
+    const entry = published.workExample.find(
+      (item) =>
+        item.url === `https://kiochan.one/projects/panel-tools#${channel}`,
+    );
+    assert.equal(entry?.softwareVersion, expected.version, channel);
+    assert.equal(entry.datePublished, expected.publishedAt, channel);
+    assert.ok(
+      entry.downloadUrl.includes(
+        `https://kiochan.one/downloads/panel-tools/${channel}/windows-x64`,
+      ),
+    );
+  }
+}
+verifyVersions(html, first.metadata, first.metadata);
 assert.ok(main.includes('href="/downloads/panel-tools/dev/windows-x64"'));
 assert.ok(html.includes('href="https://kiochan.one/projects/panel-tools"'));
 for (const [legacy, canonical] of [
@@ -58,19 +85,23 @@ const initialDirectory = await get("/llms.txt");
 assert.equal(initialDirectory.status, 200);
 assert.match(initialDirectory.headers.get("cache-control"), /no-store/);
 assert.match(await initialDirectory.text(), /prod v0\.1\.0, dev v0\.1\.0/);
-async function panelToolsLastModified() {
+async function verifyPublicationDates(metadata) {
   const sitemap = await (await get("/sitemap.xml")).text();
-  return sitemap.match(
-    /<loc>https:\/\/kiochan\.one\/projects\/panel-tools<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/,
-  )?.[1];
+  const timestamp = new Date(metadata.publishedAt).toISOString();
+  for (const path of ["/projects", "/projects/panel-tools"]) {
+    assert.ok(
+      sitemap.includes(
+        `<loc>https://kiochan.one${path}</loc><lastmod>${timestamp}</lastmod>`,
+      ),
+      `Stale publication date for ${path}`,
+    );
+  }
 }
-assert.equal(
-  await panelToolsLastModified(),
-  new Date(first.metadata.publishedAt).toISOString(),
-);
+await verifyPublicationDates(first.metadata);
 const endpoint = "/downloads/panel-tools/dev/windows-x64";
 const download = await get(endpoint);
 assert.equal(download.status, 200);
+assert.equal(download.headers.get("x-robots-tag"), "noindex");
 assert.deepEqual(Buffer.from(await download.arrayBuffer()), first.data);
 const image = await get(
   `/release-assets/panel-tools/dev/${firstRevision}/screenshots/test.png`,
@@ -91,9 +122,9 @@ assert.equal(
   publishFixture(root, second.bundle, "dev", secondRevision).status,
   0,
 );
-assert.ok(
-  (await (await get("/projects/panel-tools")).text()).includes(secondRevision),
-);
+const updatedProfile = await (await get("/projects/panel-tools")).text();
+assert.ok(updatedProfile.includes(secondRevision));
+verifyVersions(updatedProfile, first.metadata, second.metadata);
 const updatedProjects = (await (await get("/projects")).text()).replaceAll(
   /<!--[\s\S]*?-->/g,
   "",
@@ -119,10 +150,7 @@ assert.equal(
   (await (await get("/api/releases/panel-tools/prod")).json()).revision,
   firstRevision,
 );
-assert.equal(
-  await panelToolsLastModified(),
-  new Date(second.metadata.publishedAt).toISOString(),
-);
+await verifyPublicationDates(second.metadata);
 await assert.rejects(
   access(
     path.join(

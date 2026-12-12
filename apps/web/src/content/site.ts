@@ -518,6 +518,125 @@ export const publicSections = {
   },
 } as const;
 
+export const massieObservation = {
+  path: "/observations/massie-ai-replies",
+  name: "Who should control AI?",
+  title: "Who Should Control AI? · Thomas Massie’s X Replies",
+  description:
+    "An analysis of what Thomas Massie’s X replies reveal about public access to AI, chip export controls, corporate power and the credibility of tech debates.",
+  articleLabel: "Overview article",
+  lead: "In a TMZ interview, Thomas Massie dismissed the alarm over Nvidia chips reaching China and argued that restricting powerful AI could leave people dependent on corporate servers. Respondents took up that idea in several ways. Some talked about running models at home. Others focused on export enforcement, the risks of AI, or whether the reporter could credibly question an engineer.",
+  dashboard: {
+    path: "/observations/massie-ai-replies/dashboard",
+    name: "Interactive charts",
+    title: "Thomas Massie’s X Replies · Interactive Charts",
+    description:
+      "Compare the sampled X replies by date, argument, stance and tone. Select a chart segment to read the matching replies and open their sources on X.",
+  },
+  source: "https://x.com/RepThomasMassie/status/2128264430538621403",
+  sourceLabel: "Watch Massie’s original X post",
+  overview: [
+    {
+      topic: "access",
+      title: "What does it mean to have access to AI?",
+      paragraphs: [
+        "Several respondents were asking for the ability to run and modify a model themselves. @MassSkeptic described setting up a personal computing environment and experimenting without relying on a hosted service. @mosesbbc1 framed public access as a priority while explicitly expressing hostility to the Chinese Communist Party. Both replies focus on who gets to use the technology, with different reasons for bringing up China.",
+        "The corporate-power argument goes a step further. Eric Burlison called it regulatory capture, suggesting that regulation can entrench the firms it governs. @Chimpnouts made a narrower commercial argument: access to open models reduces users’ dependence on paid platforms. The replies move between an institutional question about who sets the rules and a practical one about whether people can leave a provider.",
+      ],
+      links: [
+        { id: "2128279799483297969", label: "Running AI locally" },
+        { id: "2129724536329314709", label: "Public access and China" },
+        { id: "2128471982614188498", label: "Regulatory capture" },
+        { id: "2128567738365014373", label: "Incentives for closed platforms" },
+      ],
+    },
+    {
+      topic: "accountability",
+      title: "Can controls buy time, and should the rules be enforced?",
+      paragraphs: [
+        "@ProjectBurpees expected China to catch up in chip manufacturing. @jungle788 accepted the prospect of China gaining advanced AI and still argued that a temporary US lead and possible export violations deserved attention. The disagreement turns on the value of a delay and on the obligation to follow rules already in force.",
+        "The hardware distinction mattered to @PatrickOScheen, who challenged the comparison between restricted chips and retail products. @MahoganyIntel agreed with Massie’s warning about corporate consolidation while objecting to how he downplayed the allegations around Nvidia’s leadership. A single position on the interview would lose the point of both replies.",
+      ],
+      links: [
+        { id: "2128277434097373358", label: "China’s manufacturing capacity" },
+        { id: "2130625636561822144", label: "Why a temporary lead matters" },
+        { id: "2129793673680278005", label: "The restricted-chip distinction" },
+        {
+          id: "2128266952900808923",
+          label: "Agreement on power, disagreement on accountability",
+        },
+      ],
+    },
+    {
+      topic: "safety",
+      title: "Which harms are people worried about?",
+      paragraphs: [
+        "The interview brought up the possibility of human extinction. The replies offered other ways to think about harm. @DTrower314 said the interview changed their perspective and still worried about misuse. @jchodagam pointed to delivery robots in San Jose and asked what happens to jobs held by young workers.",
+        "@EnergiEngine saw public oversight and conditional transparency as ways to protect national security. That puts a different emphasis on public control than the replies calling for local AI: one asks what institutions should oversee, while the other asks what individuals can operate for themselves.",
+      ],
+      links: [
+        { id: "2129623965152809398", label: "Concern about misuse" },
+        { id: "2129631887828340910", label: "Concern about jobs" },
+        { id: "2130646055146369285", label: "Oversight and transparency" },
+      ],
+    },
+    {
+      topic: "media",
+      title: "How the interview became a test of credibility",
+      paragraphs: [
+        "@JamieDuffDevOPs contrasted Massie’s engineering experience with the reporter’s work in celebrity media. Other replies mocked the questions or called for Massie to run for office. In those reactions, credibility and political admiration often came through more clearly than a position on chip policy.",
+        "@shaunmmaguire said he often disagrees with Massie and endorsed this exchange. That kind of reply makes room for agreement on this issue without inferring broader political allegiance. It also helps explain why the same clip could circulate as an argument about AI and as a display of trust in a particular politician.",
+      ],
+      links: [
+        { id: "2128515408227705075", label: "Technical credentials" },
+        { id: "2128266544639844385", label: "A call for Massie to run" },
+        { id: "2128576362596503888", label: "Agreement on this issue" },
+      ],
+    },
+  ],
+  method:
+    "Public posts were captured directly from the X conversation in an in-app browser using Relevant and Recent sorting. Duplicate post IDs, visible ads, unrelated quoted cards, and automated caption notices were excluded. The conversation can surface replies at more than one depth. The sample reflects what X loaded during collection and cannot estimate views across all replies.",
+  countNote:
+    "Stance describes the reply’s position on the interview as a whole. A reply can be mixed when it explicitly agrees with one point and challenges another. Tone describes the dominant wording. Replies without usable text appear in the date chart and the archive.",
+  excerptNote:
+    "The archive shows brief original-language excerpts or labelled summaries and links to the full posts on X. Folded text was coded from the visible portion. The study records what participants wrote and does not verify their claims.",
+  filters: {
+    topic: {
+      title: "Arguments",
+      labels: {
+        access: "Open access and local AI",
+        power: "Regulation and market power",
+        china: "China and the value of chip controls",
+        accountability: "Nvidia and export accountability",
+        safety: "AI harms and oversight",
+        media: "Media and technical credibility",
+        politics: "Political support and identity",
+        reaction: "Other or general reaction",
+      },
+    },
+    stance: {
+      title: "Stance on the interview",
+      labels: {
+        support: "Supportive",
+        mixed: "Mixed or qualified",
+        oppose: "Disagrees",
+        unclear: "No clear position",
+      },
+    },
+    tone: {
+      title: "Tone",
+      labels: {
+        approving: "Approving",
+        reasoned: "Explanatory",
+        concerned: "Concerned",
+        mocking: "Mocking",
+        hostile: "Hostile",
+        "matter-of-fact": "Matter-of-fact",
+      },
+    },
+  },
+} as const;
+
 export const cosplayObservation = {
   path: "/observations/tokyo-cosplay",
   name: "Cosplay on a Tokyo train",
@@ -1410,12 +1529,18 @@ export type PracticeRule = {
   summary: PracticeText;
 };
 export const observationViews = {
-  posts: [
-    "Discussion on X",
-    "X 帖子分析",
-    "Xの投稿分析",
-    "Beiträge auf X",
-    "X 게시물 분석",
+  shortLinks: {
+    article: ["Article", "研究文章", "記事", "Studie", "연구 기사"],
+    dashboard: ["Charts", "互动数据", "グラフ", "Diagramme", "차트"],
+    cities: ["Cities", "城市规定", "都市別", "Städte", "도시 규정"],
+    archive: ["Posts", "原帖档案", "投稿一覧", "Archiv", "원문"],
+  },
+  study: [
+    cosplayObservation.name,
+    "东京列车上的 Cosplay",
+    "東京の電車でのコスプレ",
+    "Cosplay in einem Zug in Tokio",
+    "도쿄 전철 안의 코스프레",
   ],
   cities: [
     "City rules",
@@ -4751,13 +4876,6 @@ export const cosplayDashboardCopy = {
     "Xでは何が議論されたのか？",
     "Worüber wurde auf X diskutiert?",
     "X에서는 무엇을 두고 논쟁했나요?",
-  ],
-  section: [
-    "Social Observations",
-    "社会观察",
-    "社会観察",
-    "Gesellschaftsbeobachtungen",
-    "사회 관찰",
   ],
   report: [
     "Read the research report",

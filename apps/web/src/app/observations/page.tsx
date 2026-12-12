@@ -1,10 +1,18 @@
 import { Localized } from "@/components/language-provider";
+import { SectionIntro } from "@/components/section-intro";
 import { StructuredData } from "@/components/structured-data";
-import { cosplayObservation, publicSections } from "@/content/site";
+import { massieMessages } from "@/content/massie-ai-messages";
+import {
+  cosplayObservation,
+  massieObservation,
+  publicSections,
+} from "@/content/site";
 import { reportTranslator } from "@/content/tokyo-cosplay-report";
 import { reportLocales } from "@/lib/report-locale";
-import { breadcrumb, pageMetadata, publicUrl } from "@/lib/seo";
+import { collectionNode, pageMetadata } from "@/lib/seo";
 
+import { massieViews } from "./massie-ai-replies/edition";
+import { MassieIndexCard } from "./massie-ai-replies/index-card";
 import { StudyIndexCard } from "./tokyo-cosplay/study-navigation";
 
 const section = publicSections.observations;
@@ -29,28 +37,37 @@ export default function ObservationsPage() {
     (typeof reportLocales)[number],
     { name: string; description: string; status: string; deadline: string }
   >;
+  const massieEditions = reportLocales.map((locale) => {
+    const copy = massieMessages[locale];
+    return {
+      locale,
+      name: copy.name,
+      description: copy.description,
+      views: massieViews(locale),
+    };
+  });
   return (
-    <div className="site-container section-space">
+    <div className="site-container page-space">
       <StructuredData
         nodes={[
-          {
-            "@type": "CollectionPage",
-            name: section.name,
-            url: publicUrl(section.path),
-            description: section.description,
-          },
-          breadcrumb(section),
+          collectionNode(section, [
+            { name: massieMessages.en.name, path: massieObservation.path },
+            { name: cosplayObservation.name, path: cosplayObservation.path },
+          ]),
         ]}
       />
-      <header className="max-w-3xl">
-        <h1 className="text-5xl font-medium tracking-tight sm:text-7xl">
-          <Localized text={section.name} />
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+      <SectionIntro
+        section="observations"
+        title={<Localized text={section.name} />}
+      >
+        <p className="page-summary">
           <Localized text={section.description} />
         </p>
-      </header>
-      <StudyIndexCard editions={editions} />
+      </SectionIntro>
+      <div className="mt-8 grid gap-6">
+        <MassieIndexCard editions={massieEditions} />
+        <StudyIndexCard editions={editions} />
+      </div>
     </div>
   );
 }

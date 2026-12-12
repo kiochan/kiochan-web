@@ -1,0 +1,109 @@
+.plotTrack {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--kio-color-border) 70%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+.segment {
+  min-width: 0;
+  cursor: pointer;
+  box-shadow: inset -1px 0 var(--kio-color-surface);
+}
+.segment:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.segment:last-child {
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+}
+.segment[data-muted] {
+  opacity: 0.4;
+}
+.segment:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  opacity: 1;
+  outline: 2px solid var(--kio-color-text);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.segment span {
+  position: absolute;
+  bottom: 100%;
+  inset-inline-start: 0;
+  max-width: 100%;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--kio-color-surface);
+  background: var(--kio-color-text);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px var(--kio-color-shadow);
+  pointer-events: none;
+  display: none;
+}
+.segment:is(:hover, :focus-visible) span {
+  display: block;
+}
+.distribution {
+  container-type: inline-size;
+  position: relative;
+  margin-top: 1rem;
+}
+.distribution ul {
+  padding-top: 8.75rem;
+}
+.distribution svg,
+.ringTotal {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 8rem;
+  height: 8rem;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.ringTotal {
+  display: grid;
+  place-content: center;
+  font-size: clamp(1.2rem, 7.5cqi, 1.65rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.distribution svg {
+  rotate: -90deg;
+}
+.distribution circle {
+  stroke-width: 13;
+  pointer-events: visibleStroke;
+}
+.distribution button:is(:hover, :focus-visible, [aria-pressed="true"]) circle {
+  stroke-width: 18;
+}
+.distribution:has(button:is(:hover, :focus-visible))
+  button:not(:hover, :focus-visible)
+  circle {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .distribution circle {
+    transition:
+      stroke-width 160ms,
+      opacity 160ms;
+  }
+}
+@container (min-width: 16rem) {
+  .distribution ul {
+    padding: 0 0 0 38%;
+    min-height: 7rem;
+  }
+  .distribution svg,
+  .ringTotal {
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    width: 35%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}

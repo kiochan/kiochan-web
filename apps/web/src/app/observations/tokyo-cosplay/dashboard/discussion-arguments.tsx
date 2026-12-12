@@ -71,7 +71,7 @@ export function DiscussionArguments({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
           id="discussion-arguments"
-          className="scroll-mt-[calc(var(--chart-top)+2rem)] text-2xl font-semibold tracking-tight sm:text-3xl"
+          className="text-2xl font-semibold tracking-tight sm:text-3xl"
         >
           {localize(argumentCopy.title)}
         </h2>

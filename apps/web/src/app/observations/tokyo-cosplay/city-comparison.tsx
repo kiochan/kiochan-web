@@ -357,7 +357,7 @@ export function CityComparison({
         <>
           <details
             id="metro-review-notes"
-            className="my-3 scroll-mt-24 rounded-xl border border-edge bg-surface p-4"
+            className="my-3 rounded-xl border border-edge bg-surface p-4"
           >
             <summary className="cursor-pointer font-semibold">
               {copy.review25} · {reviews.length}
@@ -417,7 +417,7 @@ export function CityComparison({
           </details>
           <details
             id="metro-city-archive"
-            className="scroll-mt-24 rounded-xl border border-edge bg-surface p-4"
+            className="rounded-xl border border-edge bg-surface p-4"
           >
             <summary className="cursor-pointer font-semibold">
               {copy.archiveList} · {rows.length - visible.length}
@@ -487,7 +487,7 @@ function CityTable({
             data-city={city.id}
             data-metro-category={category}
             data-ruling={scope ? ruling?.status : undefined}
-            className="block scroll-mt-24 border-b border-edge py-4 sm:table-row-group"
+            className="block border-b border-edge py-4 sm:table-row-group"
           >
             <tr className="block align-top sm:table-row">
               <th

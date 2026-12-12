@@ -150,7 +150,7 @@ export function CityGlobe({
     <section
       id="practice-globe"
       aria-labelledby="practice-globe-heading"
-      className="my-5 scroll-mt-24 overflow-hidden rounded-2xl border border-edge bg-surface"
+      className="my-5 overflow-hidden rounded-2xl border border-edge bg-surface"
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 pt-4 sm:px-6 sm:pt-5">
         <h3

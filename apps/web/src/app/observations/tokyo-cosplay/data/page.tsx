@@ -1,6 +1,7 @@
 import { StructuredData } from "@/components/structured-data";
-import { publicSections, cosplayObservation as study } from "@/content/site";
-import { breadcrumb, pageMetadata, publicUrl } from "@/lib/seo";
+import { cosplayObservation as study } from "@/content/site";
+import { reportLocales } from "@/lib/report-locale";
+import { pageMetadata, pageNode } from "@/lib/seo";
 import { PostArchive } from "./post-archive";
 
 export const metadata = pageMetadata(study.data);
@@ -9,14 +10,10 @@ export default function DataPage() {
     <>
       <StructuredData
         nodes={[
-          {
-            "@type": "CollectionPage",
-            name: study.data.name,
-            url: publicUrl(study.data.path),
-            description: study.data.description,
-            inLanguage: ["en", "zh", "ja", "de", "ko"],
-          },
-          breadcrumb(publicSections.observations, study, study.data),
+          pageNode(
+            { ...study.data, inLanguage: reportLocales },
+            "CollectionPage",
+          ),
         ]}
       />
       <PostArchive />

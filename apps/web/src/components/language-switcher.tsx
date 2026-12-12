@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { useLanguage } from "./language-provider";
 
 export function LanguageSwitcher() {
-  const { language, languages, setLanguage, t } = useLanguage();
+  const { language, languages, editionPath, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLFieldSetElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -45,9 +46,13 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
-        className="language-trigger inline-flex h-9 min-w-11 items-center justify-center rounded-[var(--kio-radius-control)] border border-edge bg-canvas px-3 text-sm font-medium hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kio-color-focus)]"
+        className="language-trigger inline-flex h-[38px] min-w-11 cursor-pointer items-center justify-center gap-2 rounded-[var(--kio-radius-control)] border border-edge bg-canvas px-2.5 text-sm font-medium hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kio-color-focus)] sm:h-[42px]"
       >
         <span lang={language}>{selected.short}</span>
+        <span
+          aria-hidden="true"
+          className={`size-1.5 border-e border-b text-ink-muted ${open ? "translate-y-0.5 rotate-225" : "-translate-y-0.5 rotate-45"}`}
+        />
       </button>
       <fieldset
         id={id}
@@ -55,22 +60,43 @@ export function LanguageSwitcher() {
         className="language-options absolute right-0 top-full z-50 mt-2 min-w-36 rounded-xl border border-edge bg-canvas p-1.5 shadow-lg"
         aria-label={t("Language")}
       >
-        {languages.map(({ code, name }) => (
-          <button
-            key={code}
-            type="button"
-            lang={code}
-            aria-pressed={code === language}
-            onClick={() => {
-              setLanguage(code);
-              setOpen(false);
-              trigger.current?.focus();
-            }}
-            className={`block min-h-10 w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-[var(--kio-color-focus)] ${code === language ? "bg-surface-muted font-medium text-brand" : "text-ink"}`}
-          >
-            {name}
-          </button>
-        ))}
+        {languages.map(({ code, name }) => {
+          const href = editionPath(code);
+          const choose = () => {
+            setLanguage(code);
+            setOpen(false);
+            trigger.current?.focus();
+          };
+          const optionClass = `block min-h-10 w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus ${code === language ? "bg-surface-muted font-medium text-brand" : "text-ink"}`;
+          return href ? (
+            <Link
+              href={href}
+              key={code}
+              hrefLang={code}
+              lang={code}
+              prefetch={false}
+              className={optionClass}
+              aria-current={code === language ? "page" : undefined}
+              onNavigate={(event) => {
+                event.preventDefault();
+                choose();
+              }}
+            >
+              {name}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              key={code}
+              lang={code}
+              aria-pressed={code === language}
+              onClick={choose}
+              className={optionClass}
+            >
+              {name}
+            </button>
+          );
+        })}
       </fieldset>
     </fieldset>
   );

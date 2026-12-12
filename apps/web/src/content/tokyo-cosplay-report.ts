@@ -1,6 +1,7 @@
 import "server-only";
 import { type ReportLocale, reportLocales } from "@/lib/report-locale";
 import {
+  observationViews,
   cosplayPractices as practices,
   practiceSources as references,
   regionalPracticeCases,
@@ -11,6 +12,7 @@ const culture = study.cultureReview;
 const argumentsReview = study.argumentAnalysis;
 const hypotheses = study.findings;
 const evidence = study.evidence;
+const [, ...localizedStudyNames] = observationViews.study;
 
 const editions = new Map<string, readonly [string, string, string, string]>([
   [
@@ -619,15 +621,7 @@ const editions = new Map<string, readonly [string, string, string, string]>([
       "Vesna로 분장한 코스플레이어가 은빛 관과 금발 가발, 청록색 의상을 착용하고 전철 문 앞에서 흰 장갑을 낀 양손의 엄지를 세우고 있다.",
     ],
   ],
-  [
-    study.name,
-    [
-      "东京列车上的 Cosplay",
-      "東京の電車でのコスプレ",
-      "Cosplay in einem Zug in Tokio",
-      "도쿄 전철 안의 코스프레",
-    ],
-  ],
+  [study.name, localizedStudyNames],
   [
     study.description,
     [

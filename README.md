@@ -159,19 +159,24 @@ For `www.kiochan.one`, use a proxied DNS record and a Cloudflare [Single Redirec
 
 Run `/opt/kiochan-postgres/backup.sh` for a private full-cluster logical backup. A successful dump is not a restore test or an off-server backup. Scheduled off-server backups are not enabled by this repository.
 
-## GitHub Actions production releases
+## Production releases
 
-Push to `prod` to run `.github/workflows/deploy.yml`:
+Run checks on `dev` first. Promote only the verified commit to `prod`. A push to `prod` or a manual run on that branch starts the serialized production job. Both CI and production run `infrastructure/web/verify-release.sh`. Production uses the `production` environment and checks the current branch tip before sending anything.
 
-1. Run the reusable CI workflow, including a fresh PostgreSQL migration test.
-2. Publish `ghcr.io/kiochan/kiochan-web:sha-<commit>` and `:migrate-<commit>` to GHCR, plus convenience tags `prod` and `prod-migrate`.
-3. Upload the runtime Compose file and deployment scripts using the `deploy` account with verified SSH host keys.
-4. Authenticate to GHCR using the job's temporary token, run migrations and deployment, and remove registry credentials afterward.
-5. Check the public pages, detail routes, 404 responses, CSS, and database health endpoint through HTTPS.
+The runner tests the website and migration images against an isolated PostgreSQL instance. It streams the same `kiochan-web:sha-<commit>` and `kiochan-web:migrate-<commit>` pair over SSH. Both ends compare Docker image IDs. No CI artifact, registry, package permission or registry credential is required. The server keeps its dedicated database, backup, rollback and health checks. The job also checks public pages and database availability over HTTPS.
 
-Configure the repository Actions Secret `PROD_SSH_KEY` with a dedicated Ed25519 private key whose public key is installed for the server's `deploy` account. Never use the SSH password as a permanent CI secret. `PROD_HOST` is an optional repository variable, defaulting to `ip.kiochan.one`. If the server's host key legitimately changes, verify it independently before updating `infrastructure/web/known_hosts`.
+Keep the dedicated deployment key in the `PROD_SSH_KEY` Actions secret. Configure `PROD_HOST` to match the verified entry in `infrastructure/web/known_hosts`. Verify host key changes independently. The deploy account must already have the required permissions and deployment directories.
 
-No personal access token is needed for GHCR. Publishing requires job-level `packages: write`; deployment uses `packages: read`. Private packages must grant this repository's Actions access. The shared PostgreSQL service, secrets, Nginx, and unrelated applications are not replaced by the release workflow.
+### Release without GitHub Actions
+
+Use a trusted Linux build host with Bash, Node 24, pnpm 10.34.9, Python 3, Docker with Compose 2.24.4 or newer, Git and OpenSSH. The host needs access to dependency sources and base images, or a prepared cache. Keep the key outside the checkout. Use a known, approved production commit already available locally. Check the local branch tips first. If a local branch is absent, its last fetched remote-tracking ref is used.
+
+```sh
+export PROD_HOST='<verified deployment hostname>'
+bash infrastructure/web/local-release.sh <approved-40-character-prod-commit> /path/to/dedicated-key
+```
+
+The command exports the approved snapshot, repeats the full verification, checks the revision again and sends both images. It does not push a branch or contact GitHub Actions or GHCR. Coordinate with anyone running a hosted deployment to avoid releasing an older snapshot. When GitHub returns, reconcile the branch tips before another promotion.
 
 ## Runtime software releases
 

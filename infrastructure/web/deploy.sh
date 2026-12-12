@@ -21,7 +21,7 @@ rollback() {
   echo "Deployment failed. Checking whether rollback is available."
   trap - ERR
   if [ -n "$previous_image" ]; then
-    KIOCHAN_WEB_IMAGE="$previous_image" compose up -d --no-build --wait --wait-timeout 120 web
+    KIOCHAN_WEB_IMAGE="$previous_image" compose up -d --pull never --no-build --wait --wait-timeout 120 web
     echo "The previous website image has been restored."
   else
     echo "No previous website image exists. The database has been preserved."
@@ -32,23 +32,23 @@ trap rollback ERR
 
 if [ -n "${KIOCHAN_MIGRATION_IMAGE:-}" ]; then
   test -n "${KIOCHAN_WEB_IMAGE:-}"
-  docker pull "$KIOCHAN_WEB_IMAGE"
-  docker pull "$KIOCHAN_MIGRATION_IMAGE"
+  docker image inspect "$KIOCHAN_WEB_IMAGE" "$KIOCHAN_MIGRATION_IMAGE" >/dev/null
   /opt/kiochan-postgres/backup.sh
   migration_override="$(mktemp "$APP_DIR/.migration-compose.XXXXXX.yaml")"
   trap 'rm -f -- "$migration_override"' EXIT
   printf 'services:\n  web:\n    image: %s\n' "$KIOCHAN_MIGRATION_IMAGE" > "$migration_override"
   docker compose --env-file env/prod.env -f compose.yaml -f "$migration_override" \
-    run --rm --no-deps -T web
+    run --rm --pull never --no-deps -T web
   rm -f -- "$migration_override"
 fi
 
-compose up -d --no-build --wait --wait-timeout 120 web
+compose up -d --pull never --no-build --wait --wait-timeout 120 web
 curl --fail --silent --show-error --retry 5 --retry-delay 2 "$HEALTH_URL/api/health" >/dev/null
 curl --fail --silent --show-error --retry 5 --retry-delay 2 "$HEALTH_URL/api/health/database" >/dev/null
 echo "Website and database health checks passed."
 
 if [ -n "${KIOCHAN_MIGRATION_IMAGE:-}" ]; then
+  [[ $(docker inspect --format '{{.Image}}' kiochan-web) == "$(docker image inspect --format '{{.Id}}' "$KIOCHAN_WEB_IMAGE")" ]]
   python3 - <<'PY'
 import os
 from pathlib import Path

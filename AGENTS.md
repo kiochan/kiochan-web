@@ -83,10 +83,10 @@
 - Use the standalone Next.js production output and a non-root container user.
 - Prefer building images in CI rather than on the 2-vCPU, 4-GB production server.
 - Merge every website change into `dev` first and wait for its CI checks to pass. Publish to production by promoting the verified `dev` changes to `prod`. Never merge a feature branch directly into `prod`.
-- Pushes to `prod` run reusable CI, publish website and migration images to GHCR, and deploy through the `deploy` account. Other branches and pull requests run checks without publishing or deploying.
+- Pushes to `prod` run the shared verification script and stream the tested website and migration images to the `deploy` account over pinned SSH. Other branches and pull requests run checks without publishing or deploying.
 - Deploy the immutable `sha-<commit>` and `migrate-<commit>` image pair. Never select a release using a mutable tag alone. Serialize production deployments and do not cancel an active deployment.
 - The dedicated deployment key belongs in the repository's `PROD_SSH_KEY` Actions Secret. Pin the verified server public key in `infrastructure/web/known_hosts`. Never disable SSH host verification or store the temporary SSH password in GitHub.
-- Registry authentication uses the deployment job's short-lived `GITHUB_TOKEN` and a temporary server-side Docker configuration. Do not reuse Sovia credentials or persist registry tokens on the server.
+- Do not stage deployment images in GitHub Actions storage or a registry. Verify both Docker image IDs before replacing the website. During an outage, use the documented local release command on an approved `prod` revision from `dev`, with the same checks and a dedicated deployment identity.
 - Production deployments use the `deploy` Linux account. Runtime files live in `/opt/kiochan-web`; shared database infrastructure lives in `/opt/kiochan-postgres`.
 - `/opt/kiochan-web/env/prod.env` selects the website image and database URL. `/opt/kiochan-postgres/.env` holds administrator and website database passwords. Both must be mode 600 and must never be printed.
 - Run `/opt/kiochan-web/deploy.sh` to replace the website with health checks and image rollback. It must never recreate or remove the shared PostgreSQL volume.

@@ -1,5 +1,7 @@
 @theme inline {
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --color-canvas: var(--kio-color-canvas);
   --color-ink: var(--kio-color-text);

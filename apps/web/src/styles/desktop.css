@@ -1,20 +1,4 @@
-/* A personal desktop: soft surfaces, useful windows, and small playful details. */
-body {
-  background-image: none;
-}
-body::before {
-  background: radial-gradient(var(--kio-color-grid) 1px, transparent 1px);
-  background-size: 18px 18px;
-  mask-image: none;
-}
-.site-container {
-  max-width: 76rem;
-}
-header.site-header {
-  background: color-mix(in srgb, var(--kio-color-canvas) 94%, transparent);
-  border-color: var(--kio-color-border);
-  backdrop-filter: blur(20px);
-}
+/* Desktop windows and the command palette share the site theme. */
 .brand-lockup {
   display: inline-flex;
   align-items: center;
@@ -22,53 +6,71 @@ header.site-header {
   color: var(--kio-color-text);
 }
 .brand-prompt {
-  font: 700 1.15rem var(--font-mono);
-  color: var(--kio-color-brand);
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding-right: 0.14rem;
+  border-radius: 0.55rem;
+  background: var(--kio-color-brand);
+  font: 800 1.05rem var(--font-mono);
+  color: var(--kio-color-on-brand);
   letter-spacing: -0.12em;
 }
 .brand-wordmark {
-  font-size: 1rem;
+  font-size: 1.08rem;
   font-weight: 700;
   letter-spacing: -0.025em;
 }
-.brand-lockup > .text-brand {
-  display: none;
-}
-.site-header .nav-link {
-  font-size: 0.8rem;
+@media (max-width: 22rem) {
+  .brand-lockup {
+    gap: 0.4rem;
+  }
+  .brand-prompt {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+  .brand-wordmark {
+    font-size: 0.95rem;
+  }
 }
 .site-header .theme-controls,
 .site-header .language-trigger {
-  border-radius: 7px;
+  border-radius: 0.6rem;
+  background: var(--kio-color-canvas);
+}
+.site-header .language-trigger {
   background: var(--kio-color-surface);
 }
 .site-header .theme-controls button {
-  border-radius: 4px;
+  border-radius: 0.4rem;
 }
 .site-header .theme-controls button[aria-pressed="true"] {
-  background: var(--kio-color-surface-muted);
+  background: var(--kio-color-surface);
+  box-shadow:
+    0 1px 3px var(--kio-color-shadow),
+    0 0 0 1px var(--kio-color-border);
   color: var(--kio-color-brand);
 }
 .site-header .language-options {
   border-radius: 9px;
   background: var(--kio-color-surface);
 }
-.personal-desktop {
-  padding-top: 3.5rem;
-}
 .desktop-welcome,
 .desktop-projects {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.8fr) minmax(19rem, 1fr);
+  gap: 1.25rem;
 }
 .desk-window {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--kio-color-border);
-  border-radius: 12px;
+  border-radius: 1rem;
   background: var(--kio-color-surface);
-  box-shadow: 0 5px 22px var(--kio-color-shadow);
+  box-shadow:
+    0 2px 3px var(--kio-color-shadow),
+    0 9px 24px var(--kio-color-shadow);
 }
 .window-bar {
   height: 2.8rem;
@@ -83,58 +85,83 @@ header.site-header {
     var(--kio-color-surface)
   );
   color: var(--kio-color-text-muted);
-  font: 0.64rem var(--font-mono);
+  font: 0.75rem var(--font-mono);
 }
 .window-extension {
   margin-left: auto;
-  opacity: 0.7;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 .window-dots {
   display: flex;
-  gap: 0.28rem;
+  gap: 0.32rem;
 }
 .window-dots > i {
   display: block;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border: 1px solid var(--kio-color-border);
   border-radius: 50%;
 }
 .window-dots > i:first-child {
-  background: var(--kio-color-brand);
-  opacity: 0.45;
+  background: var(--kio-color-text-muted);
   border-color: transparent;
 }
 .window-dots > i:nth-child(2) {
-  background: var(--kio-color-accent);
-  opacity: 0.4;
+  background: var(--kio-color-text-muted);
+  opacity: 0.6;
+  border-color: transparent;
+}
+.window-dots > i:last-child {
+  background: var(--kio-color-text-muted);
+  opacity: 0.3;
   border-color: transparent;
 }
 .welcome-content {
   position: relative;
-  padding: 2.2rem;
+  padding: clamp(1.5rem, 3vw, 2.6rem);
+  background: radial-gradient(
+    ellipse at right top,
+    var(--kio-color-glow),
+    transparent 68%
+  );
+}
+.welcome-content::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 52%;
+  background-image: radial-gradient(
+    var(--kio-color-border) 1px,
+    transparent 1px
+  );
+  background-size: 15px 15px;
+  mask-image: radial-gradient(
+    ellipse at top right,
+    currentColor,
+    transparent 73%
+  );
+  pointer-events: none;
 }
 .desk-label {
   color: var(--kio-color-text-muted);
-  font: 0.64rem / 1.8 var(--font-mono);
+  font: 0.75rem / 1.8 var(--font-mono);
 }
 .welcome-content h1 {
-  max-width: 28rem;
+  max-width: min(33rem, 90%);
   margin-top: 1.2rem;
   padding-right: 2rem;
   font-size: clamp(2.5rem, 4.3vw, 3.7rem);
-  line-height: 1.12;
-  font-weight: 650;
-  letter-spacing: -0.055em;
+  line-height: 1.08;
+  font-weight: 680;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .welcome-introduction {
   max-width: 30rem;
   margin-top: 1.3rem;
   color: var(--kio-color-text-muted);
-  font-size: 0.83rem;
-  line-height: 1.95;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 .desktop-actions {
   display: flex;
@@ -148,11 +175,11 @@ header.site-header {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  min-height: 2.65rem;
+  min-height: 2.8rem;
   padding: 0.7rem 1rem;
   border: 1px solid transparent;
-  border-radius: 7px;
-  font-size: 0.73rem;
+  border-radius: var(--kio-radius-control);
+  font-size: 0.875rem;
   line-height: 1.4;
   font-weight: 550;
   transition:
@@ -170,7 +197,11 @@ header.site-header {
   background: var(--kio-color-brand);
 }
 .desk-button-primary:hover {
-  background: var(--kio-color-accent);
+  background: color-mix(
+    in srgb,
+    var(--kio-color-brand) 90%,
+    var(--kio-color-text)
+  );
   transform: translateY(-1px);
 }
 .desk-button-secondary {
@@ -185,7 +216,7 @@ header.site-header {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--kio-color-text-muted);
   transition: color 160ms;
@@ -203,7 +234,7 @@ header.site-header {
   padding-top: 1.3rem;
   border-top: 1px dashed var(--kio-color-border);
   color: var(--kio-color-text-muted);
-  font: 0.57rem var(--font-mono);
+  font: 0.75rem var(--font-mono);
 }
 .welcome-bottom a {
   display: inline-flex;
@@ -227,7 +258,7 @@ header.site-header {
   padding: 0.35rem 0.55rem;
   background: var(--kio-color-note);
   color: var(--kio-color-note-text);
-  font: 0.5rem var(--font-mono);
+  font: 0.75rem var(--font-mono);
   border-radius: 4px;
   transform: rotate(-7deg);
 }
@@ -241,75 +272,101 @@ header.site-header {
 }
 .pixel-companion-body {
   fill: var(--kio-color-brand);
-  opacity: 0.7;
 }
 .pixel-companion-ear,
 .pixel-companion-cheeks {
   fill: var(--kio-color-accent);
 }
 .pixel-companion-face {
-  fill: var(--kio-color-text);
+  fill: var(--kio-color-on-brand);
 }
 .terminal-window {
   align-self: stretch;
+  background: var(--kio-terminal-surface);
+  border-color: var(--kio-terminal-line);
+  color: var(--kio-terminal-text);
+}
+.terminal-window .window-bar {
+  background: var(--kio-terminal-bar);
+  border-color: var(--kio-terminal-line);
+  color: var(--kio-terminal-muted);
+}
+.terminal-window .window-dots > i {
+  background: var(--kio-terminal-muted);
+}
+.terminal-window :focus-visible {
+  outline-color: var(--kio-terminal-prompt);
 }
 .terminal-content {
-  padding: 1.4rem;
+  padding: 1.6rem;
   font-family: var(--font-mono);
 }
 .terminal-welcome {
-  color: var(--kio-color-text-muted);
-  font-size: 0.65rem;
+  color: var(--kio-terminal-muted);
+  font-size: 0.75rem;
   line-height: 1.8;
 }
 .terminal-command-list {
-  margin-block: 1.1rem;
+  margin-block: 1.2rem 1.6rem;
 }
 .terminal-command-list a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-block: 0.65rem;
-  font-size: 0.7rem;
-  color: var(--kio-color-brand);
-  border-bottom: 1px dashed var(--kio-color-border);
+  min-height: 3.125rem;
+  padding: 0.65rem 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--kio-terminal-text);
+  border-bottom: 1px solid var(--kio-terminal-line);
+}
+.terminal-command-list a > span:first-child::before {
+  content: "›";
+  color: var(--kio-terminal-prompt);
+  margin-right: 0.65rem;
 }
 .terminal-command-list a > span:last-child {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--kio-color-text-muted);
+  color: var(--kio-terminal-muted);
   font-family: var(--font-sans);
-  font-size: 0.63rem;
+  font-size: 0.8125rem;
+  text-align: end;
+  overflow-wrap: anywhere;
 }
-.terminal-command-list a:hover {
-  color: var(--kio-color-text);
+.terminal-command-list a:is(:hover, :focus-visible) {
+  background: var(--kio-terminal-bar);
+  color: var(--kio-terminal-prompt);
 }
 .terminal-form {
   display: flex;
   gap: 0.5rem;
   align-items: center;
   padding: 0.6rem;
-  border: 1px solid var(--kio-color-border);
-  border-radius: 5px;
-  background: var(--kio-color-canvas);
-  font-size: 0.72rem;
+  border: 1px solid var(--kio-terminal-line);
+  border-radius: 0.5rem;
+  background: var(--kio-terminal-input);
+  font-size: 0.85rem;
 }
 .terminal-prompt {
-  color: var(--kio-color-brand);
+  color: var(--kio-terminal-prompt);
   white-space: nowrap;
 }
 .terminal-form input {
   min-width: 0;
   width: 100%;
   flex: 1;
-  color: var(--kio-color-text);
+  color: var(--kio-terminal-text);
   background: transparent;
   outline: none;
 }
+.terminal-form input::placeholder {
+  color: var(--kio-terminal-muted);
+  opacity: 1;
+}
 .terminal-form:focus-within {
-  outline: 2px solid var(--kio-color-focus);
+  outline: 2px solid var(--kio-terminal-prompt);
   outline-offset: 2px;
 }
 .terminal-form input:focus-visible {
@@ -319,23 +376,24 @@ header.site-header {
   display: grid;
   place-items: center;
   padding: 0.2rem;
-  color: var(--kio-color-text-muted);
+  color: var(--kio-terminal-muted);
+  cursor: pointer;
   border-radius: 3px;
 }
 .terminal-submit:hover {
-  background: var(--kio-color-surface-muted);
-  color: var(--kio-color-brand);
+  background: var(--kio-terminal-bar);
+  color: var(--kio-terminal-prompt);
 }
 .terminal-footnote {
   margin-top: 0.8rem;
-  color: var(--kio-color-text-muted);
-  font-size: 0.54rem;
+  color: var(--kio-terminal-muted);
+  font-size: 0.75rem;
   line-height: 1.8;
 }
 .terminal-history {
   max-height: 7rem;
   overflow-y: auto;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -343,13 +401,13 @@ header.site-header {
   margin-bottom: 1rem;
 }
 .terminal-entry p:first-child {
-  color: var(--kio-color-text);
+  color: var(--kio-terminal-text);
 }
 .terminal-entry p:last-child {
-  color: var(--kio-color-text-muted);
+  color: var(--kio-terminal-muted);
 }
 .desktop-projects {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 .project-window-content {
   padding: 1.8rem 2.2rem;
@@ -394,7 +452,7 @@ header.site-header {
 }
 .project-description {
   color: var(--kio-color-text-muted);
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   line-height: 1.9;
   margin-top: 1.1rem;
 }
@@ -411,13 +469,13 @@ header.site-header {
 }
 .project-shortcuts > span {
   color: var(--kio-color-text-muted);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
 }
 .project-shortcuts > div {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font: 0.65rem var(--font-mono);
+  font: 0.75rem var(--font-mono);
   color: var(--kio-color-text-muted);
 }
 .project-shortcuts kbd {
@@ -442,10 +500,10 @@ header.site-header {
   flex-wrap: wrap;
   gap: 0.7rem;
   color: var(--kio-color-text-muted);
-  font: 0.55rem var(--font-mono);
+  font: 0.75rem var(--font-mono);
 }
 .project-status {
-  font-size: 0.54rem;
+  font-size: 0.75rem;
   border-radius: 4px;
   color: var(--kio-color-note-text);
   background: var(--kio-color-note);
@@ -453,7 +511,7 @@ header.site-header {
 }
 .project-compatibility {
   color: var(--kio-color-text-muted);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   line-height: 1.8;
   margin-top: 0.8rem;
 }
@@ -475,7 +533,7 @@ header.site-header {
 .lab-window-content > p:not(.lab-kaomoji) {
   margin-top: 0.8rem;
   color: var(--kio-color-text-muted);
-  font-size: 0.77rem;
+  font-size: 0.925rem;
   line-height: 1.9;
 }
 .lab-folder-links {
@@ -491,7 +549,7 @@ header.site-header {
   border: 1px solid var(--kio-color-border);
   border-radius: 6px;
   padding: 0.65rem 0.75rem;
-  font: 0.65rem var(--font-mono);
+  font: 0.75rem var(--font-mono);
   color: var(--kio-color-text-muted);
 }
 .lab-folder-links a:hover {
@@ -518,7 +576,7 @@ header.site-header {
 .desktop-about > div > p:not(.desk-label) {
   max-width: 34rem;
   color: var(--kio-color-text-muted);
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   line-height: 1.95;
 }
 .about-links {
@@ -541,7 +599,7 @@ footer.site-footer {
     padding: 1.7rem;
   }
   .welcome-content h1 {
-    font-size: 2.8rem;
+    font-size: clamp(2.15rem, 4.35vw, 2.8rem);
     padding-right: 0;
   }
   .welcome-companion {
@@ -560,12 +618,6 @@ footer.site-footer {
   }
 }
 @media (max-width: 767px) {
-  .site-container {
-    padding-inline: 1.25rem;
-  }
-  .personal-desktop {
-    padding-top: 1.5rem;
-  }
   .desktop-welcome,
   .desktop-projects {
     grid-template-columns: 1fr;
@@ -575,19 +627,21 @@ footer.site-footer {
     padding: 1.4rem;
   }
   .welcome-content h1 {
-    max-width: 19rem;
-    padding-right: 1rem;
-    font-size: 2.45rem;
+    max-width: 100%;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.95rem, 8.6vw, 2.55rem);
     margin-top: 1.2rem;
   }
   .desk-label {
-    font-size: 0.58rem;
+    padding-inline-end: 2.25rem;
+    font-size: 0.75rem;
   }
   .welcome-introduction {
-    font-size: 0.77rem;
+    font-size: 0.925rem;
   }
   .welcome-bottom {
-    font-size: 0.51rem;
+    font-size: 0.75rem;
     gap: 0.75rem;
     margin-top: 1.5rem;
   }
@@ -602,18 +656,27 @@ footer.site-footer {
   .terminal-content {
     padding: 1.2rem;
   }
-  .terminal-command-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 1rem;
+  .terminal-command-list a {
+    min-height: 2.75rem;
   }
+  .terminal-form input {
+    font-size: 1rem;
+  }
+  .desktop-actions {
+    gap: 0.65rem;
+  }
+  .desktop-actions .desk-button {
+    gap: 0.625rem;
+    padding-inline: 0.8rem;
+  }
+
   .window-bar {
     height: 2.5rem;
-    font-size: 0.57rem;
+    font-size: 0.75rem;
     gap: 0.7rem;
   }
   .window-extension {
-    font-size: 0.53rem;
+    font-size: 0.75rem;
   }
   .window-dots > i {
     width: 5px;
@@ -651,9 +714,6 @@ footer.site-footer {
   }
   .about-links {
     gap: 1.1rem;
-  }
-  .site-header .nav-link {
-    font-size: 0.72rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

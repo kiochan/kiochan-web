@@ -220,15 +220,43 @@ test("editorial cards and detail pages have complete translations", () => {
   }
 });
 
-test("Meow Ride has translations for its prompt and all model descriptions", () => {
+test("Meow Ride filters and comparison columns use the same controls", () => {
+  for (const { slug, controls } of meowRide.models) {
+    assert.deepEqual(
+      Object.keys(controls).sort(),
+      [...meowRide.interactions].sort(),
+      slug,
+    );
+    for (const [key, value] of Object.entries(controls)) {
+      if (key === "Pause") assert.equal(typeof value, "boolean", slug);
+      else
+        assert.ok(
+          value === null || (typeof value === "string" && value.trim()),
+          `${slug} · ${key}`,
+        );
+    }
+  }
+});
+
+test("Meow Ride has translations for its prompt, descriptions and comparison values", () => {
   const phrases = [
     meowRide.prompt,
     "Original prompt",
     "Prompt translation",
     ...meowRide.interactions,
-    ...meowRide.models.flatMap(({ description, highlights }) => [
+    "Compare features",
+    "Compare rides",
+    "Compare with",
+    "Compare all models",
+    "What stands out",
+    "In the scene",
+    "No dedicated control",
+    ...meowRide.models.flatMap(({ description, highlights, controls }) => [
       description,
       highlights,
+      ...Object.values(controls).filter(
+        (value) => typeof value === "string" && /[A-Za-z]/.test(value),
+      ),
     ]),
   ];
   for (const phrase of phrases) {

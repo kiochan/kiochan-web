@@ -12,7 +12,7 @@ export function MeowRideGenerator({
       sandbox="allow-scripts allow-downloads"
       allowFullScreen
       className="block w-full rounded-xl border border-edge"
-      style={{ height: "clamp(480px, 88svh, 1200px)" }}
+      style={{ height: "clamp(22rem, 100svh - 14rem, 56rem)" }}
     />
   );
 }

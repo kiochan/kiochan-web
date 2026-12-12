@@ -22,6 +22,7 @@ import {
   massieObservation,
   meowRide,
   meowRideLegacyRedirects,
+  meowRideModelsByAnnouncement,
   metroEvidenceKinds,
   metroSourceForms,
   observationViews,
@@ -1693,14 +1694,17 @@ async function verify() {
       assert.ok(!body.includes("https://kiochan.one/releases"));
     }
     if (path === galleryPath) {
+      const main = readableMain(body, path);
+      assert.match(main, /Compare features<\/button>/);
       assert.match(
-        body,
+        main,
         /Make me a cute webpage using SVG that shows a catgirl riding a bicycle\./,
       );
       for (const { slug, legacySlug, name } of modelRoutes) {
-        assert.ok(body.includes(`href="${modelPath(slug)}"`), slug);
-        assert.ok(body.includes(name.replaceAll("&", "&amp;")), slug);
-        assert.ok(body.includes(`id="${legacySlug}"`), legacySlug);
+        assert.ok(main.includes(`href="${modelPath(slug)}"`), slug);
+        assert.ok(main.includes(name.replaceAll("&", "&amp;")), slug);
+        assert.ok(main.includes(`id="${slug}"`), slug);
+        assert.ok(main.includes(`id="${legacySlug}"`), legacySlug);
       }
       const announcedDates = [
         ...body.matchAll(/<time\b[^>]*datetime="([^"]+)"/gi),
@@ -1719,29 +1723,86 @@ async function verify() {
       const { slug, asset } = model;
       const sourceArchive =
         "sourceArchive" in model ? model.sourceArchive : undefined;
-      assert.match(
-        body,
-        /<iframe\b[^>]*sandbox="allow-scripts allow-downloads"/,
-      );
-      assert.ok(body.includes(`src="/${asset}.html"`), path);
+      const main = readableMain(body, path);
+      const frames = [...main.matchAll(/<iframe\b[^>]*>/g)];
+      assert.equal(frames.length, 1, path);
+      const [frame] = frames;
+      assert.match(frame[0], /sandbox="allow-scripts allow-downloads"/, path);
+      assert.ok(frame[0].includes(`src="/${asset}.html"`), path);
+      const controls = main.slice(0, frame.index);
       assert.ok(
-        [...body.matchAll(/<a\b[^>]*>/g)].some(
-          ([link]) =>
+        [...controls.matchAll(/<summary\b[^>]*>[\s\S]*?<\/summary>/g)].some(
+          ([summary]) => summary.includes("Switch model"),
+        ),
+        `Missing model picker above the demo on ${path}`,
+      );
+      const order = meowRideModelsByAnnouncement;
+      const index = order.indexOf(model);
+      const links = [...controls.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+      for (const [rel, offset] of [
+        ["prev", -1],
+        ["next", 1],
+      ]) {
+        const neighbor = order[(index + offset + order.length) % order.length];
+        assert.ok(
+          links.some(
+            (link) =>
+              link.includes(`rel="${rel}"`) &&
+              link.includes(`href="${modelPath(neighbor.slug)}"`),
+          ),
+          `Missing ${rel} link to ${neighbor.slug} on ${path}`,
+        );
+      }
+      const actions = [...main.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+      assert.ok(
+        actions.some(
+          (link) =>
             link.includes(`href="/${asset}.html"`) &&
             link.includes('target="_blank"') &&
             link.includes('rel="noopener"'),
         ),
         `Missing standalone demo link for ${path}`,
       );
+      const download = sourceArchive ?? `${asset}.html`;
+      assert.ok(
+        actions.some(
+          (link) =>
+            link.includes(`href="/${download}"`) && /\sdownload\b/.test(link),
+        ),
+        `Missing source download for ${path}`,
+      );
       assert.ok(body.includes("Open demo in a new tab"), path);
       assert.ok(body.includes(`href="${galleryPath}#${slug}"`), path);
+      const belowDemo = main.slice(frame.index + frame[0].length);
+      const comparison = belowDemo.match(
+        /<table\b[^>]*aria-labelledby="compare-rides"[^>]*>([\s\S]*?)<\/table>/,
+      )?.[1];
+      assert.ok(comparison, `Missing static feature table for ${slug}`);
+      assert.ok(comparison.includes(model.name), slug);
+      assert.equal(comparison.match(/<th\b[^>]*scope="col"/g)?.length, 3, slug);
+      for (const key of meowRide.interactions) {
+        const row = comparison
+          .split("</tr>")
+          .find((row) => row.includes(`>${key}</th>`));
+        const value = model.controls[key];
+        const expected =
+          value === true ? "Available" : value || "No dedicated control";
+        assert.ok(
+          row?.split("</td>")[0].includes(expected),
+          `${slug} · ${key}`,
+        );
+      }
+      assert.ok(
+        belowDemo.includes(`href="${galleryPath}?view=table#${slug}"`),
+        slug,
+      );
       assert.match(
-        body,
+        belowDemo,
         /<figcaption\b[^>]*>Original prompt<\/figcaption>/,
         path,
       );
       assert.match(
-        body,
+        belowDemo,
         /Make me a cute webpage using SVG that shows a catgirl riding a bicycle\./,
         path,
       );

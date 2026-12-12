@@ -86,9 +86,14 @@ export const meowRide = {
         "Mimi rides a coral bicycle through flower fields, her red scarf flying behind her and daisies filling the basket.",
       imageAlt:
         "Smiling catgirl in a yellow jacket and red scarf riding a coral bicycle with a basket of daisies",
-      highlights:
-        "Pause the ride, change speed, ring the bell, play music or switch between day, sunset and night.",
-      interactions: ["Pause", "Speed control", "Sound", "Scene themes"],
+      highlights: "Full screen, Space to pause, B for bell",
+      controls: {
+        Pause: true,
+        "Speed control": "0.5 / 1 / 1.5 / 2×",
+        Sound: "Bell and music",
+        "Scene themes": "Day, sunset, night",
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-3-astra-max",
@@ -105,9 +110,14 @@ export const meowRide = {
         "Mimi cycles past a windmill and sunny flower fields with a kitten in her bicycle basket.",
       imageAlt:
         "Catgirl in a mint dress and red scarf on a pink bicycle with a kitten in the basket",
-      highlights:
-        "Pause the ride, play music or ring the bell to see the kitten smile.",
-      interactions: ["Pause", "Sound"],
+      highlights: "Tap the kitten to ring the bell and see it smile",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: "Bell and music",
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-3-astra-medium",
@@ -123,9 +133,14 @@ export const meowRide = {
         "Mimi’s Ride follows a scarf-wearing catgirl on a pink bicycle with a kitten in the basket.",
       imageAlt:
         "Catgirl on a pink bicycle with a kitten in the basket, riding through a flower meadow",
-      highlights:
-        "Pause the ride, play music or switch between day, sunset and night.",
-      interactions: ["Pause", "Sound", "Scene themes"],
+      highlights: "Switch the sky in either direction",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: "Music",
+        "Scene themes": "Day, sunset, night",
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-sol-ultra",
@@ -142,9 +157,14 @@ export const meowRide = {
         "Little Wheely Day shows a yellow-clad rider on a mint bicycle in a sunny pastel scene.",
       imageAlt:
         "Catgirl in a yellow blouse and lavender skirt on a mint bicycle",
-      highlights:
-        "Ring the illustrated bell to reveal a greeting and a burst of hearts and flowers.",
-      interactions: [],
+      highlights: "Silent bell with greetings, hearts and flowers",
+      controls: {
+        Pause: false,
+        "Speed control": null,
+        Sound: null,
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-1-sol-ultra",
@@ -160,9 +180,14 @@ export const meowRide = {
         "Petal & Pedal follows a chestnut-haired rider on a coral bicycle through a flower meadow.",
       imageAlt:
         "Chestnut-haired catgirl in a pink scarf on a coral bicycle among wildflowers",
-      highlights:
-        "Switch between spring sunshine and golden hour, pause the ride, or ring the bell.",
-      interactions: ["Pause", "Sound", "Scene themes"],
+      highlights: "Bell releases notes and petals",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: "Bell",
+        "Scene themes": "Spring and golden hour",
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-1-terra-ultra",
@@ -178,8 +203,14 @@ export const meowRide = {
         "A Little Joyride shows a smiling catgirl riding a mint bicycle with a basket of flowers.",
       imageAlt:
         "Smiling catgirl on a mint bicycle with a flower basket in a sunny landscape",
-      highlights: "Pause or resume the animated scene with the breeze button.",
-      interactions: ["Pause"],
+      highlights: "Breeze button pauses the scene",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: null,
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-astra-ultra",
@@ -194,9 +225,14 @@ export const meowRide = {
       description:
         "Pedal & Purr features lavender-haired Miko cycling through a pastel meadow with a flower basket.",
       imageAlt: "Lavender-haired catgirl on a mint bicycle in a pastel meadow",
-      highlights:
-        "Pause the animation, ring the bell, or switch the meadow to sunset.",
-      interactions: ["Pause", "Sound", "Scene themes"],
+      highlights: "A “Ding!” appears with the chime",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: "Bell",
+        "Scene themes": "Afternoon and sunset",
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-2-astra-ultra",
@@ -212,9 +248,14 @@ export const meowRide = {
         "A storybook countryside with layered scenery, a windmill and a kitten riding in the basket.",
       imageAlt:
         "Pink-haired catgirl on a mint bicycle with a kitten in the basket and a windmill in the distance",
-      highlights:
-        "Pause the ride, change its speed, play music or ring the bell.",
-      interactions: ["Pause", "Speed control", "Sound"],
+      highlights: "Tap the kitten to hear it meow",
+      controls: {
+        Pause: true,
+        "Speed control": "0.5 / 1 / 1.5 / 2×",
+        Sound: "Bell, music and meow",
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gemini-4-carbon-medium",
@@ -231,9 +272,14 @@ export const meowRide = {
         "A cherry-blossom scene with a mint bicycle, four landscapes and swappable rider colors.",
       imageAlt:
         "Long-haired catgirl on a mint bicycle under a pink sky with floating petals",
-      highlights:
-        "Switch scenes and colors, ring the bell or use a fish boost to speed up.",
-      interactions: ["Pause", "Speed control", "Sound", "Scene themes"],
+      highlights: "Fish boost and four rider palettes",
+      controls: {
+        Pause: true,
+        "Speed control": "0.2–2.8×",
+        Sound: "Bell",
+        "Scene themes": "Blossoms, meadow, sunset, night",
+        "SVG export": null,
+      },
     },
     {
       slug: "claude-opus-5-5-medium",
@@ -250,8 +296,14 @@ export const meowRide = {
         "A bright picture-book road with rounded green hills, a blue bicycle and a yellow scarf.",
       imageAlt:
         "Pink-haired rider in blue cycling past rounded hills under a bright blue sky",
-      highlights: "Change the speed, ring the bell or play a meow.",
-      interactions: ["Speed control", "Sound"],
+      highlights: "Tap for hearts and changing messages",
+      controls: {
+        Pause: false,
+        "Speed control": "0–3×",
+        Sound: "Bell and meow",
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "claude-sonnet-5-5-medium",
@@ -268,9 +320,14 @@ export const meowRide = {
         "A pastel spring road with a pink bicycle and looping petals, hearts and pedaling.",
       imageAlt:
         "Pink-haired rider on a pink bicycle with a flower basket and a scarf trailing behind",
-      highlights:
-        "Watch the continuous loop of the rider and the passing scenery.",
-      interactions: [],
+      highlights: "Looping pedals, petals and hearts",
+      controls: {
+        Pause: false,
+        "Speed control": null,
+        Sound: null,
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "claude-haiku-5-5-medium",
@@ -287,9 +344,14 @@ export const meowRide = {
         "A mint bicycle and dark-haired rider drawn in simple shapes against a lavender sky.",
       imageAlt:
         "Dark-haired catgirl on a mint bicycle against pastel hills and clouds",
-      highlights:
-        "Pause and resume the ride or hover over the scene for an extra animation.",
-      interactions: ["Pause"],
+      highlights: "Tap the scene to pause or resume",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: null,
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-2-sol-ultra",
@@ -305,9 +367,14 @@ export const meowRide = {
       description:
         "A purple-haired rider on a pink bicycle with a flower-filled basket and lavender hills.",
       imageAlt: "Purple-haired catgirl on a pink bicycle with a flower basket",
-      highlights:
-        "Switch among three landscapes, start or stop the ride, ring the bell, or export the selected scene as SVG.",
-      interactions: ["Pause", "Sound", "Scene themes", "SVG export"],
+      highlights: "The SVG keeps your chosen colors",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: "Bell",
+        "Scene themes": "Berry, mint, wisteria",
+        "SVG export": "Selected palette",
+      },
     },
     {
       slug: "gpt-6-2-sol-max",
@@ -323,9 +390,14 @@ export const meowRide = {
         "Petal & Pedal follows Poppy on a pink bicycle with a basket of daisies in a pastel meadow.",
       imageAlt:
         "Russet-haired catgirl on a pink bicycle with a basket of daisies beside a blossoming tree",
-      highlights:
-        "Start or pause Poppy’s pedaling, or ring the bell for a chime.",
-      interactions: ["Pause", "Sound"],
+      highlights: "Single steps with reduced motion",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: "Bell",
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-1-terra-medium",
@@ -340,9 +412,14 @@ export const meowRide = {
       description:
         "A soft beige and rose-pink scene with a sleepy rider, a blush bicycle and small floating hearts.",
       imageAlt: "Sleepy catgirl on a pink bicycle in a beige landscape",
-      highlights:
-        "Watch the wheels turn and the clouds drift through the pastel scene.",
-      interactions: [],
+      highlights: "Spinning wheels and drifting clouds",
+      controls: {
+        Pause: false,
+        "Speed control": null,
+        Sound: null,
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-1-sol-medium",
@@ -357,9 +434,14 @@ export const meowRide = {
       description:
         "A softly outlined catgirl with a mint bicycle, a woven basket and a kitten peeking over the rim.",
       imageAlt: "Catgirl riding a mint bicycle with a kitten in a woven basket",
-      highlights:
-        "Change the backdrop color, ring the bell or download the standalone SVG illustration.",
-      interactions: ["Sound", "Scene themes", "SVG export"],
+      highlights: "Background color changes only on the page",
+      controls: {
+        Pause: false,
+        "Speed control": null,
+        Sound: "Bell",
+        "Scene themes": "Mint, pink, sky blue",
+        "SVG export": "Original illustration",
+      },
     },
     {
       slug: "gpt-6-astra-medium",
@@ -375,9 +457,14 @@ export const meowRide = {
         "A mint-green picnic scene with a flower basket, a pink bow and lettering drawn into the SVG.",
       imageAlt:
         "Catgirl on a mint bicycle in a picnic scene with lettering in the sky",
-      highlights:
-        "Switch between daytime and evening, or download the illustration as SVG.",
-      interactions: ["Scene themes", "SVG export"],
+      highlights: "Still illustration with two lighting modes",
+      controls: {
+        Pause: false,
+        "Speed control": null,
+        Sound: null,
+        "Scene themes": "Sunshine and dusk",
+        "SVG export": "Current scene",
+      },
     },
     {
       slug: "gpt-6-sol-medium",
@@ -392,8 +479,14 @@ export const meowRide = {
       description:
         "A smiling rider on a mint bicycle in a pink picture-frame scene with drifting petals.",
       imageAlt: "Smiling catgirl on a mint bicycle in a pink frame",
-      highlights: "Pause the animation or ring the bell to reveal a message.",
-      interactions: ["Pause", "Sound"],
+      highlights: "Ring for a flower greeting",
+      controls: {
+        Pause: true,
+        "Speed control": null,
+        Sound: "Bell",
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-6-luna-medium",
@@ -409,9 +502,14 @@ export const meowRide = {
         "A dark-haired rider on a red bicycle with green wheels, set in a spring cycling-club page.",
       imageAlt:
         "Dark-haired catgirl with a flower in her hair on a red bicycle",
-      highlights:
-        "Explore the illustrated route and cycling-club sections below the main scene.",
-      interactions: [],
+      highlights: "Route and cycling club sections",
+      controls: {
+        Pause: false,
+        "Speed control": null,
+        Sound: null,
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-5-6-terra-medium",
@@ -427,9 +525,14 @@ export const meowRide = {
         "A pink cat in a mint dress rides a pink bicycle with a yellow basket across green hills.",
       imageAlt:
         "Pink cat in a mint dress riding a pink bicycle with a yellow basket against green hills",
-      highlights:
-        "Switch between sunshine and dusk, adjust the cycling animation, or tap the meow button for a message.",
-      interactions: ["Speed control", "Scene themes"],
+      highlights: "Meow shows text and a heart, silently",
+      controls: {
+        Pause: false,
+        "Speed control": "Bob cycle 0.45–2 s",
+        Sound: null,
+        "Scene themes": "Sunshine and dusk",
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-5-6-sol-medium",
@@ -445,9 +548,14 @@ export const meowRide = {
         "A short-haired catgirl on a pink bicycle with a flower basket rides through rolling green hills.",
       imageAlt:
         "Dark-haired catgirl on a pink bicycle with a basket of flowers under a sunny sky",
-      highlights:
-        "Switch between day and night, adjust the cycling speed, or ring the bell to make the stars sparkle.",
-      interactions: ["Speed control", "Sound", "Scene themes"],
+      highlights: "Bell makes the stars sparkle",
+      controls: {
+        Pause: false,
+        "Speed control": "Three speeds",
+        Sound: "Bell",
+        "Scene themes": "Day and night",
+        "SVG export": null,
+      },
     },
     {
       slug: "gpt-5-6-luna-medium",
@@ -463,9 +571,14 @@ export const meowRide = {
         "A cat mascot and a pink bicycle in a peach-colored illustration, with a matching spring route section.",
       imageAlt:
         "White cat mascot next to a pink bicycle in a peach-colored scene",
-      highlights:
-        "Cheer for the rider or save the route using the page’s buttons.",
-      interactions: [],
+      highlights: "Cheer and save show messages only",
+      controls: {
+        Pause: false,
+        "Speed control": null,
+        Sound: null,
+        "Scene themes": null,
+        "SVG export": null,
+      },
     },
     {
       slug: "gemini-4-hydrogen-medium",
@@ -481,9 +594,14 @@ export const meowRide = {
         "A pink-haired rider on a pink bicycle against green hills under a bright blue sky.",
       imageAlt:
         "Pink-haired catgirl on a pink bicycle under a blue sky with green hills",
-      highlights:
-        "Switch between day, sunset and night, adjust the speed, ring the bell or pet the rider.",
-      interactions: ["Speed control", "Sound", "Scene themes"],
+      highlights: "Pet the rider or toggle falling blossoms",
+      controls: {
+        Pause: false,
+        "Speed control": "0.6 / 1 / 1.75×",
+        Sound: "Bell",
+        "Scene themes": "Day, sunset, night",
+        "SVG export": null,
+      },
     },
     {
       slug: "gemini-4-neon-medium",
@@ -499,9 +617,14 @@ export const meowRide = {
         "A pink-haired cyclist rides past little houses and cherry trees in a pastel village.",
       imageAlt:
         "Pink-haired catgirl on a pink bicycle passing cherry trees and small houses",
-      highlights:
-        "Switch among cherry-blossom day, peach sunset and starry night. Adjust the speed, ring the bell, pet the rider or save the current scene as SVG.",
-      interactions: ["Speed control", "Sound", "Scene themes", "SVG export"],
+      highlights: "Pet the rider for hearts and an ear twitch",
+      controls: {
+        Pause: false,
+        "Speed control": "0.55 / 1 / 1.85×",
+        Sound: "Bell",
+        "Scene themes": "Blossoms, peach sunset, stars",
+        "SVG export": "Current scene",
+      },
     },
   ],
 } as const;
@@ -7266,34 +7389,32 @@ export const translations: Record<
       ja: "『Little Wheely Day』では、黄色い服の乗り手がミント色の自転車で明るいパステルの風景を走ります。",
       de: "In Little Wheely Day radelt eine gelb gekleidete Figur auf einem Minzrad durch eine sonnige Pastelllandschaft.",
     },
-  "Ring the illustrated bell to reveal a greeting and a burst of hearts and flowers.":
-    {
-      zh: "点击画中的车铃，就会出现问候语，以及飞散的爱心和花朵。",
-      ja: "イラストのベルを押すと、あいさつとともにハートや花が飛び出します。",
-      de: "Tippe auf die gezeichnete Klingel, um einen Gruß und aufsprühende Herzen und Blumen zu sehen.",
-    },
+  "Silent bell with greetings, hearts and flowers": {
+    zh: "按铃飘出问候、爱心和花朵，无声音",
+    ja: "音のないベルで挨拶、ハート、花が出現",
+    de: "Stumme Klingel mit Gruß, Herzen und Blumen",
+  },
   "Petal & Pedal follows a chestnut-haired rider on a coral bicycle through a flower meadow.":
     {
       zh: "《Petal & Pedal》中，栗发骑手骑着珊瑚色自行车穿过花草地。",
       ja: "『Petal & Pedal』では、栗色の髪の乗り手がコーラル色の自転車で花の咲く草原を走ります。",
       de: "In Petal & Pedal radelt eine kastanienbraunhaarige Figur auf einem korallfarbenen Fahrrad über eine Blumenwiese.",
     },
-  "Switch between spring sunshine and golden hour, pause the ride, or ring the bell.":
-    {
-      zh: "可以切换春日晴天与金色夕阳，暂停骑行或按响车铃。",
-      ja: "春の日差しと夕暮れを切り替えたり、走行を一時停止したり、ベルを鳴らしたりできます。",
-      de: "Wechsle zwischen Frühlingssonne und Abendlicht, pausiere die Fahrt oder klingle.",
-    },
+  "Bell releases notes and petals": {
+    zh: "按铃飘出音符和花瓣",
+    ja: "ベルで音符と花びらが舞う",
+    de: "Klingel löst Noten und Blütenblätter aus",
+  },
   "A Little Joyride shows a smiling catgirl riding a mint bicycle with a basket of flowers.":
     {
       zh: "《A Little Joyride》中，微笑的猫娘骑着薄荷绿自行车，车篮里装着鲜花。",
       ja: "『A Little Joyride』では、笑顔の猫耳の女の子が花かご付きのミント色の自転車に乗っています。",
       de: "In A Little Joyride fährt ein lächelndes Katzenmädchen auf einem Minzrad mit Blumenkorb.",
     },
-  "Pause or resume the animated scene with the breeze button.": {
-    zh: "可用微风按钮暂停或继续播放动画。",
-    ja: "そよ風ボタンでアニメーションを一時停止・再開できます。",
-    de: "Mit der Brisen-Schaltfläche kannst du die Animation pausieren und fortsetzen.",
+  "Breeze button pauses the scene": {
+    zh: "微风按钮控制整幅画面的播放",
+    ja: "風のボタンでシーンを一時停止",
+    de: "Windtaste pausiert die Szene",
   },
   "Pedal & Purr features lavender-haired Miko cycling through a pastel meadow with a flower basket.":
     {
@@ -7301,10 +7422,10 @@ export const translations: Record<
       ja: "『Pedal & Purr』では、ラベンダー色の髪のミコが花かごを載せてパステル色の草原を走ります。",
       de: "In Pedal & Purr fährt die lavendelhaarige Miko mit einem Blumenkorb über eine pastellfarbene Wiese.",
     },
-  "Pause the animation, ring the bell, or switch the meadow to sunset.": {
-    zh: "可以暂停动画、按响车铃，或把草地切换为日落场景。",
-    ja: "アニメーションを止めたり、ベルを鳴らしたり、草原を夕暮れに切り替えたりできます。",
-    de: "Pausiere die Animation, klingle oder schalte die Wiese auf Sonnenuntergang um.",
+  "A “Ding!” appears with the chime": {
+    zh: "响铃时弹出「叮！」字样",
+    ja: "ベルと一緒に「Ding!」を表示",
+    de: "„Ding!“ erscheint beim Klingeln",
   },
   "All providers": {
     zh: "所有提供方",
@@ -7362,7 +7483,7 @@ export const translations: Record<
     de: "Die Klassen folgen der Positionierung der Anbieter bei der Ankündigung.",
   },
   Interaction: { zh: "互动功能", ja: "操作", de: "Interaktion" },
-  "Speed control": { zh: "调速", ja: "速度調整", de: "Geschwindigkeit" },
+  "Speed control": { zh: "调速", ja: "速度調整", de: "Tempo" },
   Sound: { zh: "声音", ja: "サウンド", de: "Ton" },
   "A pink-haired cyclist rides past little houses and cherry trees in a pastel village.":
     {
@@ -7370,12 +7491,11 @@ export const translations: Record<
       ja: "ピンクの髪の乗り手が、桜や小さな家が並ぶパステル色の村を走ります。",
       de: "Eine rosahaarige Fahrerin radelt an kleinen Häusern und Kirschbäumen in einem pastellfarbenen Dorf vorbei.",
     },
-  "Switch among cherry-blossom day, peach sunset and starry night. Adjust the speed, ring the bell, pet the rider or save the current scene as SVG.":
-    {
-      zh: "可切换樱花晴日、蜜桃日落和星夜漫游，也能调速、按铃、摸摸头或保存当前场景的 SVG。",
-      ja: "桜の晴天、桃色の夕暮れ、星空を切り替えられます。速度変更、ベル、なでる操作、現在のシーンの SVG 保存もできます。",
-      de: "Wechsle zwischen Kirschblütentag, pfirsichfarbenem Sonnenuntergang und Sternennacht. Passe das Tempo an, klingle, streichle die Fahrerin oder speichere die Szene als SVG.",
-    },
+  "Pet the rider for hearts and an ear twitch": {
+    zh: "摸头冒爱心，猫耳跟着动",
+    ja: "なでるとハートが出て耳が動く",
+    de: "Streicheln für Herzen und zuckende Ohren",
+  },
   "SVG export": { zh: "导出 SVG", ja: "SVG 書き出し", de: "SVG-Export" },
   "A purple-haired rider on a pink bicycle with a flower-filled basket and lavender hills.":
     {
@@ -7383,22 +7503,21 @@ export const translations: Record<
       ja: "紫髪の猫耳の女の子が、花かご付きのピンクの自転車で薄紫の丘を走ります。",
       de: "Eine lilahaarige Fahrerin auf einem rosa Rad mit Blumenkorb vor violetten Hügeln.",
     },
-  "Switch among three landscapes, start or stop the ride, ring the bell, or export the selected scene as SVG.":
-    {
-      zh: "可切换三种风景、开始或暂停骑行、按铃，并导出当前配色的 SVG。",
-      ja: "三つの風景を切り替え、走行の開始・停止、ベル、SVG の書き出しができます。",
-      de: "Wechsle die Landschaft, starte oder stoppe die Fahrt, klingle oder exportiere die Szene als SVG.",
-    },
+  "The SVG keeps your chosen colors": {
+    zh: "导出的 SVG 保留所选配色",
+    ja: "選択した配色でSVGを保存",
+    de: "SVG übernimmt die gewählten Farben",
+  },
   "A soft beige and rose-pink scene with a sleepy rider, a blush bicycle and small floating hearts.":
     {
       zh: "暖米色和玫瑰粉的画面里，闭着眼的骑手经过漂浮的小爱心。",
       ja: "ベージュとローズ色の風景を、眠そうな乗り手がピンクの自転車で走ります。",
       de: "Eine schläfrige Fahrerin auf einem rosa Rad zwischen beigen Hügeln und kleinen Herzen.",
     },
-  "Watch the wheels turn and the clouds drift through the pastel scene.": {
-    zh: "可以看到自行车车轮转动，云朵在背景中飘过。",
-    ja: "車輪の回転と、雲がゆっくり流れる様子を楽しめます。",
-    de: "Sieh zu, wie sich die Räder drehen und Wolken vorbeiziehen.",
+  "Spinning wheels and drifting clouds": {
+    zh: "车轮转动，云朵缓缓飘过",
+    ja: "回る車輪と流れる雲",
+    de: "Drehende Räder und ziehende Wolken",
   },
   "A softly outlined catgirl with a mint bicycle, a woven basket and a kitten peeking over the rim.":
     {
@@ -7406,22 +7525,21 @@ export const translations: Record<
       ja: "やわらかな線で描かれた猫耳の乗り手と、子猫を乗せたミント色の自転車。",
       de: "Eine sanft gezeichnete Radfahrerin auf einem Minzrad mit einem Kätzchen im Flechtkorb.",
     },
-  "Change the backdrop color, ring the bell or download the standalone SVG illustration.":
-    {
-      zh: "可切换背景配色、按响车铃，或下载独立 SVG 插画。",
-      ja: "背景色を切り替え、ベルを鳴らし、イラストを SVG としてダウンロードできます。",
-      de: "Wechsle die Hintergrundfarbe, klingle oder lade die eigenständige SVG-Illustration herunter.",
-    },
+  "Background color changes only on the page": {
+    zh: "背景换色仅在网页中生效",
+    ja: "背景色を変えられるのはページ上のみ",
+    de: "Hintergrundfarbe ändert sich nur auf der Seite",
+  },
   "A mint-green picnic scene with a flower basket, a pink bow and lettering drawn into the SVG.":
     {
       zh: "薄荷绿的野餐场景里有花篮、粉色蝴蝶结，插画本身也包含手写字样。",
       ja: "花かごとピンクのリボンがあるミント色のピクニック風景。文字も SVG に描かれています。",
       de: "Eine mintgrüne Picknickszene mit Blumenkorb, rosa Schleife und Schriftzug im SVG.",
     },
-  "Switch between daytime and evening, or download the illustration as SVG.": {
-    zh: "可切换晴天与晚霞，并下载 SVG 插画。",
-    ja: "晴天と夕暮れを切り替え、イラストを SVG でダウンロードできます。",
-    de: "Wechsle zwischen Tag und Abend oder lade die Illustration als SVG herunter.",
+  "Still illustration with two lighting modes": {
+    zh: "静态插画，可切换两种光照",
+    ja: "2種類の光を選べる静止画",
+    de: "Standbild mit zwei Lichtstimmungen",
   },
   "A smiling rider on a mint bicycle in a pink picture-frame scene with drifting petals.":
     {
@@ -7429,10 +7547,10 @@ export const translations: Record<
       ja: "ピンクの額縁の中を、笑顔の乗り手がミント色の自転車で走ります。",
       de: "Eine lächelnde Fahrerin auf einem Minzrad in einem rosa Rahmen mit schwebenden Blütenblättern.",
     },
-  "Pause the animation or ring the bell to reveal a message.": {
-    zh: "可暂停动画，也可以按响车铃触发一句问候。",
-    ja: "アニメーションを一時停止したり、ベルでメッセージを表示したりできます。",
-    de: "Pausiere die Animation oder klingle, um eine Nachricht anzuzeigen.",
+  "Ring for a flower greeting": {
+    zh: "按铃弹出鲜花问候",
+    ja: "ベルで花の挨拶を表示",
+    de: "Blumengruß beim Klingeln",
   },
   "A dark-haired rider on a red bicycle with green wheels, set in a spring cycling-club page.":
     {
@@ -7440,22 +7558,21 @@ export const translations: Record<
       ja: "髪に花をつけた乗り手が、緑の車輪の赤い自転車に乗った春のサイクリングクラブのページ。",
       de: "Eine dunkelhaarige Fahrerin auf einem roten Rad mit grünen Rädern auf einer Frühlingsseite für den Fahrradclub.",
     },
-  "Explore the illustrated route and cycling-club sections below the main scene.":
-    {
-      zh: "主画面下方还有春日路线和猫咪骑行社栏目。",
-      ja: "メインの絵の下で、春のルートやサイクリングクラブの紹介を見られます。",
-      de: "Unter der Hauptszene findest du die illustrierte Route und den Fahrradclub.",
-    },
+  "Route and cycling club sections": {
+    zh: "附骑行路线和骑行社介绍",
+    ja: "ルートとサイクリングクラブの紹介",
+    de: "Strecken- und Vereinsinfos",
+  },
   "A cat mascot and a pink bicycle in a peach-colored illustration, with a matching spring route section.":
     {
       zh: "蜜桃色插画里有一只白色猫咪和一辆粉色自行车，下方配有春日路线。",
       ja: "桃色の風景に白い猫のマスコットとピンクの自転車が描かれ、春のルートが添えられています。",
       de: "Ein weißes Katzenmaskottchen und ein rosa Rad in einer pfirsichfarbenen Szene mit Frühlingsroute.",
     },
-  "Cheer for the rider or save the route using the page’s buttons.": {
-    zh: "可点击按钮给小桃打气或收藏路线。",
-    ja: "ボタンで乗り手を応援したり、ルートをお気に入りに入れたりできます。",
-    de: "Feuere die Fahrerin an oder speichere die Route mit den Schaltflächen.",
+  "Cheer and save show messages only": {
+    zh: "加油和收藏只显示提示，路线不会保存",
+    ja: "応援と保存はメッセージのみ。ルートは保存されません",
+    de: "Jubel und Speichern zeigen nur Hinweise",
   },
   "A pink-haired rider on a pink bicycle against green hills under a bright blue sky.":
     {
@@ -7463,13 +7580,12 @@ export const translations: Record<
       ja: "青空と緑の丘の下で、ピンクの髪の乗り手がピンクの自転車で走ります。",
       de: "Eine rosahaarige Fahrerin auf einem rosa Fahrrad unter blauem Himmel vor grünen Hügeln.",
     },
-  "Switch between day, sunset and night, adjust the speed, ring the bell or pet the rider.":
-    {
-      zh: "可切换白天、黄昏与夜晚，也能调速、按铃或摸摸头。",
-      ja: "昼・夕暮れ・夜の切り替え、速度変更、ベル、なでる操作ができます。",
-      de: "Wechsle zwischen Tag, Abend und Nacht, ändere das Tempo, klingle oder streichle die Fahrerin.",
-    },
-  "Scene themes": { zh: "场景主题", ja: "シーンのテーマ", de: "Szenenthemen" },
+  "Pet the rider or toggle falling blossoms": {
+    zh: "摸头冒爱心，可开关飘落的樱花",
+    ja: "なでるとハート、桜吹雪の切り替え",
+    de: "Streicheln oder Blütenregen umschalten",
+  },
+  "Scene themes": { zh: "场景主题", ja: "シーンのテーマ", de: "Szenen" },
   "Clear filters": {
     zh: "清除筛选",
     ja: "絞り込みを解除",
@@ -7491,10 +7607,137 @@ export const translations: Record<
     ja: "モデル比較に戻る",
     de: "Zurück zum Modellvergleich",
   },
+  Gallery: { zh: "画廊", ja: "ギャラリー", de: "Galerie" },
+  "Compare features": { zh: "功能对比", ja: "機能を比較", de: "Vergleich" },
+  "Compare rides": {
+    zh: "作品对比",
+    ja: "作品の比較",
+    de: "Fahrten vergleichen",
+  },
+  "Compare with": {
+    zh: "对照版本",
+    ja: "比較するモデル",
+    de: "Vergleichen mit",
+  },
+  "Compare all models": {
+    zh: "全部模型对比",
+    ja: "全モデルを比較",
+    de: "Alle Modelle vergleichen",
+  },
+  "Ride features": { zh: "作品功能", ja: "作品の機能", de: "Funktionen" },
+  Feature: { zh: "功能", ja: "機能", de: "Funktion" },
+  "What stands out": { zh: "特色细节", ja: "見どころ", de: "Details" },
+  "In the scene": { zh: "画面内容", ja: "シーンの内容", de: "Motiv" },
+  Available: { zh: "支持", ja: "あり", de: "Vorhanden" },
+  "No dedicated control": {
+    zh: "无此控件",
+    ja: "専用の操作なし",
+    de: "Kein eigenes Bedienelement",
+  },
+  "A dash means the demo has no dedicated control. SVG export refers to the artwork, separate from the source download.":
+    {
+      zh: "横线表示作品内没有对应控件。导出 SVG 指保存画面，和下载源码是两项功能。",
+      ja: "横線は専用の操作がないことを示します。SVG 書き出しは絵の保存を指し、ソースのダウンロードとは別です。",
+      de: "Ein Strich bedeutet, dass die Demo dafür kein eigenes Bedienelement hat. Der SVG-Export speichert das Bild. Den Quellcode kannst du separat herunterladen.",
+    },
+  Bell: { zh: "车铃", ja: "ベル", de: "Klingel" },
+  Music: { zh: "音乐", ja: "音楽", de: "Musik" },
+  "Bell and music": {
+    zh: "车铃、音乐",
+    ja: "ベル・音楽",
+    de: "Klingel, Musik",
+  },
+  "Bell and meow": {
+    zh: "车铃、猫叫",
+    ja: "ベル・鳴き声",
+    de: "Klingel, Miauen",
+  },
+  "Bell, music and meow": {
+    zh: "车铃、音乐、猫叫",
+    ja: "ベル・音楽・鳴き声",
+    de: "Klingel, Musik, Miauen",
+  },
+  "Day, sunset, night": {
+    zh: "白天、日落、夜晚",
+    ja: "昼・夕暮れ・夜",
+    de: "Tag, Abendrot, Nacht",
+  },
+  "Spring and golden hour": {
+    zh: "春日、金色夕阳",
+    ja: "春の日差し・夕映え",
+    de: "Frühling, Abendsonne",
+  },
+  "Afternoon and sunset": {
+    zh: "午后、日落",
+    ja: "午後・夕暮れ",
+    de: "Nachmittag, Abendrot",
+  },
+  "Blossoms, meadow, sunset, night": {
+    zh: "樱花、草地、日落、夜晚",
+    ja: "桜・草原・夕暮れ・夜",
+    de: "Blüten, Wiese, Abendrot, Nacht",
+  },
+  "Berry, mint, wisteria": {
+    zh: "莓果、薄荷、紫藤",
+    ja: "ベリー・ミント・藤",
+    de: "Beere, Minze, Glyzinie",
+  },
+  "Mint, pink, sky blue": {
+    zh: "薄荷绿、樱花粉、天蓝",
+    ja: "ミント・ピンク・空色",
+    de: "Minzgrün, Rosa, Himmelblau",
+  },
+  "Sunshine and dusk": {
+    zh: "晴天、黄昏",
+    ja: "晴天・夕暮れ",
+    de: "Sonne, Dämmerung",
+  },
+  "Day and night": { zh: "白天、夜晚", ja: "昼・夜", de: "Tag, Nacht" },
+  "Blossoms, peach sunset, stars": {
+    zh: "樱花晴日、蜜桃日落、星夜",
+    ja: "桜の昼・桃色の夕暮れ・星空",
+    de: "Kirschblüte, Pfirsichrot, Sternenhimmel",
+  },
+  "Three speeds": { zh: "三档速度", ja: "3段階", de: "Drei Stufen" },
+  "Bob cycle 0.45–2 s": {
+    zh: "起伏周期 0.45–2 秒",
+    ja: "上下動の周期 0.45〜2秒",
+    de: "Wippdauer 0,45–2 s",
+  },
+  "Selected palette": {
+    zh: "当前配色",
+    ja: "選択中の配色",
+    de: "Gewählte Farben",
+  },
+  "Original illustration": {
+    zh: "原始插画",
+    ja: "元の絵",
+    de: "Originalgrafik",
+  },
+  "Current scene": {
+    zh: "当前画面",
+    ja: "表示中のシーン",
+    de: "Aktuelle Szene",
+  },
   "Switch model": {
     zh: "切换模型",
     ja: "モデルを切り替える",
     de: "Modell wechseln",
+  },
+  "Previous model": {
+    zh: "上一个模型",
+    ja: "前のモデル",
+    de: "Vorheriges Modell",
+  },
+  "Next model": {
+    zh: "下一个模型",
+    ja: "次のモデル",
+    de: "Nächstes Modell",
+  },
+  "Filter models": {
+    zh: "筛选模型",
+    ja: "モデルを絞り込む",
+    de: "Modelle filtern",
   },
   "Open demo in a new tab": {
     zh: "在新标签页打开演示",
@@ -7537,34 +7780,32 @@ export const translations: Record<
       ja: "ミント色のワンピースを着たピンクの猫が、黄色いかご付きのピンクの自転車で緑の丘を走ります。",
       de: "Eine rosa Katze im mintgrünen Kleid fährt auf einem rosa Fahrrad mit gelbem Korb über grüne Hügel.",
     },
-  "Switch between sunshine and dusk, adjust the cycling animation, or tap the meow button for a message.":
-    {
-      zh: "可以切换晴天和黄昏、调整骑行动画速度，或点击猫叫按钮查看消息。",
-      ja: "晴れと夕暮れを切り替えたり、走行アニメーションの速さを変えたり、鳴き声ボタンを押してメッセージを表示したりできます。",
-      de: "Wechsle zwischen Sonnenschein und Dämmerung, ändere das Tempo oder tippe für eine Nachricht auf den Miau-Knopf.",
-    },
+  "Meow shows text and a heart, silently": {
+    zh: "猫叫按钮显示文字和爱心，无声音",
+    ja: "鳴き声ボタンで文字とハートを無音表示",
+    de: "Stumme Miau-Taste mit Text und Herz",
+  },
   "A short-haired catgirl on a pink bicycle with a flower basket rides through rolling green hills.":
     {
       zh: "短发猫娘骑着带花篮的粉色自行车，穿过起伏的绿丘。",
       ja: "短い髪の猫耳の女の子が、花かご付きのピンクの自転車で緑の丘を走ります。",
       de: "Ein kurzhaariges Katzenmädchen fährt auf einem rosa Fahrrad mit Blumenkorb durch sanfte grüne Hügel.",
     },
-  "Switch between day and night, adjust the cycling speed, or ring the bell to make the stars sparkle.":
-    {
-      zh: "可以切换白天和夜晚、调整骑行速度，或按响车铃让星星闪烁。",
-      ja: "昼と夜を切り替えたり、走る速さを変えたり、ベルを鳴らして星をきらめかせたりできます。",
-      de: "Wechsle zwischen Tag und Nacht, ändere das Tempo oder bringe die Sterne mit der Klingel zum Funkeln.",
-    },
+  "Bell makes the stars sparkle": {
+    zh: "按铃触发星星闪烁",
+    ja: "ベルを鳴らすと星が輝く",
+    de: "Sterne funkeln beim Klingeln",
+  },
   "Petal & Pedal follows Poppy on a pink bicycle with a basket of daisies in a pastel meadow.":
     {
       zh: "《Petal & Pedal》里，波比骑着粉色自行车穿过粉彩草地，车篮里装着雏菊。",
       ja: "「Petal & Pedal」では、ポピーがかごにデイジーを入れ、ピンクの自転車でパステル色の野原を走ります。",
       de: "In Petal & Pedal fährt Poppy mit einem rosa Fahrrad und einem Korb voller Gänseblümchen über eine pastellfarbene Wiese.",
     },
-  "Start or pause Poppy’s pedaling, or ring the bell for a chime.": {
-    zh: "让波比开始骑行或停下来，也可以按响车铃。",
-    ja: "ポピーのペダルこぎを始めたり止めたり、ベルを鳴らしたりできます。",
-    de: "Lass Poppy in die Pedale treten, pausiere die Fahrt oder läute die Klingel.",
+  "Single steps with reduced motion": {
+    zh: "减少动态效果时可逐步踩踏",
+    ja: "視差効果を減らす設定でコマ送り",
+    de: "Einzelschritte bei reduzierter Bewegung",
   },
   "Mimi rides a coral bicycle through flower fields, her red scarf flying behind her and daisies filling the basket.":
     {
@@ -7572,22 +7813,21 @@ export const translations: Record<
       ja: "ミミが赤いマフラーをなびかせ、かごいっぱいのデイジーを乗せたコーラル色の自転車で花畑を走ります。",
       de: "Mimi radelt auf einem korallroten Fahrrad durch Blumenfelder. Ihr roter Schal weht im Wind und der Korb ist voller Gänseblümchen.",
     },
-  "Pause the ride, change speed, ring the bell, play music or switch between day, sunset and night.":
-    {
-      zh: "可以暂停骑行、调节速度、按响车铃、播放音乐，还能在白天、日落和夜晚之间切换。",
-      ja: "走行の一時停止や速度変更のほか、ベルを鳴らしたり、音楽を流したり、昼・夕暮れ・夜を切り替えたりできます。",
-      de: "Pausiere die Fahrt, ändere das Tempo, klingle, spiele Musik ab oder wechsle zwischen Tag, Sonnenuntergang und Nacht.",
-    },
+  "Full screen, Space to pause, B for bell": {
+    zh: "可全屏，空格暂停，B 键按铃",
+    ja: "全画面、スペースで一時停止、Bでベル",
+    de: "Vollbild, Leertaste für Pause, B für Klingel",
+  },
   "Mimi cycles past a windmill and sunny flower fields with a kitten in her bicycle basket.":
     {
       zh: "咪咪骑车经过风车和阳光下的花田，车篮里坐着一只小猫。",
       ja: "ミミがかごに子猫を乗せて、風車や日差しの降り注ぐ花畑のそばを走ります。",
       de: "Mimi fährt mit einem Kätzchen im Fahrradkorb an einer Windmühle und sonnigen Blumenfeldern vorbei.",
     },
-  "Pause the ride, play music or ring the bell to see the kitten smile.": {
-    zh: "可以暂停骑行、播放音乐，也可以按响车铃，看小猫露出笑脸。",
-    ja: "走行を止めたり、音楽を流したりできます。ベルを鳴らすと子猫が笑顔になります。",
-    de: "Pausiere die Fahrt, spiele Musik ab oder klingle, damit das Kätzchen lächelt.",
+  "Tap the kitten to ring the bell and see it smile": {
+    zh: "点车篮里的小猫，车铃响起，小猫会笑",
+    ja: "かごの子猫をタップするとベルが鳴り、子猫が笑う",
+    de: "Tippe das Kätzchen an. Die Klingel ertönt und es lächelt.",
   },
   "Mimi’s Ride follows a scarf-wearing catgirl on a pink bicycle with a kitten in the basket.":
     {
@@ -7595,10 +7835,10 @@ export const translations: Record<
       ja: "マフラーを巻いた猫耳のミミが、かごに子猫を乗せてピンクの自転車で走ります。",
       de: "Mimi trägt einen Schal und fährt auf einem rosa Fahrrad mit einem Kätzchen im Korb.",
     },
-  "Pause the ride, play music or switch between day, sunset and night.": {
-    zh: "可以暂停骑行、播放音乐，或在白天、日落和夜晚之间切换。",
-    ja: "走行を一時停止したり、音楽を流したり、昼・夕暮れ・夜を切り替えたりできます。",
-    de: "Pausiere die Fahrt, spiele Musik ab oder wechsle zwischen Tag, Sonnenuntergang und Nacht.",
+  "Switch the sky in either direction": {
+    zh: "左右切换天空时段",
+    ja: "左右の矢印で時間帯を切り替え",
+    de: "Tageszeit vor- und zurückschalten",
   },
   "A storybook countryside with layered scenery, a windmill and a kitten riding in the basket.":
     {
@@ -7630,30 +7870,30 @@ export const translations: Record<
       ja: "薄紫の空の下、黒髪の乗り手とミント色の自転車をシンプルな形で表現。",
       de: "Eine dunkelhaarige Figur auf einem mintfarbenen Rad vor lavendelfarbenem Himmel.",
     },
-  "Pause the ride, change its speed, play music or ring the bell.": {
-    zh: "可以暂停或调速，也可以播放音乐和按铃。",
-    ja: "一時停止や速度変更のほか、音楽やベルを鳴らせます。",
-    de: "Pausiere die Fahrt, ändere das Tempo, spiele Musik oder klingle.",
+  "Tap the kitten to hear it meow": {
+    zh: "点车篮里的小猫会发出猫叫",
+    ja: "かごの子猫をタップすると鳴く",
+    de: "Kätzchen antippen, um es miauen zu hören",
   },
-  "Switch scenes and colors, ring the bell or use a fish boost to speed up.": {
-    zh: "可以切换场景和配色、按铃，或用小鱼干加速。",
-    ja: "風景と色を変更したり、ベルや魚のブーストを使ったりできます。",
-    de: "Wechsle Szene und Farben, klingle oder beschleunige mit einem Fisch.",
+  "Fish boost and four rider palettes": {
+    zh: "小鱼加速，四套骑手配色",
+    ja: "魚で加速、乗り手の配色は4種類",
+    de: "Fisch-Turbo und vier Farbkombinationen",
   },
-  "Change the speed, ring the bell or play a meow.": {
-    zh: "可以调速、按铃，也可以播放一声猫叫。",
-    ja: "速度を変え、ベルや猫の鳴き声を鳴らせます。",
-    de: "Ändere das Tempo, klingle oder spiele ein Miauen ab.",
+  "Tap for hearts and changing messages": {
+    zh: "点画面弹出爱心和轮换台词",
+    ja: "タップでハートと変わる台詞",
+    de: "Antippen für Herzen und wechselnde Sprüche",
   },
-  "Watch the continuous loop of the rider and the passing scenery.": {
-    zh: "观看骑手和沿途风景连续循环。",
-    ja: "走り続ける乗り手と流れる景色を眺められます。",
-    de: "Sieh zu, wie Fahrerin und Landschaft in einer Schleife vorbeiziehen.",
+  "Looping pedals, petals and hearts": {
+    zh: "踩踏、花瓣与爱心循环播放",
+    ja: "ペダルと花びらとハートのループ",
+    de: "Pedale, Blüten und Herzen in Schleife",
   },
-  "Pause and resume the ride or hover over the scene for an extra animation.": {
-    zh: "可以暂停和继续骑行，将鼠标移到画面上还能看到额外动画。",
-    ja: "一時停止と再開ができ、マウスを重ねると別の動きが見られます。",
-    de: "Pausiere die Fahrt oder bewege die Maus über die Szene für eine zusätzliche Animation.",
+  "Tap the scene to pause or resume": {
+    zh: "点画面即可暂停或继续",
+    ja: "画面をタップして一時停止・再開",
+    de: "Zum Anhalten oder Fortsetzen ins Bild tippen",
   },
   "Meow Ride": {
     zh: "喵喵骑行",

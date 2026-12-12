@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Localized, useLanguage } from "@/components/language-provider";
 import { PageLink } from "@/components/navigation-progress";
 import { ArrowIcon } from "@/components/site-shell";
@@ -13,35 +12,15 @@ import {
   meowRideModelsByTier,
   meowRidePath,
 } from "@/content/site";
+import { updatePageQuery, usePageQuery } from "@/lib/page-query";
+import { RideTable } from "./comparison";
+import { filterGroups, readFilters } from "./filters";
 
 type Model = (typeof meowRide.models)[number];
-type ModelChoice = Pick<Model, "slug" | "name" | "asset">;
 
-const filterGroups = [
-  {
-    key: "provider",
-    label: "Model provider",
-    all: "All providers",
-    options: meowRide.providers,
-  },
-  {
-    key: "interaction",
-    label: "Interaction",
-    all: "All interactions",
-    options: meowRide.interactions,
-  },
-  {
-    key: "tier",
-    label: "Model tier",
-    all: "All tiers",
-    options: meowRide.tiers,
-  },
-  {
-    key: "effort",
-    label: "Reasoning effort",
-    all: "All effort levels",
-    options: meowRide.efforts,
-  },
+const views = [
+  { label: "Gallery", value: null },
+  { label: "Compare features", value: "table" },
 ] as const;
 
 const tierColors = {
@@ -63,12 +42,10 @@ export function MeowRideTier({ tier }: { tier: Model["tier"] }) {
 }
 
 export function MeowRideEffort({ effort }: { effort: Model["effort"] }) {
-  const tone =
-    effort === "Ultra" ? "bg-brand text-on-brand" : "bg-surface text-ink";
   return (
     <span
       data-effort={effort}
-      className={`inline-block px-2.5 py-1 pr-4 text-xs leading-4 font-semibold [clip-path:polygon(0_0,100%_0,calc(100%_-_0.375rem)_50%,100%_100%,0_100%)] ${tone}`}
+      className="rounded-md bg-surface-muted px-2 py-1 text-xs font-medium text-ink-muted"
     >
       <span className="sr-only">
         <Localized text="Reasoning effort" />{" "}
@@ -78,19 +55,14 @@ export function MeowRideEffort({ effort }: { effort: Model["effort"] }) {
   );
 }
 
-function readFilters(params: Pick<URLSearchParams, "get">) {
-  const validated = new URLSearchParams();
-  for (const { key, options } of filterGroups) {
-    const value = params.get(key);
-    if (value && options.some((option) => option === value))
-      validated.set(key, value);
-  }
-  if (params.get("sort") === "tier") validated.set("sort", "tier");
-  return validated;
-}
-
 function filterSuffix(filters: URLSearchParams) {
   return filters.size ? `?${filters}` : "";
+}
+
+function clearFilters() {
+  updatePageQuery(
+    Object.fromEntries(filterGroups.map(({ key }) => [key, null])),
+  );
 }
 
 function matchesFilters(model: Model, filters: URLSearchParams) {
@@ -102,20 +74,41 @@ function matchesFilters(model: Model, filters: URLSearchParams) {
     (!provider || provider === model.provider) &&
     (!tier || tier === model.tier) &&
     (!effort || effort === model.effort) &&
-    (!interaction || model.interactions.some((value) => value === interaction))
+    (!interaction ||
+      meowRide.interactions.some(
+        (key) => key === interaction && model.controls[key],
+      ))
   );
 }
 
-export function MeowRideModelPicker({
-  model,
-  suffix = "",
-  sortByTier = false,
+function useGallery() {
+  const filters = readFilters(usePageQuery());
+  const ordered =
+    filters.get("sort") === "tier"
+      ? meowRideModelsByTier
+      : meowRideModelsByAnnouncement;
+  return {
+    filters,
+    ordered,
+    models: ordered.filter((model) => matchesFilters(model, filters)),
+    suffix: filterSuffix(filters),
+  };
+}
+
+const iconButton =
+  "inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-edge bg-surface text-brand hover:bg-surface-muted sm:size-10";
+
+export function MeowRideModelSwitch({
+  slug,
+  sourceUrl,
 }: {
-  model: ModelChoice;
-  suffix?: string;
-  sortByTier?: boolean;
+  slug: string;
+  sourceUrl: string;
 }) {
+  const { t } = useLanguage();
+  const { ordered, models, suffix } = useGallery();
   const disclosure = useRef<HTMLDetailsElement>(null);
+  const position = models.findIndex((model) => model.slug === slug);
 
   useEffect(() => {
     function dismissOutside(event: PointerEvent) {
@@ -124,172 +117,173 @@ export function MeowRideModelPicker({
         element.open = false;
       }
     }
-
     document.addEventListener("pointerdown", dismissOutside);
     return () => document.removeEventListener("pointerdown", dismissOutside);
   }, []);
 
-  function closePicker() {
-    const element = disclosure.current;
-    if (!element?.open) return;
-    element.open = false;
-    element.querySelector("summary")?.focus({ preventScroll: true });
+  function step(direction: "prev" | "next") {
+    if (models.length < 2 || position < 0) return null;
+    const delta = direction === "prev" ? -1 : 1;
+    const target = models[(position + delta + models.length) % models.length];
+    const label = t(direction === "prev" ? "Previous model" : "Next model");
+    return (
+      <PageLink
+        href={meowRidePath(target.slug) + suffix}
+        rel={direction}
+        prefetch={false}
+        className={iconButton}
+        title={`${label} · ${target.name}`}
+        aria-label={`${label} · ${target.name}`}
+      >
+        <ArrowIcon
+          className={direction === "prev" ? "size-5 rotate-180" : "size-5"}
+        />
+      </PageLink>
+    );
   }
 
   return (
-    <details
-      ref={disclosure}
-      className="group/picker relative min-w-0 max-w-full"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && event.currentTarget.open) {
-          event.stopPropagation();
-          closePicker();
-        }
-      }}
-    >
-      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-md border border-edge bg-surface px-3 py-2 text-left hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus [&::-webkit-details-marker]:hidden">
-        <Image
-          src={`/${model.asset}.png`}
-          alt=""
-          width={80}
-          height={45}
-          unoptimized
-          className="h-9 w-16 shrink-0 rounded-sm object-cover"
-        />
-        <span className="min-w-0">
-          <span className="block text-xs text-ink-muted">
-            <Localized text="Switch model" />
-          </span>
-          <span className="block text-sm font-medium">{model.name}</span>
-        </span>
-        <span
-          aria-hidden="true"
-          className="mb-1 size-2 shrink-0 rotate-45 border-r-2 border-b-2 text-ink-muted group-open/picker:mt-2 group-open/picker:rotate-[225deg]"
-        />
-      </summary>
-      <ul className="absolute top-full right-0 z-30 mt-2 grid max-h-64 w-88 max-w-[calc(100vw_-_2rem)] grid-cols-2 gap-2 overflow-y-auto overscroll-contain rounded-xl border border-edge bg-surface p-3 shadow-lg sm:max-h-[min(60svh,32rem)]">
-        {(sortByTier ? meowRideModelsByTier : meowRideModelsByAnnouncement).map(
-          (option) => (
+    <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+      {step("prev")}
+      <details
+        ref={disclosure}
+        className="group/picker"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            event.currentTarget.open = false;
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.currentTarget.open = false;
+            event.currentTarget
+              .querySelector("summary")
+              ?.focus({ preventScroll: true });
+          }
+        }}
+      >
+        <summary
+          title={t("Switch model")}
+          className="flex h-9 cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg border border-edge bg-surface px-1.5 text-sm font-medium hover:bg-surface-muted group-open/picker:bg-surface-muted sm:h-10 sm:gap-2 sm:px-3.5 [&::-webkit-details-marker]:hidden"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="size-4"
+          >
+            <rect x="2" y="3" width="16" height="14" rx="2" />
+            <path d="M2 12l4-4 5 5 3-3 4 4" />
+            <circle cx="13.5" cy="7" r="1" />
+          </svg>
+          <span className="max-md:sr-only">{t("Switch model")}</span>
+          <span
+            aria-hidden="true"
+            className="mb-1 size-1.5 rotate-45 border-r border-b group-open/picker:mt-1 group-open/picker:mb-0 group-open/picker:rotate-[225deg]"
+          />
+        </summary>
+        <ul className="absolute top-full end-0 z-30 mt-2 grid max-h-[60svh] w-[26rem] max-w-full grid-cols-2 gap-2 overflow-y-auto overscroll-contain rounded-xl border border-edge bg-surface p-2 shadow-lg">
+          {ordered.map((option) => (
             <li key={option.slug} className="min-w-0">
               <PageLink
                 href={meowRidePath(option.slug) + suffix}
-                aria-current={option.slug === model.slug ? "page" : undefined}
+                aria-current={option.slug === slug ? "page" : undefined}
                 prefetch={false}
-                onClick={closePicker}
-                className="block h-full rounded-lg border border-edge p-1.5 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus aria-current:border-brand aria-current:bg-surface-muted"
+                onClick={() => {
+                  if (disclosure.current) disclosure.current.open = false;
+                }}
+                className="block h-full rounded-lg border border-transparent p-1.5 hover:bg-surface-muted focus-visible:outline-offset-[-2px] aria-current:border-brand aria-current:bg-surface-muted"
               >
-                <span className="relative block">
-                  <Image
-                    src={`/${option.asset}.png`}
-                    alt=""
-                    width={160}
-                    height={90}
-                    unoptimized
-                    className="aspect-video h-auto w-full rounded-sm object-cover"
-                  />
-                  <span className="absolute top-1 left-0">
-                    <MeowRideEffort effort={option.effort} />
-                  </span>
-                </span>
-                <span className="block px-1 py-1.5 text-xs leading-4 font-medium">
+                <Image
+                  src={`/${option.asset}.png`}
+                  alt=""
+                  width={160}
+                  height={90}
+                  unoptimized
+                  className="aspect-video h-auto w-full rounded-md object-cover"
+                />
+                <span className="block px-1 pt-2 pb-1 text-xs leading-4 font-medium">
                   {option.name}
-                  <time
-                    dateTime={option.announcement.date}
-                    className="block text-ink-muted"
-                  >
-                    {option.announcement.date}
-                  </time>
-                </span>
-                <span className="block px-1 pb-1">
-                  <MeowRideTier tier={option.tier} />
                 </span>
               </PageLink>
             </li>
-          ),
-        )}
-      </ul>
-    </details>
+          ))}
+        </ul>
+      </details>
+      {step("next")}
+      <a
+        href={sourceUrl}
+        target="_blank"
+        rel="noopener"
+        className={iconButton}
+        title={t("Open demo in a new tab")}
+      >
+        <span className="sr-only">{t("Open demo in a new tab")}</span>
+        <ArrowIcon diagonal />
+      </a>
+    </div>
   );
 }
 
-export function MeowRideModelSwitch({ model }: { model: ModelChoice }) {
-  const filters = readFilters(useSearchParams());
-  return (
-    <MeowRideModelPicker
-      model={model}
-      suffix={filterSuffix(filters)}
-      sortByTier={filters.get("sort") === "tier"}
-    />
-  );
-}
-
-export function MeowRideCards({
+function MeowRideCards({
   models,
-  suffix = "",
+  suffix,
 }: {
   models: readonly Model[];
-  suffix?: string;
+  suffix: string;
 }) {
   const { t } = useLanguage();
-
   return (
     <ul
-      className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
       aria-label={t("Meow Ride models")}
     >
       {models.map((model) => (
-        <li key={model.slug} id={model.slug}>
+        <li key={model.slug} id={model.slug} className="min-w-0">
           <article
             id={model.legacySlug}
-            className="flex h-full flex-col overflow-hidden rounded-xl border border-edge bg-surface"
+            className="surface-panel group relative flex h-full flex-col overflow-hidden transition-colors hover:border-brand/50"
           >
-            <PageLink
-              href={meowRidePath(model.slug) + suffix}
-              aria-label={t("Open ride by {model}").replace(
-                "{model}",
-                () => model.name,
-              )}
-              className="relative block aspect-[1200/630] overflow-hidden bg-surface-muted focus-visible:outline-offset-[-4px]"
-            >
+            <div className="relative aspect-video overflow-hidden border-b border-edge bg-surface-muted">
               <Image
                 src={`/${model.asset}.png`}
                 alt={model.imageAlt}
                 lang="en"
                 fill
                 unoptimized
-                className="object-cover"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]"
               />
-              <span className="absolute top-3 left-0">
-                <MeowRideEffort effort={model.effort} />
-              </span>
-            </PageLink>
-            <div className="flex flex-1 flex-col items-start gap-3 p-5">
-              <div>
-                <p className="text-xs font-medium text-ink-muted">
-                  {model.provider}
-                </p>
-                <h2 className="mt-1 text-xl font-semibold tracking-tight">
-                  {model.name}
-                </h2>
-                <div className="my-1.5">
-                  <MeowRideTier tier={model.tier} />
-                </div>
-                <MeowRideAnnouncement announcement={model.announcement} />
+            </div>
+            <div className="flex flex-1 flex-col gap-2 px-4 py-4 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+                <span>{model.provider}</span>
+                <MeowRideAnnouncement
+                  announcement={model.announcement}
+                  compact
+                />
               </div>
-              <p className="text-sm leading-6 text-ink-muted">
-                <Localized text={model.description} />
-              </p>
-              <p className="text-sm leading-6">
-                <Localized text={model.highlights} />
-              </p>
-              <PageLink
-                href={meowRidePath(model.slug) + suffix}
-                className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-brand text-link"
-              >
-                <Localized text="Open ride" />
-                <span className="sr-only"> · {model.name}</span>
-                <ArrowIcon />
-              </PageLink>
+              <h2 className="text-lg font-semibold tracking-tight">
+                <PageLink
+                  href={meowRidePath(model.slug) + suffix}
+                  prefetch={false}
+                  aria-label={t("Open ride by {model}").replace(
+                    "{model}",
+                    () => model.name,
+                  )}
+                  className="flex items-center justify-between gap-2 rounded-lg after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-focus"
+                >
+                  {model.name}
+                  <ArrowIcon
+                    className="size-5 text-ink-muted group-hover:text-brand"
+                    diagonal
+                  />
+                </PageLink>
+              </h2>
+              <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+                <MeowRideTier tier={model.tier} />
+                <MeowRideEffort effort={model.effort} />
+              </div>
             </div>
           </article>
         </li>
@@ -300,109 +294,188 @@ export function MeowRideCards({
 
 export function MeowRideAnnouncement({
   announcement,
+  compact = false,
 }: {
   announcement: Model["announcement"];
+  compact?: boolean;
 }) {
+  const { t } = useLanguage();
   return (
-    <p className="mt-1 text-xs text-ink-muted">
-      <Localized text="Model announced" />{" "}
-      <a
-        className="text-brand text-link"
-        href={announcement.url}
-        target="_blank"
-        rel="noopener"
-      >
-        <time dateTime={announcement.date}>{announcement.date}</time>
-      </a>
-    </p>
+    <a
+      className="relative z-10 inline-flex items-center gap-1 text-xs text-ink-muted text-link"
+      href={announcement.url}
+      target="_blank"
+      rel="noopener"
+      title={t("Model announced")}
+    >
+      <span className={compact ? "sr-only" : undefined}>
+        {t("Model announced")}{" "}
+      </span>
+      <time dateTime={announcement.date}>{announcement.date}</time>
+    </a>
   );
 }
 
+const selectClass =
+  "min-h-10 min-w-0 max-w-full cursor-pointer rounded-lg border border-edge bg-surface px-2.5 text-[0.8125rem] font-medium text-ink hover:border-brand";
+
 export function MeowRideFilters() {
-  const filters = readFilters(useSearchParams());
-  const sortByTier = filters.get("sort") === "tier";
-  const models = (
-    sortByTier ? meowRideModelsByTier : meowRideModelsByAnnouncement
-  ).filter((model) => matchesFilters(model, filters));
-
-  function updateFilters(next: URLSearchParams) {
-    window.history.replaceState(null, "", meowRide.path + filterSuffix(next));
-  }
-
+  const { filters, models, suffix } = useGallery();
+  const { t } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
+  const [provider, ...facets] = filterGroups;
+  const active = facets.filter(({ key }) => filters.has(key)).length;
+  const view = filters.get("view");
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          <Localized text="Sort models" />
-          <select
-            className="min-h-10 rounded-md border border-edge bg-surface px-3 text-ink"
-            value={sortByTier ? "tier" : ""}
-            onChange={(event) => {
-              const next = new URLSearchParams(filters);
-              if (event.currentTarget.value === "tier")
-                next.set("sort", "tier");
-              else next.delete("sort");
-              updateFilters(next);
-            }}
-          >
-            <option value="">
-              <Localized text="Newest announcement" />
-            </option>
-            <option value="tier">
-              <Localized text="Highest tier first" />
-            </option>
-          </select>
-        </label>
-        {filterGroups.map(({ key, label, all, options }) => (
-          <label key={key} className="flex flex-col gap-1 text-sm font-medium">
-            <Localized text={label} />
-            <select
-              className="min-h-10 rounded-md border border-edge bg-surface px-3 text-ink"
-              value={filters.get(key) ?? ""}
-              onChange={(event) => {
-                const next = new URLSearchParams(filters);
-                const value = event.currentTarget.value;
-                if (value) next.set(key, value);
-                else next.delete(key);
-                updateFilters(next);
-              }}
+      <div className="mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <fieldset className="flex min-w-0 flex-wrap gap-1 max-sm:w-full max-sm:justify-between">
+            <legend className="sr-only">{t(provider.label)}</legend>
+            {["", ...provider.options].map((name) => (
+              <button
+                type="button"
+                key={name}
+                aria-pressed={name === (filters.get("provider") ?? "")}
+                onClick={() => updatePageQuery({ provider: name })}
+                className="min-h-10 cursor-pointer rounded-lg px-1.5 text-xs font-medium text-ink-muted not-aria-pressed:hover:bg-surface-muted not-aria-pressed:hover:text-ink aria-pressed:bg-brand aria-pressed:text-on-brand min-[23rem]:px-2.5 min-[23rem]:text-[0.8125rem] sm:px-3.5"
+              >
+                {name || t(provider.all)}
+              </button>
+            ))}
+          </fieldset>
+          <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
+            <span
+              className="me-2 text-xs tabular-nums text-ink-muted max-xl:sr-only"
+              role="status"
             >
-              <option value="">
-                <Localized text={all} />
-              </option>
-              {options.map((option) => (
-                <option key={option} value={option}>
-                  {key === "effort" ? option : <Localized text={option} />}
-                </option>
-              ))}
+              {t("Models shown")} {models.length} / {meowRide.models.length}
+            </span>
+            <select
+              aria-label={t("Sort models")}
+              className={`${selectClass} max-sm:flex-1`}
+              value={filters.get("sort") ?? ""}
+              onChange={(event) =>
+                updatePageQuery({ sort: event.currentTarget.value })
+              }
+            >
+              <option value="">{t("Newest announcement")}</option>
+              <option value="tier">{t("Highest tier first")}</option>
             </select>
-          </label>
-        ))}
-        <button
-          type="button"
-          className="min-h-10 px-2 text-sm text-brand text-link disabled:opacity-50"
-          disabled={!filterGroups.some(({ key }) => filters.has(key))}
-          onClick={() => {
-            const next = new URLSearchParams(filters);
-            for (const { key } of filterGroups) next.delete(key);
-            updateFilters(next);
-          }}
+            <button
+              type="button"
+              className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-edge bg-surface px-3 text-[0.8125rem] font-medium hover:border-brand aria-expanded:border-brand aria-expanded:bg-surface-muted"
+              aria-expanded={expanded}
+              title={t("Filter models")}
+              aria-controls="ride-filters"
+              onClick={() => setExpanded(!expanded)}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                className="size-4"
+              >
+                <path d="M2 6h4m4 0h8M2 14h8m4 0h4" />
+                <circle cx="8" cy="6" r="2" />
+                <circle cx="12" cy="14" r="2" />
+              </svg>
+              <span className="max-[24rem]:sr-only">{t("Filter models")}</span>
+              {active > 0 && (
+                <span className="text-xs font-semibold">{active}</span>
+              )}
+            </button>
+            <fieldset className="flex min-w-0 rounded-lg border border-edge bg-surface-muted p-0.5 max-sm:w-full">
+              <legend className="sr-only">{t("Meow Ride models")}</legend>
+              {views.map(({ label, value }) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={view === value}
+                  className="inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[0.8125rem] font-medium text-ink-muted hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm"
+                  onClick={() => updatePageQuery({ view: value })}
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    className="size-4"
+                  >
+                    {!value ? (
+                      <path d="M2 2h4.5v4.5H2zM9.5 2H14v4.5H9.5zM2 9.5h4.5V14H2zM9.5 9.5H14V14H9.5z" />
+                    ) : (
+                      <path d="M1.5 2h13v12h-13zM2 6h12M2 10h12M6 6v8" />
+                    )}
+                  </svg>
+                  {t(label)}
+                </button>
+              ))}
+            </fieldset>
+          </div>
+        </div>
+        <div
+          hidden={!expanded}
+          id="ride-filters"
+          className="mt-4 rounded-xl border border-edge bg-surface p-4"
         >
-          <Localized text="Clear filters" />
-        </button>
+          <div className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]">
+            {facets.map(({ key, label, all, options }) => (
+              <label
+                key={key}
+                className="flex min-w-0 flex-col gap-1.5 text-sm font-medium"
+              >
+                {t(label)}
+                <select
+                  className={selectClass}
+                  value={filters.get(key) ?? ""}
+                  onChange={(event) =>
+                    updatePageQuery({ [key]: event.currentTarget.value })
+                  }
+                >
+                  <option value="">{t(all)}</option>
+                  {options.map((option) => (
+                    <option key={option} value={option}>
+                      {key === "effort" ? option : t(option)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+            <button
+              type="button"
+              className="min-h-10 cursor-pointer px-2 text-sm text-brand text-link disabled:cursor-default disabled:opacity-50"
+              disabled={!active && !filters.has("provider")}
+              onClick={clearFilters}
+            >
+              {t("Clear filters")}
+            </button>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-ink-muted">
+            {t("Tiers reflect each provider’s positioning at announcement.")}
+          </p>
+        </div>
       </div>
-      <p className="mb-1 text-sm text-ink-muted">
-        <Localized text="Tiers reflect each provider’s positioning at announcement." />
-      </p>
-      <p className="mb-4 text-sm text-ink-muted" aria-live="polite">
-        <Localized text="Models shown" /> {models.length} /{" "}
-        {meowRide.models.length}
-      </p>
       {models.length ? (
-        <MeowRideCards models={models} suffix={filterSuffix(filters)} />
+        view === "table" ? (
+          <RideTable models={models} suffix={suffix} />
+        ) : (
+          <MeowRideCards models={models} suffix={suffix} />
+        )
       ) : (
-        <p className="rounded-xl border border-edge bg-surface p-5">
-          <Localized text="No rides match these filters." />
+        <p role="status" className="surface-panel p-5">
+          {t("No rides match these filters.")}{" "}
+          <button
+            type="button"
+            className="cursor-pointer text-brand text-link"
+            onClick={clearFilters}
+          >
+            {t("Clear filters")}
+          </button>
         </p>
       )}
     </>
@@ -410,31 +483,14 @@ export function MeowRideFilters() {
 }
 
 export function MeowRideBack({ slug }: { slug: string }) {
-  const filters = readFilters(useSearchParams());
-  const model = meowRide.models.find((entry) => entry.slug === slug);
-  return (
-    <MeowRideBackLink
-      slug={model && matchesFilters(model, filters) ? slug : undefined}
-      suffix={filterSuffix(filters)}
-    />
-  );
-}
-
-export function MeowRideBackLink({
-  slug,
-  suffix = "",
-}: {
-  slug?: string;
-  suffix?: string;
-}) {
+  const { models, suffix } = useGallery();
+  const anchor = models.some((entry) => entry.slug === slug) ? `#${slug}` : "";
   return (
     <Link
-      href={meowRide.path + suffix + (slug ? `#${slug}` : "")}
-      className="inline-flex items-center gap-2 text-sm font-medium text-brand text-link"
+      href={meowRide.path + suffix + anchor}
+      className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-brand text-link"
     >
-      <span className="rotate-180">
-        <ArrowIcon />
-      </span>
+      <ArrowIcon className="size-5 rotate-180" />
       <Localized text="Back to model comparison" />
     </Link>
   );

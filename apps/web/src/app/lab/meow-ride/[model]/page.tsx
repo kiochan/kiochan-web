@@ -1,18 +1,15 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { LabBreadcrumbs } from "@/components/lab-navigation";
 import { Localized } from "@/components/language-provider";
-import { ArrowIcon } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
-import { Button } from "@/components/ui/button";
+import { MaterialIcon } from "@/components/ui/material-icon";
 import { meowRide, meowRidePath, publicSections } from "@/content/site";
 import { pageMetadata, pageNode, publicUrl } from "@/lib/seo";
+import { RideComparison } from "../comparison";
 import {
   MeowRideAnnouncement,
   MeowRideBack,
-  MeowRideBackLink,
   MeowRideEffort,
-  MeowRideModelPicker,
   MeowRideModelSwitch,
   MeowRideTier,
 } from "../gallery";
@@ -68,53 +65,48 @@ export default async function ModelPage({ params }: Props) {
           },
         ]}
       />
-      <div className="lab-intro">
+      <header className="lab-intro">
         <LabBreadcrumbs
           parents={[
             publicSections.lab,
             { name: "Meow Ride", path: meowRide.path },
           ]}
           current={{ name: model.name, path: meowRidePath(model.slug) }}
+          hideCurrent
+          compact
         />
-        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div className="min-w-0">
-            <p className="eyebrow">{model.provider}</p>
-            <h1 className="detail-title mt-3">{model.name}</h1>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <MeowRideTier tier={model.tier} />
-              <MeowRideEffort effort={model.effort} />
-            </div>
-            <MeowRideAnnouncement announcement={model.announcement} />
-            <MeowRideOriginalPrompt />
-            <p className="page-summary max-w-3xl">
-              <Localized text={model.highlights} />
-            </p>
-          </div>
-          <div className="flex max-w-full flex-wrap items-center gap-3">
-            <Suspense fallback={<MeowRideBackLink slug={model.slug} />}>
-              <MeowRideBack slug={model.slug} />
-            </Suspense>
-            <Button asChild size="lg" variant="outline">
-              <a href={sourceUrl} target="_blank" rel="noopener">
-                <Localized text="Open demo in a new tab" />
-                <ArrowIcon diagonal />
-              </a>
-            </Button>
-            <Suspense fallback={<MeowRideModelPicker model={model} />}>
-              <MeowRideModelSwitch model={model} />
-            </Suspense>
-          </div>
-        </header>
-      </div>
+        <div className="relative mb-3 flex items-center justify-between gap-2 sm:mb-4">
+          <h1 className="min-w-0 text-lg leading-tight font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-2xl lg:text-[1.75rem]">
+            {model.name}
+          </h1>
+          <MeowRideModelSwitch slug={model.slug} sourceUrl={sourceUrl} />
+        </div>
+      </header>
       <MeowRideRuntime
         asset={model.asset}
         title={`Meow Ride by ${model.name}`}
       />
-      <p className="mt-4">
-        <a className="text-sm text-brand text-link" href={downloadUrl} download>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 border-b border-edge pb-3">
+        <MeowRideBack slug={model.slug} />
+        <a
+          className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-brand text-link"
+          href={downloadUrl}
+          download
+        >
+          <MaterialIcon name="download" className="size-4" />
           <Localized text="Download the SVG and JavaScript source" />
         </a>
-      </p>
+      </div>
+      <RideComparison slug={model.slug} />
+      <div className="mt-6 grid items-start gap-6 border-t border-edge pt-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+          <span className="font-semibold">{model.provider}</span>
+          <MeowRideTier tier={model.tier} />
+          <MeowRideEffort effort={model.effort} />
+          <MeowRideAnnouncement announcement={model.announcement} />
+        </div>
+        <MeowRideOriginalPrompt />
+      </div>
     </article>
   );
 }

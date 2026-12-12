@@ -8,16 +8,18 @@ export function MeowRideOriginalPrompt() {
   const translation = t(meowRide.prompt);
 
   return (
-    <figure className="my-4 border-l-2 border-edge pl-4">
-      <figcaption className="text-sm text-ink-muted">
+    <figure className="border-s-2 border-edge ps-4 text-sm leading-6 sm:ps-5">
+      <figcaption className="mb-1 text-xs font-medium text-ink-muted">
         {t("Original prompt")}
       </figcaption>
-      <blockquote lang="en" className="mt-1 leading-7">
+      <blockquote lang="en" className="text-pretty">
         {meowRide.prompt}
       </blockquote>
       {translation !== meowRide.prompt && (
-        <p lang={language} className="mt-3 leading-7 text-ink-muted">
-          <span className="block text-sm">{t("Prompt translation")}</span>
+        <p lang={language} className="mt-1.5 text-ink-muted">
+          <span className="me-2 text-xs font-medium">
+            {t("Prompt translation")}
+          </span>
           {translation}
         </p>
       )}

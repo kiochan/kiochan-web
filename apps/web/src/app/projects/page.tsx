@@ -1,11 +1,13 @@
-import Link from "next/link";
 import { Localized } from "@/components/language-provider";
 import { MiCoPiFeature } from "@/components/micopi-feature";
+import { PageLink } from "@/components/navigation-progress";
+import { SectionIntro } from "@/components/section-intro";
 import { ArrowIcon, ContactInvitation } from "@/components/site-shell";
+import { StructuredData } from "@/components/structured-data";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { micopi, profile, publicSections } from "@/content/site";
 import { listProjects } from "@/lib/projects";
-import { pageMetadata, projectPath } from "@/lib/seo";
+import { collectionNode, pageMetadata, projectPath } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -15,25 +17,40 @@ export default async function ProjectsPage() {
   const projects = await listProjects();
   return (
     <>
-      <section className="site-container section-space">
-        <p className="eyebrow">
-          <Localized text="The work" />
-        </p>
-        <h1 className="mt-5 text-5xl font-medium tracking-tight sm:text-6xl">
-          <Localized text="Tools to use. Ideas to explore." />
-        </h1>
-        <p className="mt-6 max-w-xl leading-8 text-ink-muted">
-          <Localized text="Read the source, try an experiment, or explore MiCoPi for Windows." />
-        </p>
-        <div className="mt-12">
-          <MiCoPiFeature />
+      <section className="site-container page-space">
+        <StructuredData
+          nodes={[
+            collectionNode(
+              publicSections.projects,
+              projects.map(({ name, slug }) => ({
+                name,
+                path: projectPath(slug),
+              })),
+            ),
+          ]}
+        />
+        <SectionIntro
+          section="projects"
+          title={<Localized text="Tools to use. Ideas to explore." />}
+        >
+          <p className="page-summary">
+            <Localized text="Read the source, try an experiment, or explore MiCoPi for Windows." />
+          </p>
+        </SectionIntro>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="md:col-span-2">
+            <MiCoPiFeature />
+          </div>
           {projects.map(({ slug, editorial, name, summary, releases }) => {
             if (slug === micopi.slug) {
               return (
                 releases.length > 0 && (
-                  <div key={slug} className="mt-4 flex flex-wrap gap-3">
+                  <div
+                    key={slug}
+                    className="flex flex-wrap gap-3 md:col-span-2"
+                  >
                     {releases.map((release) => (
-                      <Link
+                      <PageLink
                         key={release.channel}
                         href={`${projectPath(slug)}#${release.channel}`}
                         prefetch={false}
@@ -41,7 +58,7 @@ export default async function ProjectsPage() {
                       >
                         {release.channel === "prod" ? "Prod" : "Dev"} · v
                         {release.metadata.version}
-                      </Link>
+                      </PageLink>
                     ))}
                   </div>
                 )
@@ -50,18 +67,18 @@ export default async function ProjectsPage() {
             return (
               <article
                 key={slug}
-                className="mt-6 rounded-2xl border border-edge bg-surface p-7 sm:p-10"
+                className="surface-panel panel-link flex flex-col p-5 sm:p-7"
               >
-                <h2 className="text-3xl font-medium tracking-tight">
-                  <Link
+                <h2 className="text-2xl font-semibold tracking-tight [overflow-wrap:anywhere]">
+                  <PageLink
                     href={projectPath(slug)}
                     prefetch={false}
                     className="text-link"
                   >
                     {name}
-                  </Link>
+                  </PageLink>
                 </h2>
-                <p className="mt-5 max-w-2xl leading-8 text-ink-muted">
+                <p className="mt-3 flex-1 leading-7 text-ink-muted">
                   {editorial ? <Localized text={summary} /> : summary}
                 </p>
                 {releases.length > 0 && (
@@ -77,18 +94,18 @@ export default async function ProjectsPage() {
                     ))}
                   </div>
                 )}
-                <Link
+                <PageLink
                   href={projectPath(slug)}
                   prefetch={false}
-                  className="mt-7 inline-flex items-center gap-3 text-sm text-brand text-link"
+                  className="mt-6 inline-flex items-center gap-3 text-sm text-brand text-link"
                 >
                   <Localized text="View project" /> <ArrowIcon />
-                </Link>
+                </PageLink>
               </article>
             );
           })}
         </div>
-        <div className="mt-12 border-y border-edge py-9">
+        <div className="mt-9 border-t border-edge pt-7">
           <a
             href={profile.source}
             className="inline-flex items-center gap-4 text-xl font-medium text-brand text-link"
@@ -99,7 +116,7 @@ export default async function ProjectsPage() {
             <Localized text="The source for this website is available on GitHub." />
           </p>
         </div>
-        <p className="mt-14 border-t border-edge pt-7 text-sm text-ink-muted">
+        <p className="mt-3 text-sm text-ink-muted">
           <a
             href={`${profile.github}?tab=repositories`}
             className="text-brand text-link"

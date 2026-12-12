@@ -13,17 +13,15 @@ export function MiCoPiShowcase({ releases }: { releases: PublishedRelease[] }) {
 
   return (
     <article>
-      <header className="mt-8 grid items-center gap-9 rounded-3xl border border-edge bg-(--kio-micopi-paper) p-6 sm:p-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <header className="surface-panel grid items-center gap-7 p-5 sm:p-8 min-[53rem]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div>
           <h1>
-            <span className="block font-medium text-(--kio-micopi-accent)">
-              {micopi.name}
-            </span>{" "}
-            <span className="mt-4 block text-4xl leading-[1.1] font-medium tracking-tight sm:text-5xl">
+            <span className="eyebrow block text-brand">{micopi.name}</span>{" "}
+            <span className="detail-title mt-3 block">
               <Localized text={micopi.tagline} />
             </span>
           </h1>
-          <p className="mt-5 leading-7 text-ink-muted">
+          <p className="page-summary">
             <Localized text={micopi.summary} />
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -67,13 +65,10 @@ export function MiCoPiShowcase({ releases }: { releases: PublishedRelease[] }) {
           className="h-auto w-full rounded-xl border border-edge shadow-lg"
         />
       </header>
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <div className="mt-5 grid gap-5 md:grid-cols-3">
         {micopi.features.map((feature) => (
-          <section
-            key={feature.title}
-            className="rounded-xl border border-edge bg-surface p-6"
-          >
-            <h2 className="text-xl font-medium">
+          <section key={feature.title} className="surface-panel p-5 sm:p-6">
+            <h2 className="text-xl font-semibold">
               <Localized text={feature.title} />
             </h2>
             <p className="mt-3 leading-7 text-ink-muted">
@@ -82,8 +77,8 @@ export function MiCoPiShowcase({ releases }: { releases: PublishedRelease[] }) {
           </section>
         ))}
       </div>
-      <section className="mt-10 rounded-xl border border-edge bg-(--kio-micopi-paper) p-6">
-        <h2 className="text-xl font-medium">
+      <section className="surface-panel mt-5 p-5 sm:p-6">
+        <h2 className="text-xl font-semibold">
           <Localized text="Get started" />
         </h2>
         <p className="mt-3 leading-7 text-ink-muted">

@@ -1,5 +1,6 @@
 import { Localized } from "@/components/language-provider";
 import { ReleaseMarkdown } from "@/components/release-markdown";
+import { LocalizedNav } from "@/components/site-navigation";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { downloadUrl, type PublishedRelease } from "@/lib/releases/server";
 
@@ -9,18 +10,15 @@ export function ProjectReleases({
   releases: PublishedRelease[];
 }) {
   return (
-    <section
-      id="releases"
-      className="mt-16 scroll-mt-10 border-t border-edge pt-10"
-    >
-      <h2 className="text-3xl font-medium tracking-tight">
+    <section id="releases" className="mt-12 border-t border-edge pt-8">
+      <h2 className="section-title">
         <Localized text="Release notes & downloads" />
       </h2>
       <p className="mt-4 text-sm text-ink-muted">
         <Localized text="Latest only, in each channel" />
       </p>
       {!releases.length && (
-        <div className="mt-8 rounded-xl border border-edge bg-surface p-7">
+        <div className="surface-panel mt-6 p-5 sm:p-7">
           <h3 className="text-xl font-medium">
             <Localized text="Nothing published yet." />
           </h3>
@@ -29,31 +27,33 @@ export function ProjectReleases({
           </p>
         </div>
       )}
-      <nav
-        aria-label="Release channels"
-        className="mt-9 flex flex-wrap gap-6 border-b border-edge pb-5 text-sm"
-      >
-        {releases.map((release) => (
-          <a
-            key={release.channel}
-            href={`#${release.channel}`}
-            className="text-brand text-link"
-          >
-            {release.channel === "prod" ? "Prod" : "Dev"} · v{" "}
-            {release.metadata.version}{" "}
-            <MaterialIcon
-              name="south"
-              className="inline-block size-4 align-[-0.15em]"
-            />
-          </a>
-        ))}
-      </nav>
+      {releases.length > 0 && (
+        <LocalizedNav
+          label="Release channels"
+          className="mt-6 flex flex-wrap gap-x-6 border-b border-edge text-sm"
+        >
+          {releases.map((release) => (
+            <a
+              key={release.channel}
+              href={`#${release.channel}`}
+              className="inline-flex min-h-11 items-center gap-1 text-brand text-link"
+            >
+              {release.channel === "prod" ? "Prod" : "Dev"} · v{" "}
+              {release.metadata.version}{" "}
+              <MaterialIcon
+                name="south"
+                className="inline-block size-4 align-[-0.15em]"
+              />
+            </a>
+          ))}
+        </LocalizedNav>
+      )}
       <div className="divide-y divide-edge">
         {releases.map((release) => (
           <article
             id={release.channel}
             key={release.channel}
-            className="scroll-mt-10 py-12 sm:py-16"
+            className="py-8 sm:py-10"
           >
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:gap-16">
               <div className="min-w-0">
@@ -67,7 +67,7 @@ export function ProjectReleases({
                   />
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-4">
-                  <h3 className="text-3xl font-medium">
+                  <h3 className="text-2xl font-semibold [overflow-wrap:anywhere]">
                     <Localized text="Version" /> {release.metadata.version}
                   </h3>
                   <span className="rounded-full bg-surface-muted px-3 py-1 text-xs text-ink-muted">
@@ -91,7 +91,7 @@ export function ProjectReleases({
                   <ReleaseMarkdown release={release} />
                 </div>
               </div>
-              <aside className="self-start rounded-2xl border border-edge bg-surface p-6 sm:p-7">
+              <aside className="surface-panel self-start p-5 sm:p-7">
                 <h3 className="text-lg font-medium">
                   <Localized text="Latest download" />
                 </h3>

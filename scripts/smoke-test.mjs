@@ -737,9 +737,11 @@ function verifyPageNavigation(body, path) {
         /<nav\b[^>]*aria-label="Lab projects"[^>]*>([\s\S]*?)<\/nav>/g,
       ),
     ];
-    assert.equal(menus.length, path === "/lab" ? 1 : 2, path);
-    const routes = ["/lab", ...experiments.map(({ slug }) => `/lab/${slug}`)];
     const selected = path.split("/").slice(0, 3).join("/");
+    const expectedMenus =
+      path === "/lab" ? 0 : selected === galleryPath ? 1 : 2;
+    assert.equal(menus.length, expectedMenus, path);
+    const routes = ["/lab", ...experiments.map(({ slug }) => `/lab/${slug}`)];
     for (const [, menu] of menus) {
       const links = [...menu.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
       assert.deepEqual(
@@ -1762,13 +1764,19 @@ async function verify() {
       }
     }
     if (path === "/lab") {
-      assert.doesNotMatch(readableMain(body, path), /Switch experiment/);
+      assert.doesNotMatch(
+        readableMain(body, path),
+        /Switch experiment|aria-label="Lab sidebar"/,
+      );
       const cards = [
         ...body.matchAll(
           /<article\b[^>]*data-lab-card="([^"]+)"[^>]*>[\s\S]*?<\/article>/g,
         ),
       ];
-      assert.equal(cards.length, 10);
+      assert.deepEqual(
+        cards.map(([, slug]) => slug),
+        experiments.map(({ slug }) => slug),
+      );
       for (const [card, slug] of cards) {
         assert.ok(card.includes(`href="/lab/${slug}"`), slug);
         assert.match(card, /<svg\b/, slug);
@@ -1776,14 +1784,18 @@ async function verify() {
       }
     }
     if (path.startsWith("/lab/")) {
-      assert.ok(body.includes('aria-label="Lab sidebar"'), path);
       const main = readableMain(body, path);
-      const switcher = main.indexOf("Switch experiment");
-      assert.ok(
-        switcher > main.indexOf('aria-label="Breadcrumb navigation"'),
+      assert.equal(
+        main.includes('aria-label="Lab sidebar"'),
+        path !== galleryPath && !model,
         path,
       );
-      assert.ok(switcher < main.indexOf("<h1"), path);
+      const trail = main.indexOf('aria-label="Breadcrumb navigation"');
+      const heading = main.indexOf("<h1");
+      assert.ok(trail >= 0 && heading > trail, path);
+      const switcher = main.slice(trail, heading);
+      assert.match(switcher, /<summary\b[^>]*>[\s\S]*?Switch experiment/, path);
+      assert.match(switcher, /<nav\b[^>]*aria-label="Lab projects"/, path);
       assert.ok(body.includes(`href="https://kiochan.one${path}"`), path);
       const nodes = structuredData(body);
       if (!model)

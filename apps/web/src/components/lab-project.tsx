@@ -22,12 +22,14 @@ export function LabProject({
   children,
   source,
   compact = false,
+  introAside,
   workspace,
 }: {
   slug: string;
   children: ReactNode;
   source?: string;
   compact?: boolean;
+  introAside?: ReactNode;
   workspace?: { name: string; path: string; description: string };
 }) {
   const project = experiments.find((item) => item.slug === slug);
@@ -65,28 +67,49 @@ export function LabProject({
           current={workspace ?? page}
           compact={compact}
         />
-        <p className={compact ? "sr-only" : "eyebrow"}>
-          <Localized text={project.category} />
-        </p>
-        <h1
+        <div
           className={
-            compact
-              ? "mb-4 text-xl font-semibold tracking-tight"
-              : "detail-title mt-3"
+            introAside
+              ? "mb-6 grid items-center gap-4 lg:grid-cols-[1.05fr_1fr] lg:gap-10"
+              : undefined
           }
         >
-          <Localized text={project.name} />
-          {workspace && (
-            <>
-              {" "}
-              · <Localized text={workspace.name} />
-            </>
-          )}
-          <span className="text-brand">.</span>
-        </h1>
-        <p className={compact ? "sr-only" : "page-summary mb-8"}>
-          <Localized text={project.description} />
-        </p>
+          <div>
+            <p className={compact || introAside ? "sr-only" : "eyebrow"}>
+              <Localized text={project.category} />
+            </p>
+            <h1
+              className={
+                compact
+                  ? "mb-4 text-xl font-semibold tracking-tight"
+                  : introAside
+                    ? "detail-title"
+                    : "detail-title mt-3"
+              }
+            >
+              <Localized text={project.name} />
+              {workspace && (
+                <>
+                  {" "}
+                  · <Localized text={workspace.name} />
+                </>
+              )}
+              <span className="text-brand">.</span>
+            </h1>
+            <p
+              className={
+                compact
+                  ? "sr-only"
+                  : introAside
+                    ? "mt-2 max-w-2xl text-sm leading-6 text-ink-muted sm:text-base sm:leading-7"
+                    : "page-summary mb-8"
+              }
+            >
+              <Localized text={project.description} />
+            </p>
+          </div>
+          {introAside}
+        </div>
       </header>
       {children}
       {source && (

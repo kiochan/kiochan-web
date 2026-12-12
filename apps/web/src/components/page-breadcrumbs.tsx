@@ -31,10 +31,12 @@ function HomeIcon() {
 export function PageBreadcrumbs({
   parents = [],
   current,
+  hideCurrent = false,
   className,
 }: {
   parents?: readonly BreadcrumbPage[];
   current: BreadcrumbPage | string;
+  hideCurrent?: boolean;
   className?: string;
 }) {
   const { t } = useLanguage();
@@ -81,15 +83,21 @@ export function PageBreadcrumbs({
                   <NavigationLabel name={name} />
                 </span>
               </PageLink>
-              <span
-                aria-hidden="true"
-                className="size-1.5 shrink-0 -rotate-45 border-e border-b opacity-60"
-              />
+              {(!hideCurrent || index < ancestors.length - 1) && (
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 -rotate-45 border-e border-b opacity-60"
+                />
+              )}
             </li>
           ))}
           <li
             aria-current="page"
-            className="inline-flex min-h-8 min-w-0 max-w-full items-center gap-1.5 font-medium text-ink"
+            className={
+              hideCurrent
+                ? "sr-only"
+                : "inline-flex min-h-8 min-w-0 max-w-full items-center gap-1.5 font-medium text-ink"
+            }
           >
             <span className="min-w-0 [overflow-wrap:anywhere]">
               {currentName}

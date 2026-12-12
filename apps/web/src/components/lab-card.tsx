@@ -86,19 +86,21 @@ export function LabCard({
           <p className="mt-2 text-sm leading-6 text-ink-muted">
             <Localized text={experiment.description} />
           </p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {experiment.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-md bg-surface-muted px-2.5 py-1 text-xs text-ink-muted"
-              >
-                <Localized text={tag} />
-              </li>
-            ))}
-          </ul>
-          <span className={styles.open}>
-            <Localized text="Open experiment" /> <ArrowIcon diagonal />
-          </span>
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-5">
+            <ul className="flex flex-wrap gap-2">
+              {experiment.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-md bg-surface-muted px-2.5 py-1 text-xs text-ink-muted"
+                >
+                  <Localized text={tag} />
+                </li>
+              ))}
+            </ul>
+            <span className={styles.open}>
+              <Localized text="Open experiment" /> <ArrowIcon diagonal />
+            </span>
+          </div>
         </div>
       </PageLink>
     </article>

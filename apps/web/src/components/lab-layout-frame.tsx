@@ -2,15 +2,23 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { meowRide } from "@/content/site";
+import { publicSections } from "@/content/site";
 import { cn } from "@/lib/utils";
-import { LabNavigation } from "./lab-navigation";
+import { isMeowRidePath, LabNavigation } from "./lab-navigation";
 
 export function LabLayoutFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const wide =
-    pathname === "/lab/texture-array/app" ||
-    pathname.startsWith(`${meowRide.path}/`);
+  if (pathname === publicSections.lab.path) {
+    return <div className="site-container page-space">{children}</div>;
+  }
+  if (isMeowRidePath(pathname)) {
+    return (
+      <div className="site-container pt-3 pb-14 sm:pt-4 sm:pb-20">
+        {children}
+      </div>
+    );
+  }
+  const wide = pathname === "/lab/texture-array/app";
   return (
     <div
       className={

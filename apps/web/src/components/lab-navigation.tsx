@@ -6,6 +6,11 @@ import { Localized, useLanguage } from "@/components/language-provider";
 import { PageLink } from "@/components/navigation-progress";
 import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { experiments } from "@/content/lab";
+import { meowRide } from "@/content/site";
+
+export function isMeowRidePath(path: string) {
+  return path === meowRide.path || path.startsWith(`${meowRide.path}/`);
+}
 
 function Links({ onSelect }: { onSelect?: () => void }) {
   const pathname = usePathname();
@@ -71,7 +76,7 @@ export function LabBreadcrumbs({
       <details
         key={pathname}
         ref={menu}
-        className="group shrink-0 lg:hidden"
+        className={`group shrink-0 ${isMeowRidePath(pathname) ? "" : "lg:hidden"}`}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
             event.currentTarget.open = false;
@@ -117,7 +122,7 @@ export function LabBreadcrumbs({
             className="size-1.5 -translate-y-0.5 rotate-45 border-e border-b group-open:translate-y-0.5 group-open:rotate-225"
           />
         </summary>
-        <div className="absolute inset-x-0 z-30 mt-1.5 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-xl border border-edge bg-surface p-1.5 shadow-lg sm:start-auto sm:w-64">
+        <div className="absolute inset-x-0 z-40 mt-1.5 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-xl border border-edge bg-surface p-1.5 shadow-lg sm:start-auto sm:w-64">
           <Links
             onSelect={() => {
               if (menu.current) menu.current.open = false;

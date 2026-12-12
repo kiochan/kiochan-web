@@ -9,7 +9,9 @@
 
 ## Current collection
 
-Liquid, Lattice, Cubism Workbench, Breakout, Quick Snake, Texture Array, Photo Mosaic, Photo Waterfall, and Image Palette each own a package and README. Routes share the Lab layout, responsive sidebar, navbar, project provenance, canonical metadata, and breadcrumb structured data. Runtime code stays in individual routes.
+The Lab layout uses the linked preview cards as project navigation on `/lab`. Experiment routes share the site navbar, canonical metadata, and breadcrumb structured data. Each experiment owns a package and README. Runtime code stays in individual routes.
+
+The Meow Ride gallery at `/lab/meow-ride` and every `/lab/meow-ride/<model>` page use one **Switch experiment** menu beside the breadcrumbs at all widths. Other experiments use the responsive sidebar on larger screens and the menu on smaller screens. The gallery links to the models in the initial HTML. Only a model page loads a sandboxed demo.
 
 Image Palette extracts several sets of copyable HEX colors from a single local image. Sampling and palette generation run in the browser.
 

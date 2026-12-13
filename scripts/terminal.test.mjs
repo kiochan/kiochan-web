@@ -9,13 +9,17 @@ import { quickLinks } from "../apps/web/src/lib/quick-links.ts";
 import { reportLocales } from "../apps/web/src/lib/report-locale.ts";
 import { resolveTerminalCommand } from "../apps/web/src/lib/terminal.ts";
 
-test("quick navigation has unique local destinations for every language", () => {
+test("quick navigation links MiCoPi directly to Esora and keeps other destinations local", () => {
   for (const [index, locale] of reportLocales.entries()) {
     const paths = new Set();
     for (const page of quickLinks) {
       const target = page.editions ? page.editions[index] : page;
       assert.ok(target?.name.trim(), locale);
-      assert.match(target.path, /^\/(?!\/)/);
+      if (target.name === "MiCoPi") {
+        assert.equal(target.path, "https://esora.one/tools/micopi");
+      } else {
+        assert.match(target.path, /^\/(?!\/)/);
+      }
       assert.ok(!paths.has(target.path), target.path);
       paths.add(target.path);
     }
@@ -24,6 +28,8 @@ test("quick navigation has unique local destinations for every language", () => 
     for (const { slug } of experiments) assert.ok(paths.has(`/lab/${slug}`));
     for (const { slug } of projectCatalog)
       assert.ok(paths.has(`/projects/${slug}`));
+    assert.ok(paths.has("https://esora.one/tools/micopi"));
+    assert.ok(!paths.has("/projects/micopi"));
     const suffix = locale === "en" ? "" : `/${locale}`;
     assert.ok(paths.has(`/observations/tokyo-cosplay${suffix}`));
     assert.ok(paths.has(`/observations/massie-ai-replies${suffix}`));

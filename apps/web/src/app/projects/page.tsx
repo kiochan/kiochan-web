@@ -20,13 +20,13 @@ export default async function ProjectsPage() {
       <section className="site-container page-space">
         <StructuredData
           nodes={[
-            collectionNode(
-              publicSections.projects,
-              projects.map(({ name, slug }) => ({
+            collectionNode(publicSections.projects, [
+              { name: micopi.name, path: micopi.website },
+              ...projects.map(({ name, slug }) => ({
                 name,
                 path: projectPath(slug),
               })),
-            ),
+            ]),
           ]}
         />
         <SectionIntro
@@ -42,7 +42,6 @@ export default async function ProjectsPage() {
             <MiCoPiFeature />
           </div>
           {projects.map(({ slug, editorial, name, summary, releases }) => {
-            if (slug === micopi.slug) return null;
             return (
               <article
                 key={slug}

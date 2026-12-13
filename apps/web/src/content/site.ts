@@ -5746,20 +5746,12 @@ export const runActions = {
 export const micopi = {
   slug: "micopi",
   name: "MiCoPi",
-  fullName: "Mind · Color · Pixel",
-  searchTitle: "Why I’m building MiCoPi",
-  category: "Drawing & illustration",
   summary:
-    "MiCoPi is an open-source painting app for illustrators. I want to make repetitive work easier and leave creative decisions in the artist’s hands.",
-  repository: "https://github.com/kiochan/MiCoPi",
+    "An open-source painting app for anime and manga artists on Windows.",
   website: "https://esora.one/tools/micopi",
-  philosophy: [
-    "A slight lift of an eyebrow can change the whole expression on a character’s face. The artist decides where the line begins, how it curves and where it ends.",
-    "I believe technology should make drawing easier. I’m building MiCoPi to take care of the repetitive work so artists have more time to observe, experiment and draw in their own way.",
-  ],
-  stack: ["Rust", "egui", "Windows x64"],
+  repository: "https://github.com/kiochan/MiCoPi",
   status: "Early development",
-  compatibility: "Windows 10 and 11, x64. Pen input uses Windows Ink.",
+  keywords: "Mind Color Pixel Esora illustration drawing Rust egui Windows x64",
   screenshotAlt:
     "MiCoPi’s warm workbench with a landscape on the canvas, brush controls and a docked layer panel.",
   screenshot: {
@@ -5769,12 +5761,8 @@ export const micopi = {
   },
 } as const;
 
-export const projectCatalog = [
-  micopi,
-  panelTools,
-  colorPicker,
-  runActions,
-] as const;
+// Only projects with a local detail page belong in the site catalogue.
+export const projectCatalog = [panelTools, colorPicker, runActions] as const;
 
 export const about = {
   introduction:
@@ -6244,35 +6232,15 @@ export const translations: Record<
     ja: "開発初期",
     de: "Frühe Entwicklung",
   },
-  "Official website": {
-    zh: "MiCoPi 官网",
-    ja: "MiCoPi 公式サイト",
-    de: "Offizielle Website",
+  "Visit website": {
+    zh: "访问官网",
+    ja: "公式サイトへ",
+    de: "Zur Website",
   },
   [micopi.summary]: {
-    zh: "MiCoPi 是一款为插画师开发的开源绘画软件。我希望用它简化重复操作，把创作的决定权留给画画的人。",
-    ja: "MiCoPi はイラストを描く人のためのオープンソースのペイントソフトです。繰り返し作業の手間を減らし、表現の選択は描く人に委ねたいと考えています。",
-    de: "MiCoPi ist ein quelloffenes Malprogramm für Illustration. Ich möchte Routinearbeiten erleichtern und die kreativen Entscheidungen den Menschen überlassen, die zeichnen.",
-  },
-  [micopi.compatibility]: {
-    zh: "支持 Windows 10 和 11（x64），通过 Windows Ink 接收数位笔输入。",
-    ja: "Windows 10・11（x64）対応。ペン入力には Windows Ink を使用します。",
-    de: "Windows 10 und 11 (x64). Die Stifteingabe nutzt Windows Ink.",
-  },
-  [micopi.searchTitle]: {
-    zh: "我为什么做 MiCoPi",
-    ja: "MiCoPi をつくる理由",
-    de: "Warum ich MiCoPi entwickle",
-  },
-  [micopi.philosophy[0]]: {
-    zh: "眉梢的一笔稍稍抬高，画里的人就有了不同的神情。在哪里落笔，线条怎么转，又在哪里停下，这些选择都该留给画画的人。",
-    ja: "眉尻をほんの少し上げるだけで、キャラクターの表情はがらりと変わります。どこから描き始め、どんなカーブを描き、どこで筆を止めるか。それを決めるのは、絵を描く人です。",
-    de: "Schon eine leicht angehobene Augenbraue kann den ganzen Gesichtsausdruck einer Figur verändern. Wer zeichnet, entscheidet, wo die Linie ansetzt, wie sie sich biegt und wo sie endet.",
-  },
-  [micopi.philosophy[1]]: {
-    zh: "我相信，技术应该让创作更轻松。我做 MiCoPi，是希望把重复的操作交给软件，让画师有更多时间去观察、尝试，画出自己想画的样子。",
-    ja: "技術の力で、絵を描くことをもっと気楽にしたい。繰り返しの作業はソフトに任せて、じっくり観察したり、いろいろ試したり、自分らしく描いたりする時間を増やせるように、MiCoPi をつくっています。",
-    de: "Ich finde, Technik sollte das Zeichnen leichter machen. Deshalb entwickle ich MiCoPi. Die Software soll wiederkehrende Aufgaben übernehmen, damit mehr Zeit bleibt, genau hinzusehen, Neues auszuprobieren und den eigenen Strich zu finden.",
+    zh: "面向动漫插画和漫画创作的开源 Windows 绘画软件。",
+    ja: "アニメやマンガを描く人のための、Windows 向けオープンソースのペイントソフトです。",
+    de: "Ein quelloffenes Malprogramm für Anime- und Manga-Zeichnungen unter Windows.",
   },
   "Bring Photoshop panels close to your pointer with configurable shortcuts, panel mirroring, and real-window recall.":
     {

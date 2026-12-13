@@ -25,7 +25,7 @@ export async function listProjects() {
   const releasesBySlug = new Map(
     groups.map(({ slug, releases }) => [slug, releases]),
   );
-  // Esora presents MiCoPi builds. The portfolio only publishes the author's note.
+  // MiCoPi has a download feed here, but its project page lives on Esora.
   releasesBySlug.delete(micopi.slug);
   const slugs = new Set([
     ...projectCatalog.map(({ slug }) => slug),
@@ -37,7 +37,7 @@ export async function listProjects() {
 }
 
 export async function readProject(slug: string) {
-  if (slug === micopi.slug) return projectDetails(slug, []);
+  if (slug === micopi.slug) return null;
   const releases = (
     await Promise.all(
       channels.map((channel) => readPublishedRelease(slug, channel)),

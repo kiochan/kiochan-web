@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { PageLink } from "@/components/navigation-progress";
 import { micopi } from "@/content/site";
 import { Localized } from "./language-provider";
 import { ArrowIcon } from "./site-shell";
@@ -18,46 +17,28 @@ export function MiCoPiFeature() {
           </span>
         </div>
         <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">
-          <PageLink
-            href={`/projects/${micopi.slug}`}
-            prefetch={false}
-            className="text-link"
-          >
+          <a href={micopi.website} className="text-link">
             {micopi.name}
-          </PageLink>
+          </a>
         </h2>
         <p className="mt-3 max-w-2xl leading-7 text-ink-muted">
           <Localized text={micopi.summary} />
         </p>
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technology">
-          {micopi.stack.map((item) => (
-            <li
-              key={item}
-              className="rounded-md bg-surface-muted px-2.5 py-1 text-xs"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 max-w-2xl text-[0.8125rem] leading-6 text-ink-muted">
-          <Localized text={micopi.compatibility} />
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild>
-            <PageLink href={`/projects/${micopi.slug}`} prefetch={false}>
-              <Localized text="View project" /> <ArrowIcon />
-            </PageLink>
+            <a href={micopi.website}>
+              <Localized text="Visit website" /> <ArrowIcon diagonal />
+            </a>
           </Button>
           <Button asChild variant="outline">
             <a href={micopi.repository}>
-              <Localized text="Source on GitHub" /> <ArrowIcon diagonal />
+              GitHub <ArrowIcon diagonal />
             </a>
           </Button>
         </div>
       </div>
-      <PageLink
-        prefetch={false}
-        href={`/projects/${micopi.slug}`}
+      <a
+        href={micopi.website}
         className="group relative block overflow-hidden rounded-xl border border-edge bg-(--kio-micopi-paper) p-3 lg:p-5"
       >
         <Image
@@ -69,7 +50,7 @@ export function MiCoPiFeature() {
           unoptimized
           className="w-full rounded-md shadow-lg motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]"
         />
-      </PageLink>
+      </a>
     </article>
   );
 }

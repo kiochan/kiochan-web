@@ -1,6 +1,10 @@
 import path from "node:path";
 import type { NextConfig } from "next";
-import { meowRide, meowRideLegacyRedirects } from "./src/content/site.ts";
+import {
+  meowRide,
+  meowRideLegacyRedirects,
+  micopi,
+} from "./src/content/site.ts";
 
 const workspaceRoot = path.resolve(import.meta.dirname, "../..");
 
@@ -43,6 +47,17 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       ...meowRideLegacyRedirects,
+      // Match the old pages exactly. Screenshot and download URLs stay local.
+      {
+        source: `/projects/${micopi.slug}`,
+        destination: micopi.website,
+        permanent: false,
+      },
+      {
+        source: `/releases/${micopi.slug}`,
+        destination: micopi.website,
+        permanent: false,
+      },
       { source: "/releases", destination: "/projects", permanent: false },
       {
         source: "/releases/:slug",

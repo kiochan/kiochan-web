@@ -77,10 +77,11 @@ The catalogue preserves unrelated products and channels. Cleanup removes only ol
 [MiCoPi](https://github.com/kiochan/MiCoPi) owns the `micopi` product.
 The website uses the reviewed warm workbench screenshot from
 [`docs/screenshots/workbench-warm.png`](https://github.com/kiochan/MiCoPi/blob/main/docs/screenshots/workbench-warm.png)
-in the projects directory and on the sharing card. Release bundles carry the tested portable Windows
+in the projects directory. Release bundles carry the tested portable Windows
 x64 ZIP and public installation and verification notes.
 
-- The [personal profile](https://kiochan.one/projects/micopi) covers the development philosophy and links to the official website and GitHub. It stays independent of published builds. The [Esora product page](https://esora.one/tools/micopi) reads public Dev and Prod metadata from kiochan.one and presents the downloads. Keep both channel APIs and the stable ZIP URLs available to Esora.
+- The [projects directory](https://kiochan.one/projects) links directly to the [Esora product page](https://esora.one/tools/micopi) and GitHub. The legacy `/projects/micopi` and `/releases/micopi` addresses redirect to Esora. Publishing a build must not create another local project page or sitemap entry.
+- Esora reads public Dev and Prod metadata from kiochan.one and presents the downloads. Keep both channel APIs, the stable ZIP URLs and the project screenshot available.
 - Use the MiCoPi repository's `scripts/package-website.py` with the ZIP, sidecar and full commit from the same verified `main` run. It prepares the Dev bundle offline. The receiver expects the repository identity `kiochan/micopi` and an immutable revision of the form `<commit>-<run-id>-<attempt>`.
 - Publish only to Dev with the dedicated receiver. Verify `/api/releases/micopi/dev` and compare the SHA-256 of `/downloads/micopi/dev/windows-x64` against the original Actions checksum. Do not send a development bundle to Prod.
 - After the receiver update reaches production, provision a dedicated MiCoPi Ed25519 public key as the `deploy` account with `python3 /opt/kiochan-web/releases/setup.py --key <public-key-file> --repository kiochan/micopi`.

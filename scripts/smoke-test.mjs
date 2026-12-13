@@ -952,8 +952,19 @@ async function verify() {
       const list = page.mainEntity;
       assert.ok(list?.itemListElement.length > 0, path);
       assert.equal(list.numberOfItems, list.itemListElement.length, path);
+      if (path === "/projects") {
+        assert.equal(list.itemListElement[0]?.name, "MiCoPi");
+        assert.equal(
+          list.itemListElement[0].url,
+          "https://esora.one/tools/micopi",
+        );
+      }
       for (const [index, { url, position }] of list.itemListElement.entries()) {
         assert.equal(position, index + 1, path);
+        if (path === "/projects" && index === 0) {
+          assert.ok(main.includes(`href="${url}"`), url);
+          continue;
+        }
         assert.equal(new URL(url).origin, "https://kiochan.one", path);
         assert.ok(main.includes(`href="${new URL(url).pathname}"`), url);
       }
@@ -1026,7 +1037,6 @@ async function verify() {
     ["/lab/breakout", "Read the game engine source"],
     ["/lab/snake", "Read the game engine source"],
     ["/projects", "MiCoPi"],
-    ["/projects/micopi", "Why I’m building MiCoPi"],
     ["/releases", "Panel Tools"],
     [
       "/projects/panel-tools",
@@ -1412,7 +1422,6 @@ async function verify() {
         ? modelCard(model.legacySlug)
         : {
             [galleryPath]: galleryCard,
-            "/projects/micopi": "/social/micopi-workbench.jpg",
           }[path];
       recordPage(body, path, imagePath);
       const main = readableMain(body, path);
@@ -1491,34 +1500,23 @@ async function verify() {
         assert.ok(main.includes("This is the most based take on AI"), path);
       }
       if (path === "/projects") {
-        assert.ok(main.includes('href="/projects/micopi"'));
-        assert.doesNotMatch(
-          main,
-          /href="\/projects\/micopi#(dev|prod|releases)"/,
-        );
-      }
-      if (path === "/projects/micopi") {
-        assert.ok(main.includes(content));
-        const note = main.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1];
-        assert.ok(note?.includes("Mind · Color · Pixel"));
-        assert.ok(
-          note.includes("I believe technology should make drawing easier."),
-        );
-        const links = [...note.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(
+        const card = main.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1];
+        assert.ok(card?.includes("MiCoPi"));
+        assert.ok(card.includes("Visit website"));
+        assert.ok(card.includes("/projects/micopi/workbench.png"));
+        const links = [...card.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(
           ([, href]) => href,
         );
         assert.deepEqual(links, [
           "https://esora.one/tools/micopi",
+          "https://esora.one/tools/micopi",
           "https://github.com/kiochan/MiCoPi",
+          "https://esora.one/tools/micopi",
         ]);
-        assert.doesNotMatch(main, /id="releases"|\/downloads\/micopi\/|<img\b/);
-        const app = structuredData(body).find(
-          (node) => node["@type"] === "SoftwareApplication",
+        assert.doesNotMatch(
+          main,
+          /href="\/(?:projects|releases)\/micopi[?#"]|\/downloads\/micopi\//,
         );
-        assert.deepEqual(app?.sameAs, links);
-        assert.equal(app.softwareVersion, undefined);
-        assert.equal(app.workExample, undefined);
-        assert.equal(app.downloadUrl, undefined);
       }
       if (path === cosplayObservation.path) {
         assert.ok(main.includes(content));
@@ -1702,7 +1700,7 @@ async function verify() {
         verifyEditions(annotations, location.pathname, true);
       }
       assert.ok(body.includes("/lab/image-palette"));
-      assert.ok(urls.includes("https://kiochan.one/projects/micopi"));
+      assert.ok(!urls.includes("https://kiochan.one/projects/micopi"));
       for (const { slug } of modelRoutes)
         assert.ok(urls.includes(`https://kiochan.one${modelPath(slug)}`), slug);
       assert.ok(body.includes("/lab/photo-mosaic"));
@@ -1983,6 +1981,9 @@ async function verify() {
   for (const [legacy, canonical] of [
     ["/releases", "/projects"],
     ["/releases/panel-tools", "/projects/panel-tools"],
+    ["/projects/micopi", "https://esora.one/tools/micopi"],
+    ["/releases/micopi", "https://esora.one/tools/micopi"],
+    ["/projects/micopi?lang=zh", "https://esora.one/tools/micopi?lang=zh"],
   ]) {
     const response = await fetch(new URL(legacy, baseUrl), {
       redirect: "manual",

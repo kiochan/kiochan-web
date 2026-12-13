@@ -209,7 +209,9 @@ export function QuickNavigation({ pages }: { pages: QuickLink[] }) {
               <span className="me-auto font-medium">{name}</span>
               <span className="text-xs text-ink-muted">{section}</span>
               <MaterialIcon
-                name="arrow_forward"
+                name={
+                  path.startsWith("https://") ? "north_east" : "arrow_forward"
+                }
                 className="size-4 shrink-0 text-ink-muted"
               />
             </PageLink>

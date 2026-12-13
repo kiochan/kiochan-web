@@ -196,17 +196,25 @@ for (const channel of ["dev", "prod"]) {
   assert.equal(response.status, 200);
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), micopi.data);
 }
-const micopiPage = await (await get("/projects/micopi")).text();
-assert.ok(!micopiPage.includes(micopiRevision));
-assert.ok(micopiPage.includes("Why I’m building MiCoPi"));
-assert.ok(micopiPage.includes('href="https://esora.one/tools/micopi"'));
-assert.ok(micopiPage.includes('href="https://github.com/kiochan/MiCoPi"'));
-assert.doesNotMatch(
-  micopiPage,
-  /id="releases"|\/downloads\/micopi\/|\/projects\/micopi#(dev|prod)/,
-);
+for (const path of ["/projects/micopi", "/releases/micopi"]) {
+  const redirect = await fetch(new URL(path, base), { redirect: "manual" });
+  assert.equal(redirect.status, 307);
+  assert.equal(
+    redirect.headers.get("location"),
+    "https://esora.one/tools/micopi",
+  );
+}
 const projectIndex = await (await get("/projects")).text();
-assert.doesNotMatch(projectIndex, /\/projects\/micopi#(dev|prod|releases)/);
+assert.ok(projectIndex.includes('href="https://esora.one/tools/micopi"'));
+assert.ok(projectIndex.includes('href="https://github.com/kiochan/MiCoPi"'));
+assert.doesNotMatch(
+  projectIndex,
+  /href="\/projects\/micopi[?#"]|\/downloads\/micopi\//,
+);
+for (const path of ["/sitemap.xml", "/llms.txt"]) {
+  const directory = await (await get(path)).text();
+  assert.ok(!directory.includes("https://kiochan.one/projects/micopi"), path);
+}
 assert.equal(
   (await (await get("/api/releases/panel-tools/dev")).json()).revision,
   secondRevision,

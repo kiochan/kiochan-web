@@ -4,6 +4,7 @@ import {
   cosplayObservation,
   meowRide,
   meowRidePath,
+  micopi,
   observationViews,
   projectCatalog,
   publicSections,
@@ -50,6 +51,12 @@ export const quickLinks: QuickLink[] = [
     path,
     keywords: title,
   })),
+  {
+    name: micopi.name,
+    path: micopi.website,
+    section: publicSections.projects.name,
+    keywords: `${micopi.summary} ${micopi.keywords}`,
+  },
   ...projectCatalog.map(({ slug, name, category, stack, searchTitle }) => ({
     name,
     path: `/projects/${slug}`,

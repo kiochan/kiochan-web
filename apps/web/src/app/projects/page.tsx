@@ -42,28 +42,7 @@ export default async function ProjectsPage() {
             <MiCoPiFeature />
           </div>
           {projects.map(({ slug, editorial, name, summary, releases }) => {
-            if (slug === micopi.slug) {
-              return (
-                releases.length > 0 && (
-                  <div
-                    key={slug}
-                    className="flex flex-wrap gap-3 md:col-span-2"
-                  >
-                    {releases.map((release) => (
-                      <PageLink
-                        key={release.channel}
-                        href={`${projectPath(slug)}#${release.channel}`}
-                        prefetch={false}
-                        className="rounded-full border border-edge px-4 py-2 text-sm text-brand text-link"
-                      >
-                        {release.channel === "prod" ? "Prod" : "Dev"} · v
-                        {release.metadata.version}
-                      </PageLink>
-                    ))}
-                  </div>
-                )
-              );
-            }
+            if (slug === micopi.slug) return null;
             return (
               <article
                 key={slug}

@@ -1,5 +1,5 @@
 import "server-only";
-import { projectCatalog } from "@/content/site";
+import { micopi, projectCatalog } from "@/content/site";
 import {
   channels,
   listReleaseGroups,
@@ -25,6 +25,8 @@ export async function listProjects() {
   const releasesBySlug = new Map(
     groups.map(({ slug, releases }) => [slug, releases]),
   );
+  // Esora presents MiCoPi builds. The portfolio only publishes the author's note.
+  releasesBySlug.delete(micopi.slug);
   const slugs = new Set([
     ...projectCatalog.map(({ slug }) => slug),
     ...releasesBySlug.keys(),
@@ -35,6 +37,7 @@ export async function listProjects() {
 }
 
 export async function readProject(slug: string) {
+  if (slug === micopi.slug) return projectDetails(slug, []);
   const releases = (
     await Promise.all(
       channels.map((channel) => readPublishedRelease(slug, channel)),

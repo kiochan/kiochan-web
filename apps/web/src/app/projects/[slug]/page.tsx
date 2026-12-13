@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Localized } from "@/components/language-provider";
-import { MiCoPiShowcase } from "@/components/micopi-showcase";
+import { MiCoPiProfile } from "@/components/micopi-profile";
 import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ProjectReleases } from "@/components/project-releases";
 import { ArrowIcon } from "@/components/site-shell";
@@ -60,10 +60,11 @@ export default async function ProjectPage({ params }: Props) {
             url,
             name: project.name,
             description: project.summary,
-            ...(editorial && { sameAs: editorial.repository }),
-            ...(slug === micopi.slug && {
-              screenshot: publicUrl(micopi.screenshot.url),
-              operatingSystem: "Windows 10 and 11 (x64)",
+            ...(editorial && {
+              sameAs:
+                editorial.slug === micopi.slug
+                  ? [editorial.website, editorial.repository]
+                  : editorial.repository,
             }),
             ...(releases.length > 0 && {
               workExample: releases.map((release) => ({
@@ -90,8 +91,8 @@ export default async function ProjectPage({ params }: Props) {
         parents={[publicSections.projects]}
         current={{ name: project.name, path }}
       />
-      {slug === micopi.slug ? (
-        <MiCoPiShowcase releases={releases} />
+      {editorial?.slug === micopi.slug ? (
+        <MiCoPiProfile />
       ) : (
         <article>
           <header className="max-w-3xl">
@@ -158,7 +159,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </article>
       )}
-      <ProjectReleases releases={releases} />
+      {slug !== micopi.slug && <ProjectReleases releases={releases} />}
     </div>
   );
 }

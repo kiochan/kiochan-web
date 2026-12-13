@@ -1026,7 +1026,7 @@ async function verify() {
     ["/lab/breakout", "Read the game engine source"],
     ["/lab/snake", "Read the game engine source"],
     ["/projects", "MiCoPi"],
-    ["/projects/micopi", "A painting studio for anime and manga."],
+    ["/projects/micopi", "Why I’m building MiCoPi"],
     ["/releases", "Panel Tools"],
     [
       "/projects/panel-tools",
@@ -1492,11 +1492,33 @@ async function verify() {
       }
       if (path === "/projects") {
         assert.ok(main.includes('href="/projects/micopi"'));
+        assert.doesNotMatch(
+          main,
+          /href="\/projects\/micopi#(dev|prod|releases)"/,
+        );
       }
       if (path === "/projects/micopi") {
         assert.ok(main.includes(content));
-        assert.ok(main.includes('href="https://esora.one/tools/micopi"'));
-        assert.ok(main.includes('id="releases"'));
+        const note = main.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1];
+        assert.ok(note?.includes("Mind · Color · Pixel"));
+        assert.ok(
+          note.includes("I believe technology should make drawing easier."),
+        );
+        const links = [...note.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(
+          ([, href]) => href,
+        );
+        assert.deepEqual(links, [
+          "https://esora.one/tools/micopi",
+          "https://github.com/kiochan/MiCoPi",
+        ]);
+        assert.doesNotMatch(main, /id="releases"|\/downloads\/micopi\/|<img\b/);
+        const app = structuredData(body).find(
+          (node) => node["@type"] === "SoftwareApplication",
+        );
+        assert.deepEqual(app?.sameAs, links);
+        assert.equal(app.softwareVersion, undefined);
+        assert.equal(app.workExample, undefined);
+        assert.equal(app.downloadUrl, undefined);
       }
       if (path === cosplayObservation.path) {
         assert.ok(main.includes(content));

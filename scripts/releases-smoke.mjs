@@ -188,18 +188,25 @@ for (const channel of ["dev", "prod"]) {
   assert.equal(publication.status, 0, publication.stderr);
 }
 for (const channel of ["dev", "prod"]) {
+  const metadata = await get(`/api/releases/micopi/${channel}`);
+  assert.equal(metadata.status, 200);
+  assert.equal((await metadata.json()).revision, micopiRevision);
   const address = `/downloads/micopi/${channel}/windows-x64`;
   const response = await get(address);
   assert.equal(response.status, 200);
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), micopi.data);
 }
 const micopiPage = await (await get("/projects/micopi")).text();
-assert.ok(micopiPage.includes(micopiRevision));
+assert.ok(!micopiPage.includes(micopiRevision));
+assert.ok(micopiPage.includes("Why I’m building MiCoPi"));
 assert.ok(micopiPage.includes('href="https://esora.one/tools/micopi"'));
-assert.match(
+assert.ok(micopiPage.includes('href="https://github.com/kiochan/MiCoPi"'));
+assert.doesNotMatch(
   micopiPage,
-  /href="\/downloads\/micopi\/prod\/windows-x64"[^>]*>Download for Windows/,
+  /id="releases"|\/downloads\/micopi\/|\/projects\/micopi#(dev|prod)/,
 );
+const projectIndex = await (await get("/projects")).text();
+assert.doesNotMatch(projectIndex, /\/projects\/micopi#(dev|prod|releases)/);
 assert.equal(
   (await (await get("/api/releases/panel-tools/dev")).json()).revision,
   secondRevision,

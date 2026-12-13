@@ -5746,19 +5746,20 @@ export const runActions = {
 export const micopi = {
   slug: "micopi",
   name: "MiCoPi",
-  searchTitle: "MiCoPi · Anime & Manga Drawing App for Windows",
+  fullName: "Mind · Color · Pixel",
+  searchTitle: "Why I’m building MiCoPi",
   category: "Drawing & illustration",
-  tagline: "A painting studio for anime and manga.",
   summary:
-    "A native Rust painting app with pressure-sensitive brushes, a flexible workspace, and tools for illustration and replay.",
+    "MiCoPi is an open-source painting app for illustrators. I want to make repetitive work easier and leave creative decisions in the artist’s hands.",
   repository: "https://github.com/kiochan/MiCoPi",
   website: "https://esora.one/tools/micopi",
-  guide: "https://github.com/kiochan/MiCoPi/blob/main/docs/user-guide.md",
+  philosophy: [
+    "A slight lift of an eyebrow can change the whole expression on a character’s face. The artist decides where the line begins, how it curves and where it ends.",
+    "I believe technology should make drawing easier. I’m building MiCoPi to take care of the repetitive work so artists have more time to observe, experiment and draw in their own way.",
+  ],
   stack: ["Rust", "egui", "Windows x64"],
   status: "Early development",
   compatibility: "Windows 10 and 11, x64. Pen input uses Windows Ink.",
-  setup:
-    "Extract the entire ZIP and launch MiCoPi.exe from the extracted folder.",
   screenshotAlt:
     "MiCoPi’s warm workbench with a landscape on the canvas, brush controls and a docked layer panel.",
   screenshot: {
@@ -5766,20 +5767,6 @@ export const micopi = {
     width: 1700,
     height: 1150,
   },
-  features: [
-    {
-      title: "Draw with pressure",
-      text: "Tune pressure curves, stabilization and brush presets for inking and painting.",
-    },
-    {
-      title: "Make the workspace yours",
-      text: "Dock, tab or float panels to arrange your tools, colors and layers around the canvas.",
-    },
-    {
-      title: "Replay the drawing process",
-      text: "Review recorded strokes and edits, or export a sequence of PNG frames for a time-lapse.",
-    },
-  ],
 } as const;
 
 export const projectCatalog = [
@@ -6257,80 +6244,35 @@ export const translations: Record<
     ja: "開発初期",
     de: "Frühe Entwicklung",
   },
-  "MiCoPi on Esora": {
+  "Official website": {
     zh: "MiCoPi 官网",
     ja: "MiCoPi 公式サイト",
-    de: "MiCoPi bei Esora",
+    de: "Offizielle Website",
   },
   [micopi.summary]: {
-    zh: "基于 Rust 的原生绘画软件，提供压感画笔、可灵活布局的工作区，以及插画和绘画回放工具。",
-    ja: "筆圧ブラシ、柔軟な作業環境、イラスト制作とリプレイの機能を備えた Rust 製のネイティブ描画アプリです。",
-    de: "Eine native Rust-Zeichenanwendung mit druckempfindlichen Pinseln, flexiblem Arbeitsbereich und Werkzeugen für Illustration und Wiedergabe.",
+    zh: "MiCoPi 是一款为插画师开发的开源绘画软件。我希望用它简化重复操作，把创作的决定权留给画画的人。",
+    ja: "MiCoPi はイラストを描く人のためのオープンソースのペイントソフトです。繰り返し作業の手間を減らし、表現の選択は描く人に委ねたいと考えています。",
+    de: "MiCoPi ist ein quelloffenes Malprogramm für Illustration. Ich möchte Routinearbeiten erleichtern und die kreativen Entscheidungen den Menschen überlassen, die zeichnen.",
   },
   [micopi.compatibility]: {
     zh: "支持 Windows 10 和 11（x64），通过 Windows Ink 接收数位笔输入。",
     ja: "Windows 10・11（x64）対応。ペン入力には Windows Ink を使用します。",
     de: "Windows 10 und 11 (x64). Die Stifteingabe nutzt Windows Ink.",
   },
-  [micopi.tagline]: {
-    zh: "面向动漫与漫画创作的绘画工作室。",
-    ja: "アニメやマンガのためのペイントスタジオ。",
-    de: "Ein Zeichenstudio für Anime und Manga.",
+  [micopi.searchTitle]: {
+    zh: "我为什么做 MiCoPi",
+    ja: "MiCoPi をつくる理由",
+    de: "Warum ich MiCoPi entwickle",
   },
-  [micopi.setup]: {
-    zh: "完整解压 ZIP，在解压后的文件夹中运行 MiCoPi.exe。",
-    ja: "ZIP 全体を展開し、展開先のフォルダーから MiCoPi.exe を起動してください。",
-    de: "Entpacke die gesamte ZIP-Datei und starte MiCoPi.exe im entpackten Ordner.",
+  [micopi.philosophy[0]]: {
+    zh: "眉梢的一笔稍稍抬高，画里的人就有了不同的神情。在哪里落笔，线条怎么转，又在哪里停下，这些选择都该留给画画的人。",
+    ja: "眉尻をほんの少し上げるだけで、キャラクターの表情はがらりと変わります。どこから描き始め、どんなカーブを描き、どこで筆を止めるか。それを決めるのは、絵を描く人です。",
+    de: "Schon eine leicht angehobene Augenbraue kann den ganzen Gesichtsausdruck einer Figur verändern. Wer zeichnet, entscheidet, wo die Linie ansetzt, wie sie sich biegt und wo sie endet.",
   },
-  [micopi.features[0].title]: {
-    zh: "用压感绘画",
-    ja: "筆圧を活かして描く",
-    de: "Mit Stiftdruck zeichnen",
-  },
-  [micopi.features[0].text]: {
-    zh: "调整压感曲线、防抖与画笔预设，用于勾线和上色。",
-    ja: "線画や彩色に合わせて筆圧カーブ、手ブレ補正、ブラシプリセットを調整できます。",
-    de: "Passe Druckkurven, Stabilisierung und Pinselvorgaben für Tusche und Farbe an.",
-  },
-  [micopi.features[1].title]: {
-    zh: "按自己的习惯布置工作区",
-    ja: "作業環境を自分好みに",
-    de: "Den Arbeitsbereich anpassen",
-  },
-  [micopi.features[1].text]: {
-    zh: "停靠、合并或浮动面板，将工具、颜色和图层布置在画布周围。",
-    ja: "パネルをドッキング、タブ化、またはフロートさせ、ツール、色、レイヤーをキャンバスの周りに配置できます。",
-    de: "Ordne Werkzeuge, Farben und Ebenen als angedockte, gruppierte oder frei schwebende Panels um die Leinwand an.",
-  },
-  [micopi.features[2].title]: {
-    zh: "回放绘画过程",
-    ja: "描画の過程を再生",
-    de: "Den Zeichenprozess wiedergeben",
-  },
-  [micopi.features[2].text]: {
-    zh: "查看已记录的笔触和编辑操作，或导出 PNG 帧序列以制作延时视频。",
-    ja: "記録したストロークや編集を確認したり、タイムラプス用の PNG 連番を書き出したりできます。",
-    de: "Sieh dir aufgezeichnete Striche und Bearbeitungen an oder exportiere eine PNG-Bildfolge für einen Zeitraffer.",
-  },
-  "Get started": {
-    zh: "开始使用",
-    ja: "使い始める",
-    de: "Erste Schritte",
-  },
-  "Read the user guide": {
-    zh: "阅读使用指南",
-    ja: "ユーザーガイドを読む",
-    de: "Benutzerhandbuch lesen",
-  },
-  "Download for Windows": {
-    zh: "下载 Windows 版",
-    ja: "Windows 版をダウンロード",
-    de: "Für Windows herunterladen",
-  },
-  "Download development build": {
-    zh: "下载开发版",
-    ja: "開発版をダウンロード",
-    de: "Entwicklungsversion herunterladen",
+  [micopi.philosophy[1]]: {
+    zh: "我相信，技术应该让创作更轻松。我做 MiCoPi，是希望把重复的操作交给软件，让画师有更多时间去观察、尝试，画出自己想画的样子。",
+    ja: "技術の力で、絵を描くことをもっと気楽にしたい。繰り返しの作業はソフトに任せて、じっくり観察したり、いろいろ試したり、自分らしく描いたりする時間を増やせるように、MiCoPi をつくっています。",
+    de: "Ich finde, Technik sollte das Zeichnen leichter machen. Deshalb entwickle ich MiCoPi. Die Software soll wiederkehrende Aufgaben übernehmen, damit mehr Zeit bleibt, genau hinzusehen, Neues auszuprobieren und den eigenen Strich zu finden.",
   },
   "Bring Photoshop panels close to your pointer with configurable shortcuts, panel mirroring, and real-window recall.":
     {

@@ -27,6 +27,10 @@ const meowRideAnnouncements = {
     date: "2026-07-09",
     url: "https://openai.com/index/gpt-5-6/",
   },
+  geminiHelium: {
+    date: "2026-12-18",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  },
   gemini4Neon: {
     date: "2026-11-18",
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
@@ -62,7 +66,7 @@ export const meowRide = {
     "Make me a cute webpage using SVG that shows a catgirl riding a bicycle.",
   providers: ["OpenAI", "Google", "Anthropic"],
   tiers: ["Flagship", "Balanced", "Lightweight"],
-  efforts: ["Medium", "Max", "Ultra"],
+  efforts: ["Medium", "Extra High", "Max", "Ultra"],
   interactions: [
     "Pause",
     "Speed control",
@@ -71,6 +75,53 @@ export const meowRide = {
     "SVG export",
   ],
   models: [
+    {
+      slug: "gemini-helium-extra-high",
+      legacySlug: "gemini-helium",
+      name: "Gemini Helium Extra High",
+      tier: "Lightweight",
+      effort: "Extra High",
+      announcement: meowRideAnnouncements.geminiHelium,
+      provider: "Google",
+      tool: "Google Antigravity",
+      asset: "meow-ride-originals/gemini-helium/index",
+      sourceArchive: "meow-ride-originals/gemini-helium/catgirl-bicycle.zip",
+      description:
+        "A chestnut-haired catgirl rides a mint bicycle through a layered landscape with a kitten peeking out of her basket.",
+      imageAlt:
+        "Chestnut-haired catgirl in a coral scarf riding a mint bicycle with a kitten in the basket",
+      highlights: "Ring the bell from the handlebars or tap the rider",
+      controls: {
+        Pause: true,
+        "Speed control": "0.4–2.4× slider",
+        Sound: "Bell",
+        "Scene themes": "Spring, sunset, starlight",
+        "SVG export": null,
+      },
+    },
+    {
+      slug: "gemini-neon-extra-high",
+      legacySlug: "gemini4-neon-extra-high",
+      name: "Gemini Neon Extra High",
+      tier: "Balanced",
+      effort: "Extra High",
+      announcement: meowRideAnnouncements.gemini4Neon,
+      provider: "Google",
+      tool: "Google Antigravity",
+      asset: "meow-ride-originals/gemini4-neon-extra-high/index",
+      description:
+        "Sakura Breeze follows a catgirl on a mint bicycle past cherry blossoms with a kitten in the basket.",
+      imageAlt:
+        "Catgirl riding a mint bicycle with a kitten in the front basket beneath cherry blossoms",
+      highlights: "Pet the rider or the kitten for hearts and chimes",
+      controls: {
+        Pause: true,
+        "Speed control": "1 / 2.15×",
+        Sound: "Bell and chimes",
+        "Scene themes": "Morning, sunset, twilight",
+        "SVG export": null,
+      },
+    },
     {
       slug: "gpt-6-3-astra-ultra",
       legacySlug: "astra-63-ultra",
@@ -7558,6 +7609,48 @@ export const translations: Record<
     },
   Bell: { zh: "车铃", ja: "ベル", de: "Klingel" },
   Music: { zh: "音乐", ja: "音楽", de: "Musik" },
+  "A chestnut-haired catgirl rides a mint bicycle through a layered landscape with a kitten peeking out of her basket.":
+    {
+      zh: "栗发猫娘骑着薄荷绿自行车穿过层层景色，一只小猫从车篮里探出头。",
+      ja: "栗色の髪の猫耳の女の子がミント色の自転車で奥行きのある風景を走り、前かごから子猫が顔をのぞかせます。",
+      de: "Ein kastanienbraunhaariges Katzenmädchen fährt auf einem mintgrünen Fahrrad durch eine Landschaft mit mehreren Tiefenebenen. Ein Kätzchen schaut aus dem Korb.",
+    },
+  "Ring the bell from the handlebars or tap the rider": {
+    zh: "点击车把上的铃铛或骑车的猫娘即可响铃",
+    ja: "ハンドルのベルや女の子をタップしてベルを鳴らす",
+    de: "Die Klingel am Lenker oder die Fahrerin antippen",
+  },
+  "0.4–2.4× slider": {
+    zh: "0.4–2.4 倍速滑块",
+    ja: "0.4〜2.4倍速スライダー",
+    de: "Regler für 0,4- bis 2,4-fache Geschwindigkeit",
+  },
+  "Spring, sunset, starlight": {
+    zh: "春日、日落、星夜",
+    ja: "春・日没・星明かり",
+    de: "Frühling, Sonnenuntergang, Sternenlicht",
+  },
+  "Sakura Breeze follows a catgirl on a mint bicycle past cherry blossoms with a kitten in the basket.":
+    {
+      zh: "《樱花微风》里，猫娘骑着薄荷绿自行车经过盛开的樱花，车篮里坐着一只小猫。",
+      ja: "『桜のそよ風』では、猫耳の女の子が前かごに子猫を乗せ、ミント色の自転車で桜並木を走ります。",
+      de: "In Sakura Breeze fährt ein Katzenmädchen auf einem mintgrünen Fahrrad an Kirschblüten vorbei. Im Korb sitzt ein Kätzchen.",
+    },
+  "Pet the rider or the kitten for hearts and chimes": {
+    zh: "摸摸骑车的猫娘或篮里的小猫，会冒出爱心并响起铃音",
+    ja: "女の子や子猫をなでると、ハートが浮かび、チャイムが鳴る",
+    de: "Fahrerin oder Kätzchen streicheln, um Herzen und Klänge auszulösen",
+  },
+  "Bell and chimes": {
+    zh: "车铃和铃音",
+    ja: "ベルとチャイム",
+    de: "Fahrradklingel und Glockenklänge",
+  },
+  "Morning, sunset, twilight": {
+    zh: "清晨、日落、暮色",
+    ja: "朝・日没・薄暮",
+    de: "Morgen, Sonnenuntergang, Dämmerung",
+  },
   "Bell and music": {
     zh: "车铃、音乐",
     ja: "ベル・音楽",

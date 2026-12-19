@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakura Breeze — Catgirl Bicycle Ride</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #fff5f7;
+      --bg-outer-2: #eef8ff;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 198, 211, 0.72);
+      --ink: #5a3c42;
+      --ink-soft: #8d6870;
+      --accent: #ff7a96;
+      --accent-soft: #ffe6ee;
+      --mint: #5ec4b4;
+      --shadow: 0 22px 55px rgba(145, 92, 108, 0.16);
+    }
+
+    body[data-theme="sunset"] {
+      --bg-outer: #fff0e6;
+      --bg-outer-2: #ffe2ec;
+      --card-bg: rgba(255, 250, 246, 0.89);
+      --card-border: rgba(255, 182, 152, 0.72);
+      --ink: #5b3634;
+      --ink-soft: #96645e;
+      --accent: #ff7c5c;
+      --accent-soft: #ffebe3;
+    }
+
+    body[data-theme="twilight"] {
+      --bg-outer: #1d1936;
+      --bg-outer-2: #2d2450;
+      --card-bg: rgba(39, 34, 68, 0.88);
+      --card-border: rgba(162, 146, 232, 0.38);
+      --ink: #f7ebff;
+      --ink-soft: #c5b6df;
+      --accent: #ff9ec4;
+      --accent-soft: rgba(255, 158, 196, 0.16);
+      --shadow: 0 24px 60px rgba(9, 6, 24, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 18%, var(--bg-outer-2) 0%, transparent 45%),
+        radial-gradient(circle at 86% 84%, var(--accent-soft) 0%, transparent 48%),
+        linear-gradient(145deg, var(--bg-outer), var(--bg-outer-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      transition: background 0.8s ease, color 0.5s ease;
+    }
+
+    .stage-card {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      padding: 20px 22px 18px;
+      transition: background 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #ffb6c9, #ff7e9d);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(255, 122, 150, 0.3);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Fredoka', 'Quicksand', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .hint-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--accent-soft);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+    }
+
+    .scene-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--card-border);
+      background: #c6eeff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      user-select: none;
+    }
+
+    svg#scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .clickable {
+      cursor: pointer;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      padding: 0 2px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--accent-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      gap: 3px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .seg-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-soft);
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: #5a3c42;
+      box-shadow: 0 3px 10px rgba(90, 60, 66, 0.12);
+    }
+
+    body[data-theme="twilight"] .seg-btn.active {
+      background: #ff9ec4;
+      color: #291c3e;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #5a3c42;
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 4px 12px rgba(90, 60, 66, 0.08);
+    }
+
+    body[data-theme="twilight"] .action-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f7ebff;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(255, 122, 150, 0.22);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #ff8ba7, #ff6c8d);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .action-btn.zoom-active {
+      background: linear-gradient(135deg, #5ccdb9, #3bb09c);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .stage-card {
+        padding: 14px;
+        border-radius: 22px;
+      }
+      .hint-pill {
+        display: none;
+      }
+      .controls {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body data-theme="morning">
+  <main class="stage-card">
+    <header class="header-bar">
+      <div class="title-group">
+        <div class="title-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="9" r="2.2" fill="#fff"/>
+            <circle cx="16" cy="9" r="2.2" fill="#fff"/>
+            <circle cx="5.2" cy="13.2" r="1.9" fill="#fff"/>
+            <circle cx="18.8" cy="13.2" r="1.9" fill="#fff"/>
+            <path d="M12 11.4c-2.6 0-4.7 1.8-4.7 4.1 0 1.7 1.3 2.9 3 2.9.8 0 1.2-.3 1.7-.3s.9.3 1.7.3c1.7 0 3-1.2 3-2.9 0-2.3-2.1-4.1-4.7-4.1z" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Sakura Breeze</h1>
+          <p class="subtitle">A cozy Sunday ride with Mochi &amp; her basket kitten</p>
+        </div>
+      </div>
+      <div class="hint-pill">Click Mochi, the kitten, or press Space to ring!</div>
+    </header>
+
+    <section class="scene-frame" aria-label="Animated SVG illustration of a cute catgirl riding a mint cruiser bicycle with a tiny kitten in the basket">
+      <svg id="scene" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <!-- Sky Gradients -->
+          <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="sky-stop-1" offset="0%" stop-color="#96dcff"/>
+            <stop id="sky-stop-2" offset="56%" stop-color="#d8f2ff"/>
+            <stop id="sky-stop-3" offset="100%" stop-color="#fff4df"/>
+          </linearGradient>
+
+          <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+            <stop id="sun-glow-1" offset="0%" stop-color="#fff9cf" stop-opacity="0.95"/>
+            <stop id="sun-glow-2" offset="45%" stop-color="#ffe79e" stop-opacity="0.38"/>
+            <stop id="sun-glow-3" offset="100%" stop-color="#ffe79e" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Scenery Gradients -->
+          <linearGradient id="far-hill-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="far-hill-1" offset="0%" stop-color="#bae3d0"/>
+            <stop id="far-hill-2" offset="100%" stop-color="#96cfb6"/>
+          </linearGradient>
+
+          <linearGradient id="mid-hill-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="mid-hill-1" offset="0%" stop-color="#9ddba6"/>
+            <stop id="mid-hill-2" offset="100%" stop-color="#76be88"/>
+          </linearGradient>
+
+          <linearGradient id="road-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="road-1" offset="0%" stop-color="#f4e8e0"/>
+            <stop id="road-2" offset="100%" stop-color="#e2d0c7"/>
+          </linearGradient>
+
+          <linearGradient id="grass-fg-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="grass-fg-1" offset="0%" stop-color="#89d18e"/>
+            <stop id="grass-fg-2" offset="100%" stop-color="#60ab6b"/>
+          </linearGradient>
+
+          <!-- Catgirl & Bike Gradients -->
+          <linearGradient id="hair-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#e8a478"/>
+            <stop offset="52%" stop-color="#cc7e54"/>
+            <stop offset="100%" stop-color="#a75b3b"/>
+          </linearGradient>
+
+          <linearGradient id="hair-back-grad" x1="0.8" y1="0" x2="0.1" y2="1">
+            <stop offset="0%" stop-color="#c3744c"/>
+            <stop offset="100%" stop-color="#924b30"/>
+          </linearGradient>
+
+          <linearGradient id="tail-grad" x1="1" y1="0.8" x2="0" y2="0.1">
+            <stop offset="0%" stop-color="#a85b3b"/>
+            <stop offset="65%" stop-color="#d2855a"/>
+            <stop offset="100%" stop-color="#e39c70"/>
+          </linearGradient>
+
+          <linearGradient id="skin-grad" x1="0.3" y1="0" x2="0.7" y2="1">
+            <stop offset="0%" stop-color="#fff4ea"/>
+            <stop offset="100%" stop-color="#fde2d1"/>
+          </linearGradient>
+
+          <linearGradient id="skin-far-grad" x1="0.3" y1="0" x2="0.7" y2="1">
+            <stop offset="0%" stop-color="#f2d2bf"/>
+            <stop offset="100%" stop-color="#e4b9a4"/>
+          </linearGradient>
+
+          <linearGradient id="iris-grad" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#1b6b6c"/>
+            <stop offset="44%" stop-color="#2faaa0"/>
+            <stop offset="100%" stop-color="#95fae3"/>
+          </linearGradient>
+
+          <linearGradient id="skirt-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5869a1"/>
+            <stop offset="100%" stop-color="#3c4979"/>
+          </linearGradient>
+
+          <linearGradient id="blouse-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fffefa"/>
+            <stop offset="100%" stop-color="#f6ebe2"/>
+          </linearGradient>
+
+          <linearGradient id="scarf-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff94aa"/>
+            <stop offset="100%" stop-color="#f35e7f"/>
+          </linearGradient>
+
+          <linearGradient id="bike-mint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7fe3d1"/>
+            <stop offset="55%" stop-color="#5cc4b2"/>
+            <stop offset="100%" stop-color="#419d8f"/>
+          </linearGradient>
+
+          <linearGradient id="basket-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#eec387"/>
+            <stop offset="100%" stop-color="#c99153"/>
+          </linearGradient>
+
+          <linearGradient id="saddle-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#bf7e54"/>
+            <stop offset="100%" stop-color="#8c5434"/>
+          </linearGradient>
+
+          <linearGradient id="shoe-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f76580"/>
+            <stop offset="100%" stop-color="#c93e59"/>
+          </linearGradient>
+
+          <linearGradient id="headlight-cone" x1="0" y1="0.5" x2="1" y2="0.5">
+            <stop offset="0%" stop-color="#fff4b3" stop-opacity="0.68"/>
+            <stop offset="50%" stop-color="#ffea99" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#ffea99" stop-opacity="0"/>
+          </linearGradient>
+
+          <linearGradient id="sakura-canopy" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffe1ea"/>
+            <stop offset="58%" stop-color="#ffbad0"/>
+            <stop offset="100%" stop-color="#f195b1"/>
+          </linearGradient>
+
+          <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <clipPath id="scene-clip">
+            <rect x="0" y="0" width="960" height="600"/>
+          </clipPath>
+        </defs>
+
+        <g clip-path="url(#scene-clip)">
+          <!-- 1. SKY LAYER -->
+          <rect x="0" y="0" width="960" height="600" fill="url(#sky-grad)"/>
+
+          <!-- Twilight Stars -->
+          <g id="stars-layer" opacity="0"></g>
+
+          <!-- Sun / Crescent Moon -->
+          <g id="celestial-body" transform="translate(790, 108)">
+            <circle cx="0" cy="0" r="108" fill="url(#sun-glow)"/>
+            <circle id="sun-disc" cx="0" cy="0" r="40" fill="#fff6c7"/>
+            <path id="moon-crescent" d="M 10,-36 A 36,36 0 1,0 32,20 A 28,28 0 1,1 10,-36 Z" fill="#fff8d6" opacity="0" filter="url(#soft-glow)"/>
+          </g>
+
+          <!-- 2. CLOUDS LAYER -->
+          <g id="clouds-layer"></g>
+
+          <!-- 3. FAR HILLS & COZY TOWN -->
+          <g id="far-hills-layer"></g>
+
+          <!-- 4. MIDGROUND SAKURA TREES & FENCE -->
+          <g id="mid-scenery-layer"></g>
+
+          <!-- 5. ROAD & BIKE PATH -->
+          <g id="road-layer">
+            <rect x="0" y="424" width="960" height="22" fill="#89cf8e" id="road-verge"/>
+            <rect x="0" y="440" width="960" height="7" fill="#fff8f2" opacity="0.9"/>
+            <rect x="0" y="447" width="960" height="92" fill="url(#road-grad)"/>
+            <line x1="0" y1="454" x2="960" y2="454" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+            <line x1="0" y1="531" x2="960" y2="531" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+            <g id="road-dashes"></g>
+            <!-- Fallen petals gently scrolling on the bike path -->
+            <g id="road-petals"></g>
+            <!-- Foreground grass strip -->
+            <path d="M 0,536 Q 240,530 480,537 T 960,534 L 960,600 L 0,600 Z" fill="url(#grass-fg-grad)"/>
+          </g>
+
+          <!-- 6. GROUND CONTACT SHADOW -->
+          <ellipse id="bike-shadow" cx="480" cy="494" rx="164" ry="13" fill="#7c5660" opacity="0.24"/>
+
+          <!-- 7. CATGIRL BACK HAIR (Silky flowing S-waves behind neck/shoulders) -->
+          <g id="catgirl-back-hair"></g>
+
+          <!-- 8. CATGIRL FLUFFY TAPERED TAIL -->
+          <g id="catgirl-tail"></g>
+
+          <!-- 9. CATGIRL FAR ARM (Seamless IK reaching to far grip) -->
+          <g id="catgirl-far-arm"></g>
+
+          <!-- 10. CATGIRL FAR LEG + FAR CRANK/PEDAL -->
+          <g id="catgirl-far-leg"></g>
+          <g id="bike-far-crank">
+            <line id="far-crank-arm" x1="462" y1="426" x2="462" y2="451" stroke="#859aa1" stroke-width="5.5" stroke-linecap="round"/>
+            <g id="far-pedal">
+              <rect x="-12" y="-3.5" width="24" height="7" rx="3.5" fill="#6f5858" stroke="#4a3738" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- 11. BICYCLE WHEELS, FENDERS & REAR RACK -->
+          <g id="bike-assembly">
+            <!-- Rear Wheel -->
+            <g id="rear-wheel" transform="translate(355, 420)">
+              <g id="rear-wheel-spin"></g>
+              <circle cx="0" cy="0" r="65" fill="none" stroke="#4c4347" stroke-width="9"/>
+              <circle cx="0" cy="0" r="60" fill="none" stroke="#fff6e8" stroke-width="3.5"/>
+              <circle cx="0" cy="0" r="56.5" fill="none" stroke="#c8d6dc" stroke-width="2.5"/>
+              <circle cx="0" cy="0" r="9.5" fill="#f7fbfc" stroke="#53686f" stroke-width="2"/>
+              <circle cx="0" cy="0" r="4" fill="#ff8da5"/>
+            </g>
+
+            <!-- Front Wheel -->
+            <g id="front-wheel" transform="translate(605, 420)">
+              <g id="front-wheel-spin"></g>
+              <circle cx="0" cy="0" r="65" fill="none" stroke="#4c4347" stroke-width="9"/>
+              <circle cx="0" cy="0" r="60" fill="none" stroke="#fff6e8" stroke-width="3.5"/>
+              <circle cx="0" cy="0" r="56.5" fill="none" stroke="#c8d6dc" stroke-width="2.5"/>
+              <circle cx="0" cy="0" r="9.5" fill="#f7fbfc" stroke="#53686f" stroke-width="2"/>
+              <circle cx="0" cy="0" r="4" fill="#ff8da5"/>
+            </g>
+
+            <!-- Rear Fender -->
+            <path d="M 285,412 A 74,74 0 0,1 426,396" fill="none" stroke="#428e82" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M 286,411 A 74,74 0 0,1 425,395" fill="none" stroke="url(#bike-mint)" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="355" y1="420" x2="294" y2="394" stroke="#b9c8cf" stroke-width="2"/>
+            <line x1="355" y1="420" x2="320" y2="354" stroke="#b9c8cf" stroke-width="2"/>
+            <ellipse cx="288" cy="401" rx="4" ry="6" transform="rotate(-18 288 401)" fill="#ff5e78" stroke="#7d2c3c" stroke-width="1.5"/>
+
+            <!-- Front Fender -->
+            <path d="M 544,376 A 74,74 0 0,1 667,378" fill="none" stroke="#428e82" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M 545,375 A 74,74 0 0,1 666,377" fill="none" stroke="url(#bike-mint)" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="605" y1="420" x2="659" y2="371" stroke="#b9c8cf" stroke-width="2"/>
+
+            <!-- Rear Luggage Rack -->
+            <g stroke="#b7c6ce" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 304,336 L 403,336 L 422,324"/>
+              <line x1="355" y1="420" x2="314" y2="336"/>
+              <line x1="355" y1="420" x2="386" y2="336"/>
+            </g>
+
+            <!-- 12. BICYCLE FRAME & CHAIN -->
+            <path d="M 355,412 L 462,408 M 355,428 L 462,444" stroke="#6f6266" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Outer outline -->
+              <path d="M 355,420 L 462,426" stroke="#367a70" stroke-width="10"/>
+              <path d="M 355,420 L 425,318" stroke="#367a70" stroke-width="8.5"/>
+              <path d="M 462,426 L 420,304" stroke="#367a70" stroke-width="12"/>
+              <path d="M 556,288 L 575,342" stroke="#367a70" stroke-width="13"/>
+              <path d="M 560,302 Q 505,360 444,376" stroke="#367a70" stroke-width="10.5"/>
+              <path d="M 571,330 Q 524,394 462,426" stroke="#367a70" stroke-width="11.5"/>
+              <path d="M 575,342 Q 587,386 605,420" stroke="#367a70" stroke-width="10.5"/>
+
+              <!-- Mint Paint -->
+              <path d="M 355,420 L 462,426" stroke="url(#bike-mint)" stroke-width="6.5"/>
+              <path d="M 355,420 L 425,318" stroke="url(#bike-mint)" stroke-width="5.5"/>
+              <path d="M 462,426 L 420,304" stroke="url(#bike-mint)" stroke-width="8.5"/>
+              <path d="M 556,288 L 575,342" stroke="url(#bike-mint)" stroke-width="9"/>
+              <path d="M 560,302 Q 505,360 444,376" stroke="url(#bike-mint)" stroke-width="7"/>
+              <path d="M 571,330 Q 524,394 462,426" stroke="url(#bike-mint)" stroke-width="8"/>
+              <path d="M 575,342 Q 587,386 605,420" stroke="url(#bike-mint)" stroke-width="7"/>
+
+              <!-- Specular Highlights -->
+              <path d="M 558,300 Q 504,356 446,372" stroke="#c9fff3" stroke-width="2" opacity="0.7"/>
+              <path d="M 458,415 L 423,310" stroke="#c9fff3" stroke-width="2" opacity="0.65"/>
+            </g>
+
+            <!-- Seatpost & Caramel Leather Saddle (peeks neatly under skirt hem!) -->
+            <line x1="420" y1="304" x2="412" y2="287" stroke="#d5e2e7" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M 390,295 L 393,305 M 398,295 L 400,305" stroke="#a6b8c0" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 374,288 C 374,279 394,279 412,282 C 425,285 441,284 441,291 C 441,297 424,299 404,299 C 386,299 374,295 374,288 Z"
+                  fill="url(#saddle-grad)" stroke="#5b3421" stroke-width="2.2"/>
+            <circle cx="383" cy="290" r="1.8" fill="#f7d7a8"/>
+            <circle cx="391" cy="292" r="1.8" fill="#f7d7a8"/>
+
+            <!-- Stem & Swept-back Cruiser Handlebars -->
+            <path d="M 548,260 Q 556,251 545,254" fill="none" stroke="#99acb4" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 552,253 L 542,255" stroke="#99603d" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M 556,288 L 547,258" fill="none" stroke="#cfdce2" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M 556,288 L 547,258" fill="none" stroke="#697d85" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+            <path d="M 547,258 Q 541,253 522,264" fill="none" stroke="#dbe7ec" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M 534,258 L 520,265" stroke="#a96841" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 534,258 L 520,265" stroke="#5b3421" stroke-width="9.5" stroke-linecap="round" opacity="0.22"/>
+
+            <!-- Interactive Chrome Bicycle Bell -->
+            <g id="bike-bell" class="clickable" transform="translate(539, 248)">
+              <rect x="-4" y="3" width="8" height="4" rx="1.5" fill="#7c8f97"/>
+              <path d="M -8,4 A 8,7.5 0 0,1 8,4 Z" fill="#ffe98f" stroke="#7d5e28" stroke-width="1.8"/>
+              <path d="M -4,-0.5 A 5,4 0 0,1 3,-1.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="0" cy="-4" r="2" fill="#ff7a96"/>
+            </g>
+
+            <!-- Front Wicker Basket Support Struts -->
+            <line x1="605" y1="420" x2="612" y2="331" stroke="#b9c8cf" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="560" y1="300" x2="584" y2="300" stroke="#9fb3bc" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- FRONT WICKER BASKET + TINY PEEKING KITTEN -->
+            <g id="front-basket-group">
+              <path d="M 578,272 L 646,272 L 638,327 L 584,327 Z" fill="#9c6838" stroke="#633f1f" stroke-width="2"/>
+
+              <!-- Cute Flowers tucked in basket -->
+              <g transform="translate(589, 267)">
+                <path d="M 0,12 Q -6,0 -10,-6 M 4,12 Q 2,2 4,-7" stroke="#5da86a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(-10, -7)">
+                  <circle cx="0" cy="-4" r="4" fill="#ffb8cc"/>
+                  <circle cx="4" cy="-1" r="4" fill="#ffc9d8"/>
+                  <circle cx="2.5" cy="3.5" r="4" fill="#ffb8cc"/>
+                  <circle cx="-2.5" cy="3.5" r="4" fill="#ffc9d8"/>
+                  <circle cx="-4" cy="-1" r="4" fill="#ffb8cc"/>
+                  <circle cx="0" cy="0" r="2.2" fill="#ffe17d"/>
+                </g>
+                <g transform="translate(5, -8) scale(0.85)">
+                  <circle cx="0" cy="-4" r="3.4" fill="#ffffff"/>
+                  <circle cx="4" cy="0" r="3.4" fill="#ffffff"/>
+                  <circle cx="0" cy="4" r="3.4" fill="#ffffff"/>
+                  <circle cx="-4" cy="0" r="3.4" fill="#ffffff"/>
+                  <circle cx="0" cy="0" r="2.8" fill="#ffd15c"/>
+                </g>
+              </g>
+
+              <!-- Tiny Adorable Peeking Kitten in Basket -->
+              <g id="basket-kitten" class="clickable" transform="translate(616, 256)">
+                <path d="M -14,-8 L -18,-22 L -4,-14 Z" fill="#fff8ee" stroke="#61423e" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M -14,-11 L -15.5,-18.5 L -7.5,-13.5 Z" fill="#ffbccb"/>
+                <path d="M 14,-8 L 18,-21 L 5,-14 Z" fill="#e6a678" stroke="#61423e" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M 13.5,-11 L 15.5,-18 L 8,-13.5 Z" fill="#ffbccb"/>
+                <ellipse cx="0" cy="0" rx="18" ry="15" fill="#fff8ee" stroke="#61423e" stroke-width="2"/>
+                <path d="M 2,-14.5 C 12,-14 17,-7 17,0 C 11,-2 6,-7 2,-14.5 Z" fill="#e6a678"/>
+                <ellipse cx="-10" cy="5" rx="3.4" ry="2" fill="#ff9bb2" opacity="0.6"/>
+                <ellipse cx="11" cy="5" rx="3.4" ry="2" fill="#ff9bb2" opacity="0.6"/>
+                <g id="kitten-eyes-normal">
+                  <circle cx="-6.5" cy="1" r="2.5" fill="#462d2b"/>
+                  <circle cx="-7.3" cy="0.2" r="0.9" fill="#ffffff"/>
+                  <circle cx="7.5" cy="1" r="2.5" fill="#462d2b"/>
+                  <circle cx="6.7" cy="0.2" r="0.9" fill="#ffffff"/>
+                </g>
+                <g id="kitten-eyes-happy" opacity="0">
+                  <path d="M -9.5,2 Q -6.5,-2 -3.5,2" fill="none" stroke="#462d2b" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M 4.5,2 Q 7.5,-2 10.5,2" fill="none" stroke="#462d2b" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <polygon points="-1.2,4 2.2,4 0.5,5.8" fill="#ff8ba7"/>
+                <path d="M -3,7 Q -1.2,9 0.5,7 Q 2.2,9 4,7" fill="none" stroke="#61423e" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M -11,13 Q 0,18 11,13 L 4,21 L -4,21 Z" fill="#ff7a96" stroke="#61423e" stroke-width="1.6"/>
+              </g>
+
+              <!-- Basket Front Body -->
+              <path d="M 575,272 L 649,272 L 640,329 Q 639,333 634,333 L 588,333 Q 583,333 582,329 Z"
+                    fill="url(#basket-grad)" stroke="#684121" stroke-width="2.2" stroke-linejoin="round"/>
+              <g stroke="#966131" stroke-width="1.5" opacity="0.65">
+                <line x1="578" y1="286" x2="646" y2="286"/>
+                <line x1="580" y1="300" x2="644" y2="300"/>
+                <line x1="581" y1="314" x2="642" y2="314"/>
+                <line x1="594" y1="274" x2="597" y2="332"/>
+                <line x1="612" y1="274" x2="612" y2="332"/>
+                <line x1="630" y1="274" x2="627" y2="332"/>
+              </g>
+              <rect x="571" y="267" width="82" height="9" rx="4.5" fill="#f3cb91" stroke="#684121" stroke-width="2"/>
+              <!-- Kitten's tiny paws resting over basket rim -->
+              <g id="kitten-paws">
+                <ellipse cx="603" cy="272" rx="5.5" ry="4.2" fill="#fff8ee" stroke="#61423e" stroke-width="1.7"/>
+                <line x1="601.5" y1="273" x2="601.5" y2="275.5" stroke="#61423e" stroke-width="1.1"/>
+                <line x1="604.5" y1="273" x2="604.5" y2="275.5" stroke="#61423e" stroke-width="1.1"/>
+                <ellipse cx="629" cy="272" rx="5.5" ry="4.2" fill="#fff8ee" stroke="#61423e" stroke-width="1.7"/>
+                <line x1="627.5" y1="273" x2="627.5" y2="275.5" stroke="#61423e" stroke-width="1.1"/>
+                <line x1="630.5" y1="273" x2="630.5" y2="275.5" stroke="#61423e" stroke-width="1.1"/>
+              </g>
+            </g>
+
+            <!-- Retro Chrome Headlight -->
+            <g id="bike-headlight" transform="translate(651, 314)">
+              <rect x="-8" y="-3" width="8" height="6" rx="2" fill="#9fb2ba"/>
+              <path d="M -2,-9 C 6,-9 11,-5 11,0 C 11,5 6,9 -2,9 Z" fill="#e6f0f4" stroke="#53686f" stroke-width="2"/>
+              <ellipse id="headlight-lens" cx="9.5" cy="0" rx="3.2" ry="7.4" fill="#fff8d6" stroke="#b99c4a" stroke-width="1.5"/>
+            </g>
+
+            <!-- Chain Guard & Chainring -->
+            <g id="bike-chainguard">
+              <path d="M 358,410 L 463,404 A 22,22 0 1,1 463,448 L 395,436 Q 380,430 358,425 Z"
+                    fill="#f8fbfb" stroke="#428e82" stroke-width="2.2"/>
+              <circle cx="462" cy="426" r="17" fill="#77d8c6" stroke="#428e82" stroke-width="2"/>
+              <path d="M 462,431 C 462,431 455,427 455,423.5 C 455,421.5 457,420.5 458.8,420.5 C 460.2,420.5 461.4,421.4 462,422.5 C 462.6,421.4 463.8,420.5 465.2,420.5 C 467,420.5 469,421.5 469,423.5 C 469,427 462,431 462,431 Z"
+                    fill="#fff8f8"/>
+            </g>
+          </g>
+
+          <!-- 13. NEAR CRANK & PEDAL -->
+          <g id="bike-near-crank">
+            <line id="near-crank-arm" x1="462" y1="426" x2="462" y2="401" stroke="#dce7eb" stroke-width="6.5" stroke-linecap="round"/>
+            <line id="near-crank-outline" x1="462" y1="426" x2="462" y2="401" stroke="#5c727a" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+            <circle cx="462" cy="426" r="5" fill="#f7fbfc" stroke="#53686f" stroke-width="1.8"/>
+            <g id="near-pedal">
+              <rect x="-13" y="-3.5" width="26" height="7.5" rx="3.5" fill="#7d5c5a" stroke="#4a3433" stroke-width="1.6"/>
+              <rect x="-6" y="-1.5" width="12" height="3" rx="1.5" fill="#ffd97d"/>
+            </g>
+          </g>
+
+          <!-- 14. CATGIRL NEAR LEG (Seamless IK locked to hip & near pedal) -->
+          <g id="catgirl-near-leg"></g>
+
+          <!-- 15-17. CATGIRL BODY, SKIRT, HEAD & NEAR ARM (Interactive!) -->
+          <g id="catgirl-interactive" class="clickable">
+            <!-- Torso, Pleated Skirt, Sailor Blouse & Silky Fluttering Scarf -->
+            <g id="catgirl-torso-group">
+              <!-- Silky flowing coral scarf ribbons -->
+              <path id="scarf-tail-2" d="M 432,198 C 402,202 380,214 352,216 C 374,225 404,220 430,210 Z"
+                    fill="#ff9bb0" stroke="#7c3342" stroke-width="1.9" stroke-linejoin="round"/>
+              <path id="scarf-tail-1" d="M 434,193 C 398,186 368,200 336,196 C 362,212 396,208 430,205 Z"
+                    fill="url(#scarf-grad)" stroke="#7c3342" stroke-width="2" stroke-linejoin="round"/>
+
+              <!-- Pleated Periwinkle Skirt -->
+              <g id="catgirl-skirt">
+                <path id="skirt-main" d="M 397,246 L 444,245 C 459,263 470,281 471,297 C 456,304 440,300 426,304 C 412,299 396,303 382,294 C 380,279 387,261 397,246 Z"
+                      fill="url(#skirt-grad)" stroke="#31385e" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M 408,251 Q 402,273 398,298 M 423,251 Q 422,276 424,302 M 436,251 Q 444,274 452,299"
+                      fill="none" stroke="#2f375c" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/>
+                <path id="skirt-stripe" d="M 384,288 Q 405,296 426,296 Q 448,295 468,291"
+                      fill="none" stroke="#fff7f4" stroke-width="2.5" stroke-linecap="round" opacity="0.92"/>
+              </g>
+
+              <!-- Sailor Cream Blouse Torso -->
+              <path d="M 426,189 C 438,187 453,190 458,200 C 463,214 455,235 446,249 C 431,252 411,251 396,247 C 403,228 412,204 426,189 Z"
+                    fill="url(#blouse-grad)" stroke="#5b3b3c" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M 401,244 C 410,230 416,214 424,198 L 414,208 C 406,221 401,234 398,245 Z"
+                    fill="#ebd9cf" opacity="0.52"/>
+
+              <!-- Neck tucked cleanly behind sailor collar -->
+              <path d="M 441,164 Q 440,179 439,192 Q 445,198 452,192 Q 452,179 452,164 Z"
+                    fill="url(#skin-grad)" stroke="#5b3b3c" stroke-width="2"/>
+              <path d="M 441.5,167 Q 447,175 451.5,171 L 451.5,164 L 441.5,164 Z" fill="#e5baa7" opacity="0.65"/>
+
+              <!-- Periwinkle Sailor Collar -->
+              <path d="M 427,188 L 455,192 C 454,205 445,213 433,215 L 411,208 C 414,198 420,191 427,188 Z"
+                    fill="#526298" stroke="#31385e" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M 416,205 L 434,211 C 443,209 449,203 451,195"
+                    fill="none" stroke="#fff9f4" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Coral Ribbon Bow at collar front -->
+              <g transform="translate(450, 206)">
+                <path d="M 0,0 L 12,-5 L 13,5 Z" fill="#ff7a96" stroke="#7c3342" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M 0,0 L -8,5 L -5,14 L 2,4 Z" fill="#ff7a96" stroke="#7c3342" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M 1,1 L 11,9 L 6,16 L -1,4 Z" fill="#ff8ea4" stroke="#7c3342" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="0.5" cy="1" r="4" fill="#ff5e80" stroke="#7c3342" stroke-width="1.6"/>
+              </g>
+            </g>
+
+            <!-- CATGIRL HEAD (Refined kawaii 3/4 anime proportions) -->
+            <g id="catgirl-head" transform="translate(457, 136)">
+              <!-- Soft Back-of-head hair behind neck/cheek -->
+              <path d="M -36,-10 C -45,12 -43,35 -31,47 C -19,43 -12,33 -12,18 Z"
+                    fill="url(#hair-back-grad)" stroke="#58342a" stroke-width="2"/>
+
+              <!-- FAR CAT EAR (Softer, fluffier neko proportions!) -->
+              <g id="cat-ear-far" transform="translate(15, -30)">
+                <path d="M -9,5 C -5,-12 5,-27 16,-31 C 21,-18 20,-1 13,10 Z"
+                      fill="url(#hair-grad)" stroke="#58342a" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M -2,3 C 1,-10 8,-20 13.5,-23 C 16,-14 15,-3 9,6 Z"
+                      fill="#ffb4c4"/>
+                <path d="M 2,4 Q 5,-2 9,0 Q 8,4 4,7 Z" fill="#fff2e2"/>
+              </g>
+
+              <!-- KAWAII 3/4 ANIME FACE SHAPE -->
+              <path d="M -35,-9
+                       C -35,-34 -16,-42 4,-41
+                       C 25,-40 37,-25 38,-6
+                       C 38.5,1 39.8,6.5 41.2,10.5
+                       C 41.8,12 40.3,13.2 38.8,13.8
+                       C 39.4,20.5 36.2,27.8 28.5,33
+                       C 21,37.8 11.5,38.4 1.5,35.8
+                       C -15.5,31.5 -35,14 -35,-9 Z"
+                    fill="url(#skin-grad)" stroke="#5b3b3c" stroke-width="2.1" stroke-linejoin="round"/>
+
+              <!-- Soft Rosy Blush with cute white gloss dots -->
+              <g id="catgirl-blush" opacity="0.62">
+                <ellipse cx="-2.5" cy="21" rx="7.2" ry="3.8" fill="#ff8aa8"/>
+                <circle cx="-5.5" cy="20.2" r="1.2" fill="#ffffff" opacity="0.82"/>
+                <line x1="-1.5" y1="22.4" x2="0.4" y2="19.6" stroke="#ff5e84" stroke-width="1.1" stroke-linecap="round"/>
+                <line x1="1.6" y1="22.4" x2="3.5" y2="19.6" stroke="#ff5e84" stroke-width="1.1" stroke-linecap="round"/>
+
+                <ellipse cx="31.5" cy="20" rx="5.2" ry="3.2" fill="#ff8aa8"/>
+                <circle cx="33.2" cy="19.2" r="1.0" fill="#ffffff" opacity="0.82"/>
+              </g>
+
+              <!-- EYES: BIG SPARKLING KAWAII ANIME EYES (Positioned cleanly below bangs!) -->
+              <g id="catgirl-eyes-normal">
+                <!-- Near Eye (viewer left) -->
+                <g transform="translate(6.5, 8.5)">
+                  <ellipse cx="0" cy="0" rx="8.4" ry="9.8" fill="#ffffff"/>
+                  <ellipse cx="0.7" cy="0.6" rx="6.5" ry="8.2" fill="url(#iris-grad)"/>
+                  <path d="M -5.4,-2.2 A 6.5,7.8 0 0,1 6.8,-2.2 L 6.8,0 Q 0.7,2.4 -5.4,0 Z" fill="#185154" opacity="0.62"/>
+                  <ellipse cx="0.9" cy="0.9" rx="3.1" ry="4" fill="#173e44"/>
+                  <!-- Lower aqua glow crescent -->
+                  <path d="M -3.4,5 Q 0.8,8.7 5,5 Q 0.8,7 -3.4,5 Z" fill="#cbfff3" opacity="0.94"/>
+                  <!-- Sparkling catchlights -->
+                  <ellipse cx="-2.2" cy="-3.2" rx="2.7" ry="3.2" fill="#ffffff"/>
+                  <circle cx="3.7" cy="3.8" r="1.5" fill="#ffffff"/>
+                  <circle cx="-3.6" cy="3.2" r="0.9" fill="#ffffff" opacity="0.85"/>
+                  <!-- Expressive curved upper lash -->
+                  <path d="M -9.2,-3.2 C -6,-10.5 5,-10.5 8.8,-3.2" fill="none" stroke="#45272b" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M -9,-3.2 L -11.5,-5.6" stroke="#45272b" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M -4,9.2 Q 1,10.6 5.5,8.6" fill="none" stroke="#764b4f" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M -5.8,-10.8 Q 0.5,-13.4 6.5,-10.4" fill="none" stroke="#8f5d57" stroke-width="1.1" stroke-linecap="round"/>
+                </g>
+
+                <!-- Far Eye (viewer right, clear margin from right cheek!) -->
+                <g transform="translate(27.5, 8.5)">
+                  <ellipse cx="0" cy="0" rx="5.9" ry="9.4" fill="#ffffff"/>
+                  <ellipse cx="0.5" cy="0.6" rx="4.8" ry="7.8" fill="url(#iris-grad)"/>
+                  <path d="M -3.9,-2 A 4.8,7.4 0 0,1 5,-2 L 5,0.2 Q 0.5,2.2 -3.9,0.2 Z" fill="#185154" opacity="0.62"/>
+                  <ellipse cx="0.7" cy="0.9" rx="2.3" ry="3.6" fill="#173e44"/>
+                  <path d="M -2.3,5 Q 0.6,8.2 3.7,5 Q 0.6,6.6 -2.3,5 Z" fill="#cbfff3" opacity="0.94"/>
+                  <ellipse cx="-1.3" cy="-3" rx="2.1" ry="2.8" fill="#ffffff"/>
+                  <circle cx="2.7" cy="3.5" r="1.2" fill="#ffffff"/>
+                  <path d="M -6.2,-3.2 C -3.5,-10.2 3.8,-10 6.5,-2.8" fill="none" stroke="#45272b" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 6.2,-2.8 L 8.1,-5.1" stroke="#45272b" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M -2.5,8.8 Q 1,10 4,8.2" fill="none" stroke="#764b4f" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M -4,-10.4 Q 1,-13 5.2,-9.8" fill="none" stroke="#8f5d57" stroke-width="1.1" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- EYES: HAPPY ^ ^ ARC EYES -->
+              <g id="catgirl-eyes-happy" opacity="0">
+                <path d="M -2,10 Q 6.5,0 15,10" fill="none" stroke="#45272b" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M 21,9.5 Q 27.5,0.5 34,9.5" fill="none" stroke="#45272b" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- EYES: CLOSED BLINK -->
+              <g id="catgirl-eyes-blink" opacity="0">
+                <path d="M -1.5,9.5 Q 6.5,13.5 14.5,9" fill="none" stroke="#45272b" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M 21.5,9.5 Q 27.5,13 33.5,8.8" fill="none" stroke="#45272b" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+
+              <!-- MOUTH: CUTE CAT SMILE (:3) -->
+              <g id="catgirl-mouth-normal">
+                <path d="M 15.5,24.2 Q 18.6,27.8 21.6,24.5 Q 24.6,27.8 27.5,24" fill="none" stroke="#754144" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- MOUTH: HAPPY OPEN SMILE WITH TINY CUTE FANG -->
+              <g id="catgirl-mouth-happy" opacity="0">
+                <path d="M 15.5,23.5 Q 21.6,25 27.8,23.2 C 27.5,30 23.5,32.6 20.8,32.2 C 17.8,31.6 15.5,28.5 15.5,23.5 Z"
+                      fill="#ff7b96" stroke="#754144" stroke-width="1.9" stroke-linejoin="round"/>
+                <path d="M 18.2,29.8 Q 21.6,28 25,29.6 Q 21.6,32 18.2,29.8 Z" fill="#ffb1c3"/>
+                <polygon points="23.6,24.3 26.2,24.1 25,26.8" fill="#ffffff"/>
+              </g>
+
+              <!-- FRONT HAIR, AIRY BANGS & SOFT CHEEK-FRAMING SIDE LOCKS -->
+              <g id="catgirl-front-hair">
+                <!-- Crown & Airy Anime Bangs (leaving eyes 100% clear & expressive!) -->
+                <path d="M -40,-3
+                         C -42,-31 -21,-48 6,-46
+                         C 27,-44 40,-30 42,-12
+                         C 37,-17 34,-21 30,-23
+                         C 31,-14 29,-8 25,-3
+                         C 24,-12 21,-18 16,-23
+                         C 15,-12 11,-5 5,-1
+                         C 5,-11 3,-18 -1,-23
+                         C -3,-12 -8,-4 -14,1
+                         C -14,-10 -15,-18 -17,-23
+                         C -23,-13 -25,3 -22,22
+                         C -28,17 -33,10 -37,20
+                         C -42,12 -42,4 -40,-3 Z"
+                      fill="url(#hair-grad)" stroke="#58342a" stroke-width="2.1" stroke-linejoin="round"/>
+
+                <!-- Glossy Anime Hair Halo Highlight -->
+                <path d="M -27,-23 Q -11,-33 7,-31 Q 21,-29 29,-20 Q 19,-24 6,-26 Q -11,-27 -27,-23 Z"
+                      fill="#ffe6c8" opacity="0.68"/>
+                <path d="M -18,-15 Q -10,-21 -2,-20" fill="none" stroke="#fff2e0" stroke-width="2.3" stroke-linecap="round" opacity="0.62"/>
+
+                <!-- Expressive Soft Eyebrows -->
+                <path d="M 0,-7.5 Q 6.5,-10.2 13,-7.5" fill="none" stroke="#804531" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 22,-7.2 Q 27.5,-9.4 32,-6.5" fill="none" stroke="#804531" stroke-width="1.7" stroke-linecap="round"/>
+
+                <!-- Soft Cheek-Framing Side Locks (curved gracefully inward) -->
+                <path id="side-lock-near" d="M -22,-8 C -29,8 -31,26 -19,43 C -15,34 -13,22 -14,6 Z"
+                      fill="url(#hair-grad)" stroke="#58342a" stroke-width="2" stroke-linejoin="round"/>
+                <path id="side-lock-far" d="M 38,-14 C 43,-2 43,14 37,27 C 43,19 45,4 41,-12 Z"
+                      fill="#b86c47" stroke="#58342a" stroke-width="1.7" stroke-linejoin="round"/>
+              </g>
+
+              <!-- NEAR CAT EAR (Softer fluffy neko ear + sakura hairpin!) -->
+              <g id="cat-ear-near" transform="translate(-20, -31)">
+                <path d="M 15,3 C 8,-14 -4,-29 -17,-34 C -23,-20 -22,-1 -12,12 Z"
+                      fill="url(#hair-grad)" stroke="#58342a" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M 8,2 C 2,-11 -6,-22 -13.5,-26 C -17,-16 -16,-3 -8,7 Z"
+                      fill="#ffb4c4"/>
+                <!-- Fluffy cream inner fur tuft -->
+                <path d="M 3,6 C -1,-2 -7,-5 -11,-2 C -9,1 -7,4 -10,8 C -5,9 0,8 3,6 Z"
+                      fill="#fff2e2"/>
+                <!-- Sakura Blossom Hairpin -->
+                <g transform="translate(-13, 11) rotate(-14)">
+                  <circle cx="0" cy="-5" r="4.6" fill="#ffb6cb" stroke="#8c4257" stroke-width="1.25"/>
+                  <circle cx="4.8" cy="-1.5" r="4.6" fill="#ffc9d9" stroke="#8c4257" stroke-width="1.25"/>
+                  <circle cx="3" cy="4" r="4.6" fill="#ffb6cb" stroke="#8c4257" stroke-width="1.25"/>
+                  <circle cx="-3" cy="4" r="4.6" fill="#ffc9d9" stroke="#8c4257" stroke-width="1.25"/>
+                  <circle cx="-4.8" cy="-1.5" r="4.6" fill="#ffb6cb" stroke="#8c4257" stroke-width="1.25"/>
+                  <circle cx="0" cy="0" r="2.8" fill="#ffe17a" stroke="#b58328" stroke-width="1.1"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- 17. CATGIRL NEAR ARM (Seamless IK locked to near grip!) -->
+            <g id="catgirl-near-arm"></g>
+          </g>
+
+          <!-- 18. HEADLIGHT BEAM CONE -->
+          <polygon id="headlight-beam" points="661,307 960,248 960,445 661,322" fill="url(#headlight-cone)" opacity="0" style="pointer-events:none"/>
+
+          <!-- 19. FOREGROUND GRASS, CLOVERS, SAKURA PETALS & FIREFLIES -->
+          <g id="fg-grass-layer"></g>
+          <g id="petals-layer" style="pointer-events:none"></g>
+          <g id="fireflies-layer" opacity="0" style="pointer-events:none"></g>
+
+          <!-- 20. INTERACTIVE FX LAYER -->
+          <g id="speed-lines-layer" opacity="0" style="pointer-events:none"></g>
+          <g id="fx-layer" style="pointer-events:none"></g>
+
+          <!-- Cute Speech Bubble -->
+          <g id="speech-bubble" opacity="0" transform="translate(522, 82)" style="pointer-events:none">
+            <rect x="0" y="0" width="128" height="40" rx="20" fill="#ffffff" stroke="#ff9cb4" stroke-width="2.5"/>
+            <path d="M 14,37 L 2,48 L 28,39 Z" fill="#ffffff" stroke="#ff9cb4" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M 13,35.5 L 29,35.5 L 26,39.5 L 15,39.5 Z" fill="#ffffff"/>
+            <text id="speech-text" x="64" y="25.5" text-anchor="middle" font-family="Fredoka, Quicksand, sans-serif" font-size="16" font-weight="600" fill="#5e3a42">Nyaa~ ♪</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <footer class="controls">
+      <div class="control-group">
+        <div class="segmented" role="group" aria-label="Time of day">
+          <button class="seg-btn active" data-theme-btn="morning">Morning</button>
+          <button class="seg-btn" data-theme-btn="sunset">Sunset</button>
+          <button class="seg-btn" data-theme-btn="twilight">Twilight</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <button id="btn-bell" class="action-btn primary" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          Ring Bell
+        </button>
+
+        <button id="btn-zoom" class="action-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          <span id="zoom-label">Zoomies!</span>
+        </button>
+
+        <button id="btn-pause" class="action-btn" type="button">
+          <svg class="btn-icon" id="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+          <span id="pause-label">Pause</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs = {}) => {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        return node;
+      };
+
+      // ================================================================
+      // 1. CONSTANTS & MECHANICAL GEOMETRY
+      // ================================================================
+      const BB = { x: 462, y: 426 };
+      const CRANK_R = 25;
+      const HIP_BASE = { x: 414, y: 277 };
+      const L_THIGH = 95;
+      const L_SHIN = 89;
+
+      const NEAR_SHOULDER_BASE = { x: 441, y: 199 };
+      const FAR_SHOULDER_BASE = { x: 452, y: 196 };
+      const NEAR_GRIP = { x: 523, y: 263 };
+      const FAR_GRIP = { x: 545, y: 254 };
+      const L_UPPER_ARM = 56;
+      const L_FOREARM = 54;
+
+      // ================================================================
+      // 2. PROCEDURAL SCENERY & WHEEL SPOKES SETUP
+      // ================================================================
+      function buildSpokes(containerId) {
+        const g = document.getElementById(containerId);
+        const count = 12;
+        for (let i = 0; i < count; i++) {
+          const angle = (i * Math.PI * 2) / count;
+          const x2 = Math.cos(angle) * 56;
+          const y2 = Math.sin(angle) * 56;
+          g.appendChild(el("line", {
+            x1: 0, y1: 0, x2: x2.toFixed(1), y2: y2.toFixed(1),
+            stroke: "#a5bac3", "stroke-width": "1.6", opacity: "0.9"
+          }));
+        }
+        g.appendChild(el("circle", { cx: 0, cy: -52, r: 3.2, fill: "#ff8da5" }));
+      }
+      buildSpokes("rear-wheel-spin");
+      buildSpokes("front-wheel-spin");
+
+      // Stars for Twilight mode
+      const starsLayer = document.getElementById("stars-layer");
+      const starSeeds = [
+        [68, 46, 2.2], [134, 92, 1.6], [212, 38, 2.5], [295, 78, 1.5],
+        [378, 44, 2.1], [462, 62, 1.8], [540, 34, 2.4], [618, 78, 1.6],
+        [692, 46, 2.1], [864, 52, 2.3], [912, 114, 1.7], [176, 146, 1.5],
+        [330, 128, 1.8], [506, 112, 1.4], [662, 134, 1.9], [88, 162, 1.7],
+        [740, 168, 1.5], [898, 182, 2.0]
+      ];
+      const starNodes = starSeeds.map(([x, y, r], idx) => {
+        const s = el("circle", { cx: x, cy: y, r, fill: "#fff8d9" });
+        starsLayer.appendChild(s);
+        return { node: s, phase: idx * 0.9 };
+      });
+      [[212, 38], [540, 34], [864, 52]].forEach(([x, y]) => {
+        starsLayer.appendChild(el("path", {
+          d: `M ${x},${y-7} Q ${x},${y} ${x+7},${y} Q ${x},${y} ${x},${y+7} Q ${x},${y} ${x-7},${y} Q ${x},${y} ${x},${y-7} Z`,
+          fill: "#fffce6", opacity: "0.9"
+        }));
+      });
+
+      // Fluffy Clouds
+      const cloudsLayer = document.getElementById("clouds-layer");
+      const clouds = [
+        { x: 110, y: 92, s: 1.05 },
+        { x: 385, y: 66, s: 0.85 },
+        { x: 635, y: 112, s: 0.92 },
+        { x: 915, y: 74, s: 1.1 },
+        { x: 1170, y: 102, s: 0.8 }
+      ].map((c) => {
+        const g = el("g", { class: "cloud-item" });
+        g.appendChild(el("path", {
+          d: "M -52,14 C -62,14 -68,5 -63,-3 C -59,-10 -50,-11 -44,-8 C -41,-22 -24,-30 -10,-25 C -2,-34 17,-34 25,-22 C 37,-25 50,-17 51,-4 C 60,-3 65,6 60,13 C 57,17 51,18 44,18 L -44,18 C -48,18 -50,16 -52,14 Z",
+          fill: "#ffffff", opacity: "0.86"
+        }));
+        cloudsLayer.appendChild(g);
+        return { ...c, node: g };
+      });
+
+      // Far Hills (seamless 960px tile x2)
+      const farHillsLayer = document.getElementById("far-hills-layer");
+      const farTileGroup = el("g");
+      farHillsLayer.appendChild(farTileGroup);
+      for (let tile = 0; tile < 2; tile++) {
+        const ox = tile * 960;
+        const tg = el("g", { transform: `translate(${ox}, 0)` });
+        tg.appendChild(el("path", {
+          d: "M 0,435 L 0,348 Q 140,285 280,334 T 570,322 T 820,342 T 960,348 L 960,435 Z",
+          fill: "url(#far-hill-grad)"
+        }));
+        // Pastel hillside cottages
+        tg.appendChild(el("rect", { x: 205, y: 298, width: 32, height: 26, rx: 2, fill: "#fff3e6", opacity: "0.9" }));
+        tg.appendChild(el("polygon", { points: "199,300 221,281 243,300", fill: "#f296a8", opacity: "0.92" }));
+        tg.appendChild(el("rect", { x: 217, y: 307, width: 8, height: 9, rx: 1, fill: "#8fbdd9" }));
+        tg.appendChild(el("rect", { x: 243, y: 306, width: 24, height: 19, rx: 2, fill: "#ffeef2", opacity: "0.9" }));
+        tg.appendChild(el("polygon", { points: "239,307 255,294 271,307", fill: "#9fb5e0", opacity: "0.92" }));
+
+        // Cute distant windmill on hill
+        tg.appendChild(el("path", { d: "M 672,332 L 680,286 L 694,286 L 702,332 Z", fill: "#fff7ee", opacity: "0.92" }));
+        tg.appendChild(el("path", { d: "M 678,287 Q 687,274 696,287 Z", fill: "#ef8fa4" }));
+        const blades = el("g", { class: "windmill-blades", transform: "translate(687, 290)" });
+        for (let b = 0; b < 4; b++) {
+          blades.appendChild(el("rect", {
+            x: -2.2, y: -22, width: 4.4, height: 22, rx: 2,
+            fill: "#d99f87", transform: `rotate(${b * 90 + 20})`
+          }));
+        }
+        blades.appendChild(el("circle", { cx: 0, cy: 0, r: 3.5, fill: "#7a5248" }));
+        tg.appendChild(blades);
+
+        tg.appendChild(el("path", {
+          d: "M 0,435 L 0,382 Q 190,340 370,378 T 740,368 T 960,382 L 960,435 Z",
+          fill: "url(#mid-hill-grad)"
+        }));
+        farTileGroup.appendChild(tg);
+      }
+
+      // Midground Rich Sakura Trees, Streetlamps & Fence (seamless 960px tile x2)
+      const midSceneryLayer = document.getElementById("mid-scenery-layer");
+      const midTileGroup = el("g");
+      midSceneryLayer.appendChild(midTileGroup);
+      for (let tile = 0; tile < 2; tile++) {
+        const ox = tile * 960;
+        const tg = el("g", { transform: `translate(${ox}, 0)` });
+
+        // White wooden fence
+        tg.appendChild(el("rect", { x: 0, y: 405, width: 960, height: 4.5, fill: "#fffaf5", opacity: "0.92" }));
+        tg.appendChild(el("rect", { x: 0, y: 419, width: 960, height: 4.5, fill: "#fffaf5", opacity: "0.92" }));
+        for (let px = 16; px < 960; px += 48) {
+          tg.appendChild(el("rect", { x: px, y: 397, width: 6, height: 34, rx: 2, fill: "#fffaf5", stroke: "#dfd0cb", "stroke-width": "0.8" }));
+        }
+
+        // Richer Blooming Sakura Trees (varied blossom clusters + dainty speckles)
+        const trees = [
+          { x: 120, y: 425, s: 1.04 },
+          { x: 495, y: 426, s: 0.85 },
+          { x: 805, y: 425, s: 1.1 }
+        ];
+        trees.forEach(({ x, y, s }) => {
+          const tree = el("g", { transform: `translate(${x}, ${y}) scale(${s})` });
+          // Trunk & organic branches
+          tree.appendChild(el("path", {
+            d: "M -11,0 Q -7,-46 -12,-88 L -3,-92 Q 3,-52 10,0 Z",
+            fill: "#8b5f58"
+          }));
+          tree.appendChild(el("path", {
+            d: "M -8,-66 Q -28,-86 -44,-96 M 0,-72 Q 24,-90 40,-98",
+            stroke: "#8b5f58", "stroke-width": "6.5", "stroke-linecap": "round", fill: "none"
+          }));
+          // Back deep blush layer
+          tree.appendChild(el("circle", { cx: -45, cy: -98, r: 30, fill: "#ee98b3" }));
+          tree.appendChild(el("circle", { cx: 42, cy: -100, r: 29, fill: "#ee98b3" }));
+          tree.appendChild(el("circle", { cx: -20, cy: -94, r: 27, fill: "#f2a2bc" }));
+          tree.appendChild(el("circle", { cx: 18, cy: -94, r: 26, fill: "#f2a2bc" }));
+          // Main fluffy blossom tufts
+          tree.appendChild(el("circle", { cx: -32, cy: -116, r: 30, fill: "url(#sakura-canopy)" }));
+          tree.appendChild(el("circle", { cx: 30, cy: -115, r: 28, fill: "url(#sakura-canopy)" }));
+          tree.appendChild(el("circle", { cx: 0, cy: -128, r: 40, fill: "url(#sakura-canopy)" }));
+          tree.appendChild(el("circle", { cx: -49, cy: -108, r: 19, fill: "url(#sakura-canopy)" }));
+          tree.appendChild(el("circle", { cx: 48, cy: -109, r: 18, fill: "url(#sakura-canopy)" }));
+          // Sunlit crown blossom puffs
+          tree.appendChild(el("circle", { cx: -12, cy: -146, r: 19, fill: "#ffebf2", opacity: "0.78" }));
+          tree.appendChild(el("circle", { cx: 16, cy: -136, r: 15, fill: "#ffebf2", opacity: "0.7" }));
+          tree.appendChild(el("circle", { cx: -34, cy: -128, r: 12, fill: "#ffebf2", opacity: "0.6" }));
+          // Dainty floating outer blossom speckles
+          [[-64, -95, 4.5], [-56, -124, 4], [58, -122, 4], [64, -96, 4.5], [-6, -166, 3.8], [26, -152, 3.5]].forEach(([bx, by, br]) => {
+            tree.appendChild(el("circle", { cx: bx, cy: by, r: br, fill: "#ffd3e1" }));
+          });
+          tg.appendChild(tree);
+        });
+
+        // Cozy vintage streetlamp
+        const lamp = el("g", { transform: "translate(650, 428)" });
+        lamp.appendChild(el("rect", { x: -3.5, y: -128, width: 7, height: 128, rx: 3, fill: "#697d87" }));
+        lamp.appendChild(el("path", { d: "M -11,0 L 11,0 L 7,-14 L -7,-14 Z", fill: "#5a6d77" }));
+        lamp.appendChild(el("circle", { class: "lamp-glow", cx: 0, cy: -138, r: 34, fill: "#ffe79e", opacity: "0" }));
+        lamp.appendChild(el("circle", { class: "lamp-bulb", cx: 0, cy: -138, r: 11, fill: "#fff9e6", stroke: "#5a6d77", "stroke-width": "2.2" }));
+        lamp.appendChild(el("path", { d: "M -14,-143 Q 0,-158 14,-143 Z", fill: "#5a6d77" }));
+        tg.appendChild(lamp);
+
+        // Fluffy flowering bushes
+        [240, 325, 585, 905].forEach((bx, bi) => {
+          const bg = el("g", { transform: `translate(${bx}, 430)` });
+          bg.appendChild(el("circle", { cx: -18, cy: -6, r: 16, fill: "#7bc785" }));
+          bg.appendChild(el("circle", { cx: 16, cy: -6, r: 15, fill: "#7bc785" }));
+          bg.appendChild(el("circle", { cx: 0, cy: -14, r: 20, fill: "#93da98" }));
+          bg.appendChild(el("circle", { cx: -8, cy: -14, r: 3.2, fill: bi % 2 ? "#fff4a3" : "#ffc2d4" }));
+          bg.appendChild(el("circle", { cx: 10, cy: -10, r: 3, fill: bi % 2 ? "#ffc2d4" : "#ffffff" }));
+          tg.appendChild(bg);
+        });
+
+        midTileGroup.appendChild(tg);
+      }
+
+      // Road Center Dashes + Fallen Sakura Petals on Path
+      const dashGroup = el("g");
+      document.getElementById("road-dashes").appendChild(dashGroup);
+      for (let dx = 0; dx < 1080; dx += 120) {
+        dashGroup.appendChild(el("rect", {
+          x: dx, y: 490, width: 58, height: 6, rx: 3, fill: "#ffffff", opacity: "0.78"
+        }));
+      }
+
+      const roadPetalsGroup = el("g");
+      document.getElementById("road-petals").appendChild(roadPetalsGroup);
+      for (let tile = 0; tile < 2; tile++) {
+        const ox = tile * 960;
+        const pts = [
+          [75, 464, 15], [148, 520, -20], [260, 468, 35], [380, 514, -10],
+          [515, 462, 22], [642, 522, -32], [755, 466, 12], [875, 518, -18]
+        ];
+        pts.forEach(([x, y, rot], idx) => {
+          roadPetalsGroup.appendChild(el("ellipse", {
+            cx: ox + x, cy: y, rx: 4.5, ry: 2.2,
+            transform: `rotate(${rot} ${ox + x} ${y})`,
+            fill: idx % 2 ? "#ffc2d4" : "#ffdbe6", opacity: "0.72"
+          }));
+        });
+      }
+
+      // Rich Organic Foreground Grass & Wildflower Clusters (seamless 960px tile x2)
+      const fgTileGroup = el("g");
+      document.getElementById("fg-grass-layer").appendChild(fgTileGroup);
+      for (let tile = 0; tile < 2; tile++) {
+        const ox = tile * 960;
+        const tg = el("g", { transform: `translate(${ox}, 0)` });
+        // Soft foreground grass hills for depth
+        tg.appendChild(el("path", {
+          d: "M 0,600 L 0,574 Q 110,554 220,574 T 470,570 T 720,576 T 960,574 L 960,600 Z",
+          fill: "#59a464", opacity: "0.55"
+        }));
+        const clusters = [
+          { x: 64, y: 564, s: 1.0, col: "#fff9eb", count: 2 },
+          { x: 182, y: 580, s: 0.85, col: "#ffd1e0", count: 1 },
+          { x: 288, y: 558, s: 1.1, col: "#fff9eb", count: 2 },
+          { x: 432, y: 576, s: 0.9, col: "#ffe68a", count: 1 },
+          { x: 560, y: 562, s: 1.05, col: "#ffd1e0", count: 2 },
+          { x: 702, y: 578, s: 0.85, col: "#fff9eb", count: 1 },
+          { x: 826, y: 560, s: 1.0, col: "#ffd1e0", count: 2 },
+          { x: 924, y: 575, s: 0.8, col: "#ffe68a", count: 1 }
+        ];
+        clusters.forEach(({ x, y, s, col, count }) => {
+          const cg = el("g", { transform: `translate(${x}, ${y}) scale(${s})` });
+          cg.appendChild(el("path", {
+            d: "M 0,18 Q -10,2 -17,-3 M 0,18 Q -3,0 -2,-11 M 0,18 Q 5,2 10,-7 M 0,18 Q 11,6 18,1",
+            stroke: "#468d52", "stroke-width": "2.8", "stroke-linecap": "round", fill: "none"
+          }));
+          // Tiny daisy blossom 1
+          const drawDaisy = (fx, fy, r, c) => {
+            for (let p = 0; p < 5; p++) {
+              const a = (p * Math.PI * 2) / 5;
+              cg.appendChild(el("circle", {
+                cx: (fx + Math.cos(a) * r).toFixed(1),
+                cy: (fy + Math.sin(a) * r).toFixed(1),
+                r: (r * 0.82).toFixed(1),
+                fill: c
+              }));
+            }
+            cg.appendChild(el("circle", { cx: fx, cy: fy, r: (r * 0.65).toFixed(1), fill: "#f7b538" }));
+          };
+          drawDaisy(-2, -13, 3.3, col);
+          if (count > 1) drawDaisy(12, -8, 2.5, col === "#ffd1e0" ? "#fff9eb" : "#ffd1e0");
+          tg.appendChild(cg);
+        });
+        fgTileGroup.appendChild(tg);
+      }
+
+      // Floating Sakura Petals
+      const petalsLayer = document.getElementById("petals-layer");
+      const petals = Array.from({ length: 26 }, (_, i) => {
+        const p = {
+          x: Math.random() * 1040,
+          y: Math.random() * 560,
+          vx: -(1.1 + Math.random() * 1.4),
+          vy: 0.45 + Math.random() * 0.75,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 2.8,
+          scale: 0.58 + Math.random() * 0.68,
+          wobble: Math.random() * Math.PI * 2,
+          node: el("path", {
+            d: "M 0,-6 C 4.5,-6 7,-1 0,7 C -7,-1 -4.5,-6 0,-6 Z",
+            fill: i % 3 === 0 ? "#ffe1eb" : (i % 3 === 1 ? "#ffb5ca" : "#ffc9da"),
+            opacity: (0.74 + Math.random() * 0.24).toFixed(2)
+          })
+        };
+        petalsLayer.appendChild(p.node);
+        return p;
+      });
+
+      // Twilight Fireflies
+      const firefliesLayer = document.getElementById("fireflies-layer");
+      const fireflies = Array.from({ length: 14 }, (_, i) => {
+        const f = {
+          x: 60 + Math.random() * 840,
+          y: 280 + Math.random() * 240,
+          phase: i * 0.8,
+          node: el("circle", { r: 3 + Math.random() * 2, fill: "#fff7a8", filter: "url(#soft-glow)" })
+        };
+        firefliesLayer.appendChild(f.node);
+        return f;
+      });
+
+      // Anime Speed Lines
+      const speedLinesLayer = document.getElementById("speed-lines-layer");
+      const speedLines = Array.from({ length: 10 }, (_, i) => {
+        const y = 45 + i * 52 + (i % 2) * 14;
+        const w = 70 + (i % 3) * 55;
+        const line = el("line", {
+          x1: 0, y1: y, x2: w, y2: y,
+          stroke: "#ffffff", "stroke-width": i % 2 === 0 ? "2.4" : "1.5",
+          "stroke-linecap": "round", opacity: "0.62"
+        });
+        speedLinesLayer.appendChild(line);
+        return { node: line, x: Math.random() * 960, y, w };
+      });
+
+      // ================================================================
+      // 3. SEAMLESS IK LIMBS, SILKY HAIR & PLUSH TAPERED TAIL
+      // ================================================================
+      function solveIK(x0, y0, x1, y1, L1, L2, bendSign) {
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const raw = Math.hypot(dx, dy);
+        const d = Math.max(Math.abs(L1 - L2) + 0.5, Math.min(L1 + L2 - 0.5, raw));
+        const base = Math.atan2(dy, dx);
+        const cosA = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d);
+        const a = Math.acos(Math.max(-1, Math.min(1, cosA)));
+        const theta = base + bendSign * a;
+        return {
+          x: x0 + Math.cos(theta) * L1,
+          y: y0 + Math.sin(theta) * L1
+        };
+      }
+
+      // Rounded capsule path (outward sweep=0 in SVG y-down coords for smooth seamless joints!)
+      function capsulePath(ax, ay, bx, by, rA, rB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const a1x = ax + nx * rA, a1y = ay + ny * rA;
+        const a2x = ax - nx * rA, a2y = ay - ny * rA;
+        const b1x = bx + nx * rB, b1y = by + ny * rB;
+        const b2x = bx - nx * rB, b2y = by - ny * rB;
+        return `M ${a1x.toFixed(1)},${a1y.toFixed(1)} ` +
+               `L ${b1x.toFixed(1)},${b1y.toFixed(1)} ` +
+               `A ${rB},${rB} 0 0,0 ${b2x.toFixed(1)},${b2y.toFixed(1)} ` +
+               `L ${a2x.toFixed(1)},${a2y.toFixed(1)} ` +
+               `A ${rA},${rA} 0 0,0 ${a1x.toFixed(1)},${a1y.toFixed(1)} Z`;
+      }
+
+      // Clean cuff-topped tapered band (for crisp knee-high socks & sailor sleeves!)
+      function cuffBandPath(ax, ay, bx, by, rA, rB, roundStart = false, roundEnd = true) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const nx = -uy, ny = ux;
+        const a1x = ax + nx * rA, a1y = ay + ny * rA;
+        const a2x = ax - nx * rA, a2y = ay - ny * rA;
+        const b1x = bx + nx * rB, b1y = by + ny * rB;
+        const b2x = bx - nx * rB, b2y = by - ny * rB;
+        const startCap = roundStart
+          ? `A ${rA},${rA} 0 0,0 ${a1x.toFixed(1)},${a1y.toFixed(1)}`
+          : `Q ${(ax + ux * 2.5).toFixed(1)},${(ay + uy * 2.5).toFixed(1)} ${a1x.toFixed(1)},${a1y.toFixed(1)}`;
+        const endCap = roundEnd
+          ? `A ${rB},${rB} 0 0,0 ${b2x.toFixed(1)},${b2y.toFixed(1)}`
+          : `Q ${(bx + ux * 2.2).toFixed(1)},${(by + uy * 2.2).toFixed(1)} ${b2x.toFixed(1)},${b2y.toFixed(1)}`;
+        return `M ${a1x.toFixed(1)},${a1y.toFixed(1)} ` +
+               `L ${b1x.toFixed(1)},${b1y.toFixed(1)} ` +
+               `${endCap} ` +
+               `L ${a2x.toFixed(1)},${a2y.toFixed(1)} ` +
+               `${startCap} Z`;
+      }
+
+      // Seamless Leg Rig: draws outline layer first, then seamless skin fill on top (zero joint rings!)
+      function createLegRig(container, isFar) {
+        const skinFill = isFar ? "url(#skin-far-grad)" : "url(#skin-grad)";
+        const sockFill = isFar ? "#eae4ec" : "#ffffff";
+        const stripeColor = isFar ? "#dc889c" : "#ff85a2";
+        const shoeFill = isFar ? "#b6485d" : "url(#shoe-grad)";
+        const strokeCol = "#5b3b3c";
+
+        const thighOutline = el("path", { fill: strokeCol, stroke: strokeCol, "stroke-width": "4.2", "stroke-linejoin": "round" });
+        const shinOutline = el("path", { fill: strokeCol, stroke: strokeCol, "stroke-width": "4.2", "stroke-linejoin": "round" });
+        const thighFill = el("path", { fill: skinFill, stroke: "none" });
+        const shinFill = el("path", { fill: skinFill, stroke: "none" });
+        const kneeBlush = el("ellipse", { rx: "3.2", ry: "2.2", fill: "#f5b8a8", opacity: isFar ? "0.25" : "0.42" });
+
+        const sock = el("path", { fill: sockFill, stroke: strokeCol, "stroke-width": "2.0", "stroke-linejoin": "round" });
+        const stripe1 = el("line", { stroke: stripeColor, "stroke-width": "2.4", "stroke-linecap": "round" });
+        const stripe2 = el("line", { stroke: stripeColor, "stroke-width": "1.8", "stroke-linecap": "round" });
+
+        // Cute Mary Jane Shoe
+        const shoeG = el("g");
+        shoeG.appendChild(el("path", {
+          d: "M -9,-4 L 4,-3 C 14,-3 22,1 22,6.5 C 22,10 15,11 4,11 L -9,11 C -12,11 -13,8 -12,4 Z",
+          fill: shoeFill, stroke: "#4f252e", "stroke-width": "2", "stroke-linejoin": "round"
+        }));
+        shoeG.appendChild(el("path", { d: "M -10,9.5 L 19,9.5", stroke: "#fff5ec", "stroke-width": "2.2", "stroke-linecap": "round" }));
+        shoeG.appendChild(el("path", { d: "M -3,-2 Q 2,3 8,-1", fill: "none", stroke: "#4f252e", "stroke-width": "2.4", "stroke-linecap": "round" }));
+        shoeG.appendChild(el("circle", { cx: 3, cy: 1.5, r: 1.8, fill: "#ffe28a" }));
+        shoeG.appendChild(el("ellipse", { cx: 14, cy: 3.5, rx: 3.5, ry: 1.6, fill: "#ffb4c4", opacity: "0.7" }));
+
+        container.append(thighOutline, shinOutline, thighFill, shinFill, kneeBlush, sock, stripe1, stripe2, shoeG);
+        return { thighOutline, shinOutline, thighFill, shinFill, kneeBlush, sock, stripe1, stripe2, shoeG };
+      }
+
+      const farLegRig = createLegRig(document.getElementById("catgirl-far-leg"), true);
+      const nearLegRig = createLegRig(document.getElementById("catgirl-near-leg"), false);
+
+      function updateLegRig(rig, hip, knee, ankle, pedalX, pedalY, phase) {
+        const thighD = capsulePath(hip.x, hip.y, knee.x, knee.y, 11.4, 7.6);
+        const shinD = capsulePath(knee.x, knee.y, ankle.x, ankle.y, 7.4, 4.9);
+
+        rig.thighOutline.setAttribute("d", thighD);
+        rig.shinOutline.setAttribute("d", shinD);
+        rig.thighFill.setAttribute("d", thighD);
+        rig.shinFill.setAttribute("d", shinD);
+        rig.kneeBlush.setAttribute("cx", (knee.x + 2.2).toFixed(1));
+        rig.kneeBlush.setAttribute("cy", (knee.y - 1.2).toFixed(1));
+
+        // Crisp cuff-topped knee-high sock covering lower 72% of shin
+        const tSock = 0.28;
+        const sx = knee.x + (ankle.x - knee.x) * tSock;
+        const sy = knee.y + (ankle.y - knee.y) * tSock;
+        rig.sock.setAttribute("d", cuffBandPath(sx, sy, ankle.x, ankle.y, 6.7, 5.1, false, true));
+
+        const dx = ankle.x - knee.x, dy = ankle.y - knee.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const placeStripe = (line, t, halfW) => {
+          const cx = knee.x + dx * t;
+          const cy = knee.y + dy * t;
+          line.setAttribute("x1", (cx - nx * halfW).toFixed(1));
+          line.setAttribute("y1", (cy - ny * halfW).toFixed(1));
+          line.setAttribute("x2", (cx + nx * halfW).toFixed(1));
+          line.setAttribute("y2", (cy + ny * halfW).toFixed(1));
+        };
+        placeStripe(rig.stripe1, tSock + 0.06, 5.6);
+        placeStripe(rig.stripe2, tSock + 0.13, 5.3);
+
+        const footAngle = Math.sin(phase) * 9 - 2;
+        rig.shoeG.setAttribute("transform", `translate(${pedalX.toFixed(1)}, ${(pedalY - 11).toFixed(1)}) rotate(${footAngle.toFixed(1)})`);
+      }
+
+      // Seamless Arm Rig: zero elbow seam rings + crisp puff sailor sleeve!
+      function createArmRig(container, isFar) {
+        const skinFill = isFar ? "url(#skin-far-grad)" : "url(#skin-grad)";
+        const sleeveFill = isFar ? "#ebe0d7" : "url(#blouse-grad)";
+        const cuffCol = isFar ? "#465585" : "#526298";
+        const strokeCol = "#5b3b3c";
+
+        const upperOutline = el("path", { fill: strokeCol, stroke: strokeCol, "stroke-width": "3.9", "stroke-linejoin": "round" });
+        const foreOutline = el("path", { fill: strokeCol, stroke: strokeCol, "stroke-width": "3.9", "stroke-linejoin": "round" });
+        const upperFill = el("path", { fill: skinFill, stroke: "none" });
+        const foreFill = el("path", { fill: skinFill, stroke: "none" });
+
+        const sleeve = el("path", { fill: sleeveFill, stroke: strokeCol, "stroke-width": "2.1", "stroke-linejoin": "round" });
+        const cuff = el("line", { stroke: cuffCol, "stroke-width": "4.2", "stroke-linecap": "round" });
+        const cuffTrim = el("line", { stroke: "#fff9f4", "stroke-width": "1.3", "stroke-linecap": "round" });
+
+        const hand = el("g");
+        hand.appendChild(el("ellipse", { cx: 0, cy: 0, rx: 6.4, ry: 5.3, fill: skinFill, stroke: strokeCol, "stroke-width": "1.9" }));
+        hand.appendChild(el("path", { d: "M -2,1 Q 2,4.8 5,1", fill: "none", stroke: strokeCol, "stroke-width": "1.3", "stroke-linecap": "round" }));
+
+        container.append(upperOutline, foreOutline, upperFill, foreFill, sleeve, cuff, cuffTrim, hand);
+        return { upperOutline, foreOutline, upperFill, foreFill, sleeve, cuff, cuffTrim, hand };
+      }
+
+      const farArmRig = createArmRig(document.getElementById("catgirl-far-arm"), true);
+      const nearArmRig = createArmRig(document.getElementById("catgirl-near-arm"), false);
+
+      function updateArmRig(rig, shoulder, elbow, handPos) {
+        const upperD = capsulePath(shoulder.x, shoulder.y, elbow.x, elbow.y, 7.0, 5.2);
+        const foreD = capsulePath(elbow.x, elbow.y, handPos.x, handPos.y, 5.2, 4.1);
+
+        rig.upperOutline.setAttribute("d", upperD);
+        rig.foreOutline.setAttribute("d", foreD);
+        rig.upperFill.setAttribute("d", upperD);
+        rig.foreFill.setAttribute("d", foreD);
+
+        // Crisp sailor puff sleeve with flat cuff edge (no bulbous cap!)
+        const tSleeve = 0.65;
+        const ex = shoulder.x + (elbow.x - shoulder.x) * tSleeve;
+        const ey = shoulder.y + (elbow.y - shoulder.y) * tSleeve;
+        rig.sleeve.setAttribute("d", cuffBandPath(shoulder.x, shoulder.y, ex, ey, 10.2, 8.4, true, false));
+
+        const dx = elbow.x - shoulder.x, dy = elbow.y - shoulder.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const ux = dx / len, uy = dy / len;
+        rig.cuff.setAttribute("x1", (ex - nx * 8.1).toFixed(1));
+        rig.cuff.setAttribute("y1", (ey - ny * 8.1).toFixed(1));
+        rig.cuff.setAttribute("x2", (ex + nx * 8.1).toFixed(1));
+        rig.cuff.setAttribute("y2", (ey + ny * 8.1).toFixed(1));
+
+        const tx = ex - ux * 3.8, ty = ey - uy * 3.8;
+        rig.cuffTrim.setAttribute("x1", (tx - nx * 7.8).toFixed(1));
+        rig.cuffTrim.setAttribute("y1", (ty - ny * 7.8).toFixed(1));
+        rig.cuffTrim.setAttribute("x2", (tx + nx * 7.8).toFixed(1));
+        rig.cuffTrim.setAttribute("y2", (ty + ny * 7.8).toFixed(1));
+
+        rig.hand.setAttribute("transform", `translate(${handPos.x.toFixed(1)}, ${handPos.y.toFixed(1)})`);
+      }
+
+      // Silky Flowing S-Wave Back Hair
+      const backHairG = document.getElementById("catgirl-back-hair");
+      const hairStrandLower = el("path", { fill: "url(#hair-back-grad)", stroke: "#58342a", "stroke-width": "2.1", "stroke-linejoin": "round" });
+      const hairStrandMain = el("path", { fill: "url(#hair-grad)", stroke: "#58342a", "stroke-width": "2.1", "stroke-linejoin": "round" });
+      const hairStrandWisp = el("path", { fill: "#d98f64", stroke: "#58342a", "stroke-width": "1.9", "stroke-linejoin": "round" });
+      const hairStrandShine = el("path", { fill: "none", stroke: "#ffe1c0", "stroke-width": "3.2", "stroke-linecap": "round", opacity: "0.58" });
+      backHairG.append(hairStrandLower, hairStrandMain, hairStrandWisp, hairStrandShine);
+
+      // Plush Tapered Cat Tail with scalloped cream tip!
+      const tailG = document.getElementById("catgirl-tail");
+      const tailBodyPath = el("path", { fill: "url(#tail-grad)", stroke: "#58342a", "stroke-width": "2.2", "stroke-linejoin": "round" });
+      const tailTipPath = el("path", { fill: "#fff2e0", stroke: "#58342a", "stroke-width": "2.1", "stroke-linejoin": "round" });
+      tailG.append(tailBodyPath, tailTipPath);
+
+      function cubicPt(p0, p1, p2, p3, t) {
+        const u = 1 - t;
+        return {
+          x: u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x,
+          y: u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y
+        };
+      }
+
+      function buildTaperedTail(p0, p1, p2, p3) {
+        const steps = 18;
+        const pts = [];
+        for (let i = 0; i <= steps; i++) pts.push(cubicPt(p0, p1, p2, p3, i / steps));
+
+        const left = [], right = [];
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const prev = pts[Math.max(0, i - 1)];
+          const next = pts[Math.min(steps, i + 1)];
+          const dx = next.x - prev.x, dy = next.y - prev.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len, ny = dx / len;
+          // Plush profile: slim at base (6.2), full fluffy plume near end (11.5), rounded tip (8.5)
+          const r = 6.2 + Math.sin(t * Math.PI * 0.78) * 5.2;
+          left.push({ x: pts[i].x + nx * r, y: pts[i].y + ny * r });
+          right.push({ x: pts[i].x - nx * r, y: pts[i].y - ny * r });
+        }
+
+        const end = pts[steps];
+        const prevEnd = pts[steps - 1];
+        const edx = end.x - prevEnd.x, edy = end.y - prevEnd.y;
+        const elen = Math.hypot(edx, edy) || 1;
+        const tipApex = { x: end.x + (edx / elen) * 9.5, y: end.y + (edy / elen) * 9.5 };
+
+        // Full tail polygon path
+        let d = `M ${left[0].x.toFixed(1)},${left[0].y.toFixed(1)}`;
+        for (let i = 1; i <= steps; i++) d += ` L ${left[i].x.toFixed(1)},${left[i].y.toFixed(1)}`;
+        d += ` Q ${tipApex.x.toFixed(1)},${tipApex.y.toFixed(1)} ${right[steps].x.toFixed(1)},${right[steps].y.toFixed(1)}`;
+        for (let i = steps - 1; i >= 0; i--) d += ` L ${right[i].x.toFixed(1)},${right[i].y.toFixed(1)}`;
+        d += " Z";
+
+        // Plush cream tip starting around index 13 (~72% along tail) with cute furry zigzag seam!
+        const sIdx = 13;
+        const midSeam = pts[sIdx + 1];
+        let td = `M ${left[sIdx].x.toFixed(1)},${left[sIdx].y.toFixed(1)}`;
+        for (let i = sIdx + 1; i <= steps; i++) td += ` L ${left[i].x.toFixed(1)},${left[i].y.toFixed(1)}`;
+        td += ` Q ${tipApex.x.toFixed(1)},${tipApex.y.toFixed(1)} ${right[steps].x.toFixed(1)},${right[steps].y.toFixed(1)}`;
+        for (let i = steps - 1; i >= sIdx; i--) td += ` L ${right[i].x.toFixed(1)},${right[i].y.toFixed(1)}`;
+        td += ` Q ${midSeam.x.toFixed(1)},${midSeam.y.toFixed(1)} ${left[sIdx].x.toFixed(1)},${left[sIdx].y.toFixed(1)} Z`;
+
+        return { body: d, tip: td };
+      }
+
+      // References to animated nodes
+      const rearWheelSpin = document.getElementById("rear-wheel-spin");
+      const frontWheelSpin = document.getElementById("front-wheel-spin");
+      const nearCrankArm = document.getElementById("near-crank-arm");
+      const nearCrankOutline = document.getElementById("near-crank-outline");
+      const nearPedalG = document.getElementById("near-pedal");
+      const farCrankArm = document.getElementById("far-crank-arm");
+      const farPedalG = document.getElementById("far-pedal");
+      const torsoGroup = document.getElementById("catgirl-torso-group");
+      const headGroup = document.getElementById("catgirl-head");
+      const earNear = document.getElementById("cat-ear-near");
+      const earFar = document.getElementById("cat-ear-far");
+      const scarfTail1 = document.getElementById("scarf-tail-1");
+      const scarfTail2 = document.getElementById("scarf-tail-2");
+      const sideLockNear = document.getElementById("side-lock-near");
+      const basketKitten = document.getElementById("basket-kitten");
+      const bikeShadow = document.getElementById("bike-shadow");
+      const windmillBlades = Array.from(document.querySelectorAll(".windmill-blades"));
+      const lampGlows = Array.from(document.querySelectorAll(".lamp-glow"));
+
+      const eyesNormal = document.getElementById("catgirl-eyes-normal");
+      const eyesHappy = document.getElementById("catgirl-eyes-happy");
+      const eyesBlink = document.getElementById("catgirl-eyes-blink");
+      const mouthNormal = document.getElementById("catgirl-mouth-normal");
+      const mouthHappy = document.getElementById("catgirl-mouth-happy");
+      const blushG = document.getElementById("catgirl-blush");
+      const kittenEyesNormal = document.getElementById("kitten-eyes-normal");
+      const kittenEyesHappy = document.getElementById("kitten-eyes-happy");
+      const speechBubble = document.getElementById("speech-bubble");
+      const speechText = document.getElementById("speech-text");
+      const fxLayer = document.getElementById("fx-layer");
+
+      // ================================================================
+      // 4. WEB AUDIO CUTE SOUNDS
+      // ================================================================
+      let audioCtx = null;
+      function getAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playBellSound() {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.13].forEach((offset) => {
+          [1680, 3360, 4220].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + offset);
+            gain.gain.setValueAtTime(idx === 0 ? 0.13 : 0.045 / idx, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + offset + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.58);
+          });
+        });
+      }
+
+      function playCuteChime(high = false) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = high ? [880, 1174] : [587, 784, 987];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, now + i * 0.075);
+          gain.gain.setValueAtTime(0.08, now + i * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.075);
+          osc.stop(now + i * 0.075 + 0.27);
+        });
+      }
+
+      // ================================================================
+      // 5. FLOATING INTERACTIVE PARTICLES
+      // ================================================================
+      const fxParticles = [];
+      function spawnFX(type, x, y) {
+        let node;
+        if (type === "heart") {
+          node = el("path", {
+            d: "M 0,4 C 0,4 -9,-2 -9,-7 C -9,-10.5 -6,-12.5 -3,-12.5 C -1,-12.5 0,-11 0,-9.5 C 0,-11 1,-12.5 3,-12.5 C 6,-12.5 9,-10.5 9,-7 C 9,-2 0,4 0,4 Z",
+            fill: "#ff7296", stroke: "#ffffff", "stroke-width": "1.5"
+          });
+        } else {
+          node = el("text", {
+            "font-family": "Fredoka, sans-serif",
+            "font-size": "22",
+            "font-weight": "700",
+            fill: Math.random() > 0.5 ? "#ff6d91" : "#44b5a3",
+            stroke: "#ffffff",
+            "stroke-width": "3",
+            "paint-order": "stroke"
+          });
+          node.textContent = Math.random() > 0.4 ? "♪" : "♫";
+        }
+        fxLayer.appendChild(node);
+        fxParticles.push({
+          node, x, y,
+          vx: (Math.random() - 0.5) * 1.4 - 0.4,
+          vy: -(1.2 + Math.random() * 0.9),
+          life: 1.0,
+          scale: 0.75 + Math.random() * 0.4
+        });
+      }
+
+      // ================================================================
+      // 6. STATE & INTERACTIONS
+      // ================================================================
+      let isPaused = false;
+      let isZoomies = false;
+      let currentTheme = "morning";
+
+      let crankAngle = 0.78;
+      let wheelAngle = 0;
+      let scrollFar = 0;
+      let scrollMid = 0;
+      let scrollRoad = 0;
+      let scrollRoadPetals = 0;
+      let scrollFg = 0;
+      let windTime = 0;
+
+      let happyTimer = 0;
+      let kittenHappyTimer = 0;
+      let speechTimer = 0;
+      let earTwitchTimer = 0;
+      let blinkTimer = 0;
+      let nextBlinkAt = 2.8;
+      let nextEarTwitchAt = 3.5;
+
+      const bellPhrases = ["Ring ring~ ♪", "Coming through!", "Nyaa~ ♪", "What a breeze!"];
+      const petPhrases = ["Nyaa~! ♥", "Hehe~ ♪", "Purr~ ♥", "Let's ride!"];
+
+      function showBubble(text, duration = 2.0) {
+        speechText.textContent = text;
+        speechTimer = duration;
+      }
+
+      function triggerBell() {
+        playBellSound();
+        happyTimer = Math.max(happyTimer, 1.8);
+        kittenHappyTimer = Math.max(kittenHappyTimer, 1.8);
+        earTwitchTimer = 0.5;
+        showBubble(bellPhrases[Math.floor(Math.random() * bellPhrases.length)], 2.1);
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => spawnFX("note", 542 + (Math.random() - 0.5) * 26, 236), i * 85);
+        }
+      }
+
+      function triggerPetCatgirl() {
+        playCuteChime(false);
+        happyTimer = 2.1;
+        earTwitchTimer = 0.65;
+        showBubble(petPhrases[Math.floor(Math.random() * petPhrases.length)], 2.1);
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => spawnFX("heart", 460 + (Math.random() - 0.5) * 56, 98), i * 80);
+        }
+      }
+
+      function triggerPetKitten() {
+        playCuteChime(true);
+        kittenHappyTimer = 2.1;
+        showBubble("Mew~! ♥", 1.7);
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => spawnFX("heart", 616 + (Math.random() - 0.5) * 26, 236), i * 90);
+        }
+      }
+
+      const THEMES = {
+        morning: {
+          sky: ["#96dcff", "#d8f2ff", "#fff4df"],
+          sun: { x: 790, y: 108, disc: "#fff6c7", discOp: 1, moonOp: 0, glow1: "#fff9cf", glow2: "#ffe79e" },
+          cloud: { fill: "#ffffff", op: 0.88 },
+          farHill: ["#bae3d0", "#96cfb6"],
+          midHill: ["#9ddba6", "#76be88"],
+          road: ["#f4e8e0", "#e2d0c7"],
+          grassFg: ["#89d18e", "#60ab6b"],
+          verge: "#89cf8e",
+          stars: 0, fireflies: 0, beam: 0, lampGlow: 0
+        },
+        sunset: {
+          sky: ["#8b78c7", "#ff9e9d", "#ffe0a3"],
+          sun: { x: 775, y: 205, disc: "#ffe19e", discOp: 1, moonOp: 0, glow1: "#ffcf91", glow2: "#ff9982" },
+          cloud: { fill: "#ffe2d8", op: 0.82 },
+          farHill: ["#c48eb0", "#9e6b92"],
+          midHill: ["#a68576", "#7d6460"],
+          road: ["#e5c9c2", "#cfa8a6"],
+          grassFg: ["#8f8d65", "#60644a"],
+          verge: "#8d8a64",
+          stars: 0.25, fireflies: 0.28, beam: 0.22, lampGlow: 0.35
+        },
+        twilight: {
+          sky: ["#1a173d", "#2f2762", "#65478a"],
+          sun: { x: 792, y: 104, disc: "#fff7d6", discOp: 0, moonOp: 1, glow1: "#e8e4ff", glow2: "#9586e8" },
+          cloud: { fill: "#5a4d8e", op: 0.56 },
+          farHill: ["#46427a", "#322e5e"],
+          midHill: ["#344769", "#243452"],
+          road: ["#585375", "#433e5c"],
+          grassFg: ["#31505e", "#203947"],
+          verge: "#2d4c5c",
+          stars: 1, fireflies: 0.95, beam: 0.92, lampGlow: 0.78
+        }
+      };
+
+      function applyTheme(name) {
+        currentTheme = name;
+        const t = THEMES[name];
+        document.body.setAttribute("data-theme", name);
+
+        document.getElementById("sky-stop-1").setAttribute("stop-color", t.sky[0]);
+        document.getElementById("sky-stop-2").setAttribute("stop-color", t.sky[1]);
+        document.getElementById("sky-stop-3").setAttribute("stop-color", t.sky[2]);
+
+        document.getElementById("celestial-body").setAttribute("transform", `translate(${t.sun.x}, ${t.sun.y})`);
+        document.getElementById("sun-disc").setAttribute("fill", t.sun.disc);
+        document.getElementById("sun-disc").setAttribute("opacity", t.sun.discOp);
+        document.getElementById("moon-crescent").setAttribute("opacity", t.sun.moonOp);
+        document.getElementById("sun-glow-1").setAttribute("stop-color", t.sun.glow1);
+        document.getElementById("sun-glow-2").setAttribute("stop-color", t.sun.glow2);
+
+        clouds.forEach((c) => {
+          const p = c.node.firstChild;
+          p.setAttribute("fill", t.cloud.fill);
+          p.setAttribute("opacity", t.cloud.op);
+        });
+
+        document.getElementById("far-hill-1").setAttribute("stop-color", t.farHill[0]);
+        document.getElementById("far-hill-2").setAttribute("stop-color", t.farHill[1]);
+        document.getElementById("mid-hill-1").setAttribute("stop-color", t.midHill[0]);
+        document.getElementById("mid-hill-2").setAttribute("stop-color", t.midHill[1]);
+        document.getElementById("road-1").setAttribute("stop-color", t.road[0]);
+        document.getElementById("road-2").setAttribute("stop-color", t.road[1]);
+        document.getElementById("grass-fg-1").setAttribute("stop-color", t.grassFg[0]);
+        document.getElementById("grass-fg-2").setAttribute("stop-color", t.grassFg[1]);
+        document.getElementById("road-verge").setAttribute("fill", t.verge);
+
+        starsLayer.setAttribute("opacity", t.stars);
+        firefliesLayer.setAttribute("opacity", t.fireflies);
+        document.getElementById("headlight-beam").setAttribute("opacity", t.beam);
+        lampGlows.forEach(g => g.setAttribute("opacity", t.lampGlow));
+
+        document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.themeBtn === name);
+        });
+      }
+
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
+      });
+
+      document.getElementById("btn-bell").addEventListener("click", triggerBell);
+      document.getElementById("bike-bell").addEventListener("click", (e) => { e.stopPropagation(); triggerBell(); });
+      document.getElementById("catgirl-interactive").addEventListener("click", triggerPetCatgirl);
+      document.getElementById("basket-kitten").addEventListener("click", (e) => { e.stopPropagation(); triggerPetKitten(); });
+
+      const btnZoom = document.getElementById("btn-zoom");
+      const zoomLabel = document.getElementById("zoom-label");
+      btnZoom.addEventListener("click", () => {
+        isZoomies = !isZoomies;
+        btnZoom.classList.toggle("zoom-active", isZoomies);
+        zoomLabel.textContent = isZoomies ? "Cruising..." : "Zoomies!";
+        if (isZoomies) {
+          happyTimer = 1.6;
+          showBubble("Zoomies~!! ⚡", 1.8);
+        }
+      });
+
+      const btnPause = document.getElementById("btn-pause");
+      const pauseLabel = document.getElementById("pause-label");
+      const pauseIcon = document.getElementById("pause-icon");
+      btnPause.addEventListener("click", () => {
+        isPaused = !isPaused;
+        pauseLabel.textContent = isPaused ? "Resume" : "Pause";
+        pauseIcon.innerHTML = isPaused
+          ? '<polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/>'
+          : '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space") { e.preventDefault(); triggerBell(); }
+        else if (e.key === "p" || e.key === "P") { btnPause.click(); }
+        else if (e.key === "1") applyTheme("morning");
+        else if (e.key === "2") applyTheme("sunset");
+        else if (e.key === "3") applyTheme("twilight");
+      });
+
+      // Allow URL hash preview (e.g. #twilight or #sunset) for convenience
+      const initialHash = window.location.hash.replace("#", "").toLowerCase();
+      if (THEMES[initialHash]) currentTheme = initialHash;
+
+      // ================================================================
+      // 7. MAIN ANIMATION LOOP
+      // ================================================================
+      function renderPose() {
+        const speedMult = isZoomies ? 2.15 : 1.0;
+
+        const bodyBob = Math.sin(crankAngle * 2) * (isZoomies ? 2.8 : 1.8);
+        const headTilt = Math.sin(crankAngle) * 2.0 + (happyTimer > 0 ? Math.sin(windTime * 11) * 2.4 : 0);
+
+        // Pedals
+        const nearPX = BB.x + Math.cos(crankAngle) * CRANK_R;
+        const nearPY = BB.y + Math.sin(crankAngle) * CRANK_R;
+        const farAngle = crankAngle + Math.PI;
+        const farPX = BB.x + Math.cos(farAngle) * CRANK_R;
+        const farPY = BB.y + Math.sin(farAngle) * CRANK_R;
+
+        nearCrankArm.setAttribute("x2", nearPX.toFixed(1));
+        nearCrankArm.setAttribute("y2", nearPY.toFixed(1));
+        nearCrankOutline.setAttribute("x2", nearPX.toFixed(1));
+        nearCrankOutline.setAttribute("y2", nearPY.toFixed(1));
+        nearPedalG.setAttribute("transform", `translate(${nearPX.toFixed(1)}, ${nearPY.toFixed(1)})`);
+
+        farCrankArm.setAttribute("x2", farPX.toFixed(1));
+        farCrankArm.setAttribute("y2", farPY.toFixed(1));
+        farPedalG.setAttribute("transform", `translate(${farPX.toFixed(1)}, ${farPY.toFixed(1)})`);
+
+        // Wheels
+        rearWheelSpin.setAttribute("transform", `rotate(${wheelAngle.toFixed(1)})`);
+        frontWheelSpin.setAttribute("transform", `rotate(${wheelAngle.toFixed(1)})`);
+
+        // Seamless Leg IK
+        const nearHip = { x: HIP_BASE.x, y: HIP_BASE.y + bodyBob * 0.55 };
+        const farHip = { x: HIP_BASE.x + 6, y: HIP_BASE.y + bodyBob * 0.55 };
+        const nearAnkle = { x: nearPX - 3, y: nearPY - 11 };
+        const farAnkle = { x: farPX - 3, y: farPY - 11 };
+
+        const nearKnee = solveIK(nearHip.x, nearHip.y, nearAnkle.x, nearAnkle.y, L_THIGH, L_SHIN, -1);
+        const farKnee = solveIK(farHip.x, farHip.y, farAnkle.x, farAnkle.y, L_THIGH, L_SHIN, -1);
+
+        updateLegRig(farLegRig, farHip, farKnee, farAnkle, farPX, farPY, farAngle);
+        updateLegRig(nearLegRig, nearHip, nearKnee, nearAnkle, nearPX, nearPY, crankAngle);
+
+        // Torso & Head
+        torsoGroup.setAttribute("transform", `translate(0, ${bodyBob.toFixed(2)})`);
+        headGroup.setAttribute("transform", `translate(457, ${(136 + bodyBob * 1.1).toFixed(2)}) rotate(${headTilt.toFixed(2)})`);
+
+        // Seamless Arm IK
+        const nearShoulder = { x: NEAR_SHOULDER_BASE.x, y: NEAR_SHOULDER_BASE.y + bodyBob };
+        const farShoulder = { x: FAR_SHOULDER_BASE.x, y: FAR_SHOULDER_BASE.y + bodyBob };
+
+        const nearElbow = solveIK(nearShoulder.x, nearShoulder.y, NEAR_GRIP.x, NEAR_GRIP.y, L_UPPER_ARM, L_FOREARM, +1);
+        const farElbow = solveIK(farShoulder.x, farShoulder.y, FAR_GRIP.x, FAR_GRIP.y, L_UPPER_ARM, L_FOREARM, +1);
+
+        updateArmRig(farArmRig, farShoulder, farElbow, FAR_GRIP);
+        updateArmRig(nearArmRig, nearShoulder, nearElbow, NEAR_GRIP);
+
+        // Silky S-Wave Flowing Back Hair (cascades naturally from upper crown!)
+        const w1 = Math.sin(windTime * 4.4 * speedMult) * (isZoomies ? 8.5 : 5.0);
+        const w2 = Math.cos(windTime * 3.7 * speedMult + 0.7) * (isZoomies ? 9.5 : 5.5);
+        const hy = bodyBob;
+
+        // Soft upper-to-lower flowing wave silhouette
+        hairStrandMain.setAttribute("d",
+          `M 432,${(104 + hy).toFixed(1)} ` +
+          `C 400,${(102 + hy + w1 * 0.35).toFixed(1)} 372,${(122 + hy - w1 * 0.45).toFixed(1)} 326,${(142 + hy + w2 * 0.85).toFixed(1)} ` +
+          `C 348,${(152 + hy + w2 * 0.65).toFixed(1)} 372,${(150 + hy + w1 * 0.4).toFixed(1)} 392,${(148 + hy + w1 * 0.25).toFixed(1)} ` +
+          `C 372,${(162 + hy + w1 * 0.7).toFixed(1)} 350,${(176 + hy - w2 * 0.5).toFixed(1)} 326,${(186 + hy + w1 * 0.8).toFixed(1)} ` +
+          `C 366,${(192 + hy + w2 * 0.45).toFixed(1)} 406,${(182 + hy).toFixed(1)} 434,${(166 + hy).toFixed(1)} Z`
+        );
+
+        // Under-layer flowing lock for lush anime volume
+        hairStrandLower.setAttribute("d",
+          `M 430,${(122 + hy).toFixed(1)} ` +
+          `C 394,${(132 + hy - w1 * 0.45).toFixed(1)} 360,${(152 + hy + w2 * 0.55).toFixed(1)} 314,${(164 + hy - w1 * 0.75).toFixed(1)} ` +
+          `C 344,${(182 + hy - w2 * 0.4).toFixed(1)} 390,${(186 + hy).toFixed(1)} 432,${(172 + hy).toFixed(1)} Z`
+        );
+
+        // Delicate upper breeze wisp
+        hairStrandWisp.setAttribute("d",
+          `M 426,${(110 + hy).toFixed(1)} ` +
+          `C 396,${(104 + hy + w2 * 0.4).toFixed(1)} 368,${(114 + hy + w1 * 0.7).toFixed(1)} 342,${(122 + hy + w2 * 0.9).toFixed(1)} ` +
+          `C 368,${(128 + hy + w1 * 0.5).toFixed(1)} 396,${(124 + hy + w2 * 0.2).toFixed(1)} 426,${(122 + hy).toFixed(1)} Z`
+        );
+
+        // Silky hair sheen curve
+        hairStrandShine.setAttribute("d",
+          `M 418,${(120 + hy).toFixed(1)} C 392,${(126 + hy + w1 * 0.3).toFixed(1)} 368,${(138 + hy - w2 * 0.3).toFixed(1)} 348,${(146 + hy + w2 * 0.5).toFixed(1)}`
+        );
+
+        // Gentle side-lock sway
+        const lockSway = Math.sin(windTime * 4.0 * speedMult) * 2.0;
+        sideLockNear.setAttribute("d",
+          `M -22,-8 C -29,8 ${(-31 - lockSway).toFixed(1)},26 ${(-19 - lockSway * 1.2).toFixed(1)},43 C ${(-15 - lockSway * 0.5).toFixed(1)},34 -13,22 -14,6 Z`
+        );
+
+        // Silky S-Wave Coral Scarf Ribbons
+        const sw1 = Math.sin(windTime * 5.8 * speedMult) * (isZoomies ? 8.5 : 4.8);
+        const sw2 = Math.cos(windTime * 5.0 * speedMult + 0.6) * (isZoomies ? 7.5 : 4.2);
+        scarfTail1.setAttribute("d",
+          `M 434,193 C 402,${(186 + sw1).toFixed(1)} 372,${(200 - sw2 * 0.6).toFixed(1)} 338,${(196 + sw2).toFixed(1)} ` +
+          `C 364,${(212 + sw1 * 0.5).toFixed(1)} 398,${(208 - sw2 * 0.3).toFixed(1)} 430,205 Z`
+        );
+        scarfTail2.setAttribute("d",
+          `M 432,199 C 404,${(202 - sw2 * 0.6).toFixed(1)} 380,${(215 + sw1 * 0.7).toFixed(1)} 354,${(217 - sw1 * 0.6).toFixed(1)} ` +
+          `C 376,${(226 + sw2 * 0.4).toFixed(1)} 406,${(220 - sw1 * 0.2).toFixed(1)} 430,210 Z`
+        );
+
+        // Plush Tapered Cat Tail with scalloped cream tip
+        const tailWag = Math.sin(windTime * (happyTimer > 0 ? 8.8 : 3.1)) * (happyTimer > 0 ? 14 : 8.5);
+        const ty = bodyBob * 0.5;
+        const tailPaths = buildTaperedTail(
+          { x: 394, y: 268 + ty },
+          { x: 356, y: 278 + ty - tailWag * 0.35 },
+          { x: 326, y: 260 + ty + tailWag * 0.45 },
+          { x: 306 + tailWag * 0.35, y: 215 + ty + tailWag }
+        );
+        tailBodyPath.setAttribute("d", tailPaths.body);
+        tailTipPath.setAttribute("d", tailPaths.tip);
+
+        // Cat Ear Twitches
+        const twitchAngle = earTwitchTimer > 0 ? Math.sin(earTwitchTimer * 36) * 11 : Math.sin(windTime * 2.2) * 1.8;
+        earNear.setAttribute("transform", `translate(-20, -31) rotate(${twitchAngle.toFixed(1)})`);
+        earFar.setAttribute("transform", `translate(15, -30) rotate(${(-twitchAngle * 0.6).toFixed(1)})`);
+
+        // Basket Kitten Bounce & Expressions
+        const kitBounce = Math.sin(crankAngle * 2 + 0.6) * 1.8 - (kittenHappyTimer > 0 ? Math.abs(Math.sin(windTime * 12)) * 4.5 : 0);
+        basketKitten.setAttribute("transform", `translate(616, ${(256 + kitBounce).toFixed(2)})`);
+        kittenEyesNormal.setAttribute("opacity", kittenHappyTimer > 0 ? "0" : "1");
+        kittenEyesHappy.setAttribute("opacity", kittenHappyTimer > 0 ? "1" : "0");
+
+        // Catgirl Expressions
+        if (happyTimer > 0) {
+          eyesNormal.setAttribute("opacity", "0");
+          eyesBlink.setAttribute("opacity", "0");
+          eyesHappy.setAttribute("opacity", "1");
+          mouthNormal.setAttribute("opacity", "0");
+          mouthHappy.setAttribute("opacity", "1");
+          blushG.setAttribute("opacity", "0.88");
+        } else if (blinkTimer > 0) {
+          eyesNormal.setAttribute("opacity", "0");
+          eyesHappy.setAttribute("opacity", "0");
+          eyesBlink.setAttribute("opacity", "1");
+          mouthNormal.setAttribute("opacity", "1");
+          mouthHappy.setAttribute("opacity", "0");
+          blushG.setAttribute("opacity", "0.62");
+        } else {
+          eyesNormal.setAttribute("opacity", "1");
+          eyesHappy.setAttribute("opacity", "0");
+          eyesBlink.setAttribute("opacity", "0");
+          mouthNormal.setAttribute("opacity", "1");
+          mouthHappy.setAttribute("opacity", "0");
+          blushG.setAttribute("opacity", "0.62");
+        }
+
+        if (speechTimer > 0) {
+          const alpha = Math.min(1, speechTimer * 3);
+          const popY = 80 + Math.sin(windTime * 6) * 2.5;
+          speechBubble.setAttribute("opacity", alpha.toFixed(2));
+          speechBubble.setAttribute("transform", `translate(522, ${popY.toFixed(1)})`);
+        } else {
+          speechBubble.setAttribute("opacity", "0");
+        }
+
+        bikeShadow.setAttribute("rx", (164 - bodyBob * 1.4).toFixed(1));
+      }
+
+      let lastTs = performance.now();
+      function tick(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        if (!isPaused) {
+          const speedMult = isZoomies ? 2.15 : 1.0;
+          windTime += dt;
+
+          crankAngle += dt * 4.4 * speedMult;
+          wheelAngle = (wheelAngle + dt * 210 * speedMult) % 360;
+
+          scrollFar = (scrollFar + dt * 24 * speedMult) % 960;
+          scrollMid = (scrollMid + dt * 78 * speedMult) % 960;
+          scrollRoad = (scrollRoad + dt * 210 * speedMult) % 120;
+          scrollRoadPetals = (scrollRoadPetals + dt * 210 * speedMult) % 960;
+          scrollFg = (scrollFg + dt * 265 * speedMult) % 960;
+
+          farTileGroup.setAttribute("transform", `translate(${(-scrollFar).toFixed(1)}, 0)`);
+          midTileGroup.setAttribute("transform", `translate(${(-scrollMid).toFixed(1)}, 0)`);
+          dashGroup.setAttribute("transform", `translate(${(-scrollRoad).toFixed(1)}, 0)`);
+          roadPetalsGroup.setAttribute("transform", `translate(${(-scrollRoadPetals).toFixed(1)}, 0)`);
+          fgTileGroup.setAttribute("transform", `translate(${(-scrollFg).toFixed(1)}, 0)`);
+
+          clouds.forEach((c) => {
+            c.x -= dt * 11 * speedMult;
+            if (c.x < -90) c.x = 1120;
+            c.node.setAttribute("transform", `translate(${c.x.toFixed(1)}, ${c.y}) scale(${c.s})`);
+          });
+
+          const wmRot = (windTime * 28) % 360;
+          windmillBlades.forEach(b => b.setAttribute("transform", `translate(687, 290) rotate(${wmRot.toFixed(1)})`));
+
+          petals.forEach((p) => {
+            p.x += p.vx * dt * 60 * speedMult;
+            p.y += (p.vy + Math.sin(windTime * 2.5 + p.wobble) * 0.25) * dt * 60;
+            p.rot += p.vrot * dt * 60;
+            if (p.x < -25) { p.x = 985; p.y = Math.random() * 440; }
+            if (p.y > 615) { p.y = -15; p.x = Math.random() * 1020; }
+            p.node.setAttribute("transform", `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(1)}) scale(${p.scale.toFixed(2)})`);
+          });
+
+          if (currentTheme !== "morning") {
+            starNodes.forEach((s) => {
+              s.node.setAttribute("opacity", (0.45 + 0.55 * Math.sin(windTime * 2.6 + s.phase)).toFixed(2));
+            });
+            fireflies.forEach((f) => {
+              const fx = f.x + Math.sin(windTime * 1.1 + f.phase) * 18;
+              const fy = f.y + Math.cos(windTime * 1.5 + f.phase) * 12;
+              const fo = 0.35 + 0.65 * Math.abs(Math.sin(windTime * 2.4 + f.phase));
+              f.node.setAttribute("cx", fx.toFixed(1));
+              f.node.setAttribute("cy", fy.toFixed(1));
+              f.node.setAttribute("opacity", fo.toFixed(2));
+            });
+          }
+
+          speedLinesLayer.setAttribute("opacity", isZoomies ? "0.6" : "0");
+          if (isZoomies) {
+            speedLines.forEach((sl) => {
+              sl.x -= dt * 920;
+              if (sl.x < -sl.w - 40) sl.x = 1000 + Math.random() * 200;
+              sl.node.setAttribute("transform", `translate(${sl.x.toFixed(1)}, 0)`);
+            });
+          }
+
+          if (happyTimer > 0) happyTimer = Math.max(0, happyTimer - dt);
+          if (kittenHappyTimer > 0) kittenHappyTimer = Math.max(0, kittenHappyTimer - dt);
+          if (speechTimer > 0) speechTimer = Math.max(0, speechTimer - dt);
+          if (earTwitchTimer > 0) earTwitchTimer = Math.max(0, earTwitchTimer - dt);
+
+          if (blinkTimer > 0) {
+            blinkTimer = Math.max(0, blinkTimer - dt);
+          } else if (windTime >= nextBlinkAt) {
+            blinkTimer = 0.14;
+            nextBlinkAt = windTime + 2.8 + Math.random() * 3.0;
+          }
+
+          if (windTime >= nextEarTwitchAt) {
+            earTwitchTimer = 0.35;
+            nextEarTwitchAt = windTime + 4.0 + Math.random() * 4.5;
+          }
+
+          for (let i = fxParticles.length - 1; i >= 0; i--) {
+            const fp = fxParticles[i];
+            fp.x += fp.vx * dt * 60;
+            fp.y += fp.vy * dt * 60;
+            fp.life -= dt * 0.95;
+            if (fp.life <= 0) {
+              fp.node.remove();
+              fxParticles.splice(i, 1);
+            } else {
+              fp.node.setAttribute("opacity", Math.min(1, fp.life * 1.4).toFixed(2));
+              fp.node.setAttribute("transform", `translate(${fp.x.toFixed(1)}, ${fp.y.toFixed(1)}) scale(${(fp.scale * (1.15 - fp.life * 0.2)).toFixed(2)})`);
+            }
+          }
+
+          renderPose();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      applyTheme(currentTheme);
+      clouds.forEach(c => c.node.setAttribute("transform", `translate(${c.x}, ${c.y}) scale(${c.s})`));
+      renderPose();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

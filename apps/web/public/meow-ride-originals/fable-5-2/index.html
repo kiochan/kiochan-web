@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catgirl on a Bicycle</title>
+<meta name="claude:search" content="A cute animated SVG illustration of an original chibi catgirl riding a bicycle along a pastel countryside road. Wheels spin, legs pedal, clouds drift and her tail wags. Buttons ring the bell for a burst of hearts and change pedalling speed. A kawaii cartoon scene, like a little animated postcard.">
+<style>
+:root{--bg:#fff3f8;--ink:#5b3a52;--soft:#b77a9c;--card:#ffffff;--btn:#ff8fb8;--btn-ink:#fff;--ring:#ffd0e2}
+@media (prefers-color-scheme:dark){:root{--bg:#2a1e2e;--ink:#ffe6f1;--soft:#d9a3c0;--card:#3a2a40;--btn:#ff7aa9;--btn-ink:#2a1e2e;--ring:#5a3d5c}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+header{text-align:center;margin-bottom:14px}
+h1{margin:0;font-size:clamp(1.9rem,6vw,3.2rem);font-weight:800;letter-spacing:.01em}
+h1 span{display:inline-block;animation:wiggle 1.6s ease-in-out infinite}
+h1 span:nth-child(2){animation-delay:.2s}
+header p{margin:2px 0 0;color:var(--soft);font-size:1.1rem}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+</style>
+<header>
+  <h1><span>🐾</span> Nyoom nyoom! <span>🐾</span></h1>
+  <p>Mochi is off to the bakery on her bicycle</p>
+</header>
+
+<style>
+.scene{width:min(100%,860px);background:var(--card);border-radius:28px;padding:10px;box-shadow:0 10px 0 var(--ring),0 24px 40px rgba(120,60,100,.18)}
+.scene svg{display:block;width:100%;height:auto;border-radius:20px}
+.spin{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.clouds{animation:slide 40s linear infinite}
+.flowers{animation:slide 5s linear infinite}
+@keyframes slide{to{transform:translateX(-800px)}}
+.dashes{animation:dash 0.8s linear infinite}
+@keyframes dash{to{transform:translateX(-120px)}}
+.tail{transform-origin:342px 228px;animation:wag 1.1s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}
+.ear-l{transform-origin:392px 80px;animation:twitch 4s ease-in-out infinite}
+@keyframes twitch{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}94%{transform:rotate(4deg)}}
+.eyes{transform-origin:417px 118px;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.hairflow{transform-origin:382px 125px;animation:flow 1.3s ease-in-out infinite}
+@keyframes flow{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.rider{animation:bob .8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.sun{transform-origin:690px 90px;animation:spin 30s linear infinite}
+.heart{transform-box:fill-box;transform-origin:center;animation:floatup 1.6s ease-out forwards}
+@keyframes floatup{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-140px) scale(1.5)}}
+</style>
+<div class="scene">
+<svg viewBox="0 0 800 480" role="img" aria-label="A chibi catgirl with pink hair happily riding a mint green bicycle past rolling hills">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe9ff"/><stop offset=".7" stop-color="#ffe3f1"/><stop offset="1" stop-color="#fff1d6"/>
+    </linearGradient>
+    <g id="cloud"><ellipse cx="0" cy="0" rx="46" ry="20"/><circle cx="-22" cy="-12" r="18"/><circle cx="6" cy="-20" r="24"/><circle cx="30" cy="-8" r="15"/></g>
+    <g id="flower">
+      <path d="M0 0 V-22" stroke="#6cc48a" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(0,-26)"><circle cx="0" cy="-6" r="5"/><circle cx="6" cy="0" r="5"/><circle cx="0" cy="6" r="5"/><circle cx="-6" cy="0" r="5"/><circle r="4" fill="#ffe27a"/></g>
+    </g>
+    <g id="wheel">
+      <circle r="60" fill="none" stroke="#5b4a66" stroke-width="9"/>
+      <circle r="52" fill="none" stroke="#fff" stroke-width="3"/>
+      <g stroke="#c9bfd6" stroke-width="2.5" stroke-linecap="round">
+        <path d="M0-50V50M-50 0H50M-35-35L35 35M-35 35L35-35"/>
+      </g>
+      <circle cx="0" cy="-38" r="5" fill="#ff8fb8"/><circle cx="0" cy="38" r="5" fill="#8fd6ff"/>
+      <circle r="8" fill="#ffd66b" stroke="#5b4a66" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- sky and scenery -->
+  <rect width="800" height="480" fill="url(#sky)"/>
+  <g class="sun">
+    <g stroke="#ffd66b" stroke-width="6" stroke-linecap="round">
+      <path d="M690 30V44M690 136V150M630 90H644M736 90H750M648 48L658 58M722 122L732 132M648 132L658 122M722 58L732 48"/>
+    </g>
+    <circle cx="690" cy="90" r="34" fill="#ffe27a"/>
+  </g>
+  <g class="clouds" fill="#fff" opacity=".95">
+    <use href="#cloud" x="120" y="90"/><use href="#cloud" x="420" y="60" transform="scale(1)"/><use href="#cloud" x="640" y="150"/>
+    <use href="#cloud" x="920" y="90"/><use href="#cloud" x="1220" y="60"/><use href="#cloud" x="1440" y="150"/>
+  </g>
+  <path d="M0 330 C120 250 220 250 340 320 C440 260 560 250 660 310 C720 280 770 285 800 300 V480 H0Z" fill="#c8f0c2"/>
+  <path d="M0 370 C150 320 260 330 400 365 C540 325 680 330 800 360 V480 H0Z" fill="#a8e3a6"/>
+
+  <!-- road -->
+  <rect y="392" width="800" height="88" fill="#e8dcef"/>
+  <rect y="392" width="800" height="6" fill="#d4c3df"/>
+  <g class="dashes" fill="#fff">
+    <rect x="0" y="440" width="60" height="8" rx="4"/><rect x="120" y="440" width="60" height="8" rx="4"/><rect x="240" y="440" width="60" height="8" rx="4"/><rect x="360" y="440" width="60" height="8" rx="4"/><rect x="480" y="440" width="60" height="8" rx="4"/><rect x="600" y="440" width="60" height="8" rx="4"/><rect x="720" y="440" width="60" height="8" rx="4"/><rect x="840" y="440" width="60" height="8" rx="4"/>
+  </g>
+  <g class="flowers">
+    <use href="#flower" x="60" y="392" fill="#ff9ec4"/><use href="#flower" x="250" y="392" fill="#fff"/><use href="#flower" x="430" y="392" fill="#c7a6ff"/><use href="#flower" x="640" y="392" fill="#ffb27a"/>
+    <use href="#flower" x="860" y="392" fill="#ff9ec4"/><use href="#flower" x="1050" y="392" fill="#fff"/><use href="#flower" x="1230" y="392" fill="#c7a6ff"/><use href="#flower" x="1440" y="392" fill="#ffb27a"/>
+  </g>
+  <ellipse cx="400" cy="403" rx="190" ry="9" fill="#5b4a66" opacity=".18"/>
+
+  <!-- far leg (behind the bike) -->
+  <g class="rider">
+    <line id="thighF" x1="358" y1="232" x2="401" y2="287" stroke="#f3c9b0" stroke-width="19" stroke-linecap="round"/>
+  </g>
+  <line id="shinF" x1="401" y1="287" x2="352" y2="336" stroke="#e3dcee" stroke-width="16" stroke-linecap="round"/>
+  <ellipse id="shoeF" cx="358" cy="336" rx="15" ry="8" fill="#d76a94"/>
+
+  <!-- bicycle -->
+  <g transform="translate(270,340)"><g class="spin"><use href="#wheel"/></g></g>
+  <g transform="translate(530,340)"><g class="spin"><use href="#wheel"/></g></g>
+  <path d="M212 300 Q270 262 328 300" fill="none" stroke="#7fd8c4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M472 300 Q530 262 580 292" fill="none" stroke="#7fd8c4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M270 340 L380 340" stroke="#b9b0c6" stroke-width="4"/>
+  <g fill="none" stroke="#7fd8c4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M270 340 L355 248 L380 340 Z"/>
+    <path d="M355 248 L494 242 L380 340"/>
+    <path d="M488 205 L498 252 L530 340"/>
+  </g>
+  <path d="M352 236 L356 250" stroke="#5b4a66" stroke-width="7" stroke-linecap="round"/>
+  <path d="M328 232 Q352 220 378 232 Q352 240 328 232Z" fill="#5b4a66"/>
+  <path d="M488 205 L466 198" stroke="#5b4a66" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="494" cy="200" r="7" fill="#ffd66b" stroke="#5b4a66" stroke-width="2"/>
+  <!-- basket with baguette and flowers -->
+  <g>
+    <path d="M548 190 l16 -58" stroke="#e8b26a" stroke-width="13" stroke-linecap="round"/>
+    <path d="M553 172l8 3M557 157l8 3M561 142l8 3" stroke="#c98d46" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M528 204 v-22M538 204 v-30" stroke="#6cc48a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="528" cy="178" r="8" fill="#ff9ec4"/><circle cx="528" cy="178" r="3" fill="#ffe27a"/>
+    <circle cx="538" cy="170" r="8" fill="#fff"/><circle cx="538" cy="170" r="3" fill="#ffe27a"/>
+    <path d="M508 202 H576 L568 250 H516 Z" fill="#f2d2a2" stroke="#c9975a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M512 218H572M514 234H570M526 204L530 249M542 204V249M558 204L554 249" stroke="#c9975a" stroke-width="2"/>
+  </g>
+  <!-- crank -->
+  <g transform="translate(380,340)">
+    <circle r="15" fill="#ffd66b" stroke="#5b4a66" stroke-width="3"/>
+    <g id="crank">
+      <path d="M-28 0H28" stroke="#5b4a66" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <circle r="4" fill="#5b4a66"/>
+  </g>
+  <rect id="pedalN" x="396" y="337" width="24" height="6" rx="3" fill="#5b4a66"/>
+
+  <!-- rider -->
+  <g class="rider">
+    <!-- tail -->
+    <g class="tail">
+      <path d="M342 228 C300 240 268 200 292 158" fill="none" stroke="#ff9ec4" stroke-width="15" stroke-linecap="round"/>
+      <path d="M287 172 C285 166 288 162 292 158" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+      <path d="M318 222 q-8 -4 -6 -14 l12 8 q8 -8 16 -2 q-6 8 -22 8Z" fill="#8fd6ff"/>
+    </g>
+    <!-- flowing hair behind -->
+    <g class="hairflow">
+      <path d="M386 96 C350 110 330 140 296 136 C312 150 326 152 338 150 C330 162 318 166 310 166 C340 178 372 168 394 142 Z" fill="#ff9ec4"/>
+    </g>
+    <!-- near thigh + shorts -->
+    <line id="thighN" x1="358" y1="232" x2="418" y2="269" stroke="#ffdcc6" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="358" cy="230" r="19" fill="#7d6bb0"/>
+    <!-- hoodie body -->
+    <path d="M356 222 L400 168" stroke="#fff6d8" stroke-width="54" stroke-linecap="round"/>
+    <path d="M338 236 Q358 252 382 240" fill="none" stroke="#ffd66b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M384 196 q8 8 16 0 q-2 12 -8 14 q-6 -2 -8 -14Z" fill="#ffb3cf"/>
+    <!-- arm -->
+    <path d="M404 174 Q436 204 468 198" fill="none" stroke="#ffe9b0" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="470" cy="197" r="9" fill="#ffdcc6"/>
+    <!-- head -->
+    <g>
+      <g class="ear-l"><path d="M378 88 L376 44 L410 70 Z" fill="#ff9ec4" stroke="#ff9ec4" stroke-width="6" stroke-linejoin="round"/><path d="M384 78 L383 56 L400 70 Z" fill="#ffe0ec"/></g>
+      <g><path d="M426 68 L458 42 L458 86 Z" fill="#ff9ec4" stroke="#ff9ec4" stroke-width="6" stroke-linejoin="round"/><path d="M436 70 L453 56 L453 78 Z" fill="#ffe0ec"/></g>
+      <ellipse cx="416" cy="108" rx="47" ry="45" fill="#ff9ec4"/>
+      <ellipse cx="418" cy="116" rx="40" ry="37" fill="#ffdcc6"/>
+      <path d="M376 114 C376 66 458 62 460 112 C450 96 440 92 432 104 C426 88 410 86 404 104 C398 90 386 94 376 114 Z" fill="#ff9ec4"/>
+      <path d="M392 76 q14 -8 30 -4" fill="none" stroke="#ffc4dc" stroke-width="4" stroke-linecap="round"/>
+      <!-- hair clip -->
+      <path d="M444 86 l5 -5 l5 5 l-5 5Z M454 86 l5 -5 l5 5 l-5 5Z" fill="#8fd6ff"/>
+      <g class="eyes">
+        <ellipse cx="404" cy="120" rx="7" ry="9.5" fill="#5b3a52"/><ellipse cx="434" cy="120" rx="7" ry="9.5" fill="#5b3a52"/>
+        <circle cx="406.500" cy="116" r="3" fill="#fff"/><circle cx="436.500" cy="116" r="3" fill="#fff"/>
+        <circle cx="402" cy="124" r="1.500" fill="#fff"/><circle cx="432" cy="124" r="1.500" fill="#fff"/>
+      </g>
+      <ellipse cx="392" cy="134" rx="8" ry="5" fill="#ff9ec4" opacity=".6"/><ellipse cx="446" cy="134" rx="8" ry="5" fill="#ff9ec4" opacity=".6"/>
+      <path d="M411 133 q4 5 8 0 q4 5 8 0" fill="none" stroke="#5b3a52" stroke-width="2.500" stroke-linecap="round"/>
+      <path d="M419 140 q0 5 0 0" stroke="#ff7aa9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- near shin + shoe (follow the pedal) -->
+  <line id="shinN" x1="418" y1="269" x2="408" y2="336" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+  <g id="sockN" stroke="#ff9ec4" stroke-width="4" stroke-linecap="round"></g>
+  <ellipse id="shoeN" cx="414" cy="336" rx="16" ry="8.500" fill="#ff7aa9"/>
+
+  <g id="hearts"></g>
+</svg>
+</div>
+
+<style>
+.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+button{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:999px;padding:10px 22px;background:var(--btn);color:var(--btn-ink);cursor:pointer;box-shadow:0 5px 0 var(--ring);transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ring)}
+button.alt{background:var(--card);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+<div class="controls">
+  <button id="bell" type="button">🔔 Ring the bell</button>
+  <button id="speed" type="button" class="alt">🐢 Cruising</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const HIP = {x:358, y:232}, BB = {x:380, y:340}, R = 28, L1 = 70, L2 = 72;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function leg(angle, thigh, shin, shoe) {
+  const px = BB.x + R * Math.cos(angle), py = BB.y + R * Math.sin(angle) - 4;
+  const dx = px - HIP.x, dy = py - HIP.y, d = Math.min(Math.hypot(dx, dy), L1 + L2 - 0.5);
+  const a = Math.acos((L1*L1 + d*d - L2*L2) / (2 * L1 * d));
+  const k = Math.atan2(dy, dx) - a;
+  const kx = HIP.x + L1 * Math.cos(k), ky = HIP.y + L1 * Math.sin(k);
+  thigh.setAttribute('x2', kx); thigh.setAttribute('y2', ky);
+  shin.setAttribute('x1', kx); shin.setAttribute('y1', ky);
+  shin.setAttribute('x2', px); shin.setAttribute('y2', py);
+  shoe.setAttribute('cx', px + 6); shoe.setAttribute('cy', py);
+  return {px, py: py + 4};
+}
+
+let angle = 0, rate = 1, last = null;
+function frame(t) {
+  if (last !== null) angle += (t - last) / 1600 * Math.PI * 2 * rate;
+  last = t;
+  $('crank').setAttribute('transform', `rotate(${angle * 180 / Math.PI})`);
+  leg(angle + Math.PI, $('thighF'), $('shinF'), $('shoeF'));
+  const p = leg(angle, $('thighN'), $('shinN'), $('shoeN'));
+  $('pedalN').setAttribute('x', p.px - 12); $('pedalN').setAttribute('y', p.py - 3);
+  if (!still) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const speeds = [[1, '🐢 Cruising'], [2, '🐇 Zooming'], [3.5, '🚀 NYOOM']];
+let si = 0;
+$('speed').addEventListener('click', () => {
+  si = (si + 1) % speeds.length;
+  rate = speeds[si][0];
+  $('speed').textContent = speeds[si][1];
+  document.querySelectorAll('.spin,.dashes,.flowers,.rider,.clouds,.hairflow').forEach(el =>
+    el.getAnimations().forEach(a => a.playbackRate = rate));
+});
+
+const NS = 'http://www.w3.org/2000/svg';
+$('bell').addEventListener('click', () => {
+  for (let i = 0; i < 7; i++) {
+    const h = document.createElementNS(NS, 'text');
+    h.textContent = ['♥', '✦', '♪'][i % 3];
+    h.setAttribute('x', 480 + Math.random() * 30);
+    h.setAttribute('y', 195);
+    h.setAttribute('font-size', 22 + Math.random() * 14);
+    h.setAttribute('fill', ['#ff7aa9', '#ffd66b', '#8fd6ff'][i % 3]);
+    h.style.setProperty('--dx', (Math.random() * 220 - 160) + 'px');
+    h.style.animationDelay = (i * 70) + 'ms';
+    h.style.opacity = still ? 1 : 0;
+    h.classList.add('heart');
+    $('hearts').appendChild(h);
+    setTimeout(() => h.remove(), 2400);
+  }
+});
+</script>
+</body>
+</html>

@@ -43,6 +43,10 @@ const meowRideAnnouncements = {
     date: "2026-10-28",
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
   },
+  claudeFable52: {
+    date: "2026-11-09",
+    url: "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+  },
   claude55Haiku: {
     date: "2026-10-07",
     url: "https://www.anthropic.com/claude-haiku-5-5",
@@ -352,6 +356,29 @@ export const meowRide = {
         "Speed control": "0.2–2.8×",
         Sound: "Bell",
         "Scene themes": "Blossoms, meadow, sunset, night",
+        "SVG export": null,
+      },
+    },
+    {
+      slug: "claude-fable-5-2-medium",
+      legacySlug: "fable-5-2",
+      name: "Claude Fable 5.2 Medium",
+      tier: "Flagship",
+      effort: "Medium",
+      announcement: meowRideAnnouncements.claudeFable52,
+      provider: "Anthropic",
+      tool: "Claude",
+      asset: "meow-ride-originals/fable-5-2/index",
+      description:
+        "Mochi rides a mint bicycle past pastel hills and wildflowers on her way to the bakery.",
+      imageAlt:
+        "Pink-haired catgirl on a mint bicycle riding past pastel hills and roadside flowers",
+      highlights: "Silent bell releases hearts, stars and musical notes",
+      controls: {
+        Pause: false,
+        "Speed control": "1 / 2 / 3.5×",
+        Sound: null,
+        "Scene themes": null,
         "SVG export": null,
       },
     },
@@ -7638,6 +7665,17 @@ export const translations: Record<
       ja: "栗色の髪の猫耳の女の子がミント色の自転車で奥行きのある風景を走り、前かごから子猫が顔をのぞかせます。",
       de: "Ein kastanienbraunhaariges Katzenmädchen fährt auf einem mintgrünen Fahrrad durch eine Landschaft mit mehreren Tiefenebenen. Ein Kätzchen schaut aus dem Korb.",
     },
+  "Mochi rides a mint bicycle past pastel hills and wildflowers on her way to the bakery.":
+    {
+      zh: "Mochi 骑着薄荷绿自行车，经过淡彩山丘和野花，前往面包店。",
+      ja: "モチはミント色の自転車で淡い色の丘や野花のそばを通り、パン屋へ向かいます。",
+      de: "Auf dem Weg zur Bäckerei fährt Mochi auf einem mintgrünen Fahrrad an pastellfarbenen Hügeln und Wildblumen vorbei.",
+    },
+  "Silent bell releases hearts, stars and musical notes": {
+    zh: "按下车铃会无声地飘出爱心、星星和音符",
+    ja: "ベルを押すと、音を立てずにハートや星、音符が浮かぶ",
+    de: "Die stumme Klingel lässt Herzen, Sterne und Musiknoten aufsteigen",
+  },
   "Neko-chan’s Sunday Ride follows a scarf-wearing catgirl on a mint bicycle along a flower-lined path.":
     {
       zh: "《猫娘的周日骑行》里，系着围巾的猫娘骑着薄荷绿自行车，沿着开满野花的小路前行。",

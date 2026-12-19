@@ -100,6 +100,29 @@ export const meowRide = {
       },
     },
     {
+      slug: "gemini-helium-medium",
+      legacySlug: "helium-medium",
+      name: "Gemini Helium Medium",
+      tier: "Lightweight",
+      effort: "Medium",
+      announcement: meowRideAnnouncements.geminiHelium,
+      provider: "Google",
+      tool: "Google Antigravity",
+      asset: "meow-ride-originals/gemini-helium-medium/index",
+      description:
+        "Neko-chan’s Sunday Ride follows a scarf-wearing catgirl on a mint bicycle along a flower-lined path.",
+      imageAlt:
+        "Brown-haired catgirl in a pink scarf riding a mint bicycle beside wildflowers",
+      highlights: "Ring the handlebar bell for a speech bubble",
+      controls: {
+        Pause: true,
+        "Speed control": "0.6 / 1 / 1.85×",
+        Sound: "Bell",
+        "Scene themes": "Day, sunset, night",
+        "SVG export": null,
+      },
+    },
+    {
       slug: "gemini-neon-extra-high",
       legacySlug: "gemini4-neon-extra-high",
       name: "Gemini Neon Extra High",
@@ -7615,6 +7638,17 @@ export const translations: Record<
       ja: "栗色の髪の猫耳の女の子がミント色の自転車で奥行きのある風景を走り、前かごから子猫が顔をのぞかせます。",
       de: "Ein kastanienbraunhaariges Katzenmädchen fährt auf einem mintgrünen Fahrrad durch eine Landschaft mit mehreren Tiefenebenen. Ein Kätzchen schaut aus dem Korb.",
     },
+  "Neko-chan’s Sunday Ride follows a scarf-wearing catgirl on a mint bicycle along a flower-lined path.":
+    {
+      zh: "《猫娘的周日骑行》里，系着围巾的猫娘骑着薄荷绿自行车，沿着开满野花的小路前行。",
+      ja: "『ネコちゃんの日曜サイクリング』では、マフラーを巻いた猫耳の女の子がミント色の自転車で花の咲く小道を走ります。",
+      de: "In Neko-chans Sonntagsfahrt fährt ein Katzenmädchen mit Schal auf einem mintgrünen Fahrrad einen blumengesäumten Weg entlang.",
+    },
+  "Ring the handlebar bell for a speech bubble": {
+    zh: "按下车把上的铃铛会弹出对话气泡",
+    ja: "ハンドルのベルを鳴らすと吹き出しが現れる",
+    de: "Die Klingel am Lenker läuten, um eine Sprechblase anzuzeigen",
+  },
   "Ring the bell from the handlebars or tap the rider": {
     zh: "点击车把上的铃铛或骑车的猫娘即可响铃",
     ja: "ハンドルのベルや女の子をタップしてベルを鳴らす",

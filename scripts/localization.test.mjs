@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { test } from "node:test";
+import { groupRideModels } from "../apps/web/src/app/lab/meow-ride/model-groups.ts";
 import { experiments } from "../apps/web/src/content/lab.ts";
 import {
   about,
   home,
   meowRide,
+  meowRideModelsByAnnouncement,
   notes,
   panelTools,
   translations,
@@ -245,6 +247,8 @@ test("Meow Ride has translations for its prompt, descriptions and comparison val
     "Prompt translation",
     ...meowRide.interactions,
     "Compare features",
+    "Group by model",
+    "{count} versions",
     "Compare rides",
     "Compare with",
     "Compare all models",
@@ -268,4 +272,43 @@ test("Meow Ride has translations for its prompt, descriptions and comparison val
       assert.notEqual(translations[phrase][language], phrase);
     }
   }
+});
+
+test("Meow Ride groups editions of the same model with the highest matching effort first", () => {
+  const grouped = groupRideModels(meowRideModelsByAnnouncement, true);
+  const members = (slug) => {
+    const group = grouped.find(({ primary }) => primary.slug === slug);
+    assert.ok(group, slug);
+    return [
+      group.primary.slug,
+      ...group.alternatives.map((model) => model.slug),
+    ];
+  };
+  assert.deepEqual(members("gpt-6-3-astra-ultra"), [
+    "gpt-6-3-astra-ultra",
+    "gpt-6-3-astra-max",
+    "gpt-6-3-astra-medium",
+  ]);
+  assert.deepEqual(members("gemini-neon-extra-high"), [
+    "gemini-neon-extra-high",
+    "gemini-4-neon-medium",
+  ]);
+  assert.deepEqual(members("gemini-helium-extra-high"), [
+    "gemini-helium-extra-high",
+    "gemini-helium-medium",
+  ]);
+  assert.deepEqual(members("gpt-6-2-astra-ultra"), ["gpt-6-2-astra-ultra"]);
+  const medium = meowRideModelsByAnnouncement.filter(
+    ({ effort }) => effort === "Medium",
+  );
+  assert.deepEqual(
+    groupRideModels(medium, true).map(({ primary }) => primary),
+    medium,
+  );
+  assert.deepEqual(
+    groupRideModels(meowRideModelsByAnnouncement, false).map(
+      ({ primary }) => primary,
+    ),
+    meowRideModelsByAnnouncement,
+  );
 });

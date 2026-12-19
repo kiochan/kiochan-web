@@ -15,8 +15,11 @@ import {
 import { updatePageQuery, usePageQuery } from "@/lib/page-query";
 import { RideTable } from "./comparison";
 import { filterGroups, readFilters } from "./filters";
+import { groupRideModels, modelFamily, type RideGroup } from "./model-groups";
+import { RideVersionLinks } from "./version-links";
 
 type Model = (typeof meowRide.models)[number];
+const familyCount = new Set(meowRide.models.map(modelFamily)).size;
 
 const views = [
   { label: "Gallery", value: null },
@@ -227,10 +230,10 @@ export function MeowRideModelSwitch({
 }
 
 function MeowRideCards({
-  models,
+  groups,
   suffix,
 }: {
-  models: readonly Model[];
+  groups: readonly RideGroup[];
   suffix: string;
 }) {
   const { t } = useLanguage();
@@ -239,7 +242,7 @@ function MeowRideCards({
       className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
       aria-label={t("Meow Ride models")}
     >
-      {models.map((model) => (
+      {groups.map(({ primary: model, alternatives }) => (
         <li key={model.slug} id={model.slug} className="min-w-0">
           <article
             id={model.legacySlug}
@@ -284,6 +287,9 @@ function MeowRideCards({
                 <MeowRideTier tier={model.tier} />
                 <MeowRideEffort effort={model.effort} />
               </div>
+              {alternatives.length > 0 && (
+                <RideVersionLinks versions={alternatives} suffix={suffix} />
+              )}
             </div>
           </article>
         </li>
@@ -326,6 +332,8 @@ export function MeowRideFilters() {
   const [provider, ...facets] = filterGroups;
   const active = facets.filter(({ key }) => filters.has(key)).length;
   const view = filters.get("view");
+  const grouped = filters.has("group");
+  const groups = groupRideModels(models, grouped);
   return (
     <>
       <div className="mb-5">
@@ -349,7 +357,8 @@ export function MeowRideFilters() {
               className="me-2 text-xs tabular-nums text-ink-muted max-xl:sr-only"
               role="status"
             >
-              {t("Models shown")} {models.length} / {meowRide.models.length}
+              {t("Models shown")} {groups.length} /{" "}
+              {grouped ? familyCount : meowRide.models.length}
             </span>
             <select
               aria-label={t("Sort models")}
@@ -362,6 +371,25 @@ export function MeowRideFilters() {
               <option value="">{t("Newest announcement")}</option>
               <option value="tier">{t("Highest tier first")}</option>
             </select>
+            <label className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-edge bg-surface px-2.5 text-[0.8125rem] font-medium hover:border-brand">
+              <input
+                type="checkbox"
+                role="switch"
+                aria-checked={grouped}
+                checked={grouped}
+                onChange={(event) =>
+                  updatePageQuery({
+                    group: event.currentTarget.checked ? "1" : null,
+                  })
+                }
+                className="peer sr-only"
+              />
+              <span
+                aria-hidden="true"
+                className="relative h-5 w-9 rounded-full bg-surface-muted ring-1 ring-ink-muted ring-inset before:absolute before:start-0.5 before:top-0.5 before:size-4 before:rounded-full before:bg-ink-muted peer-checked:bg-brand peer-checked:ring-brand peer-checked:before:translate-x-4 peer-checked:before:bg-on-brand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus motion-safe:before:transition-transform"
+              />
+              {t("Group by model")}
+            </label>
             <button
               type="button"
               className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-edge bg-surface px-3 text-[0.8125rem] font-medium hover:border-brand aria-expanded:border-brand aria-expanded:bg-surface-muted"
@@ -460,11 +488,11 @@ export function MeowRideFilters() {
           </p>
         </div>
       </div>
-      {models.length ? (
+      {groups.length ? (
         view === "table" ? (
-          <RideTable models={models} suffix={suffix} />
+          <RideTable groups={groups} suffix={suffix} />
         ) : (
-          <MeowRideCards models={models} suffix={suffix} />
+          <MeowRideCards groups={groups} suffix={suffix} />
         )
       ) : (
         <p role="status" className="surface-panel p-5">

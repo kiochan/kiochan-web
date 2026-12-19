@@ -81,6 +81,7 @@ export const meowRide = {
   models: [
     {
       slug: "gemini-helium-extra-high",
+      family: "gemini-helium",
       legacySlug: "gemini-helium",
       name: "Gemini Helium Extra High",
       tier: "Lightweight",
@@ -105,6 +106,7 @@ export const meowRide = {
     },
     {
       slug: "gemini-helium-medium",
+      family: "gemini-helium",
       legacySlug: "helium-medium",
       name: "Gemini Helium Medium",
       tier: "Lightweight",
@@ -128,6 +130,7 @@ export const meowRide = {
     },
     {
       slug: "gemini-neon-extra-high",
+      family: "gemini-neon",
       legacySlug: "gemini4-neon-extra-high",
       name: "Gemini Neon Extra High",
       tier: "Balanced",
@@ -151,6 +154,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-3-astra-ultra",
+      family: "gpt-6-3-astra",
       legacySlug: "astra-63-ultra",
       name: "GPT-6.3 Astra Ultra",
       tier: "Flagship",
@@ -175,6 +179,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-3-astra-max",
+      family: "gpt-6-3-astra",
       legacySlug: "astra-63-max",
       name: "GPT-6.3 Astra Max",
       tier: "Flagship",
@@ -199,6 +204,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-3-astra-medium",
+      family: "gpt-6-3-astra",
       legacySlug: "astra-63-medium",
       name: "GPT-6.3 Astra Medium",
       tier: "Flagship",
@@ -222,6 +228,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-sol-ultra",
+      family: "gpt-6-sol",
       legacySlug: "sol-6-ultra",
       name: "GPT-6 Sol Ultra",
       tier: "Balanced",
@@ -246,6 +253,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-1-sol-ultra",
+      family: "gpt-6-1-sol",
       legacySlug: "sol-61-ultra",
       name: "GPT-6.1 Sol Ultra",
       tier: "Balanced",
@@ -269,6 +277,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-1-terra-ultra",
+      family: "gpt-6-1-terra",
       legacySlug: "terra-61-ultra",
       name: "GPT-6.1 Terra Ultra",
       tier: "Balanced",
@@ -292,6 +301,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-astra-ultra",
+      family: "gpt-6-astra",
       legacySlug: "astra-62-ultra-pedal-purr",
       name: "GPT-6 Astra Ultra",
       tier: "Flagship",
@@ -456,6 +466,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-2-sol-ultra",
+      family: "gpt-6-2-sol",
       legacySlug: "sol-ultra",
       legacyPath: "/lab/meow-ride-sol",
       name: "GPT-6.2 Sol Ultra",
@@ -479,6 +490,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-2-sol-max",
+      family: "gpt-6-2-sol",
       legacySlug: "sol-max",
       name: "GPT-6.2 Sol Max",
       tier: "Balanced",
@@ -502,6 +514,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-1-terra-medium",
+      family: "gpt-6-1-terra",
       legacySlug: "terra",
       name: "GPT-6.1 Terra Medium",
       tier: "Balanced",
@@ -524,6 +537,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-1-sol-medium",
+      family: "gpt-6-1-sol",
       legacySlug: "sol-6-1",
       name: "GPT-6.1 Sol Medium",
       tier: "Balanced",
@@ -546,6 +560,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-astra-medium",
+      family: "gpt-6-astra",
       legacySlug: "gpt6-astra",
       name: "GPT-6 Astra Medium",
       tier: "Flagship",
@@ -569,6 +584,7 @@ export const meowRide = {
     },
     {
       slug: "gpt-6-sol-medium",
+      family: "gpt-6-sol",
       legacySlug: "sol-6-medium",
       name: "GPT-6 Sol Medium",
       tier: "Balanced",
@@ -706,6 +722,7 @@ export const meowRide = {
     },
     {
       slug: "gemini-4-neon-medium",
+      family: "gemini-neon",
       legacySlug: "gemini4-neon",
       name: "Gemini 4 Neon Medium",
       tier: "Balanced",
@@ -7493,6 +7510,16 @@ export const translations: Record<
     zh: "旗舰优先",
     ja: "上位クラスから",
     de: "Höchste Klasse zuerst",
+  },
+  "Group by model": {
+    zh: "合并同模型",
+    ja: "同じモデルをまとめる",
+    de: "Nach Modell gruppieren",
+  },
+  "{count} versions": {
+    zh: "{count} 个版本",
+    ja: "{count} バージョン",
+    de: "{count} Versionen",
   },
   "Tiers reflect each provider’s positioning at announcement.": {
     zh: "档位依据各厂商公布模型时的产品定位。",

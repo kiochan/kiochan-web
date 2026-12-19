@@ -12,6 +12,8 @@ import {
 } from "@/content/site";
 import { updatePageQuery, usePageQuery } from "@/lib/page-query";
 import { readFilters } from "./filters";
+import { modelFamily, type RideGroup } from "./model-groups";
+import { RideVersionLinks } from "./version-links";
 
 type Model = (typeof meowRide.models)[number];
 type Interaction = (typeof meowRide.interactions)[number];
@@ -64,10 +66,10 @@ function Thumbnail({ model }: { model: Model }) {
 }
 
 export function RideTable({
-  models,
+  groups,
   suffix,
 }: {
-  models: readonly Model[];
+  groups: readonly RideGroup[];
   suffix: string;
 }) {
   const { t } = useLanguage();
@@ -123,8 +125,11 @@ export function RideTable({
                   {t(key)}
                   {key !== "What stands out" && (
                     <span className="mt-0.5 block font-normal tabular-nums whitespace-nowrap">
-                      {models.filter(({ controls }) => controls[key]).length} /{" "}
-                      {models.length}
+                      {
+                        groups.filter(({ primary }) => primary.controls[key])
+                          .length
+                      }{" "}
+                      / {groups.length}
                     </span>
                   )}
                 </th>
@@ -132,7 +137,7 @@ export function RideTable({
             </tr>
           </thead>
           <tbody>
-            {models.map((model) => (
+            {groups.map(({ primary: model, alternatives }) => (
               <tr
                 key={model.slug}
                 id={model.slug}
@@ -156,6 +161,9 @@ export function RideTable({
                       </span>
                     </span>
                   </PageLink>
+                  {alternatives.length > 0 && (
+                    <RideVersionLinks versions={alternatives} suffix={suffix} />
+                  )}
                 </th>
                 <td className="w-[20%] text-ink">{t(model.highlights)}</td>
                 {meowRide.interactions.map((key) => (
@@ -182,10 +190,10 @@ export function RideComparison({ slug }: { slug: string }) {
   const model = meowRide.models.find((m) => m.slug === slug);
   if (!model) return null;
   const choices = meowRideModelsByAnnouncement.filter((m) => m !== model);
-  const family = model.name.slice(0, -model.effort.length);
+  const family = modelFamily(model);
   const peer =
     choices.find((m) => m.slug === query.get("compare")) ??
-    choices.find((m) => m.name.startsWith(family)) ??
+    choices.find((m) => modelFamily(m) === family) ??
     choices.find((m) => m.provider === model.provider) ??
     choices[0];
   if (!peer) return null;

@@ -35,6 +35,7 @@ export function readFilters(params: Pick<URLSearchParams, "get">) {
       validated.set(key, value);
   }
   if (params.get("sort") === "tier") validated.set("sort", "tier");
+  if (params.get("group") === "1") validated.set("group", "1");
   if (params.get("view") === "table") validated.set("view", "table");
   const lang = params.get("lang");
   if (lang && ["en", "zh", "ja", "de"].includes(lang))

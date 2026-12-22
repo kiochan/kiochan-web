@@ -47,6 +47,10 @@ const meowRideAnnouncements = {
     date: "2026-11-09",
     url: "https://www.anthropic.com/claude-fable-and-mythos-5-2",
   },
+  claude56: {
+    date: "2026-12-21",
+    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  },
   claude55Haiku: {
     date: "2026-10-07",
     url: "https://www.anthropic.com/claude-haiku-5-5",
@@ -70,7 +74,7 @@ export const meowRide = {
     "Make me a cute webpage using SVG that shows a catgirl riding a bicycle.",
   providers: ["OpenAI", "Google", "Anthropic"],
   tiers: ["Flagship", "Balanced", "Lightweight"],
-  efforts: ["Medium", "Extra High", "Max", "Ultra"],
+  efforts: ["Unconfirmed", "Medium", "Extra High", "Max", "Ultra"],
   interactions: [
     "Pause",
     "Speed control",
@@ -79,6 +83,101 @@ export const meowRide = {
     "SVG export",
   ],
   models: [
+    {
+      slug: "claude-opus-5-6-max",
+      family: "claude-opus-5-6",
+      legacySlug: "opus-5-6-max",
+      name: "Claude Opus 5.6 Max",
+      tier: "Flagship",
+      effort: "Max",
+      announcement: meowRideAnnouncements.claude56,
+      provider: "Anthropic",
+      tool: "Claude",
+      asset: "meow-ride-originals/opus-5-6-max/index",
+      description:
+        "Marmalade carries a fish in her basket along a seaside road while a gull follows her.",
+      imageAlt:
+        "Ginger catgirl on a red bicycle with a fish in the basket and a gull close behind",
+      highlights: "Ring the bell to startle the gull",
+      controls: {
+        Pause: true,
+        "Speed control": "Stroll to zoomies slider",
+        Sound: "Bell",
+        "Scene themes": null,
+        "SVG export": null,
+      },
+    },
+    {
+      slug: "claude-opus-5-6-mikan",
+      family: "claude-opus-5-6",
+      legacySlug: "opus-5-6-mikan",
+      name: "Claude Opus 5.6 · Mikan",
+      tier: "Flagship",
+      effort: "Unconfirmed",
+      announcement: meowRideAnnouncements.claude56,
+      provider: "Anthropic",
+      tool: "Claude",
+      asset: "meow-ride-originals/opus-5-6-mikan/index",
+      description:
+        "Mikan pedals a coral bicycle by the sea with a black kitten in her front basket.",
+      imageAlt:
+        "Calico catgirl in a striped sweater on a coral bicycle with a black kitten in the basket",
+      highlights: "Ring the bell for an animated chime",
+      controls: {
+        Pause: false,
+        "Speed control": "0–3×",
+        Sound: "Bell",
+        "Scene themes": null,
+        "SVG export": null,
+      },
+    },
+    {
+      slug: "claude-sonnet-5-6-max",
+      family: "claude-sonnet-5-6",
+      legacySlug: "sonnet-5-6-max",
+      name: "Claude Sonnet 5.6 Max",
+      tier: "Balanced",
+      effort: "Max",
+      announcement: meowRideAnnouncements.claude56,
+      provider: "Anthropic",
+      tool: "Claude",
+      asset: "meow-ride-originals/sonnet-5-6-max/index",
+      description:
+        "Mochi rides a mint bicycle past rolling hills with a kitten in the basket.",
+      imageAlt:
+        "Ginger-haired catgirl in a red scarf on a mint bicycle with a kitten in the basket",
+      highlights: "Tap Mochi or the kitten to say hi",
+      controls: {
+        Pause: false,
+        "Speed control": "0–2.5×",
+        Sound: "Bell",
+        "Scene themes": "Day, sunset, night",
+        "SVG export": null,
+      },
+    },
+    {
+      slug: "claude-sonnet-5-6-nya-ice",
+      family: "claude-sonnet-5-6",
+      legacySlug: "sonnet-5-6-nya-ice",
+      name: "Claude Sonnet 5.6 · Nya-ice Day",
+      tier: "Balanced",
+      effort: "Unconfirmed",
+      announcement: meowRideAnnouncements.claude56,
+      provider: "Anthropic",
+      tool: "Claude",
+      asset: "meow-ride-originals/sonnet-5-6-nya-ice/index",
+      description:
+        "A pink-haired catgirl pedals a pink bicycle through pastel countryside.",
+      imageAlt: "Pink-haired catgirl on a pink bicycle passing green hills",
+      highlights: "Switch to sunset as the catgirl rides",
+      controls: {
+        Pause: true,
+        "Speed control": "0.5 / 1 / 2.2×",
+        Sound: null,
+        "Scene themes": "Day, sunset",
+        "SVG export": null,
+      },
+    },
     {
       slug: "gemini-helium-extra-high",
       family: "gemini-helium",
@@ -7876,6 +7975,59 @@ export const translations: Record<
     zh: "喵喵骑行模型",
     ja: "にゃんこサイクリングのモデル",
     de: "Modelle für die Miau-Radtour",
+  },
+  "Stroll to zoomies slider": {
+    zh: "从漫步到飞驰的速度滑块",
+    ja: "のんびりから全速力までのスライダー",
+    de: "Regler vom Bummeltempo bis zum Sprint",
+  },
+  "Day, sunset": {
+    zh: "白天、日落",
+    ja: "昼、夕焼け",
+    de: "Tag, Sonnenuntergang",
+  },
+  "Marmalade carries a fish in her basket along a seaside road while a gull follows her.":
+    {
+      zh: "玛玛蕾德沿海边公路骑行，车篮里装着鱼，一只海鸥紧随其后。",
+      ja: "マーマレードが魚をかごに入れて海沿いを走り、カモメが後を追います。",
+      de: "Marmalade fährt mit einem Fisch im Korb an der Küste entlang, verfolgt von einer Möwe.",
+    },
+  "Ring the bell to startle the gull": {
+    zh: "按铃吓走海鸥",
+    ja: "ベルを鳴らすとカモメが驚く",
+    de: "Die Möwe mit der Klingel aufschrecken",
+  },
+  "Mikan pedals a coral bicycle by the sea with a black kitten in her front basket.":
+    {
+      zh: "蜜柑沿海骑着珊瑚色自行车，前车篮里坐着一只黑猫。",
+      ja: "ミカンが黒い子猫を前かごに乗せ、コーラル色の自転車で海沿いを走ります。",
+      de: "Mikan fährt auf einem korallfarbenen Fahrrad am Meer und hat ein schwarzes Kätzchen im Korb.",
+    },
+  "Ring the bell for an animated chime": {
+    zh: "按铃播放铃声动画",
+    ja: "ベルを鳴らすと音とアニメーションが流れる",
+    de: "Die Klingel löst einen Ton und eine Animation aus",
+  },
+  "Mochi rides a mint bicycle past rolling hills with a kitten in the basket.":
+    {
+      zh: "麻薯骑着薄荷绿自行车穿过起伏的山丘，车篮里坐着一只小猫。",
+      ja: "モチが子猫をかごに乗せ、ミント色の自転車で丘を走ります。",
+      de: "Mochi fährt mit einem Kätzchen im Korb auf einem mintgrünen Fahrrad durch sanfte Hügel.",
+    },
+  "Tap Mochi or the kitten to say hi": {
+    zh: "点按麻薯或小猫打招呼",
+    ja: "モチか子猫をタップして挨拶",
+    de: "Mochi oder das Kätzchen antippen, um Hallo zu sagen",
+  },
+  "A pink-haired catgirl pedals a pink bicycle through pastel countryside.": {
+    zh: "粉发猫娘骑着粉色自行车穿过淡彩乡间。",
+    ja: "ピンクの髪の猫耳の女の子が、ピンクの自転車で淡い色の田園を走ります。",
+    de: "Ein rosahaariges Katzenmädchen fährt auf einem rosa Fahrrad durch eine Landschaft in Pastellfarben.",
+  },
+  "Switch to sunset as the catgirl rides": {
+    zh: "骑行时可以切换至日落场景",
+    ja: "走行中に夕焼けへ切り替えられる",
+    de: "Während der Fahrt zum Sonnenuntergang wechseln",
   },
   "Open ride by {model}": {
     zh: "打开 {model} 的骑行演示",

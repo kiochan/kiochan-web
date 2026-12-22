@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mochi's bike ride</title>
+<meta name="claude:search" content="An animated SVG illustration of a catgirl named Mochi riding a bicycle with a kitten in the basket. You can ring her bell, tap her to say hi, switch the sky between day, sunset and night, and set how fast she pedals. A cute, anime-style cartoon scene.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3347;--paper:#fffafc;--accent:#e8495f;--sky1:#9fd9ff;--sky2:#ffe8f0;--hill1:#c8eabf;--hill2:#a3da99;--grass:#8acd78;--road:#f6ddb8;--cloud:#ffffff;--leaf:#72c47d;--blossom:#ffb3c7;color-scheme:light}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--sky1);color:var(--ink);font-family:Nunito,ui-rounded,system-ui,sans-serif}
+body[data-sky=sunset]{--sky1:#8d84cf;--sky2:#ffc29b;--hill1:#cf9fb4;--hill2:#97ab80;--grass:#789f66;--road:#eabf9a;--cloud:#ffd8cf;--leaf:#649b6c;--blossom:#ff98b4}
+body[data-sky=night]{--sky1:#161740;--sky2:#54468a;--hill1:#3a4274;--hill2:#2f4c62;--grass:#2c545a;--road:#726790;--cloud:#655e98;--leaf:#316b68;--blossom:#b07fb0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-sky="day">
+
+<style>
+header{position:fixed;left:0;right:0;top:0;z-index:2;text-align:center;padding:14px 16px 0;pointer-events:none}
+h1{font:600 clamp(28px,6vw,44px)/1.1 Fredoka,ui-rounded,system-ui,sans-serif;margin:0}
+header p{margin:4px 0 0;font-size:clamp(13px,3.6vw,16px);font-weight:700}
+body[data-sky=night] header{color:#fff2fa}
+@media (max-height:520px){header p{display:none}h1{font-size:22px}header{text-align:left}}
+</style>
+<header><h1>Mochi's bike ride</h1><p>Tap Mochi or the kitten to say hi</p></header>
+
+<style>
+#scene{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.o{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.n{fill:none}
+.f-cloud{fill:var(--cloud)}.f-hill1{fill:var(--hill1)}.f-hill2{fill:var(--hill2)}.f-road{fill:var(--road)}.f-grass{fill:var(--grass)}.f-leaf{fill:var(--leaf)}.f-blossom{fill:var(--blossom)}
+.hair{fill:#f7a25a}.skin{fill:#ffe4d3}.denim{fill:#5b78c7}
+.stars,.moon,.beam{opacity:0;transition:opacity .6s}
+body[data-sky=night] .stars,body[data-sky=night] .moon{opacity:1}
+body[data-sky=night] .beam{opacity:.65}
+.sun{transition:transform .8s,opacity .6s}
+body[data-sky=sunset] .sun{transform:translateY(130px)}
+body[data-sky=night] .sun{opacity:0}
+.leg-out,.leg-in,.cuff{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.leg-out{stroke:var(--ink);stroke-width:34}.leg-in{stroke:#5b78c7;stroke-width:28}.cuff{stroke:#93acec;stroke-width:28;stroke-linecap:butt}
+.far .leg-in{stroke:#47609f}.far .cuff{stroke:#7189c6}
+.tap{cursor:pointer}
+#bubble{opacity:0;transform-origin:560px 190px;transform:scale(.6);transition:opacity .18s,transform .25s cubic-bezier(.3,1.8,.5,1);pointer-events:none}
+#bubble.on{opacity:1;transform:scale(1)}
+</style>
+<svg id="scene" viewBox="135 -60 540 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A catgirl with ginger hair, cat ears and a red scarf rides a mint green bicycle past rolling hills, with a kitten in the front basket.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="-250" x2="0" y2="570" gradientUnits="userSpaceOnUse">
+    <stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/>
+  </linearGradient>
+  <path id="cloud" d="M0 40c-24 0-22-32 3-31 5-24 40-29 49-8 19-12 43 2 35 21 21-1 21 18 1 18z"/>
+  <path id="heart" d="M0 6C-14-4-9-15 0-8 9-15 14-4 0 6Z"/>
+  <linearGradient id="beamFade" x1="536" y1="0" x2="790" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3a6"/><stop offset="1" stop-color="#fff3a6" stop-opacity="0"/></linearGradient>
+  <clipPath id="shirtClip"><path d="M392 268C430 266 450 292 439 322L408 374H334C324 336 346 284 392 268Z"/></clipPath>
+</defs>
+
+<!-- sky -->
+<rect x="-1800" y="-1800" width="4500" height="4200" fill="url(#sky)"/>
+<g class="stars" fill="#fff6c9">
+  <circle cx="170" cy="20" r="2.5"/><circle cx="230" cy="110" r="1.8"/><circle cx="300" cy="-30" r="2"/><circle cx="545" cy="112" r="2.2"/><circle cx="560" cy="200" r="1.6"/><circle cx="660" cy="170" r="2.4"/><circle cx="190" cy="220" r="1.5"/><circle cx="90" cy="90" r="2"/><circle cx="20" cy="-60" r="2.4"/><circle cx="760" cy="40" r="2"/><circle cx="840" cy="180" r="1.7"/><circle cx="-80" cy="180" r="2.2"/><circle cx="420" cy="-110" r="1.9"/><circle cx="700" cy="-90" r="2.5"/><circle cx="250" cy="-180" r="2"/><circle cx="560" cy="-220" r="1.6"/><circle cx="960" cy="90" r="2.3"/><circle cx="-220" cy="30" r="1.8"/><circle cx="1080" cy="-40" r="2"/><circle cx="-340" cy="190" r="2.4"/><circle cx="130" cy="-280" r="2"/><circle cx="650" cy="300" r="1.7"/><circle cx="160" cy="350" r="2"/>
+</g>
+<g class="sun"><circle cx="622" cy="62" r="54" fill="#ffd666" opacity=".32"/><circle cx="622" cy="62" r="36" fill="#ffd15c"/></g>
+<g class="moon"><path d="M622 26a38 38 0 1 0 30 58 32 32 0 0 1-30-58Z" fill="#fff1b8"/></g>
+
+<g id="clouds" class="f-cloud">
+  <g id="cloudset"><use href="#cloud" x="150" y="40"/><use href="#cloud" transform="translate(470 180) scale(.65)"/><use href="#cloud" transform="translate(760 20) scale(1.2)"/></g>
+  <use href="#cloudset" x="-1800"/><use href="#cloudset" x="-900"/><use href="#cloudset" x="900"/><use href="#cloudset" x="1800"/>
+</g>
+<g id="hillsFar" class="f-hill1">
+  <path id="hillA" d="M0 480C80 385 200 380 300 455C390 400 510 385 600 480V700H0Z"/>
+  <use href="#hillA" x="-1800"/><use href="#hillA" x="-1200"/><use href="#hillA" x="-600"/><use href="#hillA" x="600"/><use href="#hillA" x="1200"/><use href="#hillA" x="1800"/><use href="#hillA" x="2400"/>
+</g>
+<g id="hillsNear" class="f-hill2">
+  <path id="hillB" d="M0 535C60 495 150 468 245 515C330 462 440 478 500 535V700H0Z"/>
+  <use href="#hillB" x="-2000"/><use href="#hillB" x="-1500"/><use href="#hillB" x="-1000"/><use href="#hillB" x="-500"/><use href="#hillB" x="500"/><use href="#hillB" x="1000"/><use href="#hillB" x="1500"/><use href="#hillB" x="2000"/><use href="#hillB" x="2500"/>
+</g>
+<g id="trees">
+  <g id="treeset">
+    <path d="M55 572l3-52h9l3 52zM338 572l2-40h8l2 40z" fill="#a87a62"/>
+    <g class="f-blossom"><circle cx="62" cy="498" r="33"/><circle cx="38" cy="520" r="23"/><circle cx="87" cy="518" r="25"/></g>
+    <g class="f-leaf"><circle cx="344" cy="515" r="27"/><circle cx="327" cy="534" r="18"/><circle cx="362" cy="533" r="19"/><circle cx="196" cy="568" r="17"/><circle cx="218" cy="564" r="22"/><circle cx="240" cy="570" r="15"/></g>
+  </g>
+  <use href="#treeset" x="-1840"/><use href="#treeset" x="-1380"/><use href="#treeset" x="-920"/><use href="#treeset" x="-460"/><use href="#treeset" x="460"/><use href="#treeset" x="920"/><use href="#treeset" x="1380"/><use href="#treeset" x="1840"/>
+</g>
+
+<!-- road -->
+<rect x="-1800" y="568" width="4500" height="1832" class="f-grass"/>
+<rect x="-1800" y="574" width="4500" height="70" class="f-road"/>
+<path id="dashes" d="M-1800 628H2700" stroke="#fff" stroke-width="6" stroke-dasharray="44 46" opacity=".65"/>
+<g id="flowers">
+  <g id="flowerset">
+    <g fill="#fff"><circle cx="40" cy="668" r="6"/><circle cx="50" cy="675" r="6"/><circle cx="46" cy="686" r="6"/><circle cx="34" cy="686" r="6"/><circle cx="30" cy="675" r="6"/></g><circle cx="40" cy="678" r="5" fill="#ffd15c"/>
+    <g class="f-blossom"><circle cx="190" cy="700" r="6"/><circle cx="199" cy="707" r="6"/><circle cx="196" cy="717" r="6"/><circle cx="184" cy="717" r="6"/><circle cx="181" cy="707" r="6"/></g><circle cx="190" cy="709" r="4.5" fill="#fff3b0"/>
+    <path d="M110 664q3-12 7 0q4-16 8 0M250 690q3-12 7 0q4-16 8 0" class="n" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+  </g>
+  <use href="#flowerset" x="-1800"/><use href="#flowerset" x="-1500"/><use href="#flowerset" x="-1200"/><use href="#flowerset" x="-900"/><use href="#flowerset" x="-600"/><use href="#flowerset" x="-300"/><use href="#flowerset" x="300"/><use href="#flowerset" x="600"/><use href="#flowerset" x="900"/><use href="#flowerset" x="1200"/><use href="#flowerset" x="1500"/><use href="#flowerset" x="1800"/>
+</g>
+
+<ellipse cx="405" cy="598" rx="250" ry="11" fill="#4a3347" opacity=".17"/>
+<g id="zoom" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0"><path d="M60 330h80M20 400h110M75 465h55"/></g>
+
+<!-- behind the bike: tail and far arm -->
+<g id="riderBack">
+  <g class="n" stroke-linecap="round">
+    <path class="tail" stroke="#4a3347" stroke-width="33" d="M335 358C290 368 235 374 212 340C196 314 204 284 232 280"/>
+    <path class="tail" stroke="#f7a25a" stroke-width="27" d="M335 358C290 368 235 374 212 340C196 314 204 284 232 280"/>
+    <path class="tail" stroke="#dd7c38" stroke-width="27" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 27 6 10 6 10 6 100" d="M335 358C290 368 235 374 212 340C196 314 204 284 232 280"/>
+    <path class="tail" stroke="#fff2df" stroke-width="27" pathLength="100" stroke-dasharray="18 200" stroke-dashoffset="-82" d="M335 358C290 368 235 374 212 340C196 314 204 284 232 280"/>
+    <path d="M428 290Q442 338 468 329" stroke="#4a3347" stroke-width="28"/>
+    <path d="M428 290Q442 338 468 329" stroke="#e6d6cc" stroke-width="22"/>
+  </g>
+  <circle cx="471" cy="327" r="10" fill="#f3cdba" class="o"/>
+</g>
+
+<!-- far crank and leg -->
+<path id="crankFar" d="M388 502L354.2 489.7" stroke="#4a3347" stroke-width="9" stroke-linecap="round"/>
+<g class="far">
+  <path id="farOut" class="leg-out" d="M362 358L417.3 426.5L344.2 475.7"/>
+  <path id="farIn" class="leg-in" d="M362 358L417.3 426.5L344.2 475.7"/>
+  <path id="farCuff" class="cuff" d="M367.6 459.9L354.4 468.8"/>
+</g>
+<g id="footFar" transform="translate(354.2 489.7)">
+  <rect x="-16" y="-3" width="32" height="9" rx="4" fill="#6d5a70" class="o"/>
+  <path d="M-27-5C-29-22-20-30-7-27C0-19 11-19 20-17C31-14 31-5 23-3H-22Z" fill="#b93a50" class="o"/>
+  <path d="M-25-6H26" stroke="#f1e6ea" stroke-width="4" stroke-linecap="round"/>
+</g>
+
+<!-- wheels -->
+<g transform="translate(250 500)">
+  <circle r="89" class="n" stroke="#4a3347" stroke-width="13"/><circle r="78" class="n" stroke="#f6f1f8" stroke-width="8"/>
+  <g class="spin">
+    <path d="M-76 0H76M0-76V76M-54-54L54 54M-54 54L54-54M-70-29L70 29M-29 70L29-70M-70 29L70-29M29 70L-29-70" stroke="#a89bb0" stroke-width="2"/>
+    <use href="#heart" transform="translate(0 -54) scale(1.2)" fill="#ff7d96"/>
+  </g>
+  <circle r="11" fill="#ffd15c" class="o"/>
+</g>
+<g transform="translate(560 500)">
+  <circle r="89" class="n" stroke="#4a3347" stroke-width="13"/><circle r="78" class="n" stroke="#f6f1f8" stroke-width="8"/>
+  <g class="spin">
+    <path d="M-76 0H76M0-76V76M-54-54L54 54M-54 54L54-54M-70-29L70 29M-29 70L29-70M-70 29L70-29M29 70L-29-70" stroke="#a89bb0" stroke-width="2"/>
+    <use href="#heart" transform="translate(0 54) rotate(180) scale(1.2)" fill="#ff7d96"/>
+  </g>
+  <circle r="11" fill="#ffd15c" class="o"/>
+</g>
+
+<!-- frame -->
+<g class="n" stroke-linecap="round">
+  <g stroke="#4a3347" stroke-width="15">
+    <path d="M145.6 481.6A106 106 0 0 1 346 455"/><path d="M473 439A106 106 0 0 1 664.4 481.6"/>
+  </g>
+  <g stroke="#ff8fa6" stroke-width="9">
+    <path d="M145.6 481.6A106 106 0 0 1 346 455"/><path d="M473 439A106 106 0 0 1 664.4 481.6"/>
+  </g>
+  <g stroke="#4a3347" stroke-width="15">
+    <path d="M388 502L343 378M515 406C482 470 442 502 388 502M509 378C486 440 434 466 367 444M388 502H250L348 392M518 412Q547 454 560 500M505 366L519 414"/>
+    <path d="M345 386L341 372M506 368L501 340M501 342C506 323 488 321 468 332" stroke-width="11"/>
+  </g>
+  <path d="M388 502L343 378M515 406C482 470 442 502 388 502M509 378C486 440 434 466 367 444M388 502L250 500L348 392M518 412Q547 454 560 500M505 366L519 414" stroke="#48c6b2" stroke-width="9"/>
+  <path d="M345 386L341 372M506 368L501 340M501 342C506 323 488 321 468 332" stroke="#e9e4ee" stroke-width="5"/>
+</g>
+<path d="M310 366C318 355 350 358 374 366C383 369 381 376 371 377C352 379 338 382 322 380C310 378 306 373 310 366Z" fill="#9a624b" class="o"/>
+
+<!-- chain -->
+<g class="n">
+  <path id="chain" d="M250 489L388 481M388 523L250 511" stroke="#4a3347" stroke-width="4" stroke-dasharray="7 3"/>
+  <circle cx="250" cy="500" r="11" stroke="#4a3347" stroke-width="3"/>
+  <circle cx="388" cy="502" r="21" stroke="#4a3347" stroke-width="7"/><circle cx="388" cy="502" r="21" stroke="#ffd15c" stroke-width="3"/>
+</g>
+
+<!-- lamp -->
+<path class="beam" d="M536 416L780 420Q810 510 760 596Z" fill="url(#beamFade)"/>
+<circle cx="531" cy="418" r="11" fill="#ffe680" class="o"/>
+
+<!-- near crank -->
+<path id="crankNear" d="M388 502L421.8 514.3" stroke="#4a3347" stroke-width="11" stroke-linecap="round"/>
+<circle cx="388" cy="502" r="7" fill="#e9e4ee" class="o"/>
+<path id="nearOut" class="leg-out" d="M352 362L423.6 413.1L411.8 500.3"/>
+
+<!-- rider: hair, scarf, body -->
+<g id="mochi" class="tap">
+<g id="riderMid">
+  <path class="hair o" d="M338 190C328 126 370 96 420 96C480 96 512 134 505 192C502 224 502 246 488 266C480 255 470 250 462 252L380 254C369 270 350 278 326 275C337 268 341 260 340 252C329 257 315 255 305 245C325 236 335 214 338 190Z"/>
+  <path id="scarf2" d="M394 276C362 278 342 306 306 304L304 320C340 328 368 300 398 292Z" fill="#c93750" class="o"/>
+  <path id="scarf1" d="M392 264C356 256 324 282 270 270L274 294C322 308 358 282 396 288Z" fill="#e8495f" class="o"/>
+  <path d="M392 268C430 266 450 292 439 322L408 374H334C324 336 346 284 392 268Z" fill="#fff6ea"/>
+  <g clip-path="url(#shirtClip)" stroke="#ff8d7d" stroke-width="8"><path d="M300 298l180-12M300 318l180-12M300 338l180-12"/></g>
+  <path d="M392 268C430 266 450 292 439 322L408 374H334C324 336 346 284 392 268Z" class="n o"/>
+  <path d="M349 320C374 323 402 314 422 301L432 332C424 370 400 389 372 391C344 394 319 385 319 363C319 346 331 335 346 333Z" class="denim o"/>
+  <path d="M355 332C357 308 371 289 390 277M419 306C426 294 424 283 415 274" class="n" stroke="#4a3347" stroke-width="13" stroke-linecap="round"/>
+  <path d="M355 332C357 308 371 289 390 277M419 306C426 294 424 283 415 274" class="n" stroke="#5b78c7" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="357" cy="331" r="5" fill="#ffd15c" class="o"/><circle cx="418" cy="307" r="5" fill="#ffd15c" class="o"/>
+  <g fill="#ffd7de"><ellipse cx="368" cy="351" rx="8" ry="6.5"/><circle cx="357" cy="343" r="3.6"/><circle cx="365" cy="338" r="3.6"/><circle cx="374" cy="338" r="3.6"/><circle cx="381" cy="344" r="3.6"/></g>
+</g>
+</g>
+
+<!-- near leg sits over the overalls so the denim joins up -->
+<path id="nearIn" class="leg-in" d="M352 362L423.6 413.1L411.8 500.3"/>
+<path id="nearCuff" class="cuff" d="M415.6 472.4L413.5 488.1"/>
+<g id="footNear" transform="translate(421.8 514.3)">
+  <rect x="-16" y="-3" width="32" height="9" rx="4" fill="#8c758f" class="o"/>
+  <path d="M-27-5C-29-22-20-30-7-27C0-19 11-19 20-17C31-14 31-5 23-3H-22Z" fill="#e8495f" class="o"/>
+  <path d="M-25-6H26" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-4-21l7 5M3-23l7 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- head and near arm -->
+<g id="riderFront" class="tap">
+  <g id="head">
+    <g id="earL">
+      <path d="M353 146C348 114 348 82 355 66C358 60 364 61 370 65C389 77 405 93 415 110Z" class="hair o"/>
+      <path d="M361 128C358 108 358 90 363 78C377 88 390 100 399 113Z" fill="#ffb3c1"/>
+    </g>
+    <g id="earR">
+      <path d="M429 110C444 90 461 73 478 63C485 59 491 62 491 70C494 92 492 120 487 147Z" class="hair o"/>
+      <path d="M445 113C456 98 469 85 481 77C483 95 482 114 478 130Z" fill="#ffb3c1"/>
+    </g>
+    <path d="M350 188C350 138 382 116 420 116C462 116 490 144 490 188C490 234 461 263 420 263C380 263 350 234 350 188Z" class="skin o"/>
+    <g fill="#ff8fa3" opacity=".55"><ellipse cx="375" cy="230" rx="14" ry="8"/><ellipse cx="473" cy="228" rx="13" ry="8"/></g>
+    <path d="M369 233l4-7M376 234l4-7M468 231l4-7M475 232l4-7" stroke="#e86b84" stroke-width="2" stroke-linecap="round"/>
+    <g id="eyesOpen">
+      <g fill="#3f2539"><ellipse cx="396" cy="208" rx="12" ry="16.5"/><ellipse cx="452" cy="208" rx="12" ry="16.5"/></g>
+      <g fill="#d98a35"><ellipse cx="396" cy="215" rx="8.5" ry="7.5"/><ellipse cx="452" cy="215" rx="8.5" ry="7.5"/></g>
+      <g fill="#fff"><circle cx="392" cy="201" r="5.2"/><circle cx="448" cy="201" r="5.2"/><circle cx="401" cy="216" r="2.6"/><circle cx="457" cy="216" r="2.6"/></g>
+      <path d="M381 199C386 188 402 186 411 196M437 196C446 186 462 188 467 199" class="n" stroke="#3f2539" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <path id="eyesShut" style="display:none" d="M383 213Q396 197 409 213M439 213Q452 197 465 213" class="n" stroke="#3f2539" stroke-width="5" stroke-linecap="round"/>
+    <path d="M421 225q3 3 6 0" class="n o"/>
+    <path d="M411 234Q417 243 424 235Q431 243 437 234" class="n o"/>
+    <path d="M429 239l3 6 3-7z" fill="#fff" stroke="#4a3347" stroke-width="1.6" stroke-linejoin="round"/>
+    <path class="hair o" d="M351 166C338 196 340 234 357 265C363 252 366 238 366 225C371 231 374 240 374 249C383 227 374 196 372 174Z"/>
+    <path class="hair o" d="M484 160C500 186 504 226 491 258C489 242 485 231 478 224C480 210 478 196 472 180Z"/>
+    <path class="hair o" d="M345 198C336 130 375 102 420 102C472 102 502 137 495 198C488 183 480 173 470 168C470 175 467 181 462 186C458 173 450 163 442 157C437 170 427 179 413 185C418 175 418 167 416 160C406 175 391 185 373 189C376 182 377 175 376 170C364 176 353 186 345 198Z"/>
+    <path d="M384 122Q400 111 420 111" class="n" stroke="#ffd0a0" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(472 142)" stroke="#4a3347" stroke-width="2.4" fill="#fff">
+      <circle cx="0" cy="-10" r="8"/><circle cx="9.5" cy="-3" r="8"/><circle cx="6" cy="8" r="8"/><circle cx="-6" cy="8" r="8"/><circle cx="-9.5" cy="-3" r="8"/><circle r="6" fill="#ffd15c"/>
+    </g>
+  </g>
+  <path d="M383 262C398 275 431 276 448 262L453 276C437 294 396 296 377 278Z" fill="#e8495f" class="o"/>
+  <g class="n" stroke-linecap="round">
+    <path d="M399 299Q413 352 461 335" stroke="#4a3347" stroke-width="31"/>
+    <path d="M399 299Q413 352 461 335" stroke="#fff6ea" stroke-width="25"/>
+    <path d="M399 299Q413 352 461 335" stroke="#ff8d7d" stroke-width="25" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 20 9 13 9 13 9 13 9 100"/>
+  </g>
+  <path d="M468 332L451 341" stroke="#9a624b" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="462" cy="335" r="11.5" class="skin o"/><path d="M459 328q8 1 9 7" class="n o"/>
+</g>
+
+<!-- bell -->
+<g id="bellArt" class="tap">
+  <path d="M483 323a11 12 0 0 1 22 0z" fill="#ffd15c" class="o"/><circle cx="494" cy="310" r="3" fill="#4a3347"/>
+</g>
+
+<!-- basket, flowers, kitten -->
+<g id="kitten" class="tap">
+  <path d="M511 372L532 358M520 396L546 386" stroke="#4a3347" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="#4f9e62" stroke-width="4" class="n" stroke-linecap="round"><path d="M542 344Q536 322 528 312M548 344Q550 324 548 306"/></g>
+  <path d="M540 334q-20 2-22-12q18-4 22 12z" fill="#72c47d" class="o"/>
+  <g class="o"><circle cx="527" cy="310" r="10" fill="#ff8fa6"/><circle cx="549" cy="302" r="11" fill="#fff"/></g><circle cx="527" cy="310" r="3.5" fill="#fff3b0"/><circle cx="549" cy="302" r="4" fill="#ffd15c"/>
+  <g id="kitHead">
+    <path d="M555 316L553 284L575 301ZM586 301L607 283L605 317Z" fill="#9c98b8" class="o"/>
+    <path d="M559 306L558 293L569 302ZM592 302L602 293L601 307Z" fill="#ffb3c1"/>
+    <ellipse cx="580" cy="324" rx="29" ry="26" fill="#9c98b8" class="o"/>
+    <ellipse cx="580" cy="335" rx="15" ry="11" fill="#fff"/>
+    <g fill="#3f2539"><circle cx="569" cy="322" r="5"/><circle cx="592" cy="322" r="5"/></g>
+    <g fill="#fff"><circle cx="567.5" cy="320" r="1.8"/><circle cx="590.5" cy="320" r="1.8"/></g>
+    <path d="M578 329h5l-2.5 3z" fill="#e86b84"/>
+    <path d="M574 334q3 5 6.500 0q3.500 5 7 0" class="n" stroke="#4a3347" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path d="M525 344H621L606 390Q604 396 597 396H549Q542 396 540 390Z" fill="#e0a867" class="o"/>
+  <path d="M533 362H614M538 378H609M547 346l6 48M568 346l2 48M590 346l-2 48M610 346l-8 46" class="n" stroke="#a9733f" stroke-width="3"/>
+  <rect x="521" y="338" width="104" height="13" rx="6.500" fill="#f0c386" class="o"/>
+  <g fill="#9c98b8" class="o"><ellipse cx="564" cy="344" rx="9" ry="8"/><ellipse cx="598" cy="344" rx="9" ry="8"/></g>
+</g>
+
+<g id="petals" class="f-blossom">
+  <ellipse rx="7" ry="4.500" transform="translate(190 130) rotate(30)"/><ellipse rx="7" ry="4.500" transform="translate(285 40) rotate(-20)"/><ellipse rx="7" ry="4.500" transform="translate(600 250) rotate(60)"/><ellipse rx="7" ry="4.500" transform="translate(520 70) rotate(15)"/><ellipse rx="7" ry="4.500" transform="translate(160 430) rotate(-45)"/><ellipse rx="7" ry="4.500" transform="translate(690 450) rotate(40)"/><ellipse rx="7" ry="4.500" transform="translate(90 250) rotate(10)"/><ellipse rx="7" ry="4.500" transform="translate(760 140) rotate(-60)"/>
+</g>
+<g id="hearts"></g>
+<g id="bubble">
+  <path d="M520 142a26 26 0 0 1 26-26h88a26 26 0 0 1 26 26v6a26 26 0 0 1-26 26h-62l-34 24 8-27a26 26 0 0 1-26-25z" fill="#fff" class="o"/>
+  <text id="say" x="590" y="156" text-anchor="middle" font-family="Fredoka,ui-rounded,system-ui,sans-serif" font-size="27" font-weight="600" fill="#4a3347">nya~!</text>
+</g>
+</svg>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px 16px 18px;pointer-events:none}
+.bar>*{pointer-events:auto;box-sizing:border-box;height:44px;display:flex;align-items:center;gap:10px;font:700 15px Nunito,ui-rounded,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2.500px solid var(--ink);border-radius:999px;padding:0 18px;box-shadow:0 4px 0 var(--ink)}
+.bar button{cursor:pointer}
+.bar button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.bar button:focus-visible,.bar input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bar input{accent-color:var(--accent);width:120px}
+</style>
+<div class="bar">
+  <button type="button" id="bellBtn">Ring the bell</button>
+  <button type="button" id="skyBtn">Sky: day</button>
+  <label for="speed">Pedal speed <input id="speed" type="range" min="0" max="2.5" step="0.05" value="1"></label>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const set = (el, name, value) => el.setAttribute(name, value);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state = { sky: 'day', speed: reduce ? 0 : 1 };
+const tails = document.querySelectorAll('.tail');
+const spins = document.querySelectorAll('.spin');
+const petals = [...$('petals').children].map((el, i) => {
+  const m = el.getAttribute('transform').match(/-?\d+/g).map(Number);
+  return { el, x: m[0], y: m[1], r: m[2], v: 18 + (i % 4) * 7 };
+});
+let theta = 20 * Math.PI / 180, wheel = 0, dist = 0, cur = state.speed, t = 0, last = 0;
+let happyUntil = 0, blinkAt = 2.5, bubbleUntil = 0, hearts = [], audio;
+const f = n => n.toFixed(1);
+
+// Two-bone leg: hip to knee to ankle, knee always bending forward.
+function leg(side, hipX, hipY, angle) {
+  const px = 388 + 36 * Math.cos(angle), py = 502 + 36 * Math.sin(angle);
+  const ax = px - 10, ay = py - 14;
+  const d = Math.min(Math.hypot(ax - hipX, ay - hipY), 175.9);
+  const a = Math.atan2(ay - hipY, ax - hipX) - Math.acos(d / 176);
+  const kx = hipX + 88 * Math.cos(a), ky = hipY + 88 * Math.sin(a);
+  const path = `M${hipX} ${f(hipY)}L${f(kx)} ${f(ky)}L${f(ax)} ${f(ay)}`;
+  const near = side === 'near';
+  set($(side + 'Out'), 'd', path);
+  set($(side + 'In'), 'd', path);
+  set($(side + 'Cuff'), 'd', `M${f(kx + .68 * (ax - kx))} ${f(ky + .68 * (ay - ky))}L${f(kx + .86 * (ax - kx))} ${f(ky + .86 * (ay - ky))}`);
+  set($(near ? 'footNear' : 'footFar'), 'transform', `translate(${f(px)} ${f(py)})`);
+  set($(near ? 'crankNear' : 'crankFar'), 'd', `M388 502L${f(px)} ${f(py)}`);
+}
+
+function draw(dt) {
+  const still = reduce && cur === 0;
+  const m = still ? 0 : t;                       // idle motion clock
+  const lift = Math.min(1, cur);                 // how much the wind lifts things
+  const bob = cur > .02 ? Math.sin(theta * 2) * 2.2 * lift : Math.sin(m * 1.8);
+
+  leg('far', 362, 358 + bob, theta + Math.PI);
+  leg('near', 352, 362 + bob, theta);
+  spins.forEach(s => set(s, 'transform', `rotate(${f(wheel * 180 / Math.PI % 360)})`));
+  set($('chain'), 'stroke-dashoffset', f(-theta * 21 % 100));
+  ['riderBack', 'riderMid', 'riderFront'].forEach(id => set($(id), 'transform', `translate(0 ${f(bob)})`));
+  set($('head'), 'transform', `rotate(${f(Math.sin(m * 1.3) * 1.6)} 420 262)`);
+  set($('kitHead'), 'transform', `translate(0 ${f(Math.sin(theta * 2 + 1.2) * 2 * lift)}) rotate(${f(Math.sin(m * 1.7) * 4)} 580 345)`);
+
+  // ear twitch every few seconds
+  const tw = m % 4.3 < .3 ? Math.sin(m % 4.3 / .3 * Math.PI * 2) * 6 : 0;
+  set($('earL'), 'transform', `rotate(${f(tw)} 384 128)`);
+  set($('earR'), 'transform', `rotate(${f(-tw * .6)} 462 128)`);
+
+  const s = Math.sin(m * 2.6);
+  const tail = `M335 358C290 ${f(368 + s * 5)} 235 ${f(374 - s * 4)} ${f(212 - s * 5)} ${f(340 - s * 7)}C${f(196 - s * 7)} ${f(314 - s * 9)} ${f(204 + s * 10)} ${f(284 - s * 7)} ${f(232 + s * 15)} ${f(280 - s * 3)}`;
+  tails.forEach(p => set(p, 'd', tail));
+
+  // scarf: streams back while riding, hangs down her back when stopped
+  const w = k => Math.sin(m * 9 - k) * lift;
+  const mix = (riding, stopped, k) => f(stopped + (riding - stopped) * lift + (k === undefined ? 0 : w(k) * 8));
+  set($('scarf1'), 'd', `M392 264C${mix(356, 350)} ${mix(256, 268, 0)} ${mix(322, 312)} ${mix(280, 290, 1.6)} ${mix(270, 294)} ${mix(271, 338, 3)}L${mix(274, 320)} ${mix(295, 348, 3)}C${mix(322, 334)} ${mix(306, 308, 1.6)} ${mix(360, 362)} ${mix(284, 292, 0)} 396 288Z`);
+  set($('scarf2'), 'd', `M394 276C${mix(362, 368)} ${mix(280, 292, 1)} ${mix(340, 342)} ${mix(306, 312, 2.6)} ${mix(305, 320)} ${mix(305, 354, 4)}L${mix(303, 340)} ${mix(321, 362, 4)}C${mix(340, 354)} ${mix(328, 332, 2.6)} ${mix(368, 376)} ${mix(300, 306)} 398 292Z`);
+
+  // blinking and happy eyes
+  if (m > blinkAt + .14) blinkAt = m + 2 + Math.random() * 3;
+  const shut = t < happyUntil || (m > blinkAt && !still);
+  $('eyesShut').style.display = shut ? '' : 'none';
+  $('eyesOpen').style.display = shut ? 'none' : '';
+  if (t > bubbleUntil) $('bubble').classList.remove('on');
+
+  // parallax scenery
+  const scroll = (id, amount, period) => set($(id), 'transform', `translate(${f(-(amount % period))} 0)`);
+  scroll('clouds', dist * .07 + m * 6, 900);
+  scroll('hillsFar', dist * .14, 600);
+  scroll('hillsNear', dist * .3, 500);
+  scroll('trees', dist * .65, 460);
+  scroll('flowers', dist * 1.15, 300);
+  set($('dashes'), 'stroke-dashoffset', f(dist % 90));
+  set($('zoom'), 'opacity', f(Math.max(0, Math.min(.85, cur - 1.2))));
+  set($('zoom'), 'transform', `translate(${f(Math.sin(t * 17) * 8)} 0)`);
+
+  petals.forEach((p, i) => {
+    if (!still) {
+      p.x -= (p.v + cur * 70) * dt;
+      p.y += (p.v + Math.sin(t * 2 + i) * 14) * dt;
+      p.r += p.v * 3 * dt;
+      if (p.x < -60 || p.y > 640) { p.x = 250 + Math.random() * 800; p.y = -120 + Math.random() * 220; }
+    }
+    set(p.el, 'transform', `translate(${f(p.x)} ${f(p.y)}) rotate(${f(p.r % 360)})`);
+  });
+
+  hearts = hearts.filter(h => {
+    h.age += dt;
+    if (h.age > 1.5) { h.el.remove(); return false; }
+    set(h.el, 'transform', `translate(${f(h.x + Math.sin(h.age * 6 + h.x) * 7)} ${f(h.y - h.age * 85)}) scale(${f(h.size)})`);
+    set(h.el, 'opacity', f(Math.min(1, (1.5 - h.age) * 1.8)));
+    return true;
+  });
+}
+
+function frame(now) {
+  const dt = Math.min((now - last) / 1000 || 0, .05);
+  last = now; t += dt;
+  cur += (state.speed - cur) * Math.min(1, dt * 3);
+  if (Math.abs(state.speed - cur) < .01) cur = state.speed;
+  theta += cur * 5 * dt;
+  wheel += cur * 8 * dt;
+  dist += cur * 230 * dt;
+  draw(dt);
+  requestAnimationFrame(frame);
+}
+
+function love(x, y, count) {
+  for (let i = 0; i < count; i++) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    set(el, 'href', '#heart');
+    set(el, 'fill', ['#ff5f83', '#ff8fa6', '#ffb3c7'][i % 3]);
+    set(el, 'opacity', 0);
+    $('hearts').appendChild(el);
+    hearts.push({ el, x: x + (Math.random() - .5) * 170, y: y + Math.random() * 60, size: 1.1 + Math.random(), age: -i * .08 });
+  }
+}
+
+function say(words) {
+  $('say').textContent = words;
+  $('bubble').classList.add('on');
+  bubbleUntil = t + 1.7;
+  happyUntil = t + 1.3;
+}
+
+function ding() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    const now = audio.currentTime;
+    [0, .17].forEach(delay => [2093, 2637, 4186].forEach((freq, i) => {
+      const osc = audio.createOscillator(), gain = audio.createGain(), at = now + delay;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(.0001, at);
+      gain.gain.exponentialRampToValueAtTime(.1 / (i + 1), at + .01);
+      gain.gain.exponentialRampToValueAtTime(.0001, at + .6);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(at); osc.stop(at + .65);
+    }));
+  } catch (e) { /* sound is a bonus; the hearts still show */ }
+}
+
+const hellos = ['nya~!', 'hi hi!', 'purr~', 'wheee!'];
+let hello = 0;
+function greet() { say(hellos[hello++ % hellos.length]); love(420, 130, 7); }
+function ring() { ding(); say('ring ring!'); love(480, 150, 5); }
+
+$('mochi').addEventListener('click', greet);
+$('riderFront').addEventListener('click', greet);
+$('kitten').addEventListener('click', () => { say('mew!'); love(580, 250, 4); });
+$('bellArt').addEventListener('click', ring);
+$('bellBtn').addEventListener('click', ring);
+
+function applySky() {
+  document.body.dataset.sky = state.sky;
+  $('skyBtn').textContent = 'Sky: ' + state.sky;
+}
+$('skyBtn').addEventListener('click', () => {
+  const skies = ['day', 'sunset', 'night'];
+  state.sky = skies[(skies.indexOf(state.sky) + 1) % skies.length];
+  applySky();
+});
+$('speed').addEventListener('input', e => { state.speed = Number(e.target.value); });
+
+function start(saved) {
+  Object.assign(state, saved || {});
+  $('speed').value = state.speed;
+  cur = state.speed;
+  applySky();
+  requestAnimationFrame(frame);
+}
+window.claude?.hot?.snapshot?.(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

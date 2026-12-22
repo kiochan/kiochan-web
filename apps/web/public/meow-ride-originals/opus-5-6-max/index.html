@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marmalade’s ride home</title>
+<meta name="claude:search" content="An animated SVG picture of Marmalade, a ginger catgirl, riding a red bicycle along a sunny seaside road with a fish in her basket and a hopeful gull behind her. You set the pace from a stroll to zoomies, ring the bell to shoo the gull, or pause the ride. Bright picture-book look by day, dusk with lamps lit in dark mode. A cute interactive illustration or cycling animation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Day is aqua sky, cream wall, tomato bike. Dusk is the same coast after sunset with the lamps on.
+   Scenery colours come in day/dusk pairs; Marmalade and her bike share one evening tint (--k, --tint). */
+:root{color-scheme:light dark;--k:100%;--tint:#41347c;
+--ink:light-dark(#43203a,#fff0d2);--line:light-dark(#43203a,#1c1230);--panel:light-dark(#fff6e2,#27305a);--track:light-dark(#f3d9b4,#141b3b);--focus:light-dark(#0b6f86,#ffe08a);
+--sky1:light-dark(#4fc3d0,#0f2342);--sky2:light-dark(#9fe2da,#23597a);--sky3:light-dark(#d9f1d3,#8d6c92);--sky4:light-dark(#fff1cd,#fba67c);
+--sun:light-dark(#ffe796,#ffeec8);--sun2:light-dark(#dc9a34,#c99a63);--halo:light-dark(#fff8dc,#ffd9a0);
+--cloud:light-dark(#fff,#4a7f97);--cloud2:light-dark(#d9f1ec,#35687f);--star:light-dark(#fff0,#fff3d6);
+--far:light-dark(#a5dcc6,#47718a);--sea1:light-dark(#1f9fae,#2a6a86);--sea2:light-dark(#58cbc4,#1c4a68);--glint:light-dark(#fff,#ffbd93);
+--isle:light-dark(#7cc566,#2b5f5e);--isle2:light-dark(#57a856,#214b50);--house:light-dark(#fff7e6,#9a90ab);--roof:light-dark(#ee5f48,#8d3f55);--roof2:light-dark(#ffc247,#a8743f);--roof3:light-dark(#3f7fb8,#31527f);--glow:light-dark(#9fd6e0,#ffdf85);
+--wall:light-dark(#fbe6c2,#7a7396);--wall2:light-dark(#efcf9f,#665f85);--cope:light-dark(#fff5df,#9189aa);
+--grass:light-dark(#79c455,#2c6156);--grass2:light-dark(#4fa24a,#1d4745);--fore:light-dark(#3b9550,#123438);--fore2:light-dark(#57b257,#1b494a);
+--road:light-dark(#f5d5a4,#6a6488);--road2:light-dark(#e2b67d,#575277);--shade:light-dark(#cf9c66,#3f3a60);
+--post:light-dark(#35798a,#22375c);--wood:light-dark(#c98a4f,#6b5063);--wood2:light-dark(#fff1d3,#b5a3ac);--petal:light-dark(#fff,#b9b2cf);
+--beam:light-dark(#fff0,#ffe9a199);--beam0:light-dark(#fff0,#ffe9a100);--wind:light-dark(#fff,#ffe3c2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--k:85%}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--k:85%}
+#scene{
+--skin:color-mix(in oklab,#ffdcc0 var(--k),var(--tint));--skin2:color-mix(in oklab,#f8b896 var(--k),var(--tint));--blush:color-mix(in oklab,#ff8c7c var(--k),var(--tint));
+--hair:color-mix(in oklab,#f78d38 var(--k),var(--tint));--hair2:color-mix(in oklab,#d95f2a var(--k),var(--tint));--hair3:color-mix(in oklab,#ffbd66 var(--k),var(--tint));--tip:color-mix(in oklab,#fff2dc var(--k),var(--tint));
+--denim:color-mix(in oklab,#4270cf var(--k),var(--tint));--denim2:color-mix(in oklab,#2f51a3 var(--k),var(--tint));--denim3:color-mix(in oklab,#7ba0ee var(--k),var(--tint));
+--shirt:color-mix(in oklab,#fff7e8 var(--k),var(--tint));--shirt2:color-mix(in oklab,#e3cfc6 var(--k),var(--tint));--stripe:color-mix(in oklab,#35508f var(--k),var(--tint));
+--red:color-mix(in oklab,#ec4a35 var(--k),var(--tint));--red2:color-mix(in oklab,#b92f33 var(--k),var(--tint));--red3:color-mix(in oklab,#ff8468 var(--k),var(--tint));
+--cream:color-mix(in oklab,#fff3dc var(--k),var(--tint));--cream2:color-mix(in oklab,#e6cfb0 var(--k),var(--tint));
+--gold:color-mix(in oklab,#ffca42 var(--k),var(--tint));--tan:color-mix(in oklab,#b86c3f var(--k),var(--tint));--tan2:color-mix(in oklab,#874a2d var(--k),var(--tint));
+--steel:color-mix(in oklab,#dbe4ea var(--k),var(--tint));--wick:color-mix(in oklab,#eab36c var(--k),var(--tint));--wick2:color-mix(in oklab,#bb7a3a var(--k),var(--tint));
+--leaf:color-mix(in oklab,#79c650 var(--k),var(--tint));--leaf2:color-mix(in oklab,#439848 var(--k),var(--tint));--fish:color-mix(in oklab,#8fb0ea var(--k),var(--tint));--fish2:color-mix(in oklab,#5b7fcc var(--k),var(--tint));
+--iris:color-mix(in oklab,#35b277 var(--k),var(--tint));--pink:color-mix(in oklab,#ff9c9f var(--k),var(--tint));--mouth:color-mix(in oklab,#a3283b var(--k),var(--tint));--grey:color-mix(in oklab,#c3cfd9 var(--k),var(--tint))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky1);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#stage{position:relative;height:100%;min-height:330px;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+header{position:absolute;top:0;left:0;padding:clamp(18px,4vh,44px) max(5vw,18px) 0;max-width:min(600px,100%);pointer-events:none}
+h1{margin:0;font:400 clamp(32px,min(5.2vw,9.2vh),84px)/1.02 "Cherry Bomb One","Arial Rounded MT Bold",system-ui,sans-serif;text-wrap:balance}
+#story{margin:10px 0 0;font-weight:700;font-size:clamp(17px,2vh,22px);line-height:1.4;max-width:27em;text-wrap:balance}
+
+#bar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(580px,100% - 32px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px 12px;background:var(--panel);border:3px solid var(--line);border-radius:30px;box-shadow:0 5px 0 var(--line)}
+button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:50px;height:50px;padding:0 12px;border:3px solid var(--line);border-radius:25px;font:inherit;font-weight:700;color:#43203a;cursor:pointer;touch-action:manipulation;transition:translate .12s}
+button:active{translate:0 2px}
+button svg{width:24px;height:24px;display:block;flex:none}
+#play{background:#ffca42;padding:0}
+#ring{background:#ff7a5f}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}#pace:focus-visible{outline-offset:-1px}
+.pace{display:grid;gap:1px}
+.pace div{display:flex;justify-content:space-between;font-weight:700;font-size:14px;line-height:1.3}
+#pace{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer;border-radius:16px}
+#pace::-webkit-slider-runnable-track{height:14px;border:3px solid var(--line);border-radius:9px;background:linear-gradient(90deg,#ec4a35 var(--p,45%),var(--track) var(--p,45%))}
+#pace::-moz-range-track{height:8px;border:3px solid var(--line);border-radius:9px;background:linear-gradient(90deg,#ec4a35 var(--p,45%),var(--track) var(--p,45%))}
+#pace::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-14px;border:0;background:var(--paw) center/contain no-repeat}
+#pace::-moz-range-thumb{width:36px;height:36px;border:0;border-radius:0;background:var(--paw) center/contain no-repeat}
+#pace{--paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='15.5' fill='%23fff3dc' stroke='%2343203a' stroke-width='3'/%3E%3Cg fill='%23ff8f92'%3E%3Cpath d='M18 17c4 0 7 4 7 7 0 3-3 3-7 3s-7 0-7-3c0-3 3-7 7-7z'/%3E%3Cellipse cx='10' cy='16.5' rx='2.3' ry='3'/%3E%3Cellipse cx='15' cy='12' rx='2.4' ry='3.2'/%3E%3Cellipse cx='21' cy='12' rx='2.4' ry='3.2'/%3E%3Cellipse cx='26' cy='16.5' rx='2.3' ry='3'/%3E%3C/g%3E%3C/svg%3E")}
+@media(max-width:819px){#story{max-width:min(27em,64vw)}}
+@media(max-width:560px){h1{font-size:36px}}
+@media(max-width:480px){#bar{gap:12px}#ring{padding:0}#ring span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* drawing */
+.o{stroke:var(--line)}.n{fill:none}.ln{fill:var(--line);stroke:var(--line)}
+.skin{fill:var(--skin)}.skin2{fill:var(--skin2)}.hair{fill:var(--hair)}.hair2{fill:var(--hair2)}.hair3{fill:var(--hair3)}.tip{fill:var(--tip)}
+.denim{fill:var(--denim)}.denim2{fill:var(--denim2)}.denim3{fill:var(--denim3)}.shirt{fill:var(--shirt)}.shirt2{fill:var(--shirt2)}
+.red{fill:var(--red)}.red2{fill:var(--red2)}.cream{fill:var(--cream)}.cream2{fill:var(--cream2)}.gold{fill:var(--gold)}.tan{fill:var(--tan)}.steel{fill:var(--steel)}
+.wick{fill:var(--wick)}.leaf{fill:var(--leaf)}.leaf2{fill:var(--leaf2)}.fish{fill:var(--fish)}.fish2{fill:var(--fish2)}.pink{fill:var(--pink)}.grey{fill:var(--grey)}
+.dark{fill:var(--line)}.iris{fill:var(--iris)}.white{fill:#fff}
+.cloud{fill:var(--cloud)}.cloud2{fill:var(--cloud2)}.far{fill:var(--far)}.isle{fill:var(--isle)}.isle2{fill:var(--isle2)}.house{fill:var(--house)}.roof{fill:var(--roof)}.roof2{fill:var(--roof2)}.roof3{fill:var(--roof3)}.glow{fill:var(--glow)}
+.wall{fill:var(--wall)}.wall2{fill:var(--wall2)}.cope{fill:var(--cope)}.grass{fill:var(--grass)}.grass2{fill:var(--grass2)}.fore{fill:var(--fore)}.fore2{fill:var(--fore2)}.road{fill:var(--road)}.road2{fill:var(--road2)}.shade{fill:var(--shade)}
+.post{fill:var(--post)}.wood{fill:var(--wood)}.wood2{fill:var(--wood2)}.petal{fill:var(--petal)}.star{fill:var(--star)}
+.say{font:400 34px "Cherry Bomb One","Arial Rounded MT Bold",sans-serif;fill:var(--red);stroke:var(--cream);stroke-width:7;paint-order:stroke}
+</style>
+</head>
+<body>
+<main id="stage">
+<svg id="scene" viewBox="-680 -560 1120 690" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Marmalade, a girl with ginger cat ears and a striped tail, rides a red bicycle along a seaside road. A fish peeks out of her basket and a gull flies behind.">
+<defs>
+<linearGradient id="gSky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-820" y2="-226"><stop stop-color="var(--sky1)"/><stop offset=".6" stop-color="var(--sky2)"/><stop offset=".84" stop-color="var(--sky3)"/><stop offset="1" stop-color="var(--sky4)"/></linearGradient>
+<linearGradient id="gSea" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+<linearGradient id="gBeam" gradientUnits="userSpaceOnUse" x1="206" x2="560" y1="0" y2="0"><stop stop-color="var(--beam)"/><stop offset="1" stop-color="var(--beam0)"/></linearGradient>
+<linearGradient id="gLight" gradientUnits="userSpaceOnUse" x1="0" x2="240" y1="0" y2="0"><stop stop-color="var(--beam)"/><stop offset="1" stop-color="var(--beam0)"/></linearGradient>
+<radialGradient id="gHalo"><stop offset=".28" stop-color="var(--halo)" stop-opacity=".7"/><stop offset=".5" stop-color="var(--halo)" stop-opacity=".34"/><stop offset=".75" stop-color="var(--halo)" stop-opacity=".09"/><stop offset="1" stop-color="var(--halo)" stop-opacity="0"/></radialGradient>
+<g id="wheel">
+  <circle r="72" class="n" stroke="var(--cream)" stroke-width="8"/>
+  <path class="n" stroke="var(--line)" stroke-width="1.8" opacity=".75" d="M-70,0H70M-60.6,-35L60.6,35M-35,-60.6L35,60.6M0,-70V70M35,-60.6L-35,60.6M60.6,-35L-60.6,35"/>
+  <circle r="81" class="n" stroke="var(--line)" stroke-width="14"/><circle r="67.5" class="n" stroke="var(--line)" stroke-width="2.5"/>
+  <circle cx="46" r="6" class="red"/><circle cx="-23" cy="-39.8" r="6" class="gold"/><circle cx="-26" cy="45" r="6" class="leaf"/><circle cx="-40" cy="-23" r="5" class="cream"/><circle cy="-52" r="5" class="fish"/><circle cx="30" cy="17.3" r="5" class="gold"/>
+  <circle r="9" class="steel o" stroke-width="3"/>
+</g>
+<g id="shoe">
+  <rect x="0" y="24" width="30" height="9" rx="3" class="dark"/>
+  <path class="red o" d="M-12,-9L11,-9C11,1,16,7,26,10C36,12,41,16,40,22L-15,22C-18,12-15,0-12,-9Z"/>
+  <path class="cream" d="M29,12.5C35,14,38.5,17,38,20L25,20C24,16,26,13,29,12.5Z"/>
+  <path class="n" stroke="var(--cream)" stroke-width="3" d="M6,-1L14,-3M10,6L18,3M-8,2L-3,2"/>
+  <rect x="-17" y="18.5" width="59" height="8" rx="4" class="cream o" stroke-width="3.5"/>
+</g>
+<path id="face" d="M-50,-10C-52,22-38,48-8,58C4,62,18,62,30,57C52,48,65,24,64,-6C62,-44,30,-62,4,-62C-28,-62-50,-40-50,-10Z"/>
+<path id="fringe" d="M70,-10C72,-44,52,-84,8,-88C-46,-93-86,-62-88,-14C-89,12-82,36-62,54C-63,40-56,26-47,14C-42,4-41,-6-39,-16C-38,-6-35,2-29,7C-26,-9-17,-21-4,-30C-4,-20-2,-12,4,-5C8,-17,16,-27,26,-34C26,-24,28,-17,34,-10C37,-21,44,-30,52,-36C52,-20,57,4,67,21C73,12,69.3,2,70,-10Z"/>
+<clipPath id="inFace"><use href="#face"/></clipPath>
+<path id="body" d="M-28,10C-39,-4-37,-30-32,-52C-29,-72-25,-88-15,-98C-8,-105,6,-107,15,-100C27,-92,32,-72,32,-50C32,-30,34,-8,29,8C23,20-17,22-28,10Z"/>
+<clipPath id="inBody"><use href="#body"/></clipPath>
+<path id="basket" d="M98,-248H176L166,-202Q164.5,-195,157,-195H117Q109.5,-195,108,-202Z"/>
+<clipPath id="inBasket"><use href="#basket"/></clipPath>
+</defs>
+
+<rect x="-3000" y="-3000" width="6000" height="3000" fill="url(#gSky)"/>
+<g id="stars"></g>
+<g id="sunny"><circle r="170" fill="url(#gHalo)"/><path fill="var(--sun)" d="M-45,-17L-43,-65L-17,-45A48,48,0,0,1,17,-45L43,-65L45,-17A48,48,0,1,1-45,-17Z"/><path class="n" stroke="var(--sun2)" stroke-width="4" d="M-24,-2Q-16,7-8,-2M8,-2Q16,7,24,-2M-7,13Q-3.5,18,0,13Q3.5,18,7,13"/></g>
+<g id="L0"></g><g id="L1"></g>
+<rect x="-3000" y="-226" width="6000" height="180" fill="url(#gSea)"/>
+<g id="path" fill="var(--glint)"></g>
+<g id="L2" fill="var(--glint)"></g><g id="L3"></g><g id="L4"></g><g id="L5" fill="var(--glint)"></g><g id="L6"></g>
+<rect x="-3000" y="-24" width="6000" height="96" class="road"/>
+<g id="L7"></g>
+<g id="wind" class="n" stroke="var(--wind)" stroke-width="5"></g>
+
+<g id="gull"><g id="gullTilt">
+  <path id="wingF" class="grey o"/>
+  <path class="grey o" d="M-48,-7L-82,-15L-76,-4L-84,4L-44,9Z"/>
+  <path class="n" stroke="var(--gold)" stroke-width="5" d="M-12,16L-30,27L-40,25M0,17L-16,30L-26,29"/>
+  <path class="white o" d="M54,-16L82,-6C84,0,80,5,75,1L52,1Z" style="fill:var(--gold)"/><circle cx="72" cy="-4" r="2.6" class="red"/>
+  <path class="o" style="fill:var(--shirt)" d="M-60,-6C-44,-15-24,-21,0,-21C14,-21,22,-29,35,-30C50,-31,59,-20,58,-8C56,5,45,9,36,13C22,23-2,25-20,17C-36,10-48,5-60,-6Z"/>
+  <path style="fill:var(--grey)" d="M-54,-5C-38,2-14,10,10,8C26,7,40,3,52,2C46,7,40,9.5,35,11.5C22,20-2,22.5-19,15C-34,8-46,3-54,-5Z" opacity=".7"/>
+  <circle cx="44" cy="-14" r="4" class="dark"/><circle cx="45.5" cy="-15.5" r="1.4" class="white"/><path class="n o" d="M35,-23L49,-19"/>
+  <path id="wingN" class="o" style="fill:var(--shirt)"/><path id="wingT" class="dark"/>
+</g><text id="yikes" class="say" x="34" y="-52" display="none">!</text></g>
+<path id="feather" class="white o" stroke-width="2.5" style="fill:var(--shirt)" d="M-14,4C-8,-8,8,-10,16,-4C8,4-4,8-14,4L-20,7" display="none"/>
+
+<g id="rider">
+<ellipse cx="-24" cy="7" rx="216" ry="10" class="shade"/>
+<g id="puffs" class="wall"></g>
+<g id="bike">
+  <path d="M212,-198L600,-250V60L212,-174Z" fill="url(#gBeam)"/>
+  <!-- far side -->
+  <path id="sockF" class="n" stroke="var(--shirt2)" stroke-width="17"/><path id="legFO" class="ln" stroke-width="8"/><path id="legF" class="denim2"/><path id="cuffFO" class="n" stroke-linecap="butt" stroke="var(--line)" stroke-width="33"/><path id="cuffF" class="n" stroke-linecap="butt" stroke="var(--denim)" stroke-width="25"/>
+  <g id="shoeF"><use href="#shoe"/></g>
+  <g id="crankF"><path class="n" stroke="var(--line)" stroke-width="13" d="M0,0H-34"/><path class="n" stroke="var(--steel)" stroke-width="6" d="M0,0H-34"/></g>
+  <path class="n" stroke="var(--line)" stroke-width="13" d="M70,-240C90,-250,96,-266,76,-263L52,-258"/><path class="n" stroke="var(--steel)" stroke-width="6" d="M70,-240C90,-250,96,-266,76,-263"/>
+  <path id="armFO" class="n" stroke="var(--line)" stroke-width="29"/><path id="armF" class="n" stroke="var(--shirt2)" stroke-width="21"/><path id="armFS" class="n" stroke="var(--stripe)" stroke-width="21" stroke-dasharray="6 9" stroke-linecap="butt"/>
+  <circle cx="60" cy="-261" r="11" class="skin2 o"/>
+  <!-- wheels -->
+  <g transform="translate(-125,-88)"><g id="wheelR"><use href="#wheel"/></g></g>
+  <g transform="translate(143,-88)"><g id="wheelF"><use href="#wheel"/></g></g>
+  <path class="n" stroke="var(--line)" stroke-width="3" d="M-125,-88L-220,-105M-125,-88L-194,-157M143,-88L212,-157"/>
+  <g class="n"><path stroke="var(--line)" stroke-width="16" d="M-214.7,-55.3A95.5,95.5,0,0,1-42.3,-135.75M60.3,-135.75A95.5,95.5,0,0,1,218.3,-146.8"/><path stroke="var(--cream)" stroke-width="8.5" d="M-214.7,-55.3A95.5,95.5,0,0,1-42.3,-135.75M60.3,-135.75A95.5,95.5,0,0,1,218.3,-146.8"/></g>
+  <circle cx="-223" cy="-100" r="7" class="red o" stroke-width="3"/>
+  <!-- frame -->
+  <g class="n" stroke="var(--line)"><path stroke-width="13" d="M-39,-162L-125,-88L-7,-74"/><path stroke-width="18" d="M80,-209C56,-146,14,-116-21,-113M86,-195C64,-122,24,-90-7,-74L-42,-170M92,-180L112,-132Q122,-106,143,-88"/><path stroke-width="22" d="M78,-214L92,-179"/></g>
+  <g class="n" stroke="var(--red)"><path stroke-width="6" d="M-39,-162L-125,-88L-7,-74"/><path stroke-width="10" d="M80,-209C56,-146,14,-116-21,-113M86,-195C64,-122,24,-90-7,-74L-42,-170M92,-180L112,-132Q122,-106,143,-88"/><path stroke-width="14" d="M78,-214L92,-179"/></g>
+  <g class="n" stroke="var(--red3)" stroke-width="3"><path d="M81,-203C59,-146,18,-118-14,-115M88,-187C68,-124,30,-92,2,-79M-9,-86L-38,-166M95,-180L114,-134"/></g>
+  <circle cx="143" cy="-88" r="7" class="steel o" stroke-width="3"/>
+  <!-- basket -->
+  <path class="n" stroke="var(--line)" stroke-width="5" d="M84,-222L108,-226M96,-186L116,-198"/>
+  <g id="goods">
+    <path class="leaf2 o" d="M112,-222C102,-252,98,-282,106,-300C118,-284,124,-252,124,-222Z"/><path class="leaf o" d="M116,-222C114,-250,118,-276,132,-290C136,-268,134,-244,130,-222Z"/>
+    <g transform="translate(160,-232) rotate(13)"><rect x="-10" y="-66" width="21" height="72" rx="10.5" class="wick o"/><path class="n" stroke="var(--tip)" stroke-width="4" d="M-3,-50L5,-55M-4,-36L5,-41M-4,-22L5,-27"/></g>
+    <g id="fishy"><path class="fish2 o" d="M18,-36L35,-20L19,-6Z"/><path class="fish o" d="M0,-72C15,-64,22,-42,21,-18C20,2,15,14,9,24L-9,24C-16,12-21,-4-20,-22C-19,-44-13,-64,0,-72Z"/><path class="white" d="M-3,-67C-12,-60-17,-42-18,-22C-19,-6-14,12-8,23L-1,23C-7,2-8,-34-3,-67Z" opacity=".75"/><path class="n" stroke="var(--fish2)" stroke-width="3" d="M-15,-38Q2,-28,17,-39M2,-16Q7,-12,12,-16M0,-6Q5,-2,10,-6"/><circle cx="3" cy="-51" r="7.5" class="white o" stroke-width="3"/><circle id="fishEye" cx="1" cy="-51" r="3.6" class="dark"/><path class="n o" stroke-width="3" d="M-1,-70Q-6,-65-5,-59"/></g>
+  </g>
+  <use href="#basket" class="wick"/><g clip-path="url(#inBasket)" class="n" stroke="var(--wick2)" stroke-width="3"><path d="M96,-233H178M98,-220H176M100,-207H174"/><path stroke-dasharray="11 15" d="M113,-248L119,-190M137,-240V-190M161,-248L155,-190"/><path stroke-dasharray="11 15" stroke-dashoffset="13" d="M125,-248L128,-190M149,-248L146,-190"/></g><use href="#basket" class="n o"/>
+  <rect x="93" y="-255" width="88" height="11" rx="5.5" class="wick o"/><path class="n" stroke="var(--tip)" stroke-width="2.5" opacity=".7" d="M101,-251.5H150"/>
+  <!-- lamp -->
+  <path class="n" stroke="var(--line)" stroke-width="5" d="M190,-172L194,-182"/><path class="cream o" d="M182,-194C188,-200,196,-201,202,-201V-171C196,-171,188,-172,182,-178C178,-183,178,-189,182,-194Z"/><path class="gold o" d="M202,-202C216,-199,216,-173,202,-170Z"/>
+  <!-- drivetrain -->
+  <path class="cream o" d="M-6,-101C10,-100,21,-89,21,-74C21,-58,9,-47-8,-47C-14,-47-20,-49-24,-52L-120,-74C-134,-78-133,-101-117,-101C-80,-101-40,-102-6,-101Z"/>
+  <path class="n" stroke="var(--cream2)" stroke-width="4" d="M-116,-79L-26,-58C-20,-54-13,-52-7,-52"/>
+  <g class="red" transform="translate(-68,-86) rotate(-6)"><path d="M0,-1C4,-1,7,3,6,6S2,8,0,8S-5,9-6,6S-4,-1,0,-1Z"/><circle cx="-7" cy="-1" r="2.3"/><circle cx="-2.5" cy="-5" r="2.4"/><circle cx="2.8" cy="-5" r="2.4"/><circle cx="7.2" cy="-1" r="2.3"/></g>
+  <g id="crankN"><circle r="15" class="steel o"/><g class="dark"><circle cx="0" cy="9.5" r="2"/><circle cx="-8" cy="-5" r="2"/><circle cx="8" cy="-5" r="2"/></g><path class="n" stroke="var(--line)" stroke-width="13" d="M0,0H34"/><path class="n" stroke="var(--steel)" stroke-width="6" d="M0,0H34"/></g>
+  <!-- saddle -->
+  <path class="n" stroke="var(--line)" stroke-width="12" d="M-42,-172L-49,-192"/><path class="n" stroke="var(--steel)" stroke-width="6" d="M-42,-172L-49,-192"/>
+  <path class="n" stroke="var(--line)" stroke-width="3.5" d="M-79,-178H-65M-79,-173H-65M-79,-168H-65M-72,-165L-44,-174"/>
+  <path class="tan o" d="M-90,-198C-92,-209-72,-207-58,-204C-44,-201-26,-205-12,-200C-6,-198-8,-192-16,-191C-30,-190-40,-186-52,-181C-64,-176-83,-179-87,-188C-89,-192-90,-195-90,-198Z"/>
+  <!-- Marmalade -->
+  <path id="tailF" class="hair"/><path id="tailS" class="hair2"/><path id="tailT" class="tip"/><path id="tailO" class="n o"/>
+  <path id="scarfO" class="ln" stroke-width="7"/><path id="scarf" class="red"/>
+  <path id="sockN" class="n" stroke="var(--line)" stroke-width="25"/><path id="legNO" class="ln" stroke-width="8"/>
+  <g id="torso">
+    <path class="n" stroke="var(--line)" stroke-width="27" d="M5,-98L9,-116"/><path class="n" stroke="var(--skin2)" stroke-width="19" d="M5,-98L9,-116"/>
+    <use href="#body" class="shirt"/>
+    <g clip-path="url(#inBody)">
+      <path class="n" stroke="var(--stripe)" stroke-width="5.5" d="M-40,-92Q0,-82,40,-94M-40,-79Q0,-69,40,-81M-40,-66Q0,-56,40,-68M-40,-53Q0,-43,40,-55M-40,-40Q0,-30,40,-42"/>
+      <path class="denim" d="M-42,-31C-22,-25-2,-27,9,-32C12,-46,12,-60,13,-75L42,-79V30H-44Z"/>
+      <path class="denim2" d="M-42,-31C-34,-29-27,-28-21,-27.5C-26,-6-10,12,20,13V30H-44Z"/>
+    </g>
+    <path class="n" stroke="var(--line)" stroke-width="3" d="M-34,-29C-20,-25-2,-27,9,-32C12,-46,12,-60,13,-75L30,-78"/>
+    <path class="n" stroke="var(--line)" stroke-width="13" d="M18,-74C12,-92,4,-103-6,-101C-17,-96-25,-68-28,-32"/><path class="n" stroke="var(--denim)" stroke-width="7" d="M18,-74C12,-92,4,-103-6,-101C-17,-96-25,-68-28,-32"/>
+    <circle cx="18" cy="-71" r="4.5" class="gold o" stroke-width="3"/>
+    <use href="#body" class="n o"/>
+    <path class="n" stroke="var(--line)" stroke-width="22" d="M-14,-105Q5,-92,24,-108"/><path class="n" stroke="var(--red)" stroke-width="14" d="M-14,-105Q5,-92,24,-108"/>
+    <circle cx="-17" cy="-104" r="8" class="red o"/>
+    <g id="collar"><circle cx="20" cy="-91" r="8.5" class="gold o"/><path class="n o" stroke-width="3" d="M13,-91H27M20,-90V-86"/></g>
+  </g>
+  <path id="sockN2" class="n" stroke="var(--shirt)" stroke-width="17"/><path id="legN" class="denim"/><path id="legNL" class="denim3" opacity=".55"/>
+  <path id="cuffNO" class="n" stroke-linecap="butt" stroke="var(--line)" stroke-width="35"/><path id="cuffN" class="n" stroke-linecap="butt" stroke="var(--denim3)" stroke-width="27"/>
+  <g id="patch"><path class="gold o" stroke-width="3" d="M-11,0C-5,-8,5,-8,10,-1L17,-7V8L10,2C5,9-5,8-11,0Z"/><circle cx="-4" cy="-1" r="1.6" class="dark"/></g>
+  <g id="shoeN"><use href="#shoe"/></g>
+  <!-- near handlebar and arm -->
+  <path class="n" stroke="var(--line)" stroke-width="15" d="M78,-214L70,-240"/><path class="n" stroke="var(--steel)" stroke-width="8" d="M78,-214L70,-240"/>
+  <path class="n" stroke="var(--line)" stroke-width="13" d="M70,-240C86,-244,88,-257,68,-252"/><path class="n" stroke="var(--steel)" stroke-width="6" d="M70,-240C86,-244,88,-257,68,-252"/>
+  <path class="n" stroke="var(--line)" stroke-width="18" d="M66,-251L33,-244"/><path class="n" stroke="var(--tan)" stroke-width="11" d="M66,-251L33,-244"/>
+  <g id="bell"><path class="gold o" stroke-width="3.5" d="M72,-257C70,-272,92,-275,92,-260Z"/><circle cx="81.5" cy="-271" r="3" class="gold o" stroke-width="3"/></g>
+  <path id="armNO" class="n" stroke="var(--line)" stroke-width="31"/><path id="armN" class="n" stroke="var(--shirt)" stroke-width="23"/><path id="armNS" class="n" stroke="var(--stripe)" stroke-width="23" stroke-dasharray="6 9" stroke-linecap="butt"/>
+  <g id="hand"><path class="skin o" d="M-12,-3C-12,-12,-2,-13,5,-12C13,-11,14,-2,12,5C10,12,0,13-6,11C-12,9-13,3-12,-3Z"/><path class="n o" stroke-width="2.5" d="M4,-3Q9,-3,12,-1M3,3Q8,4,11,5"/></g>
+  <!-- head -->
+  <g id="head">
+    <g id="locksO" class="ln" stroke-width="8"></g><path class="ln" stroke-width="8" d="M40,-40C30,-78-10,-82-30,-76C-62,-66-80,-40-82,-6C-86,24-80,44-64,56C-48,66-20,68,0,62L40,40Z"/>
+    <g id="locks" class="hair"></g><path class="hair" d="M40,-40C30,-78-10,-82-30,-76C-62,-66-80,-40-82,-6C-86,24-80,44-64,56C-48,66-20,68,0,62L40,40Z"/>
+    <path class="hair2" d="M-58,20C-62,42-40,56-6,58L0,62C-20,68-48,66-64,56C-80,44-86,24-82,-6C-80,10-74,18-58,20Z"/>
+    <g id="earF"><path class="hair o" d="M12,-82C20,-106,38,-123,56,-131C64,-112,66,-82,60,-54Z"/><path class="pink" d="M27,-84C32,-100,43,-111,51,-117C56,-102,57,-86,53,-68Z"/></g>
+    <g id="earN"><path class="hair o" d="M-74,-50C-80,-82-76,-113-63,-133C-44,-123-24,-104-12,-80Z"/><path class="pink" d="M-62,-64C-66,-86-64,-104-58,-117C-46,-109-35,-97-26,-82Z"/><path class="tip" d="M-63,-60C-62,-76-58,-88-52,-96C-51,-88-49,-83-46,-79C-42,-86-37,-91-31,-94C-32,-86-31,-81-28,-76L-24,-70Z"/></g>
+    <use href="#face" class="skin"/>
+    <g clip-path="url(#inFace)"><use href="#fringe" class="skin2" transform="translate(-3,10)"/><g style="fill:var(--blush)" opacity=".6"><ellipse cx="-27" cy="34" rx="12" ry="7.5"/><ellipse cx="54" cy="33" rx="9" ry="7"/></g></g>
+    <use href="#face" class="n o"/>
+    <g id="eyes">
+      <g id="open" transform="translate(16,14) scale(1.03,1.1) translate(-16,-14)"><g><ellipse cx="-10" cy="13" rx="12" ry="16" class="dark"/><ellipse cx="-10" cy="18" rx="9.5" ry="9.5" class="iris"/><ellipse cx="-9.5" cy="13" rx="5" ry="9" class="dark"/><circle cx="-5.5" cy="6" r="5" class="white"/><circle cx="-14.5" cy="21" r="2.6" class="white"/></g><g><ellipse cx="42" cy="13" rx="10.5" ry="16" class="dark"/><ellipse cx="42" cy="18" rx="8" ry="9.5" class="iris"/><ellipse cx="42.5" cy="13" rx="4.5" ry="9" class="dark"/><circle cx="46" cy="6" r="4.6" class="white"/><circle cx="38" cy="21" r="2.4" class="white"/></g></g>
+      <path id="lash" class="n o" stroke-width="5" d="M-29,2C-22,-1-23,-6-10,-6C-3,-6,1,-3,3,3M31,4C33,-3,37,-6,43,-6C52,-6,52,0,58,1"/>
+      <path id="shut" class="n o" stroke-width="5" d="M-22,14Q-10,24,2,14M32,14Q42,24,52,14" display="none"/>
+      <path id="glad" class="n o" stroke-width="5.5" d="M-23,18Q-10,-4,3,18M31,18Q42,-4,53,18" display="none"/>
+      <path id="wee" class="n o" stroke-width="5.5" d="M-21,3L-2,13L-21,23M53,3L34,13L53,23" display="none"/>
+    </g>
+    <path class="pink o" stroke-width="2.6" d="M13.5,27.5H22.5Q21.5,32.5,18,33.5Q14.5,32.5,13.5,27.5Z"/>
+    <g id="grin"><path class="o" stroke-width="3" style="fill:var(--mouth)" d="M8,37Q18,43,28,37Q29,56,18,56T8,37Z"/><path class="pink" d="M11.5,50Q18,43,24.5,50Q22,54.5,18,54.5T11.5,50Z"/><path class="white" d="M22.5,40L25,46L27,38.5Z"/></g>
+    <path class="n o" stroke-width="3.5" d="M4,34Q11,43,18,35Q25,43,32,34"/>
+    <path class="n" stroke="var(--line)" stroke-width="2.6" opacity=".75" d="M-31,28L-42,25M-31,35L-41,36.5M49,29L57,27M48,35.5L56,36.5"/>
+    <use href="#fringe" class="hair"/>
+    <path class="hair2" d="M0,-87C-1,-74,2,-62,8,-54C13,-64,15,-76,13,-87C9,-88,4,-88,0,-87ZM-22,-83C-22,-70-20,-60-15,-51C-9,-61-6,-74-8,-86C-13,-86-18,-85-22,-83ZM23,-84C24,-73,26,-64,31,-57C35,-64,36,-71,35,-78C31,-81,27,-83,23,-84ZM-88,-8C-88,14-81,37-62,54C-63,46-62,38-59,31C-70,24-79,10-80,-6Z"/>
+    <path class="n" stroke="var(--hair3)" stroke-width="7" d="M-66,-36C-60,-49-51,-59-40,-66M50,-62C55,-56,59,-50,61,-43"/><path class="tip" d="M-62,54C-63,43-59,34-54,26C-60,28-68,28-74,24C-73,35-69,46-62,54Z"/>
+    <use href="#fringe" class="n o"/>
+    <path class="n" stroke="var(--hair2)" stroke-width="4" d="M-22,-13Q-11,-22,2,-17M34,-18Q43,-23,51,-16"/>
+  </g>
+</g></g>
+<g id="ding" class="say" display="none"><text x="112" y="-338" transform="rotate(-10 112 -338)">ding</text><text x="150" y="-306" transform="rotate(8 150 -306)">ding</text></g>
+
+<rect x="-3000" y="64" width="6000" height="2000" class="fore"/>
+<g id="L8"></g>
+</svg>
+
+<header><h1>Marmalade’s ride home</h1><p id="story" role="status">One fresh fish in the basket, one gull on her tail.</p></header>
+
+<div id="bar" role="group" aria-label="Ride controls">
+  <button id="play" type="button" aria-label="Pause the ride"><svg viewBox="0 0 24 24" fill="#43203a" aria-hidden="true"><path id="icon" d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="#43203a" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  <div class="pace"><input id="pace" type="range" min="0" max="100" value="45" aria-label="Pace"><div aria-hidden="true"><span>Stroll</span><span>Zoomies</span></div></div>
+  <button id="ring" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffca42" stroke="#43203a" stroke-width="2.2" stroke-linejoin="round" d="M3 17a9 9 0 0 1 18 0zM2 17h20v3H2zM10.5 7V4.5h3V7"/></svg><span>Ring</span></button>
+</div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),E={};document.querySelectorAll('#scene [id]').forEach(e=>E[e.id]=e);
+const put=(i,o)=>{for(const k in o)E[i].setAttribute(k,o[k])},show=(i,on)=>on?E[i].removeAttribute('display'):E[i].setAttribute('display','none');
+const D=Math.PI/180,{sin,cos,hypot,atan2,acos,min,max,PI}=Math,mix=(a,b,t)=>a+(b-a)*t,f=n=>+n.toFixed(1),mod=(a,b)=>((a%b)+b)%b;
+let seed=11;const rnd=(a=0,b=1)=>a+(b-a)*((seed=seed*16807%2147483647)/2147483647);
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+
+/* ---------- scenery: each layer is one tile repeated, moving at its own share of the road speed ---------- */
+const ears=(x,y,w,h,c)=>`<path class="${c}" d="M${x-w},${y}L${x-w*.9},${y-h}L${x-w*.4},${y-h*.6}H${x+w*.4}L${x+w*.9},${y-h}L${x+w},${y}Z"/>`;
+const puff=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path class="cloud" d="M-96,0C-120,0-126,-34-96,-42C-94,-70-56,-82-36,-64C-20,-96,34,-94,44,-58C70,-70,98,-50,88,-26C112,-24,112,0,90,0Z"/><path class="cloud2" d="M-96,0C-112,0-119,-16-110,-29C-92,-14-60,-16-40,-22C-8,-10,40,-10,88,-26C112,-24,112,0,90,0Z"/></g>`;
+const loaf=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path fill="none" stroke="var(--cloud)" stroke-width="20" d="M-92,-12C-134,-8-142,-46-120,-58"/><path class="cloud" d="M-100,0C-128,-6-122,-48-84,-54C-52,-66-14,-64,10,-52C12,-58,14,-64,18,-70L24,-100L46,-84C54,-86,64,-86,72,-84L94,-100L100,-68C112,-46,108,-14,84,0Z"/><path class="cloud2" d="M-100,0C-116,-3-120,-18-114,-31C-80,-14-10,-18,30,-20C60,-14,88,-18,105,-32C105,-18,97,-8,84,0Z"/><path fill="none" stroke="var(--cloud2)" stroke-width="5" d="M36,-52Q43,-45,50,-52M68,-52Q75,-45,82,-52M55,-42Q59,-37,63,-42"/></g>`;
+const house=(x,y,c,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path class="house" d="M-18,0V-32H18V0Z"/><path class="wall2" opacity=".5" d="M-18,0V-32H-8V0Z"/>${ears(0,-28,23,26,c)}<path class="glow" d="M-10,-22h7v8h-7zM4,-22h7v8h-7z"/><path class="post" d="M-3,0v-9q3.5,-4,7,0v9z"/></g>`;
+const boat=(x,y,s,c)=>`<g class="boat" transform="translate(${x},${y}) scale(${s})"><path class="house" d="M-2,-4V-62C-20,-42-27,-22-28,-4Z"/><path class="${c}" d="M3,-4V-52C15,-36,21,-19,23,-4Z"/><path class="${c}" d="M-30,0H30C26,12,16,16,0,16S-26,12-30,0Z"/></g>`;
+const sign=(x,t)=>`<g transform="translate(${x},0)"><path class="wood" d="M-5,-30V-158H5V-30Z"/><path class="wood2" stroke="var(--wood)" stroke-width="4" d="M-58,-152H52L70,-134L52,-116H-58Z"/><text x="0" y="-127" text-anchor="middle" fill="var(--line)" style="font:400 20px 'Cherry Bomb One','Arial Rounded MT Bold',sans-serif">${t}</text></g>`;
+const lamp=x=>`<g transform="translate(${x},0)"><path fill="none" stroke="var(--post)" stroke-width="9" d="M0,-30V-322"/><path fill="none" stroke="var(--post)" stroke-width="6" d="M0,-316C2,-352,40,-352,42,-334"/><path class="post" d="M-12,-30L-6,-58H6L12,-30Z"/><path class="glow" d="M29,-322L33,-292H51L55,-322Z"/>${ears(42,-320,18,20,'post')}</g>`;
+const cat=(x,c,e,sit)=>`<g transform="translate(${x},-88)" fill="${c}">${sit?`<path fill="none" stroke="${c}" stroke-width="8" d="M-14,-4C-26,4-26,22-18,34"/><path d="M-20,0C-24,-30-12,-44-6,-50C-12,-58-12,-66-9,-72L-8,-90L4,-80C8,-81,14,-81,18,-80L30,-90L31,-70C34,-60,28,-50,20,-47C26,-30,26,-12,24,0Z"/><path fill="none" stroke="${e}" stroke-width="3" d="M1,-67v3M20,-67v3M8,-58q2.5,4,5,0"/>`:`<path fill="none" stroke="${c}" stroke-width="8" d="M-34,-6C-48,0-46,20-36,28"/><path d="M-38,0C-44,-28-20,-40,0,-36C6,-36,10,-37,14,-38L16,-56L28,-46C32,-47,38,-47,42,-46L54,-56L55,-36C60,-24,56,-8,46,0Z"/><path fill="none" stroke="${e}" stroke-width="3" d="M20,-30q4,4,8,0M40,-30q4,4,8,0M32,-23q2.5,4,5,0"/>`}</g>`;
+const tuft=(x,y,s,c)=>`<path class="${c}" d="M${f(x-12*s)},${y}Q${f(x-14*s)},${f(y-14*s)},${f(x-19*s)},${f(y-20*s)}Q${f(x-6*s)},${f(y-15*s)},${f(x-4*s)},${f(y-7*s)}Q${f(x-3*s)},${f(y-22*s)},${f(x+3*s)},${f(y-31*s)}Q${f(x+7*s)},${f(y-18*s)},${f(x+5*s)},${f(y-7*s)}Q${f(x+10*s)},${f(y-17*s)},${f(x+20*s)},${f(y-20*s)}Q${f(x+13*s)},${f(y-12*s)},${f(x+13*s)},${y}Z"/>`;
+const bloom=many(6,i=>{const a=i*PI/3,q=(x,y)=>f(x*cos(a)-y*sin(a))+','+f(x*sin(a)+y*cos(a));return`M${q(0,0)}C${q(-7.5,-5)},${q(-6,-14.5)},${q(0,-14.5)}S${q(7.5,-5)},${q(0,0)}Z`});
+const daisy=(x,y,s,c,m)=>`<g transform="translate(${f(x)},${f(y)}) scale(${f(s)})"><path class="${c}" d="${bloom}"/><circle r="4.5" class="${m}"/></g>`;
+const glints=(n,w,y0,y1,l)=>many(n,()=>`<rect x="${f(rnd(0,w))}" y="${f(rnd(y0,y1))}" width="${f(rnd(l*.5,l*1.4))}" height="3.5" rx="1.75" opacity="${f(rnd(.25,.75))}"/>`);
+const layers=[
+ {w:1700,k:.02,html:puff(1545,-398,.62)+puff(470,-505,.85)+loaf(800,-420,1)+puff(1150,-590,.6)},
+ {w:1800,k:.035,html:'<path class="far" d="M0,-222C70,-262,150,-284,230,-262C300,-300,410,-308,500,-262C590,-244,650,-236,720,-222ZM860,-222C885,-262,915,-288,946,-296L954,-338L992,-308C1012,-312,1040,-312,1060,-308L1098,-338L1106,-296C1136,-286,1168,-258,1190,-222ZM1240,-222C1320,-270,1420,-276,1500,-250C1590,-270,1700,-262,1800,-222Z"/>'},
+ {w:1300,k:.05,html:glints(26,1300,-218,-190,26)},
+ {w:2400,k:.09,html:`<g transform="translate(330,-196)"><g class="light"><path fill="url(#gLight)" d="M0,-141L240,-196V-86Z"/></g><path class="isle" d="M-96,4C-86,-24-52,-38-20,-40C22,-44,64,-30,96,4Z"/><path class="isle2" d="M-96,4C-92,-8-84,-17-74,-23C-40,-10,26,-10,96,4Z"/><path class="house" d="M-18,-36L-12,-128H12L18,-36Z"/><path class="wall2" opacity=".5" d="M-18,-36L-12,-128H-5L-8,-36Z"/><path class="roof" d="M-16.2,-64L-14.4,-92H14.4L16.2,-64Z"/><rect x="-19" y="-134" width="38" height="8" rx="3" class="post"/><rect x="-10" y="-152" width="20" height="19" class="glow"/>${ears(0,-150,16,24,'roof')}<path class="post" d="M-5,-36v-13q5,-5,10,0v13z"/>${tuft(-52,-22,.7,'isle2')}</g><g transform="translate(1930,-200)"><path class="isle" d="M-220,6C-196,-34-136,-46-92,-62C-40,-84,40,-80,92,-56C142,-44,192,-30,222,6Z"/><path class="isle2" d="M-220,6C-210,-10-198,-21-182,-29C-110,-4,90,-2,222,6Z"/>${house(-142,-32,'roof3',.9)}${house(-46,-66,'roof2')}${house(8,-68,'roof',1.15)}${house(64,-58,'roof3',.95)}${house(-94,-46,'roof',1.05)}${house(116,-36,'roof2',.9)}${house(-10,-34,'roof',.8)}<circle cx="38" cy="-36" r="14" class="isle2"/><circle cx="160" cy="-26" r="12" class="isle2"/><circle cx="-62" cy="-30" r="11" class="isle2"/></g>`},
+ {w:1900,k:.13,html:boat(1700,-176,1,'roof')+boat(640,-184,.8,'roof2')+boat(1180,-168,1.1,'roof3')},
+ {w:1300,k:.22,html:glints(20,1300,-160,-104,46)},
+ {w:1600,k:.8,html:`<rect y="-84" width="1602" height="52" class="wall"/>${[0,1].map(r=>{let x=r*-24,s='';while(x<1590){const w=rnd(44,84);s+=`<rect x="${f(max(0,x)+2)}" y="${-77+r*20}" width="${f(min(1600,x+w)-max(0,x)-5)}" height="16" rx="6" class="wall2" opacity="${f(rnd(.15,.85))}"/>`;x+=w}return s}).join('')}<rect y="-92" width="1602" height="12" class="cope"/>${many(16,i=>`<rect x="${i*100+98}" y="-92" width="3" height="12" class="wall2"/>`)}${lamp(900)}${cat(1180,'var(--house)','var(--line)')}${cat(420,'var(--line)','var(--cope)',1)}${cat(700,'var(--roof2)','var(--line)')}<rect y="-44" width="1602" height="22" class="grass"/>${many(46,i=>tuft(i*35+rnd(-8,8),-30,rnd(.5,.95),i%3?'grass':'grass2'))}${sign(1300,'Nap Bay')}${sign(560,'Tuna Point')}${many(34,()=>daisy(rnd(10,1590),rnd(-40,-27),rnd(.42,.62),rnd()>.4?'petal':'roof','roof2'))}<rect y="-27" width="1602" height="8" class="cope"/>${many(20,i=>`<rect x="${i*80+78}" y="-27" width="3" height="8" class="wall2"/>`)}`},
+ {w:1600,k:1,html:many(10,i=>`<rect x="${i*160+20}" y="36" width="84" height="8" rx="4" class="cope" opacity=".9"/>`)+many(56,()=>`<ellipse cx="${f(rnd(10,1590))}" cy="${f(rnd(-10,60))}" rx="${f(rnd(3,9))}" ry="${f(rnd(1.5,3))}" class="road2"/>`)},
+ {w:1400,k:1.3,html:many(40,i=>tuft(i*35+rnd(-10,10),70,rnd(1,1.7),i%2?'fore':'fore2'))+many(84,()=>{const x=rnd(20,1380),y=rnd(92,520);return rnd()>.45?tuft(x,f(y),rnd(.6,1.1),'fore2'):daisy(x,y,rnd(.8,1.2),rnd()>.5?'petal':'roof','roof2')})+many(13,i=>{const x=i*107+rnd(22,80),y=rnd(24,52);return`<path fill="none" stroke="var(--fore)" stroke-width="4" d="M${f(x)},${f(y)}Q${f(x+5)},70,${f(x-2)},90"/>`+daisy(x,y,rnd(1.1,1.7),rnd()>.5?'petal':'roof','roof2')})}
+];
+layers.forEach((l,i)=>E['L'+i].innerHTML=many(3,n=>`<g transform="translate(${n*l.w},0)">${l.html}</g>`));
+E.stars.innerHTML=many(90,()=>`<circle cx="${f(rnd(-1100,900))}" cy="${f(rnd(-1150,-330))}" r="${f(rnd(1,2.8))}" class="star"/>`);
+E.path.innerHTML=many(16,i=>{const w=rnd(18,30)+i*3;return`<rect x="${f(-w/2+rnd(-14,14))}" y="${-220+i*8}" width="${f(w)}" height="4" rx="2" opacity="${f(rnd(.45,.95))}"/>`});
+E.wind.innerHTML=many(10,()=>'<path/>');E.puffs.innerHTML=many(4,()=>'<circle/>');
+E.locksO.innerHTML=E.locks.innerHTML=many(4,()=>'<path/>');
+const boats=[...document.querySelectorAll('.boat')],boat0=boats.map(b=>b.getAttribute('transform')),lights=[...document.querySelectorAll('.light')];
+
+/* ---------- geometry helpers ---------- */
+const spin=(x,y,a,ox=0,oy=0)=>({x:ox+x*cos(a)-y*sin(a),y:oy+x*sin(a)+y*cos(a)});
+const joint=(a,b,l1,l2,s)=>{const dx=b.x-a.x,dy=b.y-a.y,d=min(hypot(dx,dy),l1+l2-.5),m=(l1*l1-l2*l2+d*d)/(2*d),o=Math.sqrt(max(0,l1*l1-m*m)),u=dx/hypot(dx,dy),v=dy/hypot(dx,dy);return{x:a.x+u*m+s*v*o,y:a.y+v*m-s*u*o}};
+const limb=(p,r,q,R)=>{const a=atan2(q.y-p.y,q.x-p.x),b=acos((r-R)/hypot(q.x-p.x,q.y-p.y)),c=(o,k,t)=>f(o.x+k*cos(t))+','+f(o.y+k*sin(t));return`M${c(p,r,a-b)}L${c(q,R,a-b)}A${R},${R},0,0,1,${c(q,R,a+b)}L${c(p,r,a+b)}A${r},${r},0,1,1,${c(p,r,a-b)}Z`};
+const seg=(p,q,a,b)=>`M${f(mix(p.x,q.x,a))},${f(mix(p.y,q.y,a))}L${f(mix(p.x,q.x,b))},${f(mix(p.y,q.y,b))}`;
+const chain=(x,y,n,len,ang)=>{const p=[{x,y}];for(let i=1;i<=n;i++){const a=ang(i/n)*D;x+=cos(a)*len/n;y+=sin(a)*len/n;p.push({x,y})}return p};
+const edge=(p,wide)=>p.map((c,i)=>{const a=p[max(0,i-1)],b=p[min(p.length-1,i+1)],d=hypot(b.x-a.x,b.y-a.y)||1,w=wide(i/(p.length-1));return{x:c.x,y:c.y,tx:(b.x-a.x)/d,ty:(b.y-a.y)/d,w}});
+const side=(e,s)=>e.map(c=>[c.x-c.ty*c.w*s,c.y+c.tx*c.w*s]);
+const soft=(p,go)=>{let s=(go||'M')+f(p[0][0])+','+f(p[0][1]);for(let i=1;i<p.length-1;i++)s+=`Q${f(p[i][0])},${f(p[i][1])},${f((p[i][0]+p[i+1][0])/2)},${f((p[i][1]+p[i+1][1])/2)}`;const l=p[p.length-1];return s+`L${f(l[0])},${f(l[1])}`};
+const strip=e=>{const w=f(e[e.length-1].w);return soft(side(e,1))+(w?`A${w},${w},0,0,0,${side(e,-1).pop().map(f)}`:'')+soft(side(e,-1).reverse(),'L')+'Z'};
+const band=(e,a,b)=>{const n=e.length-1,g=t=>{const i=min(n-1,Math.floor(t*n)),k=t*n-i,p=e[i],q=e[i+1],o={};for(const c in p)o[c]=mix(p[c],q[c],k);return o},A=g(a),B=g(b),P=(c,s)=>f(c.x-c.ty*c.w*s)+','+f(c.y+c.tx*c.w*s),M=c=>f(c.x+c.tx*7)+','+f(c.y+c.ty*7);return`M${P(A,1)}Q${M(A)},${P(A,-1)}L${P(B,-1)}Q${M(B)},${P(B,1)}Z`};
+
+const ease=(a,b,t)=>{t=min(1,max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+
+/* ---------- state ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,paceEl=$('pace');
+let run=!calm,v=.45,dist=62,time=1.2,last=0,rung=-1e9,blink=3,twitch=2,gull={x:-430,y:-320,vx:0,vy:0},lane={near:-292,far:-500,y:-296,y2:-258},view=[0,0,1,1],queued=0,said='';
+const HIP={x:-52,y:-212},BB={x:-7,y:-74},R=88;
+const lines={slow:'The gull is getting ideas about that fish.',mid:'One fresh fish in the basket, one gull on her tail.',fast:'Zoomies! The gull can hardly keep up.',ring:'Ding ding! The gull thinks twice.'};
+
+const leg=(s,hip,th)=>{
+  const c={x:BB.x+34*cos(th),y:BB.y+34*sin(th)},a=(6+13*sin(th-.6))*D,A=(o=>({x:c.x-o.x,y:c.y-o.y}))(spin(14,29,a)),K=joint(hip,A,78,78,1),C={x:mix(K.x,A.x,.66),y:mix(K.y,A.y,.66)};
+  const d=limb(hip,22,K,17)+limb(K,17,C,14);
+  put('leg'+s,{d});put('leg'+s+'O',{d});put('sock'+s,{d:seg(K,A,.7,1)});put('cuff'+s,{d:seg(K,A,.62,.8)});put('cuff'+s+'O',{d:seg(K,A,.57,.85)});
+  put('shoe'+s,{transform:`translate(${f(A.x)},${f(A.y)}) rotate(${f(a/D)})`});
+  if(s=='N'){put('sockN2',{d:seg(K,A,.7,1)});const o=p=>({x:p.x+5,y:p.y-4});put('legNL',{d:limb(o(hip),11,o(K),9)+limb(o(K),9,o(C),7)});put('patch',{transform:`translate(${f(mix(K.x,hip.x,.16))},${f(mix(K.y,hip.y,.16))}) rotate(${f(atan2(K.y-hip.y,K.x-hip.x)/D)})`})}
+};
+const arm=(s,S,H,l)=>{const e=joint(S,H,l,l,-1),q={x:2*e.x-(S.x+H.x)/2,y:2*e.y-(S.y+H.y)/2},d=`M${f(S.x)},${f(S.y)}Q${f(q.x)},${f(q.y)},${f(H.x)},${f(H.y)}`;for(const k of['','O','S'])put('arm'+s+k,{d})};
+
+const draw=now=>{
+  const th=dist/R/1.15,wob=sin(th*2),fast=max(0,(v-.72)/.28),rt=(now-rung)/1000,ringing=rt>=0&&rt<1.3;
+  layers.forEach((l,i)=>put('L'+i,{transform:`translate(${f(-l.w-mod(dist*l.k+(i?0:time*4),l.w))},0)`}));
+  boats.forEach((b,i)=>b.setAttribute('transform',boat0[i]+` rotate(${f(sin(time*1.3+i)*4)})`));
+  lights.forEach(b=>b.setAttribute('transform',`translate(0,-141) scale(${f(cos(time*.9)*10)/10},1) translate(0,141)`));
+  const hop=sin(dist/61)*mix(.4,1.8,v);
+  put('bike',{transform:`translate(0,${f(hop)})`});
+  for(const w of['wheelR','wheelF'])put(w,{transform:`rotate(${f(dist/R/D%360)})`});
+  for(const c of['crankN','crankF'])put(c,{transform:`translate(${BB.x},${BB.y}) rotate(${f(th/D%360)})`});
+  leg('N',{x:HIP.x,y:HIP.y},th);leg('F',{x:HIP.x+7,y:HIP.y-1},th+PI);
+
+  const lean=(mix(8,17,v)+wob*1.1)*D,on=(x,y)=>spin(x,y,lean,HIP.x,HIP.y);
+  put('torso',{transform:`translate(${HIP.x},${HIP.y}) rotate(${f(lean/D)})`});
+  arm('N',on(0,-84),{x:47,y:-247},50.5);arm('F',on(12,-87),{x:58,y:-260},51);
+  put('hand',{transform:'translate(50,-248) rotate(-8)'});
+  put('collar',{transform:`rotate(${f(sin(time*9)*mix(3,12,v))} 20 -99)`});
+
+  const neck=on(6,-108),tilt=mix(-5,3,v)-lean/D*.1+sin(th*2-.7)*1.3;
+  put('head',{transform:`translate(${f(neck.x+13)},${f(neck.y-64+sin(th*2-.7)*1.2)}) rotate(${f(tilt)})`});
+  const tw=time-twitch,tz=tw>0&&tw<.35?sin(tw/.35*PI*3)*13:0,perk=ringing?-6*sin(min(1,rt*4)*PI/2):0;
+  put('earN',{transform:`rotate(${f(-26*fast+tz-perk)} -40 -68)`});put('earF',{transform:`rotate(${f(-22*fast-tz*.5+perk)} 36 -72)`});
+  if(tw>.4)twitch=time+rnd(1.5,5);
+
+  const flow=mix(3.5,9,v);
+  [[-74,-16,62,17,173],[-82,6,70,17,166],[-78,30,66,16,158],[-62,48,54,14,150]].forEach(([x,y,len,w,a],i)=>{
+    const d=strip(edge(chain(x,y,8,len*mix(.92,1.18,v),t=>mix(a,184+i*-3,v*.75)-t*mix(-14,8,v)+sin(time*flow-t*3.2-i*.9)*mix(5,13,v)*t),t=>w*(1-t)**.75));
+    E.locks.children[i].setAttribute('d',d);E.locksO.children[i].setAttribute('d',d)});
+  const knot=on(-20,-103);
+  const rib=(len,a,ph)=>strip(edge(chain(knot.x,knot.y,9,len,t=>mix(a,188,v)+sin(time*flow*1.2-t*4+ph)*mix(9,17,v)*(.3+t)),t=>t>.99?0:mix(5,12,t)));
+  const sc=rib(96,163,0)+rib(74,146,1.2);put('scarf',{d:sc});put('scarfO',{d:sc});
+
+  const base=on(-22,-6),tl=edge(chain(base.x,base.y,24,218,t=>mix(180+102*ease(.22,.72,t)-46*ease(.76,1,t),188+14*t,v*.6)+sin(time*mix(2.2,7,v)-t*4)*mix(17,12,v)*t),t=>mix(9,14.5,min(1,t*1.3)));
+  const td=strip(tl);put('tailF',{d:td});put('tailO',{d:td});put('tailS',{d:[.16,.32,.48,.64].map(a=>band(tl,a,a+.075)).join('')});
+  put('tailT',{d:(()=>{const n=tl.slice(-5);return strip(n)})()});
+
+  const wee=fast>.35&&!ringing,shut=!ringing&&!wee&&time>blink;
+  show('open',!(wee||ringing||shut));show('lash',!(wee||ringing||shut));show('shut',shut);show('glad',ringing);show('wee',wee);
+  if(time>blink+.13)blink=time+rnd(1.8,5);
+  put('grin',{transform:`translate(0,37) scale(1,${f((ringing?1:mix(.42,1.05,min(1,v*1.15)))*10)/10}) translate(0,-37)`});
+  put('fishy',{transform:`translate(140,${f(-241+sin(th*2)*1.5)}) rotate(${f(-4+sin(dist/50)*3)})`});put('fishEye',{cx:ringing?4:f(mix(-.5,1.5,v))});
+  put('bell',{transform:ringing?`rotate(${f(sin(rt*48)*13*max(0,1-rt))} 82 -256)`:'rotate(0)'});
+
+  show('ding',ringing);if(ringing)put('ding',{transform:`translate(0,${f(-min(rt*46,26))})`,opacity:f(min(1,(1.3-rt)*4))});
+  show('yikes',ringing);
+  show('feather',rt>.05&&rt<2.6&&run);
+  if(rt<2.6&&run)put('feather',{transform:`translate(${f(featherAt.x-rt*150*mix(.6,1.6,v)+sin(rt*4)*26)},${f(featherAt.y+rt*78)}) rotate(${f(sin(rt*4)*38)})`,opacity:f(min(1,(2.6-rt)*2))});
+
+  const fp=time*mix(5.5,12,v),wg=s=>`M14,-11C6,${f(-46*s-8)},-22,${f(-88*s)},-64,${f(-100*s)}C-60,${f(-72*s)},-46,${f(-34*s)},-28,-3C-14,4,4,2,14,-11Z`,s1=mix(-.55,1,(cos(fp)+1)/2),s2=mix(-.45,.95,(cos(fp-.35)+1)/2);
+  put('wingN',{d:wg(s1)});put('wingF',{d:wg(s2),transform:'translate(15,-5)'});put('wingT',{d:`M-64,${f(-100*s1)}C-46,${f(-95*s1)},-34,${f(-87*s1)},-24,${f(-77*s1)}Q-38,${f(-66*s1)},-56.5,${f(-66*s1)}C-60,${f(-78*s1)},-63,${f(-90*s1)},-64,${f(-100*s1)}Z`});
+  put('gull',{transform:`translate(${f(gull.x)},${f(gull.y)}) scale(.92)`});put('gullTilt',{transform:`translate(0,${f(cos(fp)*5)}) rotate(${f(Math.max(-24,min(24,gull.vy*.09-4)))})`});
+
+  [...E.wind.children].forEach((p,i)=>{const L=1300,x=640-mod(dist*(1.7+i*.11)+i*430,L),y=[-366,-330,-290,-246,-205,-168,-122,-78,-40,16][i],l=mix(20,130+i%3*40,v);p.setAttribute('d',`M${f(x)},${y}h${f(l)}`);p.setAttribute('opacity',f(max(0,v-.5)*1.9*sin(PI*min(1,max(0,(x+660)/L)))))});
+  [...E.puffs.children].forEach((p,i)=>{const t=mod(time*1.7+i/4,1);p.setAttribute('cx',f(-150-t*130));p.setAttribute('cy',f(-4-t*(14+i*5)));p.setAttribute('r',f(5+t*13));p.setAttribute('opacity',f(max(0,v-.45)*1.8*(1-t)))});
+
+  const word=rt>=0&&rt<2.6?'ring':v>.78?'fast':v<.25?'slow':'mid';if(word!=said){said=word;$('story').textContent=lines[word]}
+};
+let featherAt={x:0,y:0};
+
+const tick=now=>{
+  queued=0;const dt=min(.05,max(0,(now-last)/1000));last=now;
+  if(run){
+    v+=(paceEl.value/100-v)*(1-Math.exp(-dt*2.5));time+=dt;dist+=mix(170,880,v**1.3)*dt;
+    const tx=mix(lane.near,lane.far,v*v),ty=mix(lane.y,lane.y2,v*v)+sin(time*1.6)*12;
+    gull.vx+=((tx-gull.x)*9-gull.vx*4.5)*dt;gull.vy+=((ty-gull.y)*9-gull.vy*4.5)*dt;gull.x+=gull.vx*dt;gull.y+=gull.vy*dt;
+  }
+  draw(now);if(run)next();
+};
+const next=()=>{if(!queued)queued=requestAnimationFrame(tick)};
+
+/* ---------- fit the picture to any window, rider always whole ---------- */
+const fit=()=>{
+  const W=$('stage').clientWidth,H=$('stage').clientHeight,hd=document.querySelector('header'),bar=$('bar').offsetHeight+18;
+  const wide=W>=820||W>H*1.35;
+  const top=wide?16:hd.offsetHeight+22,low=bar+34,s=min(W/(wide?760:486),(H-top-low)/530),spare=max(0,H-top-low-530*s),gy=H-low-spare*.26,cx=wide?W*.6:W*.505;
+  view=[-cx/s,-gy/s,W/s,H/s];$('scene').setAttribute('viewBox',view.map(n=>n.toFixed(2)).join(' '));
+  const sx=wide?196:view[0]+view[2]*.82,sy=wide?max(view[1]+84,-442):view[1]+hd.offsetHeight/s*.55+30;
+  put('sunny',{transform:`translate(${f(sx)},${f(sy)}) scale(${wide?1.15:.85})`});put('path',{transform:`translate(${f(sx)},0)`});
+  const under=view[1]+hd.offsetHeight/s;lane=view[0]>-300&&under<-640?{near:-112,far:-205,y:min(-540,under+98),y2:min(-540,under+98)}:{near:-292,far:max(view[0]-30,-500),y:max(-296,min(under+100,-250)),y2:-256};
+  gull.x=mix(lane.near,lane.far,v*v);gull.y=mix(lane.y,lane.y2,v*v);gull.vx=gull.vy=0;
+  const words=[document.querySelector('h1'),$('story')].map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()}),wx=view[0]+(max(...words.map(b=>b.right))+16)/s,wy=view[1]+(words[1].bottom+10)/s;
+  for(const c of E.stars.children)c.style.display=+c.getAttribute('cx')<wx&&+c.getAttribute('cy')<wy?'none':'';
+  draw(performance.now());
+};
+
+/* ---------- controls ---------- */
+const paint=()=>{paceEl.style.setProperty('--p',paceEl.value+'%');paceEl.setAttribute('aria-valuetext',paceEl.value<25?'Stroll':paceEl.value<79?'Easy ride':'Zoomies')};
+const setRun=on=>{run=on;$('play').setAttribute('aria-label',on?'Pause the ride':'Start the ride');$('icon').setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l12 8-12 8z');last=performance.now();next()};
+let ac;const ting=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(const d of[0,.17])[[2217,.11,.9],[3322,.05,.6],[5587,.025,.3]].forEach(([hz,g,len])=>{const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+d+.01;o.frequency.value=hz;a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+1)})}catch{}};
+const ring=()=>{ting();rung=performance.now();featherAt={x:gull.x-20,y:gull.y};gull.vx-=560;gull.vy+=110;if(!run){draw(rung+300);setTimeout(()=>run||draw(performance.now()),1400);setTimeout(()=>run||draw(performance.now()),2700)}};
+paceEl.addEventListener('input',()=>{paint();if(!run){v=paceEl.value/100;draw(performance.now())}});
+$('play').addEventListener('click',()=>setRun(!run));
+$('ring').addEventListener('click',ring);
+for(const i of['rider','gull']){E[i].style.cursor='pointer';E[i].addEventListener('click',ring)}
+addEventListener('resize',fit);
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({pace:+paceEl.value,run}));
+const start=d=>{if(d&&'pace'in d){paceEl.value=d.pace;v=d.pace/100;run=!!d.run&&!calm}paint();fit();setRun(run)};
+start(hot?.data);hot?.ready?.(start);document.fonts?.ready.then(fit);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catgirl Bicycle Ride</title>
+<meta name="claude:search" content="An animated SVG illustration of a cheerful catgirl riding a pink bicycle through a pastel countryside. Ring the bell to hear from her, change the pace, or switch between day and sunset. A cute, kawaii style scene.">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff1f6;color:#6b3f5b;font-family:ui-rounded,"Nunito",system-ui,sans-serif;padding:16px;box-sizing:border-box}
+  h1{margin:0;font-size:clamp(22px,4vw,34px)}
+  svg{width:min(900px,100%);height:auto;border-radius:28px;box-shadow:0 12px 36px #c56b9540;cursor:pointer;display:block}
+  .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 18px;background:#ff8fb7;color:#4a1f38;cursor:pointer}
+  button:hover{background:#ffa9c8}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>🐾 Nya-ice day for a ride 🌸</h1>
+<svg id="scene" viewBox="0 0 800 500" role="img" aria-label="A catgirl with pink hair riding a bicycle past green hills">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop id="s1" offset="0" stop-color="#a9dcff"/><stop id="s2" offset="1" stop-color="#ffe9f1"/>
+    </linearGradient>
+    <path id="cloud" d="M0 30C-6 8 22 0 34 12C40-12 80-10 84 14C104 6 122 30 102 40H10C2 40 0 36 0 30Z" fill="#fff"/>
+    <g id="flower"><g fill="#fff"><circle cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/></g><circle r="3" fill="#ffcf4d"/></g>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="680" cy="85" r="42" fill="#ffe27a"/><circle cx="680" cy="85" r="56" fill="#ffe27a" opacity=".3"/>
+  <g id="clouds"></g>
+  <g id="hillsFar" fill="#c5ead0"></g>
+  <g id="hillsNear" fill="#a3dcae"></g>
+  <rect y="400" width="800" height="100" fill="#8fd08f"/>
+  <rect y="425" width="800" height="50" fill="#e9d3c4"/>
+  <g id="dashes" stroke="#fff" stroke-width="6" stroke-linecap="round"></g>
+  <g id="flowers"></g>
+  <ellipse cx="410" cy="450" rx="190" ry="10" fill="#6b3f5b" opacity=".18"/>
+
+  <!-- everything on the bike bobs together -->
+  <g id="rider" stroke-linecap="round" stroke-linejoin="round">
+    <!-- far leg and pedal -->
+    <path id="legB" fill="none" stroke="#e8b49c" stroke-width="19"/>
+    <g id="footB"><path d="M-12-8Q4-14 14-2Q22 0 22 7H-13Z" fill="#d9668f"/><rect x="-10" y="8" width="24" height="5" rx="2" fill="#6b3f5b"/></g>
+
+    <!-- tail -->
+    <path id="tailO" fill="none" stroke="#d96f9c" stroke-width="22"/>
+    <path id="tail" fill="none" stroke="#ff9fc2" stroke-width="17"/>
+
+    <!-- flowing hair behind -->
+    <path id="hair" fill="#ff9fc2" stroke="#d96f9c" stroke-width="3"/>
+
+    <!-- far arm -->
+    <path d="M412 222Q455 255 484 248" fill="none" stroke="#9fb7e8" stroke-width="18"/>
+
+    <!-- wheels: centers aligned with ground -->
+    <g id="wheelR" transform="translate(290 380)"></g>
+    <g id="wheelF" transform="translate(530 380)"></g>
+
+    <!-- frame -->
+    <g fill="none" stroke="#ff6f9f" stroke-width="10">
+      <path d="M290 380L390 385L364 305L290 380M390 385L502 304M367 314L497 289M494 272L507 312L530 380"/>
+    </g>
+    <path d="M364 305L359 291M495 274L488 252L472 250" fill="none" stroke="#6b3f5b" stroke-width="7"/>
+    <path d="M330 288Q354 279 385 288Q386 298 366 298Q340 299 330 288Z" fill="#6b3f5b"/>
+    <circle cx="390" cy="385" r="17" fill="#ffd3e2" stroke="#6b3f5b" stroke-width="4"/>
+
+    <!-- body: hoodie and shorts -->
+    <path d="M338 270Q362 257 388 272L392 292Q367 305 340 290Z" fill="#6c6fb5"/>
+    <path d="M340 275Q352 224 391 204Q421 194 431 218Q423 253 389 280Q364 292 340 275Z" fill="#b9ceff" stroke="#7f98d4" stroke-width="3"/>
+    <path d="M390 250l8-9 8 9-8 9Z" fill="#fff"/>
+
+    <!-- head -->
+    <g id="head">
+      <g id="earL"><path d="M385 118L381 57L428 98Z" fill="#ff9fc2" stroke="#d96f9c" stroke-width="3"/><path d="M392 104L390 76L413 97Z" fill="#ffd9e6"/></g>
+      <g id="earR"><path d="M444 96L489 62L485 124Z" fill="#ff9fc2" stroke="#d96f9c" stroke-width="3"/><path d="M458 98L478 82L476 110Z" fill="#ffd9e6"/></g>
+      <circle cx="432" cy="148" r="59" fill="#ff9fc2" stroke="#d96f9c" stroke-width="3"/>
+      <path d="M389 153Q392 111 438 111Q489 114 489 157Q486 201 441 202Q392 200 389 153Z" fill="#ffdcc8"/>
+      <path d="M383 165Q373 101 432 92Q492 92 490 150Q473 143 466 119Q461 141 440 141Q446 130 443 118Q426 143 401 143Q406 133 406 126Q393 141 392 178Z" fill="#ff9fc2"/>
+      <path d="M404 112Q420 100 441 101" fill="none" stroke="#ffd0e0" stroke-width="5"/>
+      <g id="eyes">
+        <ellipse cx="423" cy="160" rx="8.5" ry="12" fill="#5a2f6e"/><ellipse cx="465" cy="160" rx="8" ry="12" fill="#5a2f6e"/>
+        <g fill="#fff"><circle cx="426" cy="155" r="3.8"/><circle cx="468" cy="155" r="3.6"/><circle cx="420" cy="166" r="1.8"/><circle cx="462" cy="166" r="1.8"/></g>
+      </g>
+      <g id="happy" fill="none" stroke="#5a2f6e" stroke-width="4" display="none"><path d="M414 164Q423 150 432 164M456 164Q465 150 474 164"/></g>
+      <ellipse cx="407" cy="176" rx="10" ry="6" fill="#ff8fa8" opacity=".6"/><ellipse cx="478" cy="176" rx="8" ry="6" fill="#ff8fa8" opacity=".6"/>
+      <path d="M436 179q5 7 10 0q5 7 10 0" fill="none" stroke="#8a3d55" stroke-width="3"/>
+      <use href="#flower" transform="translate(392 112) scale(1.8)"/>
+    </g>
+
+    <!-- scarf -->
+    <path id="scarf" fill="#ffd25e" stroke="#e0a93a" stroke-width="3"/>
+    <path d="M400 204Q422 215 445 201L447 215Q423 230 398 217Z" fill="#ffd25e" stroke="#e0a93a" stroke-width="3"/>
+
+    <!-- near leg, crank and pedal -->
+    <path id="crank" stroke="#6b3f5b" stroke-width="7"/>
+    <path id="legF" fill="none" stroke="#ffdcc8" stroke-width="21"/>
+    <path id="shorts" fill="none" stroke="#7a7ec9" stroke-width="27"/>
+    <g id="footF"><path d="M-12-9Q4-15 14-3Q23 0 23 7H-13Z" fill="#ff7fab" stroke="#d96f9c" stroke-width="2"/><rect x="-12" y="6" width="36" height="5" rx="2" fill="#fff"/><rect x="-10" y="11" width="24" height="4" rx="2" fill="#6b3f5b"/></g>
+
+    <!-- near arm -->
+    <path d="M405 227Q428 270 473 251" fill="none" stroke="#7f98d4" stroke-width="23"/>
+    <path d="M405 227Q428 270 473 251" fill="none" stroke="#b9ceff" stroke-width="18"/>
+    <circle cx="476" cy="250" r="10" fill="#ffdcc8"/>
+
+    <!-- basket with flowers -->
+    <g transform="translate(508 263)">
+      <path d="M12 8L8-10M32 8L34-16M48 8L57-6" stroke="#5aa866" stroke-width="3"/>
+      <use href="#flower" transform="translate(8 -11) scale(1.5)"/><use href="#flower" transform="translate(34 -17) scale(1.7)"/><use href="#flower" transform="translate(58 -7) scale(1.4)"/>
+      <path d="M0 4H66L56 43H11Z" fill="#d9a066" stroke="#a8713f" stroke-width="4"/>
+      <path d="M5 17H62M8 30H59M22 6L26 41M44 6L40 41" stroke="#a8713f" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+
+  <g id="bubble" display="none">
+    <path d="M515 70Q515 40 570 40H610Q662 40 662 74Q662 108 605 108H565L522 126L536 101Q515 92 515 70Z" fill="#fff" stroke="#d96f9c" stroke-width="3"/>
+    <text x="589" y="83" text-anchor="middle" font-size="28" font-weight="800" fill="#d94f85">nya~ ♪</text>
+  </g>
+  <g id="petals" fill="#ffb3cc"></g>
+</svg>
+<div class="row">
+  <button id="bell">🔔 Ring bell</button>
+  <button id="pace">🚲 Pace: cruising</button>
+  <button id="sunset">🌇 Sunset</button>
+  <button id="pause">⏸ Pause</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function add(parent,tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);$(parent).appendChild(e);return e}
+
+// wheels
+for(const id of ["wheelR","wheelF"]){
+  add(id,"circle",{r:68,fill:"none",stroke:"#6b3f5b","stroke-width":11});
+  add(id,"circle",{r:59,fill:"#ffffff55",stroke:"#fff","stroke-width":4});
+  const s=add(id,"g",{class:"spokes",stroke:"#8d6b83","stroke-width":2});
+  for(let i=0;i<8;i++)s.appendChild(Object.assign(document.createElementNS(NS,"line"),{})).setAttribute("x2",0),
+    s.lastChild.setAttribute("y2",-58),s.lastChild.setAttribute("transform",`rotate(${i*45})`);
+  const h=document.createElementNS(NS,"circle");h.setAttribute("cx",0);h.setAttribute("cy",-42);h.setAttribute("r",6);h.setAttribute("fill","#ffd25e");s.appendChild(h);
+  add(id,"circle",{r:8,fill:"#ff6f9f"});
+}
+// scenery
+const clouds=[[60,60,1],[300,30,.7],[520,130,.85],[820,80,.6]].map(([x,y,s])=>({x,y,s,el:add("clouds","use",{href:"#cloud"})}));
+const hills=(id,d)=>[0,800].map(()=>add(id,"path",{d}));
+const far=hills("hillsFar","M0 400Q100 230 220 340Q330 220 470 345Q600 250 700 340Q750 300 800 400Z");
+const near=hills("hillsNear","M0 400Q80 320 180 380Q300 310 420 385Q540 320 640 385Q720 340 800 400Z");
+const dashes=[...Array(9)].map(()=>add("dashes","line",{x1:0,x2:34,y1:462,y2:462}));
+const flowers=[...Array(12)].map((_,i)=>({x:i*75+(i%3)*14,y:i%2?488:413,el:add("flowers","use",{href:"#flower"})}));
+const petals=[...Array(16)].map(()=>({x:Math.random()*800,y:Math.random()*500,p:Math.random()*7,el:add("petals","ellipse",{rx:7,ry:4})}));
+
+// two-bone leg: hip -> knee (bends forward) -> ankle
+function leg(hx,hy,ax,ay){
+  const L=72, dx=ax-hx, dy=ay-hy, d=Math.min(Math.hypot(dx,dy),2*L-.1), h=Math.sqrt(L*L-d*d/4);
+  return [hx+dx/2+h*dy/d, hy+dy/2-h*dx/d];
+}
+function drawLeg(a,path,foot,hx){
+  const px=390+28*Math.cos(a), py=385+28*Math.sin(a), ax=px-5, ay=py-12, [kx,ky]=leg(hx,282,ax,ay);
+  $(path).setAttribute("d",`M${hx} 282L${kx} ${ky}L${ax} ${ay}`);
+  $(foot).setAttribute("transform",`translate(${px} ${py-10})`);
+  return {px,py,kx,ky};
+}
+
+const paces=[["strolling",.5],["cruising",1],["zooming",2.2]];
+let pace=1, playing=!matchMedia("(prefers-reduced-motion:reduce)").matches, dist=0, t=0, last=null, happyUntil=0;
+
+function draw(dt){
+  const v=paces[pace][1];
+  t+=dt; dist+=dt*v*160;
+  const a=dist/55, wheel=dist/68*180/Math.PI, w=Math.sin(t*5*Math.max(v,.8));
+  document.querySelectorAll(".spokes").forEach(s=>s.setAttribute("transform",`rotate(${wheel})`));
+
+  const f=drawLeg(a,"legF","footF",366);
+  const b=drawLeg(a+Math.PI,"legB","footB",372);
+  $("crank").setAttribute("d",`M390 385L${f.px} ${f.py}M390 385L${b.px} ${b.py}`);
+  $("shorts").setAttribute("d",`M366 282L${366+(f.kx-366)*.55} ${282+(f.ky-282)*.55}`);
+
+  const tail=`M346 282C300 290 ${262+w*8} ${272+w*10} ${270+w*6} ${222+w*8}S${238+w*22} ${170+w*6} ${262+w*26} ${158}`;
+  $("tail").setAttribute("d",tail); $("tailO").setAttribute("d",tail);
+  $("hair").setAttribute("d",`M430 95C360 90 350 140 ${322} ${150+w*6}Q${290} ${162+w*10} ${262} ${148+w*16}Q${288} ${190+w*8} ${330} ${190+w*5}Q${310} ${208-w*6} ${288} ${212-w*9}Q${350} ${235} ${420} ${200}Z`);
+  $("scarf").setAttribute("d",`M408 207Q370 ${195+w*12} ${322} ${214-w*12}L${332} ${228-w*8}L${320} ${238-w*12}Q372 ${222+w*10} 410 219Z`);
+
+  const bob=Math.sin(a*2)*1.5;
+  $("rider").setAttribute("transform",`translate(0 ${bob})`);
+  const twitch=(t%4)<.25?Math.sin((t%4)*25)*6:0;
+  $("earL").setAttribute("transform",`rotate(${-twitch} 405 108)`);
+  $("earR").setAttribute("transform",`rotate(${twitch} 465 108)`);
+
+  const happy=performance.now()<happyUntil, blink=(t%3.6)>3.45;
+  $("eyes").setAttribute("display",happy?"none":"inline");
+  $("happy").setAttribute("display",happy?"inline":"none");
+  $("bubble").setAttribute("display",happy?"inline":"none");
+  $("eyes").setAttribute("transform",blink?"translate(0 144) scale(1 .1)":"");
+
+  clouds.forEach(c=>{const x=((c.x-dist*.08)%960+960)%960-140;c.el.setAttribute("transform",`translate(${x} ${c.y}) scale(${c.s})`)});
+  far.forEach((h,i)=>h.setAttribute("transform",`translate(${i*800-(dist*.2)%800} 0)`));
+  near.forEach((h,i)=>h.setAttribute("transform",`translate(${i*800-(dist*.45)%800} 0)`));
+  dashes.forEach((d,i)=>d.setAttribute("transform",`translate(${((i*100-dist)%900+900)%900-60} 0)`));
+  flowers.forEach(o=>o.el.setAttribute("transform",`translate(${((o.x-dist)%900+900)%900-50} ${o.y})`));
+  petals.forEach(p=>{p.y=(p.y+dt*35)%500;p.x=(p.x-dt*(25+v*30)+800)%800;p.el.setAttribute("transform",`translate(${p.x+Math.sin(t*2+p.p)*10} ${p.y}) rotate(${(t*60+p.p*50)%360})`)});
+}
+
+function frame(now){
+  const dt=last===null?0:Math.min((now-last)/1000,.05); last=now;
+  draw(playing?dt:0);
+  requestAnimationFrame(frame);
+}
+const ring=()=>happyUntil=performance.now()+1600;
+$("bell").onclick=ring; $("scene").onclick=ring;
+$("pace").onclick=e=>{pace=(pace+1)%3;e.target.textContent="🚲 Pace: "+paces[pace][0]};
+$("sunset").onclick=e=>{const on=e.target.textContent.includes("Sunset");
+  $("s1").setAttribute("stop-color",on?"#8d7bd0":"#a9dcff");$("s2").setAttribute("stop-color",on?"#ffb27d":"#ffe9f1");
+  e.target.textContent=on?"☀️ Daytime":"🌇 Sunset"};
+const label=()=>$("pause").textContent=playing?"⏸ Pause":"▶ Play";
+$("pause").onclick=()=>{playing=!playing;label()};
+label();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

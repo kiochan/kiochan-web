@@ -240,6 +240,13 @@ test("Meow Ride filters and comparison columns use the same controls", () => {
   }
 });
 
+test("Meow Ride model titles end with their listed reasoning effort", () => {
+  for (const { name, effort } of meowRide.models) {
+    assert.ok(meowRide.efforts.includes(effort), name);
+    assert.ok(name.endsWith(` ${effort}`), name);
+  }
+});
+
 test("Meow Ride has translations for its prompt, descriptions and comparison values", () => {
   const phrases = [
     meowRide.prompt,
@@ -297,10 +304,20 @@ test("Meow Ride groups editions of the same model with the highest matching effo
     "gemini-helium-extra-high",
     "gemini-helium-medium",
   ]);
+  assert.deepEqual(members("claude-opus-5-6-max"), [
+    "claude-opus-5-6-max",
+    "claude-opus-5-6-mikan",
+  ]);
+  assert.deepEqual(members("claude-sonnet-5-6-max"), [
+    "claude-sonnet-5-6-max",
+    "claude-sonnet-5-6-nya-ice",
+  ]);
   assert.deepEqual(members("gpt-6-2-astra-ultra"), ["gpt-6-2-astra-ultra"]);
   const medium = meowRideModelsByAnnouncement.filter(
     ({ effort }) => effort === "Medium",
   );
+  assert.ok(medium.some(({ slug }) => slug === "claude-opus-5-6-mikan"));
+  assert.ok(medium.some(({ slug }) => slug === "claude-sonnet-5-6-nya-ice"));
   assert.deepEqual(
     groupRideModels(medium, true).map(({ primary }) => primary),
     medium,
